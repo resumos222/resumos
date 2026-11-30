@@ -1,6 +1,6 @@
 // sw.js — faz o resumos.eu funcionar como app e offline
 // Para forçar todos os telemóveis a atualizar a app, muda o número da versão.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "resumos-" + VERSION;
 const CORE = ["/", "/index.html", "/links.json", "/nav.js", "/manifest.webmanifest",
               "/favicon.ico", "/favicon-32.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png"];
@@ -60,30 +60,19 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // páginas e lista de resumos: tenta a internet primeiro (para veres as atualizações), senão usa a cópia guardada
-  const isPage = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/") || url.pathname === "/links.json";
-  if (isPage) {
-    e.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      try {
-        const res = await fetch(req, { cache: "no-store" });
-        if (res.ok) cache.put(url.pathname === "/index.html" ? "/" : req, res.clone());
-        return res;
-      } catch (err) {
-        const key = url.pathname.endsWith("/") ? url.pathname : req;
-        return (await cache.match(key, { ignoreSearch: true })) ||
-               (await cache.match(url.pathname + "/", { ignoreSearch: true })) ||
-               (await cache.match("/")) ||
-               new Response("Sem internet e esta página ainda não foi guardada.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-      }
-    })());
-    return;
-  }
-
-  // resto (ícones, nav.js…): mostra a cópia guardada logo e atualiza em segundo plano
-  e.respondWith(caches.open(CACHE).then(async cache => {
-    const hit = await cache.match(req);
-    const net = fetch(req).then(res => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => hit);
-    return hit || net;
-  }));
+  // tudo do próprio site: internet primeiro (vês sempre a versão nova), cópia guardada só quando estás offline
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+    try {
+      const res = await fetch(req, { cache: "no-store" });
+      if (res.ok) cache.put(isPage && url.pathname === "/index.html" ? "/" : (isPage ? url.pathname : req), res.clone());
+      return res;
+    } catch (err) {
+      const hit = (await cache.match(isPage ? url.pathname : req, { ignoreSearch: true })) ||
+                  (isPage && await cache.match(url.pathname.replace(/\/?$/, "/"), { ignoreSearch: true })) ||
+                  (isPage && await cache.match("/"));
+      return hit || new Response("Sem internet e isto ainda não foi guardado.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    }
+  })());
 });

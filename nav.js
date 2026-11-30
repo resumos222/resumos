@@ -17,10 +17,26 @@
   save();
   window.addEventListener("hashchange", save);
 
-  // ---------- app offline ----------
-  if ("serviceWorker" in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register("/sw.js").catch(function () {});
-  }
+  // ---------- app offline + atualizações ----------
+  (function () {
+    if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+    var hadController = !!navigator.serviceWorker.controller, reloading = false;
+    // quando entra uma versão nova, recarrega uma vez (só se já havia uma versão antiga a correr)
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || reloading) return;
+      reloading = true; location.reload();
+    });
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(function (reg) {
+      reg.update().catch(function () {});
+      // a app no iPhone é "retomada" em vez de reaberta: procura atualizações sempre que volta ao ecrã
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") reg.update().catch(function () {});
+      });
+      return navigator.serviceWorker.ready;
+    }).then(function (reg) {
+      if (reg && reg.active && window.__cacheResumos) reg.active.postMessage({ type: "cache-resumos" });
+    }).catch(function () {});
+  })();
 
   // ---------- botão "← Resumos" ----------
   if (document.getElementById("rz-back")) return;
