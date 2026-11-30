@@ -4,39 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#000; --txt:#fff; --dim:#8a8a8a; --line:#ffffff; --soft:#2a2a2a; --red:#ff6b6b; --green:#4ade80; }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; background:var(--bg); color:var(--txt);
-         font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:1200px; margin:0 auto; padding:70px 28px 110px; }
+         font:16px/1.4 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:1200px; margin:0 auto; padding:80px 28px 110px; }
   .hidden { display:none !important; }
 
   /* título */
-  .title { text-align:center; font-size:clamp(40px,7vw,76px); font-weight:500; letter-spacing:.02em; margin:0 0 44px; line-height:1.1; }
+  .title { text-align:center; font-size:clamp(44px,7vw,80px); font-weight:700; letter-spacing:-.035em; margin:0 0 30px; line-height:1.05; }
 
   /* colunas */
   .cols > div { margin-bottom:12px; }
-  .cols { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; align-items:flex-start; }
-  .cols > div { flex:1 1 180px; max-width:240px; }
+  .cols { display:flex; flex-wrap:wrap; justify-content:center; gap:28px 20px; align-items:flex-start; }
+  .cols > div { flex:1 1 190px; max-width:250px; }
   @media (max-width:520px) { .cols > div { max-width:none; } }
-  .box { border:2px solid var(--line); border-radius:12px; padding:12px 10px; text-align:center;
-         font-size:22px; font-weight:500; margin-bottom:22px; overflow-wrap:anywhere; }
-  .links { display:flex; flex-direction:column; align-items:center; gap:14px; }
-  .links a { color:var(--txt); text-decoration:none; text-align:center; font-size:16px; padding:2px 4px;
-             border-bottom:1px solid transparent; transition:border-color .15s, opacity .15s; overflow-wrap:anywhere; }
-  .links a:hover { border-color:var(--txt); }
-  .links a.first { border-color:var(--txt); }
+  .box { border:1.5px solid var(--line); border-radius:14px; padding:14px 12px; text-align:center;
+         font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; margin-bottom:14px; overflow-wrap:anywhere; }
+  .links { display:flex; flex-direction:column; align-items:stretch; gap:2px; }
+  .links a { color:#b8b8b8; text-decoration:none; text-align:center; font-size:14.5px; line-height:1.4; padding:9px 10px;
+             border-radius:10px; transition:background .15s, color .15s; overflow-wrap:anywhere; }
+  .links a:hover { background:#1a1a1a; color:#fff; }
+  .links a.first { background:#161616; color:#fff; box-shadow:inset 0 0 0 1px #333; }
   #noRes { flex-basis:100%; max-width:none !important; text-align:center; }
   .links a small { color:var(--dim); font-size:11px; margin-left:6px; font-family:ui-monospace,Menlo,monospace; }
   .empty { color:var(--dim); font-size:13px; }
 
   /* escrever para ir */
-  #goWrap { max-width:520px; margin:-24px auto 36px; }
-  #q { width:100%; background:transparent; border:none; border-bottom:1px solid var(--soft); color:var(--txt);
-       font:inherit; font-size:18px; text-align:center; padding:8px; outline:none; }
-  #q:focus { border-color:var(--txt); }
-  #dest { text-align:center; font-size:12px; color:var(--dim); min-height:18px; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #goWrap { max-width:440px; margin:0 auto 50px; }
+  #q { width:100%; background:#0b0b0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23777' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 18px center;
+       border:1px solid #262626; border-radius:999px; color:var(--txt); font:inherit; font-size:15px;
+       padding:12px 20px 12px 44px; outline:none; transition:border-color .15s; }
+  #q::placeholder { color:#666; }
+  #q:focus { border-color:#5a5a5a; }
+  #dest { text-align:center; font-size:12px; color:#666; min-height:18px; margin-top:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
   /* botões */
   button { font:inherit; font-size:14px; cursor:pointer; border-radius:8px; border:1px solid var(--soft); background:#111; color:var(--txt); padding:8px 14px; }
@@ -45,7 +49,10 @@
   button.mini { padding:3px 8px; font-size:12px; color:var(--dim); }
   button.mini:hover { color:var(--txt); }
   button.del:hover { color:var(--red); border-color:var(--red); }
-  #adminBtn { position:fixed; right:18px; bottom:18px; font-size:13px; color:var(--dim); background:transparent; }
+  #adminBtn { position:fixed; right:18px; bottom:18px; font-size:12px; color:#777; background:#000; border-radius:999px; padding:7px 14px; }
+  #adminBtn:hover { color:#fff; }
+  @keyframes up { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .col { animation:up .35s ease both; }
 
   /* edição */
   .bar { position:fixed; top:0; left:0; right:0; z-index:5; display:flex; gap:8px; align-items:center; padding:12px 20px; background:#000e; border-bottom:1px solid var(--soft); backdrop-filter:blur(6px); }
@@ -54,8 +61,8 @@
   input.e { background:transparent; color:var(--txt); border:1px dashed #555; border-radius:8px; font:inherit; outline:none; width:100%; padding:6px 8px; }
   input.e:focus { border:1px solid var(--txt); }
   input.e.bad { border:1px solid var(--red); }
-  input.e.title { display:block; text-align:center; padding:4px 10px; font-size:clamp(40px,7vw,76px); font-weight:500; letter-spacing:.02em; margin:0; }
-  .box input.e { text-align:center; font-size:20px; font-weight:500; border-color:transparent; padding:2px; }
+  input.e.title { display:block; text-align:center; padding:4px 10px; font-size:clamp(44px,7vw,80px); font-weight:700; letter-spacing:-.035em; margin:0; }
+  .box input.e { text-align:center; font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; border-color:transparent; padding:2px; }
   .box input.e:hover { border-color:#555; }
   .ctrl { display:flex; justify-content:center; gap:4px; margin:-14px 0 14px; }
   .links.edit { align-items:stretch; gap:10px; }
