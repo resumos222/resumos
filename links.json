@@ -11,7 +11,13 @@
     },
     {
       "nome": "GEOGRAFIA",
-      "links": []
+      "links": [
+        {
+          "nome": "Problemas Estruturais PAC e Recursos Subsolo",
+          "url": "https://claude.ai/artifact/8tfiN1C1LKgQni8riGAAnt",
+          "atalho": ""
+        }
+      ]
     },
     {
       "nome": "ECONOMIA",
