@@ -41,7 +41,13 @@
     },
     {
       "nome": "FILOSOFIA",
-      "links": []
+      "links": [
+        {
+          "nome": "Descartes e o problema do conhecimento",
+          "url": "https://claude.ai/artifact/AvN1Nfj7ZdH8bmy5pW32NH#inicio",
+          "atalho": ""
+        }
+      ]
     }
   ]
 }
