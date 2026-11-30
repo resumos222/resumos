@@ -9,6 +9,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Resumos">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resumos">
 <meta property="og:url" content="https://resumos.eu/">
@@ -28,6 +33,7 @@
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; background:var(--bg); color:var(--txt);
          font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { padding-top:env(safe-area-inset-top); }
   main { max-width:1200px; margin:0 auto; padding:80px 28px 110px; }
   .hidden { display:none !important; }
 
@@ -580,6 +586,14 @@ function showSetup(reset) {
       startEdit(); toast("✅ Admin configurado");
     } catch (err) { setMsg(err instanceof TypeError ? "Não consegui ligar ao GitHub (rede ou bloqueador de anúncios)." : err.message); }
   };
+}
+
+// ---------- app offline (service worker) ----------
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("/sw.js").then(() => navigator.serviceWorker.ready).then(reg => {
+    // guarda os resumos da lista (incluindo os novos) para funcionarem sem internet
+    if (reg.active) reg.active.postMessage({ type: "cache-resumos" });
+  }).catch(() => {});
 }
 
 // ---------- arranque ----------

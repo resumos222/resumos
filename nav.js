@@ -17,11 +17,16 @@
   save();
   window.addEventListener("hashchange", save);
 
+  // ---------- app offline ----------
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+  }
+
   // ---------- botão "← Resumos" ----------
   if (document.getElementById("rz-back")) return;
   var css = document.createElement("style");
   css.textContent =
-    "#rz-back{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:7px;" +
+    "#rz-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:7px;" +
     "height:42px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;" +
     "font:600 14px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',system-ui,sans-serif;letter-spacing:-.01em;" +
     "color:#fff;background:rgba(20,20,22,.62);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);" +
