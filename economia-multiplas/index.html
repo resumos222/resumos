@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economia A — Circuito, Contabilidade Nacional e produção · Múltiplas de exame (2020–2026)</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Ideia de layout: cabeçalho em "folha quadriculada" com separadores; conteúdo em cartões numa coluna de 920px;
+     três cores funcionais (seno, cosseno, tangente) repetidas em todos os desenhos e fórmulas-chave. */
+  --bg:#f2f5f4; --card:#ffffff; --ink:#16201e; --mut:#566562; --line:#d7dfdd; --soft:#e4efed;
+  --acc:#1b6b67; --acc-ink:#ffffff; --head:#17625e; --head-ink:#ffffff;
+  --sen:#cc3b2a; --cos:#1f66cc; --tg:#7d3fc4; --alvo:#b86e00;
+  --ok:#1b7548; --okb:#e5f4eb; --bad:#b3261e; --badb:#fbe9e7; --warn:#8a5a00; --warnb:#fff3d6;
+  --grid:rgba(22,32,30,.075);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1514; --card:#172120; --ink:#e6eeec; --mut:#9db0ac; --line:#2c3b39; --soft:#1c302e;
+    --acc:#56c2ba; --acc-ink:#04201e; --head:#123f3c; --head-ink:#eafffb;
+    --sen:#ff8573; --cos:#74acff; --tg:#c495ff; --alvo:#ffb347;
+    --ok:#62d69c; --okb:#12301f; --bad:#ff9087; --badb:#3b1a17; --warn:#f2c865; --warnb:#3a2e10;
+    --grid:rgba(230,238,236,.08);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --card:#172120; --ink:#e6eeec; --mut:#9db0ac; --line:#2c3b39; --soft:#1c302e;
+  --acc:#56c2ba; --acc-ink:#04201e; --head:#123f3c; --head-ink:#eafffb;
+  --sen:#ff8573; --cos:#74acff; --tg:#c495ff; --alvo:#ffb347;
+  --ok:#62d69c; --okb:#12301f; --bad:#ff9087; --badb:#3b1a17; --warn:#f2c865; --warnb:#3a2e10;
+  --grid:rgba(230,238,236,.08);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.58;font-size:16.5px}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.2}
+header.top{background-color:var(--head);color:var(--head-ink);padding:18px 20px 0;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:22px 22px}
+.top-in{max-width:920px;margin:0 auto}
+header.top h1{margin:0 0 2px;font-size:1.45rem;font-weight:700;letter-spacing:-.01em}
+header.top p{margin:0 0 10px;opacity:.9;font-size:.93rem;max-width:68ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.85rem}
+.prog .bar{flex:1;max-width:260px;margin:0;background:rgba(255,255,255,.22)}
+.prog .bar div{background:#fff}
+nav#nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav#nav button{font-family:var(--f-display);background:transparent;border:0;color:var(--head-ink);opacity:.82;padding:10px 14px;font-size:.96rem;cursor:pointer;border-radius:9px 9px 0 0;white-space:nowrap;font-weight:600}
+nav#nav button:hover{opacity:1}
+nav#nav button.on{background:var(--bg);color:var(--acc);opacity:1}
+main{max-width:920px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card>h2:first-child,.card>h3:first-child{margin-top:0}
+h2{font-size:1.24rem;margin:0 0 10px}
+h3{font-size:1.06rem;margin:20px 0 6px;color:var(--acc)}
+h4{font-size:.98rem;margin:14px 0 4px}
+p{margin:8px 0}
+.lead{font-size:1.05rem}
+.small{font-size:.87rem;color:var(--mut)}
+a{color:var(--acc)}
+b.sen,.c-sen{color:var(--sen)} b.cos,.c-cos{color:var(--cos)} b.tg,.c-tg{color:var(--tg)}
+.gold,.trap,.good,.why{padding:10px 14px;border-radius:8px;margin:12px 0;border-left:4px solid}
+.gold{background:var(--warnb);border-color:var(--warn)}
+.trap{background:var(--badb);border-color:var(--bad)}
+.good{background:var(--okb);border-color:var(--ok)}
+.why{background:var(--soft);border-color:var(--acc)}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-family:var(--f-display);font-weight:600}
+td.c,th.c{text-align:center}
+.btn{font-family:var(--f-body);font-weight:700;background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc);padding:9px 15px;border-radius:9px;font-size:.96rem;cursor:pointer;margin:4px 6px 4px 0}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:var(--card);color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--mut);border-color:var(--line);font-weight:400}
+.btn.mini{padding:5px 10px;font-size:.86rem;margin:2px 4px 2px 0}
+.btn.on{background:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--alvo);outline-offset:2px}
+.q{font-size:1.04rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font-family:inherit;color:var(--ink);line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:7px 0;font-size:.98rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.bad{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.optg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.optg .opt{margin:0}
+.fb{padding:10px 14px;border-radius:8px;margin-top:8px}
+.fb.ok{background:var(--okb)} .fb.bad{background:var(--badb)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.bar div{height:100%;background:var(--acc);transition:width .25s}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk input{margin-top:5px;transform:scale(1.2);flex:none;accent-color:var(--acc)}
+.chk .auto{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:3px;display:grid;place-items:center;font-size:.75rem;color:var(--acc-ink)}
+.chk .auto.done{background:var(--ok);border-color:var(--ok)}
+.pill{display:inline-block;font-size:.76rem;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--acc);margin-left:6px;vertical-align:middle;font-family:var(--f-body);font-weight:700;white-space:nowrap}
+.pill.done{background:var(--okb);color:var(--ok)}
+.pill.warn{background:var(--warnb);color:var(--warn)}
+.score{font-family:var(--f-display);font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem}
+.list li{margin:5px 0}
+ol.list,ul.list{padding-left:22px}
+.reveal{margin-top:12px;padding:12px 14px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.model{background:var(--card);border-left:4px solid var(--ok);padding:10px 14px;margin:8px 0;border-radius:6px}
+details{border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin:10px 0;background:var(--card)}
+details>summary{cursor:pointer;font-weight:700;color:var(--acc)}
+/* lições */
+.lnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.lnav button{font-family:var(--f-body);font-size:.84rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 11px;cursor:pointer}
+.lnav button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.lnav button.done:not(.on){border-color:var(--ok);color:var(--ok)}
+.lnav .sep{flex-basis:100%;font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.lesson h2{font-size:1.4rem}
+.lesson .src{font-size:.82rem;color:var(--mut);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+.formula{background:var(--soft);border-radius:9px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.box h4{margin-top:2px}
+.mini .qq{padding:12px 0;border-bottom:1px solid var(--line)}
+.mini .qq:last-child{border-bottom:0}
+.write{border:2px dashed var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+/* widgets */
+.widget{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--card);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.w-title{font-family:var(--f-display);font-weight:700;font-size:.98rem;margin:0 0 8px;color:var(--acc)}
+.w-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.w-row>.w-c{flex:0 1 300px;min-width:240px}
+.w-row>.w-g{flex:1 1 380px;min-width:260px}
+.w-ctrl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}
+.w-ctrl label{font-size:.88rem;color:var(--mut);display:flex;align-items:center;gap:6px}
+.w-ctrl input[type=range]{width:min(100%,260px);accent-color:var(--acc)}
+.w-ctrl .grow{flex:1 1 220px}
+.w-ctrl .grow input[type=range]{width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{font-family:var(--f-body);border:0;background:transparent;color:var(--ink);padding:6px 11px;font-size:.88rem;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--acc);color:var(--acc-ink);font-weight:700}
+.readout{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-variant-numeric:tabular-nums}
+.readout span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.readout b{font-weight:700}
+.w-out{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+svg .t-mut{fill:var(--mut)} svg .t-b{font-weight:700} svg .t-sm{font-size:10.5px}
+svg .halo{paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+svg .ax{stroke:var(--mut);stroke-width:1.2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .thin{stroke-width:1}
+svg .dash{stroke-dasharray:5 4}
+svg .dot{stroke-dasharray:2 4}
+svg .cv{stroke:var(--acc);stroke-width:2.4;fill:none;stroke-linejoin:round}
+svg .ghost{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:5 4;opacity:.8}
+svg .s-sen{stroke:var(--sen)} svg .s-cos{stroke:var(--cos)} svg .s-tg{stroke:var(--tg)} svg .s-acc{stroke:var(--acc)} svg .s-alvo{stroke:var(--alvo)} svg .s-mut{stroke:var(--mut)} svg .s-ink{stroke:var(--ink)}
+svg .f-sen{fill:var(--sen)} svg .f-cos{fill:var(--cos)} svg .f-tg{fill:var(--tg)} svg .f-acc{fill:var(--acc)} svg .f-alvo{fill:var(--alvo)} svg .f-ink{fill:var(--ink)} svg .f-card{fill:var(--card)} svg .f-mut{fill:var(--mut)}
+svg .shade{fill:var(--acc);fill-opacity:.16;stroke:var(--acc);stroke-width:1.6}
+svg .shade2{fill:var(--alvo);fill-opacity:.2;stroke:var(--alvo);stroke-width:1.4}
+svg .w3{stroke-width:3.2} svg .w4{stroke-width:4.5}
+.figbox{margin:10px 0;display:flex;justify-content:center}
+.figbox svg{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+/* fichas */
+.ex{border-top:1px solid var(--line);padding:14px 0}
+.ex:first-of-type{border-top:0}
+.ex-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.ex-n{font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.part{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--soft)}
+.steps{margin:8px 0}
+.step{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;background:var(--bg);margin:5px 0;border:1px solid var(--line)}
+.step input{margin-top:6px;transform:scale(1.15);flex:none;accent-color:var(--acc)}
+.step .pt{margin-left:auto;flex:none;font-size:.78rem;color:var(--mut);white-space:nowrap;padding-left:6px}
+.step>div{min-width:0;overflow-x:auto}
+.ans{font-weight:700}
+.exsum{font-size:.9rem;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.tile .n{font-family:var(--f-display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .l{font-size:.82rem;color:var(--mut)}
+.rowcard{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.rowcard>div:first-child{flex:1 1 320px}
+/* cartões */
+.fc{border:2px solid var(--line);border-radius:14px;min-height:170px;display:grid;place-items:center;text-align:center;padding:22px;font-size:1.15rem;background:var(--card);margin:10px 0}
+.fc .side{font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.fc .back{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;color:var(--ok)}
+.sticky{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:0 0 12px 12px;padding:8px 14px;margin:-4px 0 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.katex{font-size:1.06em}
+.katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media (max-width:560px){body{font-size:15.5px}.card{padding:14px 14px}header.top h1{font-size:1.2rem}main{padding:14px 12px 70px}}
+@media (prefers-reduced-motion:reduce){.bar div{transition:none}}
+
+.sl{padding:4px 0}.sl-l{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--mut)}.sl-l b{color:var(--ink)}.sl input[type=range]{width:100%;accent-color:var(--acc)}
+.sl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 22px;margin:6px 0}.sl-l b[data-v]{white-space:nowrap}
+
+.opt.sel{border-color:var(--acc);background:var(--soft);box-shadow:inset 0 0 0 1px var(--acc)}
+.clock{font-family:var(--f-display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.clock.over{color:var(--bad)}
+.steps{margin:6px 0}
+.figbox svg{max-width:100%;height:auto}
+.optg .opt svg{display:block;margin:4px auto 0;max-width:100%;height:auto}
+
+</style>
+<style>
+/* Economia: bordô (Matemática é verde-azulado) */
+:root{--bg:#f6f2f3;--card:#ffffff;--ink:#22161a;--mut:#6b5a60;--line:#e3d6da;--soft:#f4e6eb;
+  --acc:#8a2846;--acc-ink:#ffffff;--head:#7a2340;--head-ink:#ffffff;--grid:rgba(34,22,26,.07)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#141012;--card:#211a1d;--ink:#f1e7ea;--mut:#b8a3aa;--line:#3d2c33;--soft:#33212a;
+    --acc:#f08fab;--acc-ink:#2b0a15;--head:#4d1729;--head-ink:#fff0f4;--grid:rgba(241,231,234,.08)}
+}
+:root[data-theme="dark"]{--bg:#141012;--card:#211a1d;--ink:#f1e7ea;--mut:#b8a3aa;--line:#3d2c33;--soft:#33212a;
+  --acc:#f08fab;--acc-ink:#2b0a15;--head:#4d1729;--head-ink:#fff0f4;--grid:rgba(241,231,234,.08)}
+</style>
+<style>
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.tb{border-collapse:collapse;margin:10px 0;font-size:.92rem;width:auto;max-width:100%;display:block;overflow-x:auto}
+table.tb th,table.tb td{border:1px solid var(--line);padding:5px 10px;white-space:nowrap}
+table.tb th{background:var(--soft);font-weight:700;white-space:normal}
+.gap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.gap>b{width:22px}
+.gopt{font-family:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.gopt.on,.pk.on{border-color:var(--acc);background:var(--soft)}
+.gopt.ok{background:var(--okb);border-color:var(--ok)}
+.gopt.bad{background:var(--badb);border-color:var(--bad)}
+.gopt:disabled{cursor:default}
+.slot{background:var(--soft);border-radius:5px;padding:0 5px}
+.tsel{text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+.tsel:not(.on){opacity:.55}
+.tsel.on{border-color:var(--acc)}
+.t-b{font-weight:700}
+.seg.yrs{flex-wrap:wrap}
+a.pill{text-decoration:none}
+.rowcard{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><h1>Economia A — Múltiplas de exame (2020–2026)</h1><p>Exames Nacionais 712 · 2020–2026 · 1.ª e 2.ª fases · só a matéria do 2.º teste</p><div class="prog" id="prog"></div></div></header>
+<main id="main"></main>
+<script>
+/* ===== Escolhas múltiplas dos Exames Nacionais 712 (2020–2026, 1.ª e 2.ª fases) =====
+   Enunciados adaptados (dados numéricos e lógica das opções iguais aos originais). */
+function TB(h,rows){return `<table class="tb"><thead><tr>${h.map((c,i)=>`<th${i?' class="n"':''}>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+const TOP={circ:'Circuito e agentes',cn:'Contabilidade Nacional',prod:'Produção (Tema 3)',base:'Consumo, rendimento e poupança'};
+const PDF={
+ '2026-1':'https://cdn.orientacao-vocacional.com.pt/exames/2026/Economia_712_1fase.pdf',
+ '2026-2':'https://cdn.orientacao-vocacional.com.pt/exames/2026/Economia_712_2fase.pdf',
+ '2025-1':'https://cdn.orientacao-vocacional.com.pt/exames/2025/Economia_712_1fase.pdf',
+ '2025-2':'https://iave.pt/wp-content/uploads/2025/07/EX-EconA712-F2-2025-V2_net.pdf',
+ '2024-1':'https://iave.pt/wp-content/uploads/2024/06/EX-EconA712-F1-2024-V1_net.pdf',
+ '2024-2':'https://iave.pt/wp-content/uploads/2024/07/EX-EconA712-F2-2024-V1_net.pdf',
+ '2023-1':'https://iave.pt/wp-content/uploads/2023/06/EX-EconA712-F1-2023-V2_net.pdf',
+ '2023-2':'https://cdn.orientacao-vocacional.com.pt/exames/2023/Economia_712_2fase.pdf',
+ '2022-1':'https://www.examesnacionais.com.pt/exames-nacionais/11ano/2022-1fase/Economia-A.pdf',
+ '2022-2':'https://www.examesnacionais.com.pt/exames-nacionais/11ano/2022-2fase/Economia-A.pdf',
+ '2021-1':'https://www.examesnacionais.com.pt/exames-nacionais/11ano/2021-1fase/Economia-A.pdf',
+ '2021-2':'https://iave.pt/wp-content/uploads/2021/09/EX-EconA712-F2-2021-V2_net.pdf',
+ '2020-1':'https://cdn.orientacao-vocacional.com.pt/exames/2020/Economia_712_1fase.pdf',
+ '2020-2':'https://cdn.orientacao-vocacional.com.pt/exames/2020/Economia_712_2fase.pdf'};
+const VER={'2023-1':'Versão 2','2021-2':'Versão 2','2025-2':'Versão 2'};
+
+const EX=[
+/* ================= 2026 · 1.ª fase ================= */
+{y:2026,f:1,n:'1',t:'circ',q:'Uma câmara municipal pede um empréstimo de 93 000 € a uma instituição financeira (o valor é depositado na conta da câmara) e compra um autocarro, pelo mesmo valor, a uma empresa não financeira. Selecione a opção correta.',
+ o:['Para as administrações públicas, o pagamento do autocarro é um fluxo real e a transferência do empréstimo pelo banco é um fluxo monetário.','A transferência do valor do empréstimo pelo banco é um fluxo real e a entrega do autocarro é um fluxo monetário.','Para as administrações públicas, o pagamento do autocarro é um fluxo monetário e a entrega do autocarro pela empresa é um fluxo real.','A entrega do autocarro é um fluxo monetário e a transferência do empréstimo é um fluxo real.'],
+ a:2,e:'Fluxo real = bens, serviços ou trabalho (o autocarro). Fluxo monetário = dinheiro (o pagamento, o empréstimo). Só a (C) põe cada coisa no sítio certo.'},
+{y:2026,f:1,n:'10',t:'prod',q:'Mercado de trabalho em Portugal, do 1.º para o 2.º trimestre de 2025 (milhares de indivíduos):<ul class="list"><li>Empregados no 2.º T: 5036,5 continuaram empregados, 99,7 vieram do desemprego e 112,0 vieram da inatividade.</li><li>Desempregados no 2.º T: 198,1 continuaram desempregados, 65,3 perderam o emprego e 66,0 saíram da inatividade (total 329,4).</li><li>Inativos no 2.º T: 3466,1 continuaram inativos, 79,6 e 68,0 entraram na inatividade (vindos do emprego e do desemprego).</li></ul>No 2.º trimestre de 2025,',
+ o:['o número de inativos era 3644,1 mil.','o número de ativos era 5577,6 mil.','o número de ativos era 5234,6 mil.','o número de inativos era 3545,7 mil.'],
+ a:1,e:'Empregados = 5036,5 + 99,7 + 112,0 = 5248,2. Ativos = empregados + desempregados = 5248,2 + 329,4 = <b>5577,6 mil</b>. Inativos = 3466,1 + 79,6 + 68,0 = 3613,7 (nem A nem D).'},
+{y:2026,f:1,n:'11.1',t:'cn',q:'Portugal (milhões de euros):'+TB(['Ano','RNBpm','PIBpm'],[['1993','76 654,0','76 065,1'],['2003','144 603,2','146 067,9'],['2013','168 218,0','170 675,6'],['2023','260 821,4','267 923,2']])+'Selecione a opção correta.',
+ o:['O SRRM foi deficitário em 2003 e excedentário em 2013.','Os rendimentos primários recebidos do RM foram inferiores aos pagos ao RM em 1993 e em 2013.','Os rendimentos primários recebidos do RM foram superiores aos pagos ao RM em 2003 e em 2013.','O SRRM foi excedentário em 1993 e deficitário em 2013.'],
+ a:3,e:'RNB = PIB + SRRM, logo SRRM = RNB − PIB. 1993: +588,9 (excedente). 2003: −1464,7. 2013: −2457,6 (défice). Só a (D) bate certo.'},
+{y:2026,f:1,n:'11.2',t:'cn',q:'Portugal, 2023 (milhões de euros): remunerações 126 231,1; EBE/RMB 106 212,0; PIBpm 267 923,2; RNBpm 260 821,4. Os impostos líquidos de subsídios sobre a produção e a importação foram',
+ o:['35 480,1 M€.','28 378,3 M€.','42 581,9 M€.','18 258,2 M€.'],
+ a:0,e:'Ótica do rendimento: PIBpm = Remunerações + EBE + impostos s/ produção e importação líq. de subsídios. 267 923,2 − 126 231,1 − 106 212,0 = <b>35 480,1</b>. O RNB não entra (armadilha).'},
+/* ================= 2026 · 2.ª fase ================= */
+{y:2026,f:2,n:'1',t:'circ',q:'Uma família compra casa com um empréstimo bancário. O banco exige um seguro multirriscos, feito numa seguradora. Selecione a opção correta.',
+ o:['O banco é uma sociedade não financeira que presta serviços de distribuição de rendimentos.','O banco e a seguradora são instituições financeiras que prestam serviços financeiros.','A seguradora é uma sociedade não financeira que presta serviços não financeiros.','A seguradora e o banco são instituições financeiras que prestam serviços de redistribuição de rendimentos.'],
+ a:1,e:'Bancos e seguradoras são <b>sociedades financeiras</b>; a função é financiar e segurar (serviços financeiros). Redistribuição de rendimentos é função das AP.'},
+{y:2026,f:2,n:'2',t:'base',q:'Uma família compra legumes num supermercado e usa-os para fazer sopa. Para a ciência económica, esta utilização dos legumes é',
+ o:['consumo intermédio, porque os legumes são incorporados na sopa.','consumo intermédio, e a sopa é consumo final, porque só a sopa satisfaz uma necessidade.','consumo final, porque os legumes da sopa satisfazem uma necessidade da família.','consumo final, e a sopa é consumo intermédio, porque só a sopa resulta de transformação.'],
+ a:2,e:'As famílias não são unidades produtivas: o que compram para satisfazer necessidades é <b>consumo final</b>, mesmo que o transformem em casa.'},
+{y:2026,f:2,n:'3',t:'base',q:'Em 2025, uma família gastou 18 200 € em consumo não alimentar; o consumo alimentar foi 20% do total das despesas de consumo. A poupança foi 7200 €. O rendimento disponível foi',
+ o:['22 750 €.','91 000 €.','98 200 €.','29 950 €.'],
+ a:3,e:'Não alimentar = 80% → consumo total = 18 200 / 0,80 = 22 750. RD = C + S = 22 750 + 7200 = <b>29 950 €</b>. (A) é só o consumo.'},
+{y:2026,f:2,n:'9',t:'prod',q:'Um produtor de mochilas estuda quatro propostas:'+TB(['Proposta','Trabalhadores','Produtividade média (unid.)','Custo total (€)'],[['E','5','1 600','90 000'],['F','10','2 500','260 000'],['G','15','4 000','600 000'],['H','20','4 100','630 000']])+'Selecione a afirmação correta.',
+ o:['O custo unitário é cerca de 11,3 € com a proposta E.','O custo unitário é cerca de 7,7 € com a proposta F.','A produção é de 150 mochilas com a proposta G.','A produção é de 205 mochilas com a proposta H.'],
+ a:0,e:'Produção = trabalhadores × produtividade média. E: 5 × 1600 = 8000 → CMe = 90 000 / 8000 = <b>11,25 €</b>. F: 25 000 → 10,4 €. G: 60 000 mochilas. H: 82 000.'},
+{y:2026,f:2,n:'12.1',t:'cn',q:'Portugal, 2023 (preços correntes, M€): despesa de consumo final 209 979; FBCF 53 782; variação de existências 1084. A procura interna foi',
+ o:['263 761 M€.','264 845 M€.','392 125 M€.','389 047 M€.'],
+ a:1,e:'Procura interna = Consumo + Investimento (FBCF + variação de existências) = 209 979 + 53 782 + 1084 = <b>264 845</b>. (A) esquece as existências.'},
+{y:2026,f:2,n:'17',t:'base',q:'Recursos dos particulares em 2024 (milhares de €): salários 10 200; rendimentos de empresa e propriedade 6500; prestações sociais 2100. Empregos: impostos diretos 1800; contribuições sociais 800; consumo 13 900. Com tudo o resto constante, o aumento de 3,4% do rendimento disponível em 2025 pode ter resultado',
+ o:['da redução das prestações sociais.','do aumento das contribuições sociais.','do aumento dos impostos indiretos.','da redução dos impostos diretos.'],
+ a:3,e:'RD = rendimentos primários + transferências − impostos diretos − contribuições. Menos impostos diretos → RD sobe. Impostos indiretos não entram no cálculo do RD.'},
+{y:2026,f:2,n:'19',t:'cn',q:'Despesa de consumo das famílias (milhares de €):'+TB(['Ano','Preços correntes','Preços constantes (2020)'],[['2020','42 000','42 000'],['2021','40 000','40 700'],['2022','43 000','45 000'],['2023','44 400','41 700'],['2024','43 900','41 700']])+'Em que caso a quantidade consumida diminuiu e o nível médio de preços aumentou?',
+ o:['2024 face a 2023','2023 face a 2022','2022 face a 2021','2021 face a 2020'],
+ a:1,e:'Quantidade → preços constantes: 45 000 → 41 700 (desce). Preços → correntes/constantes: 0,956 → 1,065 (sobe). Em 2024 a quantidade fica igual.'},
+/* ================= 2025 · 1.ª fase ================= */
+{y:2025,f:1,n:'1',t:'base',q:'Em 2024: (I) famílias compram casa perto do trabalho; (II) famílias compram bilhetes de avião para férias; (III) sociedades não financeiras compram equipamento novo para linhas de montagem de bicicletas. Indique, respetivamente, um investimento e um consumo final.',
+ o:['I e III','II e III','III e II','II e I'],
+ a:2,e:'III = FBCF de empresas (investimento). II = consumo final das famílias. (Atenção: a compra de casa pelas famílias também é investimento, por isso (D) está ao contrário.)'},
+{y:2025,f:1,n:'5',t:'circ',q:'A principal função das administrações públicas é satisfazer necessidades ⟨a⟩. O pagamento dos vencimentos aos funcionários públicos faz parte da ⟨b⟩. As famílias compram alimentos às ⟨c⟩ e recorrem ⟨d⟩ para fazer depósitos a prazo.',
+ g:[['terciárias','coletivas','supérfluas'],['distribuição dos rendimentos','utilização dos rendimentos','redistribuição dos rendimentos'],['instituições bancárias','empresas seguradoras','empresas não financeiras'],['às empresas não financeiras','às instituições financeiras','ao Estado']],
+ a:[1,0,2,1],e:'AP → necessidades coletivas. Salários = remuneração de um fator (distribuição, não redistribuição). Alimentos → SNF. Depósitos → instituições financeiras.'},
+{y:2025,f:1,n:'9.1',t:'cn',q:'Portugal, 2022 (M€): PNBpm 239 012; remunerações 112 828; impostos líquidos de subsídios s/ produção e importação 32 109; SRRM −3328. O EBE/rendimento misto bruto foi',
+ o:['90 175 M€.','94 075 M€.','96 831 M€.','97 403 M€.'],
+ a:3,e:'PIB = PNB − SRRM = 239 012 + 3328 = 242 340. EBE = PIB − R − impostos líq. = 242 340 − 112 828 − 32 109 = <b>97 403</b>.'},
+{y:2025,f:1,n:'9.2',t:'cn',q:'Portugal, 2023 (M€): PNBpm 260 576; CCF 50 186. O produto nacional líquido cresceu 23% (nominal) de 2021 para 2023. O PNLpm de 2021 foi cerca de',
+ o:['215 339 M€.','204 454 M€.','171 049 M€.','162 000 M€.'],
+ a:2,e:'PNL 2023 = 260 576 − 50 186 = 210 390. 2021 = 210 390 / 1,23 ≈ <b>171 049</b>. Dividir pela taxa, não subtrair 23%.'},
+{y:2025,f:1,n:'15',t:'prod',q:'Produtividade marginal dos trabalhadores 1 a 8: 40, 80, 120, 240, 360, 480, 290, 150. Produtividade média: 40, 60, 80, 120, 168, 220, 230, 220.<br>Os rendimentos marginais decrescentes verificam-se a partir do ⟨a⟩ trabalhador. Com 8 trabalhadores, a produtividade média é ⟨b⟩ à produtividade marginal do 8.º. O acréscimo de produção do 2.º trabalhador é ⟨c⟩ à produção média com 3 trabalhadores. A produção é máxima com ⟨d⟩ trabalhadores.',
+ g:[['sexto','sétimo','oitavo'],['igual','inferior','superior'],['igual','inferior','superior'],['seis','sete','oito']],
+ a:[1,2,0,2],e:'A Pmg sobe até ao 6.º (480) e cai a partir do 7.º (290). PMe(8) = 220 > Pmg(8.º) = 150. Pmg do 2.º = 80 = PMe com 3. Enquanto Pmg > 0 a produção sobe, logo máxima com 8 (1760).'},
+/* ================= 2025 · 2.ª fase ================= */
+{y:2025,f:2,n:'5.2',t:'prod',q:'Duas empresas, E e F, usam cada uma 15 000 horas de trabalho. Vendem W a 1500 € e Z a 1200 € por unidade. Selecione a afirmação correta sobre a produtividade média por hora.',
+ o:['14 € no país, se cada empresa usar todos os fatores em W.','6,8 € na empresa E, se produzir 20 W e 40 Z.','5,6 € no país, se cada empresa produzir 40 W e 20 Z.','11 € na empresa F, se produzir 20 W e 60 Z.'],
+ a:2,e:'Cada empresa: 40×1500 + 20×1200 = 84 000 €. País: 168 000 € / 30 000 h = <b>5,6 €/h</b>. (B) dá 78 000/15 000 = 5,2. (D) dá 102 000/15 000 = 6,8.'},
+{y:2025,f:2,n:'5.3',t:'prod',q:'As cinco máquinas usadas por cada empresa fazem parte do seu capital ⟨a⟩. A longo prazo, uma empresa contrata mais dois trabalhadores e compra duas máquinas; a produção sobe 5% e o custo médio desce 10%. A empresa obteve ⟨b⟩.',
+ g:[['circulante','alheio','fixo'],['economias de escala','deseconomias de escala','rendimentos constantes à escala']],
+ a:[2,0],e:'Máquinas duram vários ciclos → capital fixo. Mais escala e custo médio a descer → economias de escala.'},
+{y:2025,f:2,n:'6.1',t:'base',q:'Em % do rendimento disponível médio (2024): rendimento disponível 100,0; remunerações 77,0; rendimentos de empresa e propriedade 23,3; transferências correntes 18,7; impostos diretos 8,0; contribuições sociais 11,0. O RD médio foi 25 000 €. O rendimento primário médio foi',
+ o:['23 925 €.','25 075 €.','27 750 €.','26 675 €.'],
+ a:1,e:'Rendimento primário = remunerações + rendimentos de empresa e propriedade = 77,0 + 23,3 = 100,3% → 25 000 × 1,003 = <b>25 075 €</b>.'},
+{y:2025,f:2,n:'6.2',t:'base',q:'Em 2024, as famílias pouparam 20% do RD. Os coeficientes orçamentais da habitação e da alimentação foram 25% e 15%. Por cada 100 € de RD gastaram',
+ o:['15 € em habitação e 25 € em alimentação.','25 € em habitação e 15 € em alimentação.','12 € em habitação e 20 € em alimentação.','20 € em habitação e 12 € em alimentação.'],
+ a:3,e:'Coeficiente orçamental é % do <b>consumo</b>, não do RD. Consumo = 80 €. Habitação 25% × 80 = 20 €; alimentação 15% × 80 = 12 €.'},
+{y:2025,f:2,n:'8.1',t:'cn',q:'Portugal (M€):'+TB(['','2021','2022','2023'],[['Remunerações','104 098','112 828','125 055'],['EBE/RMB','85 432','97 403','105 112'],['Impostos líq. s/ produtos','28 983','32 681','34 502'],['PIBpm','216 053','242 341','265 525']])+'Os impostos líquidos de subsídios sobre a produção e a importação foram',
+ o:['26 523 M€, em 2023.','32 621 M€, em 2021.','35 358 M€, em 2023.','20 425 M€, em 2021.'],
+ a:2,e:'2023: 265 525 − (125 055 + 105 112) = <b>35 358</b>. (A) é o valor de 2021 com o ano trocado. Não confundir com impostos sobre os <i>produtos</i> (linha da tabela).'},
+{y:2025,f:2,n:'10',t:'cn',q:'Consumo das famílias (€):'+TB(['Ano','Preços correntes','Preços constantes (2020)'],[['2020','14 000','14 000'],['2021','14 000','13 900'],['2022','15 000','15 500'],['2023','14 800','13 900'],['2024','16 300','13 400']])+'Face ao ano anterior, o nível médio de preços',
+ o:['desceu em 2021 e em 2023.','desceu em 2022 e em 2024.','subiu em 2023 e em 2024.','subiu em 2021 e em 2022.'],
+ a:2,e:'Índice = correntes/constantes: 1,000 · 1,007 · 0,968 · 1,065 · 1,216. Sobe em 2021, desce em 2022, sobe em 2023 e 2024.'},
+/* ================= 2024 · 1.ª fase ================= */
+{y:2024,f:1,n:'1',t:'base',q:'I. Uma família compra tintas e pincéis para pintar a casa. II. Uma câmara municipal abastece autocarros com gasóleo. III. Uma empresa têxtil usa linhas e tecidos. Indique, respetivamente, um consumo intermédio e um consumo final.',
+ o:['III e I','II e III','I e III','I e II'],
+ a:0,e:'III: bens incorporados na produção de vestuário → consumo intermédio. I: família → consumo final. (II também é intermédio, mas a ordem pedida exclui (B) e (D).)'},
+{y:2024,f:1,n:'2',t:'prod',q:'Variações entre 2017 e 2023 (quantidade produzida / custo total): E +30% / +40%; F +10% / 0%; G +5% / −15%; H +20% / +20%. Quanto ao custo médio de produção,',
+ o:['aumentou em H e em E.','diminuiu em E e em F.','diminuiu em F e em G.','aumentou em G e em H.'],
+ a:2,e:'CMe varia como (1 + Δcusto)/(1 + Δquantidade) − 1. E: +7,7%. F: −9,1%. G: −19,0%. H: 0%. Diminuiu em F e G.'},
+{y:2024,f:1,n:'8.1',t:'prod',q:'População total / taxa de atividade / taxa de desemprego:'+TB(['','2006','2021'],[['Alemanha','82 376 mil · 50% · 10%','83 196 mil · 52% · 4%'],['Espanha','44 397 mil · 49% · 9%','47 416 mil · 49% · 15%'],['Estrangeiros na Alemanha','6959 mil · 54% · 19%','10 739 mil · 53% · 8%'],['Estrangeiros em Espanha','4190 mil · 65% · 12%','5388 mil · 58% · 23%']])+'Em 2021, face a 2006,',
+ o:['na Alemanha, a população desempregada diminuiu.','em Espanha, a população desempregada diminuiu.','na Alemanha, a população ativa estrangeira diminuiu.','em Espanha, a população ativa estrangeira diminuiu.'],
+ a:0,e:'Desempregados = população × tx atividade × tx desemprego. Alemanha: 4119 → 1730 mil (desce). Espanha: 1958 → 3485. Ativos estrangeiros: Alemanha 3758 → 5692; Espanha 2724 → 3125.'},
+{y:2024,f:1,n:'8.2',t:'prod',q:'Portugal, 2021: população residente 10 325 mil; ativos 5151 mil; desempregados 339 mil; VABpb 185 730 M€. A produtividade por pessoa empregada foi',
+ o:['36,1 mil €.','18,0 mil €.','18,1 mil €.','38,6 mil €.'],
+ a:3,e:'Empregados = 5151 − 339 = 4812 mil. 185 730 / 4812 ≈ <b>38,6 mil €</b>. (A) divide pelos ativos; (B)/(C) pela população.'},
+{y:2024,f:1,n:'12.1',t:'cn',q:'2021 — PIB (milhares de €) / população:'+TB(['Região','PIB','População'],[['Norte','64 708 553','3 587 882'],['Lisboa','76 404 630','2 869 627'],['Algarve','9 244 759','465 701'],['Açores','4 421 460','236 488'],['Madeira','4 895 862','251 182']])+'Quanto ao PIB por habitante,',
+ o:['o do Norte foi inferior ao dos Açores.','o do Norte foi superior ao do Algarve.','o da Madeira foi superior ao do Algarve.','o da Madeira foi inferior ao dos Açores.'],
+ a:0,e:'Norte ≈ 18,0 mil €; Açores ≈ 18,7; Madeira ≈ 19,5; Algarve ≈ 19,9.'},
+{y:2024,f:1,n:'17',t:'cn',q:'Consumo das famílias, taxas de variação real / nominal (%): 2018: 5,0 / 3,0; 2019: 2,0 / 5,0; 2020: 6,0 / −0,5; 2021: −2,0 / −1,0; 2022: −1,0 / 2,0. Selecione a análise correta.',
+ o:['2019: o consumo real decresceu e os preços aumentaram.','2020: o consumo real aumentou e os preços diminuíram.','2021: o consumo real decresceu e os preços diminuíram.','2022: o consumo real aumentou e os preços aumentaram.'],
+ a:1,e:'Δpreços = (1 + nominal)/(1 + real) − 1. 2020: 0,995/1,06 − 1 ≈ −6,1% e real +6%. 2021: preços +1%. 2022: real −1%.'},
+/* ================= 2024 · 2.ª fase ================= */
+{y:2024,f:2,n:'1',t:'prod',q:'Associe cada setor (I primário, II secundário, III terciário) a uma atividade: a) produção de eletricidade; b) produção de tecidos; c) transporte de mercadorias; d) cultivo de milho; e) serviços médicos.',
+ o:['I-a; II-c; III-e','I-d; II-b; III-c','I-a; II-e; III-d','I-d; II-c; III-b'],
+ a:1,e:'Cultivo → primário. Tecidos → secundário (transformação). Transporte → terciário. A eletricidade é secundário, não primário.'},
+{y:2024,f:2,n:'6',t:'base',q:'Um grupo de amigos criou uma empresa de apoio à infância, entrando cada um com 1000 € das suas poupanças. O destino dessa poupança foi',
+ o:['a aquisição de bilhetes do tesouro.','o entesouramento.','o investimento.','a aquisição de certificados de aforro.'],
+ a:2,e:'A poupança foi aplicada na criação de uma empresa (capacidade produtiva) → investimento.'},
+{y:2024,f:2,n:'9',t:'cn',q:'Na ótica da produção, o PIB é o somatório do(s) ⟨a⟩ de cada ramo, acrescido dos impostos líquidos de subsídios sobre os produtos. Esta ótica permite conhecer ⟨b⟩ de cada ramo no total. A ótica do rendimento mostra como o valor criado é usado ⟨c⟩. A ótica da despesa obtém o PIB somando ⟨d⟩ com as exportações líquidas.',
+ g:[['VAB','valor bruto das vendas','VBP'],['a média','o peso','a taxa de variação'],['em consumo e investimento pelas famílias','no pagamento de matérias-primas a não residentes','na remuneração dos fatores de produção'],['a procura interna','a procura global','a despesa interna']],
+ a:[0,1,2,0],e:'Produção: Σ VAB + impostos líq. s/ produtos (VBP dava múltipla contagem). Rendimento: remunerações dos fatores. Despesa: procura interna + (X − M).'},
+/* ================= 2023 · 1.ª fase (V2) ================= */
+{y:2023,f:1,n:'1',t:'circ',q:'Unidades residentes: (I) uma refinaria vende derivados de petróleo com fins lucrativos; (II) uma empresa cuja função principal é cobrir riscos de incêndio, com fins comerciais; (III) uma empresa que recebe depósitos e concede crédito com fins lucrativos. Indique, respetivamente, uma instituição financeira e uma sociedade não financeira.',
+ o:['III e II','I e III','I e II','II e I'],
+ a:3,e:'II é seguradora (financeira); I é refinaria (SNF). (A) tem duas financeiras.'},
+{y:2023,f:1,n:'7.1',t:'prod',q:'Uma empresa escolheu o projeto A (quantidade +100%, custo médio −50%) em vez do projeto B (quantidade +200%, custo médio −20%). O custo de oportunidade da escolha foi',
+ o:['renunciar a uma redução de 50% do custo com aumento de 100% da quantidade.','renunciar a uma redução de 30% do custo com aumento de 100% da quantidade.','renunciar a uma redução de 70% do custo e aumento de 200% da quantidade.','renunciar a uma redução de 20% do custo e aumento de 200% da quantidade.'],
+ a:3,e:'Custo de oportunidade = o que se perde da melhor alternativa rejeitada (B), não a diferença entre projetos.'},
+{y:2023,f:1,n:'7.2',t:'prod',q:'A empresa produzia 20 000 embalagens/mês com 80 trabalhadores. Com o projeto A, a produção duplica e passa a ter 100 trabalhadores. Preço: 150 € por embalagem. Com 100 trabalhadores registou-se',
+ o:['produtividade média do trabalho de 60 000 € por trabalhador.','produtividade marginal de 60 000 € por trabalhador adicional.','produtividade marginal de 30 000 € por trabalhador adicional.','produtividade média de 30 000 € por trabalhador.'],
+ a:0,e:'40 000 / 100 = 400 embalagens × 150 = <b>60 000 €</b>. Marginal: 20 000 / 20 = 1000 emb. (150 000 €).'},
+{y:2023,f:1,n:'7.3',t:'prod',q:'Antes dos projetos, o custo é 140 € por embalagem (20 000 embalagens/mês). Com o projeto B (quantidade +200%, custo médio −20%), o custo total mensal seria',
+ o:['2,80 milhões €.','1,68 milhões €.','6,72 milhões €.','8,40 milhões €.'],
+ a:2,e:'Quantidade = 60 000. CMe = 140 × 0,8 = 112. CT = 60 000 × 112 = <b>6,72 M€</b>. (D) esquece a descida do custo.'},
+{y:2023,f:1,n:'7.4',t:'base',q:'O papel e a eletricidade usados na produção das embalagens de medicamentos são',
+ o:['consumo intermédio, em ambos os casos.','consumo final, em ambos os casos.','consumo intermédio e consumo final, respetivamente.','consumo final e consumo intermédio, respetivamente.'],
+ a:0,e:'Ambos são consumidos/transformados no processo produtivo → consumo intermédio.'},
+{y:2023,f:1,n:'8.1',t:'cn',q:'Portugal, 2020 (M€): VABpb 174 298; procura global (= oferta global) 278 411; importações de bens e serviços 78 323. Os impostos líquidos de subsídios sobre os produtos foram',
+ o:['36 420 M€.','25 790 M€.','28 853 M€.','30 016 M€.'],
+ a:1,e:'PIBpm = procura global − M = 200 088. Impostos líq. = PIBpm − VABpb = 200 088 − 174 298 = <b>25 790</b>.'},
+{y:2023,f:1,n:'8.2',t:'cn',q:'Portugal, 2021 (M€): rendimentos primários recebidos do RM 8110; pagos ao RM 10 549. O SRRM foi',
+ o:['8921 M€.','−8921 M€.','−2439 M€.','2439 M€.'],
+ a:2,e:'SRRM = recebidos − pagos = 8110 − 10 549 = <b>−2439</b> (PNB < PIB).'},
+/* ================= 2023 · 2.ª fase ================= */
+{y:2023,f:2,n:'1',t:'circ',q:'I. As famílias compram alimentos e bebidas. II. As AP aumentam os vencimentos dos funcionários. III. As empresas pagam salários e lucros aos acionistas. IV. As famílias abrem depósitos a prazo. Indique, respetivamente, utilização e distribuição dos rendimentos.',
+ o:['I e IV','I e III','II e IV','II e III'],
+ a:1,e:'I = utilização (consumo). III = distribuição (remuneração dos fatores). IV também é utilização (poupança), por isso (A) falha a 2.ª parte.'},
+{y:2023,f:2,n:'4',t:'base',q:'O leite usado por uma empresa para fazer manteiga é consumo ⟨a⟩. O leite usado por uma família num bolo é um bem ⟨b⟩. Beber leite com uma fatia de bolo satisfaz uma necessidade ⟨c⟩. O carro da família para ir trabalhar é consumo ⟨d⟩.',
+ g:[['final','público','intermédio'],['de consumo','de produção','de luxo'],['primária','coletiva','terciária'],['coletivo','público','individual']],
+ a:[2,0,0,2],e:'Empresa → intermédio. Família → bem de consumo. Alimentação → necessidade primária. Carro próprio → consumo individual (privado).'},
+{y:2023,f:2,n:'5',t:'base',q:'Qual dos exemplos ilustra corretamente um investimento?',
+ o:['Uma família compra um carro para ir trabalhar.','Uma pessoa coloca poupanças num depósito à ordem.','Uma empresa paga juros de um empréstimo usado para salários.','Um hospital central compra equipamento de radiologia.'],
+ a:3,e:'Compra de bens de capital duradouros para produzir → FBCF. O carro da família é consumo.'},
+{y:2023,f:2,n:'11.3',t:'prod',q:'Portugal, 2001: VAB total 119 098 M€, setor secundário 27,5% do VAB; população empregada 5128 mil, 33,8% no secundário. A produtividade aparente do trabalho no setor secundário foi cerca de',
+ o:['15,3 mil €, em 2001.','18,9 mil €, em 2001.','37,9 mil €, em 2021.','39,8 mil €, em 2021.'],
+ a:1,e:'VAB sec. = 0,275 × 119 098 ≈ 32 752 M€. Empregados sec. = 0,338 × 5128 ≈ 1733 mil. 32 752 / 1733 ≈ <b>18,9 mil €</b>.'},
+{y:2023,f:2,n:'11.4',t:'prod',q:'Portugal, de 2001 para 2021: a população ativa diminuiu 3,6% e a população empregada diminuiu cerca de 6,2%. O peso do primário no emprego passou de 12,9% para 2,7% e o do terciário de 53,3% para 72,7% (emprego total 2001: 5128 mil). Em 2021, face a 2001,',
+ o:['o peso dos empregados na população ativa aumentou.','havia menos empregados no setor terciário.','a taxa de desemprego aumentou.','havia mais empregados no setor primário.'],
+ a:2,e:'Empregados caem mais do que ativos → desempregados/ativos sobe. Terciário: 2733 → ≈3498 mil (sobe). Primário: 662 → ≈130 mil (desce).'},
+{y:2023,f:2,n:'16',t:'cn',q:'SRRM de um país (u.m.), 1967 a 1972: +3,838; +3,485; +2,689; +0,199; −2,286; −3,040. Selecione a opção correta.',
+ o:['O PIB foi superior ao PNB em 1968 e em 1969.','O PIB foi inferior ao PNB em 1971 e em 1972.','O PIB foi superior ao PNB em 1971 e inferior em 1968.','O PIB foi inferior ao PNB em 1972 e superior em 1967.'],
+ a:2,e:'PNB = PIB + SRRM. SRRM > 0 → PNB > PIB (1968). SRRM < 0 → PIB > PNB (1971).'},
+/* ================= 2022 · 1.ª fase ================= */
+{y:2022,f:1,n:'1',t:'base',q:'I. Uma família compra uma mesa para os jantares. II. Uma câmara municipal compra uma impressora. III. Uma esquadra contrata serviços de limpeza. Indique, respetivamente, um consumo público e um consumo privado.',
+ o:['I e II','II e III','II e I','III e II'],
+ a:2,e:'Câmara (AP) → consumo público. Família → consumo privado. III também é público, por isso (D) falha.'},
+{y:2022,f:1,n:'3',t:'base',q:'Por cada 100 € de rendimento disponível, uma família poupa 20 € e gasta 13,8 € em alimentação e 18 € em habitação. Os coeficientes orçamentais da alimentação e da habitação são',
+ o:['17,25% e 22,50%.','11,50% e 15,00%.','13,80% e 18,00%.','16,56% e 19,80%.'],
+ a:0,e:'Consumo = 80 €. 13,8/80 = <b>17,25%</b>; 18/80 = <b>22,5%</b>. (C) divide pelo RD — erro clássico.'},
+{y:2022,f:1,n:'5',t:'circ',q:'Selecione a opção que indica, respetivamente, um recurso das famílias e um emprego das administrações públicas.',
+ o:['Prémios de seguros e subsídios de desemprego.','Contribuições sociais e indemnizações de seguros.','Prémios de seguros e vencimentos dos funcionários.','Indemnizações de seguros e prestações sociais.'],
+ a:3,e:'Indemnizações (recebidas) → recurso das famílias. Prestações sociais (pagas) → emprego das AP. Prémios de seguros são empregos das famílias.'},
+{y:2022,f:1,n:'7.1',t:'cn',q:'Economia que só produz pão. Em 2020 produziram-se 100 milhões de pães a 1,2 € cada (a farinha foi comprada a outra empresa). Em 2021 a produção desceu 6%. O PIB de 2021 a preços de 2020 foi',
+ o:['137,8 M€.','122,2 M€.','127,2 M€.','112,8 M€.'],
+ a:3,e:'Preços constantes = quantidade do ano × preço do ano-base: 94 × 1,2 = <b>112,8 M€</b>. A farinha é consumo intermédio.'},
+{y:2022,f:1,n:'7.2',t:'cn',q:'Na mesma economia, o preço do pão passou de 1,1 € (2019) para 1,2 € (2020). O nível médio de preços em 2020, face a 2019,',
+ o:['decresceu cerca de 6,0%.','decresceu cerca de 8,3%.','aumentou cerca de 9,1%.','aumentou cerca de 0,1%.'],
+ a:2,e:'(1,2 − 1,1)/1,1 ≈ <b>+9,1%</b>. (B) seria dividir por 1,2.'},
+{y:2022,f:1,n:'11',t:'base',q:'Portugal: RDP de 2019 = 147 100 M€. Taxa de poupança: 6,7% (2018), 7,1% (2019), 12,6% (2020). Variação do consumo: +4,2% (2018), +3,6% (2019), −5,0% (2020). Selecione as <b>três</b> afirmações corretas.',
+ s:['O consumo de 2018 foi cerca de 136 655,9 M€.','Em 2019, o consumo representou 92,9% do RDP.','O consumo de 2019 foi superior ao de 2018.','Em 2020, a taxa de variação da poupança foi inferior à do consumo.','O RDP de 2020 foi superior ao de 2019.'],
+ pick:[1,2,4],e:'I: 147 100 × 0,929 = 136 655,9 é o consumo de <b>2019</b>. II: 100 − 7,1 = 92,9 ✓. III: +3,6% ✓. IV: consumo 2020 ≈ 129 823; RDP ≈ 129 823/0,874 ≈ 148 539 ✓ (V); poupança ≈ +79% vs consumo −5% → IV falsa.'},
+{y:2022,f:1,n:'13.1',t:'base',q:'Com tudo o resto constante, o aumento nominal do RDP em 2019 pode ser explicado',
+ o:['pelo aumento dos impostos diretos e indiretos.','pelo aumento das contribuições sociais.','pela redução dos rendimentos de empresa e propriedade.','pela redução das remessas enviadas pelos imigrantes.'],
+ a:3,e:'Remessas enviadas são transferências pagas (saem do rendimento). Menos remessas → RDP sobe. As outras três fazem o RDP descer.'},
+/* ================= 2022 · 2.ª fase ================= */
+{y:2022,f:2,n:'1',t:'circ',q:'A atividade económica que consiste na utilização dos rendimentos é',
+ o:['a intervenção do Estado para eliminar externalidades.','a emissão de obrigações pelo Estado para financiar o défice.','o consumo e a poupança das famílias.','o investimento e a produção das famílias.'],
+ a:2,e:'Utilizar rendimento = consumir ou poupar.'},
+{y:2022,f:2,n:'2',t:'base',q:'Num país (2017–2021), a poupança média não variou. O coeficiente orçamental da alimentação aumentou em 2017 e 2018 e diminuiu em 2019, 2020 e 2021. Variação do rendimento disponível médio: 2017 −3%; 2018 +2%; 2019 +2%; 2020 +2%; 2021 −3%. As famílias comportaram-se de acordo com a lei de Engel',
+ o:['em 2018 e em 2019.','em 2019 e em 2020.','em 2017 e em 2018.','em 2020 e em 2021.'],
+ a:1,e:'Engel: RD ↑ → peso da alimentação ↓. 2019 e 2020: RD +2% e coeficiente desce ✓. 2018: RD sobe mas coeficiente sobe ✗. 2021: RD desce mas coeficiente desce ✗.'},
+{y:2022,f:2,n:'3',t:'prod',q:'Portugal — população / taxa de atividade / taxa de desemprego: mulheres 2020: 5437,7 mil, 47,0%, 7,1%; mulheres 2019: 5430,1 mil, 47,8%, 7,1%; homens 2020: 4859,4 mil, 53,7%, 6,5%. Em 2020, o número de mulheres desempregadas foi',
+ o:['igual ao de homens desempregados.','igual ao de 2019.','inferior ao de homens desempregados.','inferior ao de 2019.'],
+ a:3,e:'Desempregados = pop × tx ativ. × tx desemp. Mulheres 2020 ≈ 181,5 mil; 2019 ≈ 184,3; homens 2020 ≈ 169,6. Taxa igual ≠ número igual!'},
+{y:2022,f:2,n:'4',t:'base',q:'Portugal: em 2019, poupança = 7,1% do RDP (RDP = 147 100 M€) e cresceu 10,6% face a 2018; em 2020 cresceu 78,8%. Selecione a opção correta.',
+ o:['9443,1 M€ em 2018.','9855,7 M€ em 2020.','18 534,6 M€ em 2020.','18 674,1 M€ em 2018.'],
+ a:0,e:'S 2019 = 0,071 × 147 100 = 10 444,1. S 2018 = 10 444,1 / 1,106 ≈ <b>9443,1</b>. S 2020 = × 1,788 ≈ 18 674,1 (por isso (D) tem o ano errado).'},
+{y:2022,f:2,n:'7',t:'circ',q:'Economia fechada: uma família pede 500 € a um banco e compra um frigorífico de 500 € a uma empresa. Selecione a opção correta.',
+ o:['O pagamento é um recurso para a família e o empréstimo é um emprego para a instituição financeira.','O pagamento é um recurso e o empréstimo é um recurso para a instituição financeira.','O pagamento é um emprego para a família e o empréstimo é um emprego para a instituição financeira.','O pagamento é um emprego para a família e o empréstimo é um recurso para a instituição financeira.'],
+ a:2,e:'Quem paga → emprego. O banco aplica (cede) fundos ao conceder o empréstimo → emprego do banco. Para a família, o empréstimo recebido é recurso.'},
+{y:2022,f:2,n:'9',t:'circ',q:'I. A embaixada do país B no país A faz parte do território económico de A. II. Empresas do país B constituídas há mais de dois anos no país A são residentes em A. III. Uma base militar de A no país B faz parte do território de A. IV. Empresas de capital de A localizadas em B há mais de dois anos são residentes em A. V. Uma plataforma petrolífera em águas internacionais, detida por um residente de A, faz parte do território de A. São verdadeiras',
+ o:['I, II e IV.','II, III e V.','III, IV e V.','I, II e III.'],
+ a:1,e:'Embaixadas e bases militares pertencem ao território do país que representam (I falsa, III verdadeira). Residência = onde está o centro de interesse há ≥ 1 ano, não a nacionalidade do capital (II verdadeira, IV falsa). A chave oficial é (B).'},
+/* ================= 2021 · 1.ª fase ================= */
+{y:2021,f:1,n:'1',t:'base',q:'O António recebe 100 € por mês. Em janeiro gastou 80 € em sapatilhas e guardou 20 € no mealheiro. Selecione a afirmação correta.',
+ o:['Aplicando a mesada, constituiu um depósito a prazo.','Utilizando a mesada, enfrentou um problema económico.','Utilizando a mesada, fez um investimento financeiro.','Aplicando a mesada, geriu recursos ilimitados.'],
+ a:1,e:'Recursos limitados (100 €) → escolha → problema económico (escassez). Mealheiro = entesouramento, não depósito nem investimento.'},
+{y:2021,f:1,n:'2',t:'prod',q:'Associe a evolução da população ativa (I aumento, II diminuição, III manutenção) à explicação, com tudo o resto constante: a) menor natalidade; b) menos desempregados porque encontraram emprego; c) subida da idade mínima legal para trabalhar; d) subida da idade legal da reforma; e) mais empregados porque há menos domésticos.',
+ o:['I-e; II-c; III-d','I-e; II-d; III-a','I-d; II-c; III-b','I-d; II-b; III-a'],
+ a:2,e:'Reforma mais tarde → mais ativos. Entrada mais tarde → menos ativos. Desempregado → empregado: ambos são ativos, logo o total mantém-se.'},
+{y:2021,f:1,n:'3',t:'circ',q:'Rendas, juros e … são rendimentos distribuídos aos fatores de produção de acordo com a sua contribuição. Selecione a opção correta.',
+ o:['salários e subsídios; repartição funcional.','salários e subsídios; repartição pessoal.','lucros e salários; repartição funcional.','lucros e salários; repartição pessoal.'],
+ a:2,e:'Salários, rendas, juros e lucros remuneram os fatores → repartição funcional (distribuição primária). Subsídios são redistribuição.'},
+{y:2021,f:1,n:'5',t:'base',q:'(I) Poupanças de uma família usadas para comprar a casa própria. (II) Poupanças de uma família aplicadas em contas a prazo. (III) Empresas usam lucros não distribuídos para comprar bens de produção duradouros. Selecione a opção correta.',
+ o:['I e III são investimento; II é entesouramento.','I e II são autofinanciamento; III são depósitos.','I e II são autofinanciamento; III é investimento.','I e III são investimento; II são depósitos.'],
+ a:3,e:'Casa e bens de produção → investimento. Conta a prazo → depósito (não entesouramento, que é guardar dinheiro parado).'},
+{y:2021,f:1,n:'8',t:'cn',q:'Uma empresa automóvel de capital alemão opera uma unidade em Portugal desde 1995. «O VAB dessa unidade é contabilizado no PIB português.» Esta afirmação é',
+ o:['verdadeira, porque o VBP das unidades residentes em Portugal é igual ao PIB.','verdadeira, porque o VAB é gerado por uma unidade no território económico português.','falsa, porque a unidade é residente no território económico alemão.','falsa, porque as vendas são contabilizadas no PIB alemão.'],
+ a:1,e:'PIB = valor criado no território económico, independentemente da nacionalidade do capital. (A) erra porque PIB ≠ VBP.'},
+{y:2021,f:1,n:'9',t:'cn',q:'Consumo das famílias — peso no PIB e variação nominal: 2013 63,4% (−0,3%); 2014 64,1% (+2,6%); 2015 63,5% (+2,9%); 2016 63,4% (+3,6%); 2017 62,5% (+3,6%). Selecione a opção correta.',
+ o:['Em 2017, o consumo aumentou apesar de o seu peso no PIB ter diminuído.','Em 2016 e 2017, o consumo foi igual, porque as taxas de variação foram iguais.','Em 2016, o consumo diminuiu apesar de ter uma taxa de variação maior.','Em 2013 e 2016, o consumo foi igual, porque o peso no PIB foi igual.'],
+ a:0,e:'+3,6% → consumo subiu; o peso caiu porque o PIB cresceu mais. Taxas iguais ou pesos iguais não significam valores iguais.'},
+{y:2021,f:1,n:'10.1',t:'cn',q:'Portugal (M€, preços correntes):'+TB(['','2017','2018','2019'],[['Consumo','160 214','166 482','172 074'],['Investimento','33 755','36 975','40 150'],['Despesa interna','195 947','204 305','212 321']])+'A procura interna em 2018 e 2019 foi',
+ o:['203 457 e 212 224.','292 750 e 305 322.','193 969 e 212 224.','195 947 e 305 322.'],
+ a:0,e:'Procura interna = C + I. 2018: 166 482 + 36 975 = 203 457. 2019: 172 074 + 40 150 = 212 224.'},
+{y:2021,f:1,n:'10.2',t:'cn',q:'Com os dados anteriores: em 2017, o PILpm foi 162 094 M€ e a despesa interna 195 947 M€. O consumo de capital fixo em 2017 foi',
+ o:['35 733 M€.','35 522 M€.','33 853 M€.','33 755 M€.'],
+ a:2,e:'Despesa interna = PIBpm (ótica da despesa). CCF = PIB − PIL = 195 947 − 162 094 = <b>33 853</b>. (D) é o investimento (distrator).'},
+/* ================= 2021 · 2.ª fase (V2) ================= */
+{y:2021,f:2,n:'2',t:'base',q:'Poupança média das famílias: 1000 €. Despesa média em alimentação: 5200 €. Coeficiente orçamental do consumo não alimentar: 60%. Pode concluir-se que',
+ o:['a despesa total de consumo foi 12 000 €.','o rendimento disponível foi 12 000 €.','o rendimento disponível foi 13 000 €.','a despesa total de consumo foi 13 000 €.'],
+ a:3,e:'Alimentação = 40% → consumo = 5200 / 0,40 = <b>13 000 €</b>. RD = 13 000 + 1000 = 14 000 €.'},
+{y:2021,f:2,n:'3.1',t:'prod',q:'2019 — taxa de desemprego (%) / população ativa (mil): Portugal 6,5 / 5252,6; Norte 6,7 / 1838,3; Centro 4,9 / 1148,8; Lisboa 7,1 / 1433,0; Alentejo 6,9 / 343,3; Algarve 7,1 / 227,1; Açores 7,9 / 123,4; Madeira 7,0 / 138,7. Selecione a conclusão correta.',
+ o:['O Centro tinha o menor número de desempregados por cada 100 ativos.','Os Açores tinham o maior número de desempregados por cada 100 residentes.','O Norte e Lisboa tinham o mesmo número de desempregados, apesar de taxas diferentes.','Lisboa e o Algarve tinham o mesmo número de desempregados, porque as taxas eram iguais.'],
+ a:0,e:'Taxa de desemprego = desempregados por 100 <b>ativos</b> → Centro (4,9). (B) usa residentes. Norte ≈ 123,2 mil, Lisboa ≈ 101,7, Algarve ≈ 16,1.'},
+{y:2021,f:2,n:'3.2',t:'prod',q:'Com os dados anteriores e o peso dos desempregados de longa duração (Norte 51,8%; Alentejo 50,4%; Algarve 37,2%; Madeira 61,2%), havia cerca de',
+ o:['11,9 mil desempregados de longa duração no Alentejo.','123,2 mil no Norte.','5,5 mil no Algarve.','84,9 mil na Madeira.'],
+ a:0,e:'Alentejo: 343,3 × 0,069 ≈ 23,7 mil desempregados × 0,504 ≈ <b>11,9 mil</b>. Norte ≈ 63,8 (123,2 é o total). Algarve ≈ 6,0. Madeira ≈ 5,9.'},
+{y:2021,f:2,n:'10',t:'circ',q:'Em 2020, o pagamento de 120 000 € de salários e a compra de uma carrinha de 50 000 € por uma câmara municipal representam, respetivamente,',
+ o:['um recurso para as famílias e um emprego para as administrações públicas.','um emprego para as famílias e um recurso para as administrações públicas.','um emprego para as SNF e um recurso para as sociedades financeiras.','um recurso para as sociedades financeiras e um emprego para as SNF.'],
+ a:0,e:'Salários recebidos → recurso das famílias. A câmara paga a carrinha → emprego das AP.'},
+{y:2021,f:2,n:'11.1',t:'cn',q:'Portugal (M€):'+TB(['','2012','2013','2014'],[['Impostos líq. s/ produtos','21 081','20 690','21 918'],['PIBpm','168 296','170 492','173 054']])+'O VAB a preços de base foi',
+ o:['150 877 M€ em 2014.','149 802 M€ em 2013.','189 309 M€ em 2013.','194 972 M€ em 2014.'],
+ a:1,e:'VABpb = PIBpm − impostos líq. s/ produtos. 2013: 170 492 − 20 690 = <b>149 802</b>. 2014 daria 151 136. (C)/(D) somam em vez de subtrair.'},
+{y:2021,f:2,n:'11.2',t:'cn',q:'Em 2012, o PIBpm foi 168 296 M€ e a procura interna 169 128 M€. Na ótica da despesa, o PIBpm foi',
+ o:['superior à procura global, porque a procura externa líquida foi negativa.','inferior à procura interna, porque a procura externa líquida foi positiva.','inferior à procura interna, porque a procura externa líquida foi negativa.','superior à procura global, porque a procura externa líquida foi positiva.'],
+ a:2,e:'X − M = PIB − procura interna = −832 → negativa → PIB < procura interna. O PIB nunca é superior à procura global (PG = PIB + M).'},
+/* ================= 2020 · 1.ª fase ================= */
+{y:2020,f:1,n:'1',t:'circ',q:'A compra de um automóvel e a constituição de um depósito a prazo pela família A são exemplos de',
+ o:['utilização dos rendimentos, em ambos os casos.','consumo e investimento, respetivamente.','investimento, em ambos os casos.','capital e poupança, respetivamente.'],
+ a:0,e:'Automóvel da família = consumo; depósito = poupança. Ambos são utilização do rendimento.'},
+{y:2020,f:1,n:'2',t:'base',q:'Coeficiente orçamental do consumo não alimentar (poupança = 10% do RD nos dois anos): família A 65% (2018) → 79% (2019); família B 75% (2018) → 68% (2019). Para ambas cumprirem a lei de Engel, o RD de 2018 para 2019',
+ o:['diminuiu em A e aumentou em B.','aumentou em ambas.','diminuiu em ambas.','aumentou em A e diminuiu em B.'],
+ a:3,e:'Não alimentar ↑ ⇔ alimentar ↓ ⇔ RD ↑. A: 65 → 79 (RD sobe). B: 75 → 68 (RD desce).'},
+{y:2020,f:1,n:'3',t:'prod',q:'Produção com capital fixo — trabalhadores → produção: 1 → 100; 2 → 300; 3 → 600; 4 → 1200; 5 → 1500; 6 → 1680. Selecione a afirmação correta.',
+ o:['A produtividade marginal do 2.º trabalhador é inferior à produtividade média com 2.','A produtividade marginal do 5.º trabalhador é igual à produtividade média com 5.','Com 6 trabalhadores, a produtividade média é inferior à marginal do 6.º.','Com 4 trabalhadores, a produtividade média é igual à marginal do 4.º.'],
+ a:1,e:'Pmg: 100, 200, 300, 600, 300, 180. PMe: 100, 150, 200, 300, 300, 280. Só no 5.º: 300 = 300.'},
+{y:2020,f:1,n:'5.1',t:'prod',q:'Portugal: população empregada 4551 mil (2014) e 4940 mil (2018); taxa de desemprego 14,1% (2014) e 7,0% (2018). A população desempregada foi cerca de',
+ o:['371,83 mil em 2014.','696,54 mil em 2018.','345,80 mil em 2018.','747,02 mil em 2014.'],
+ a:3,e:'Ativos = empregados / (1 − td). 2014: 4551/0,859 ≈ 5298 → desempregados ≈ <b>747,02 mil</b>. (A) é o valor de 2018. (B)/(C) multiplicam a taxa pelos empregados (base errada).'},
+{y:2020,f:1,n:'5.2',t:'prod',q:'UE-28: taxa de atividade 49,5% (2014) e 49,9% (2018); taxa de desemprego 10,2% (2014) e 6,8% (2018). Por cada 1000 residentes,',
+ o:['em 2014, havia 495 empregados.','em 2018, havia 499 inativos.','em 2014, havia 505 inativos.','em 2018, havia 501 empregados.'],
+ a:2,e:'Inativos = 1000 − 495 = <b>505</b>. 495 são ativos, não empregados. 2018: 501 inativos.'},
+{y:2020,f:1,n:'8',t:'cn',q:'Portugal (M€):'+TB(['','2018','2019'],[['Procura global','292 750','305 170'],['Procura interna','203 457','212 051'],['Despesa interna','204 305','212 254']])+'Selecione a opção correta.',
+ o:['Importações: 89 293 (2018) e 93 119 (2019).','Exportações: 88 445 (2018) e 92 916 (2019).','Em 2018, importações 88 445 e exportações 89 293.','Em 2018, importações 92 916 e exportações 93 119.'],
+ a:2,e:'X = PG − procura interna = 89 293. M = PG − despesa interna (PIB) = 88 445. (A)/(B) trocam X e M.'},
+{y:2020,f:1,n:'9',t:'cn',q:'A diferença entre o rendimento nacional bruto e o rendimento nacional líquido, a preços correntes, corresponde',
+ o:['aos impostos sobre a produção menos subsídios à exploração.','aos subsídios aos produtos finais e às matérias-primas importadas.','ao consumo de capital fixo (amortizações) de toda a economia.','ao consumo intermédio de todos os processos produtivos.'],
+ a:2,e:'Bruto − Líquido = CCF. Sempre.'},
+{y:2020,f:1,n:'10',t:'cn',q:'Economia fechada, sem Estado, 2019. A empresa E cultiva trigo e vende farinha por 8000 mil € (sem consumo intermédio). A empresa F transforma a farinha em pão, acrescentando 15 000 mil €. Rendimentos: salários 10 000; rendas 7000; lucros 6000 (mil €).<br>O produto é ⟨a⟩ mil €. É igual à soma dos rendimentos dos fatores na ótica ⟨b⟩. Difere do valor ⟨c⟩, que é a soma do consumo final com o ⟨d⟩.',
+ g:[['15 000','17 000','23 000'],['do rendimento','do produto','da despesa'],['da produção bruta (VBP)','da despesa interna','do VAB'],['despesa pública','consumo intermédio','valor bruto das vendas']],
+ a:[2,0,0,1],e:'Produto = 8000 + 15 000 = 23 000 = 10 000 + 7000 + 6000. VBP = 8000 + 23 000 = 31 000 = consumo final (23 000) + CI (8000).'},
+{y:2020,f:1,n:'11',t:'base',q:'(I) Uma empresa compra máquinas para uma nova linha de produção. (II) Uma empresa compra ações novas para financiar o aumento de capital de outra. (III) Uma empresa instala equipamento de telecomunicações para aumentar a produtividade.',
+ o:['I e III são investimento material; II é investimento financeiro.','I e II são investimento financeiro; III é imaterial.','I e II são investimento material; III é imaterial.','I e III são imateriais; II é material.'],
+ a:0,e:'Máquinas e equipamento físico → material (FBCF). Ações → investimento financeiro.'},
+/* ================= 2020 · 2.ª fase ================= */
+{y:2020,f:2,n:'4',t:'base',q:'«Quando uma família usa arroz para preparar o jantar, há consumo intermédio.» Esta afirmação é',
+ o:['verdadeira, porque o arroz é um bem material.','falsa, porque o arroz é um bem de produção.','falsa, porque a família satisfaz uma necessidade ao usar o arroz.','verdadeira, porque a família realiza um processo produtivo.'],
+ a:2,e:'Famílias → consumo final. Mesma ideia da sopa de 2026 (repete-se!).'},
+{y:2020,f:2,n:'6.1',t:'prod',q:'Portugal: 2015 — 648 mil desempregados, taxa 12,6%; 2016 — 571 mil, 11,2%; 2017 — taxa 9,0%; 2018 — taxa 7,0%. Selecione a opção correta.',
+ o:['Em 2015, por cada 1000 residentes, 126 estavam desempregados.','Em 2016, por cada 1000 ativos, 112 estavam desempregados.','Em 2017, por cada 1000 ativos, 9 estavam desempregados.','Em 2018, por cada 1000 residentes, 7 estavam desempregados.'],
+ a:1,e:'Taxa de desemprego tem base nos <b>ativos</b>: 11,2% = 112 por 1000 ativos. (C) seriam 90.'},
+{y:2020,f:2,n:'6.2',t:'prod',q:'Desempregados totais e peso das mulheres: 2014 — 729 mil, 50,2%; 2015 — 648 mil, 50,0%; 2016 — 571 mil, 49,4%; 2017 — 465 mil, 51,4%. Em que ano houve cerca de 288,9 mil homens desempregados?',
+ o:['2014','2015','2016','2017'],
+ a:2,e:'Homens = total × (1 − peso feminino). 2016: 571 × 0,506 ≈ <b>288,9</b>.'},
+{y:2020,f:2,n:'10.1',t:'circ',q:'Circuito de 2019 (M€): despesas de consumo das famílias 101; despesas de consumo das AP 6; exportações 65; impostos diretos pagos às AP 4 e 2; não há importações.<br>A procura interna é ⟨a⟩. A despesa interna é ⟨b⟩. O produto pela ótica do rendimento seria a soma ⟨c⟩. Os recursos das AP são ⟨d⟩ aos empregos.',
+ g:[['101 M€','199 M€','107 M€'],['264 M€','172 M€','166 M€'],['das remunerações dos fatores produtivos','das vendas das sociedades','dos consumos intermédios das sociedades'],['iguais','superiores','inferiores']],
+ a:[2,1,0,0],e:'Procura interna = 101 + 6 = 107. Despesa interna = 107 + 65 − 0 = 172. Ótica do rendimento = remunerações dos fatores. Em qualquer agente, recursos = empregos (6 = 6).'},
+{y:2020,f:2,n:'10.2',t:'circ',q:'Os fluxos monetários «despesas de consumo» e «salários» correspondem, respetivamente, aos fluxos reais',
+ o:['horas de trabalho e bens e serviços.','horas de trabalho e mercadorias.','bens e serviços e mercadorias.','bens e serviços e horas de trabalho.'],
+ a:3,e:'Consumo ↔ bens e serviços. Salários ↔ trabalho. Cada fluxo monetário tem o real em sentido contrário.'}
+];
+/* ===== App: escolhas múltiplas de exame ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const L4=['A','B','C','D'],KEY='econExMC1';
+const idOf=x=>x.y+'-'+x.f+'-'+x.n;
+EX.forEach(x=>{x.id=idOf(x);x.k=x.y+'-'+x.f});
+const EXAMS=[...new Set(EX.map(x=>x.k))];
+let S={st:{},topics:{circ:1,cn:1,prod:1,base:1},years:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.st)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const yrOn=y=>S.years[y]!==0;
+const pool=()=>EX.filter(x=>S.topics[x.t]&&yrOn(x.y));
+const isOk=x=>S.st[x.id]&&S.st[x.id].last===1;
+const isBad=x=>S.st[x.id]&&S.st[x.id].last===0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const kindOf=x=>x.g?'gap':x.s?'pick':'mc';
+const ref=x=>`Exame ${x.y}, ${x.f}.ª fase, item ${x.n}${VER[x.k]?' ('+VER[x.k]+')':''}`;
+
+function prog(){const all=EX.length,ok=EX.filter(isOk).length;
+  $('#prog').innerHTML=`<span>${ok}/${all} certos na última tentativa</span><div class="bar"><div style="width:${Math.round(ok/all*100)}%"></div></div>`}
+
+/* ---------- render de um item ---------- */
+let R=null; // ronda atual {list,i,pts,max,res:[]}
+function itemHTML(x,idx){
+  const tag=`<div class="ex-h"><span class="ex-n">${idx}</span><span class="pill">${TOP[x.t]}</span><a class="pill ln-src" href="${PDF[x.k]}" target="_blank" rel="noopener">${ref(x)} ↗</a>${isOk(x)?'<span class="pill done">já acertaste</span>':isBad(x)?'<span class="pill warn">erraste da última vez</span>':''}</div>`;
+  let body='',k=kindOf(x);
+  if(k==='mc')body=`<div class="q">${x.q}</div>${x.o.map((o,j)=>`<button type="button" class="opt" data-a="mc" data-j="${j}"><b>(${L4[j]})</b> ${o}</button>`).join('')}`;
+  if(k==='gap'){const L='abcd';let i=0;
+    body=`<div class="q">${x.q.replace(/⟨([a-d])⟩/g,(m,l)=>`<span class="slot" data-slot="${l}"><b>${l})</b> ____</span>`)}</div><div class="small">Escolhe uma opção para cada espaço (como no exame).</div>`+
+    x.g.map((g,gi)=>`<div class="gap"><b>${L[gi]})</b>${g.map((o,oi)=>`<button type="button" class="gopt" data-a="gsel" data-g="${gi}" data-o="${oi}">${oi+1}. ${o}</button>`).join('')}</div>`).join('')+
+    `<button type="button" class="btn" data-a="gchk" disabled>Verificar</button>`}
+  if(k==='pick')body=`<div class="q">${x.q}</div>${x.s.map((s,j)=>`<button type="button" class="opt pk" data-a="pk" data-j="${j}"><b>${['I','II','III','IV','V'][j]}.</b> ${s}</button>`).join('')}<button type="button" class="btn" data-a="pchk" disabled>Verificar (escolhe 3)</button>`;
+  return `<div class="card item" data-id="${x.id}">${tag}${body}<div class="fbx"></div></div>`}
+
+function record(x,pts){const ok=pts===10;const s=S.st[x.id]||{n:0,ok:0};s.n++;if(ok)s.ok++;s.last=ok?1:0;S.st[x.id]=s;save();prog();
+  if(R&&R.cur===x.id){R.pts+=pts;R.max+=10;R.res.push([x.id,pts]);R.cur=null;const nb=$('#nextb');if(nb)nb.hidden=false}}
+function fb(card,pts,x,extra){const cls=pts===10?'ok':pts?'warn':'bad';
+  $('.fbx',card).innerHTML=`<div class="fb ${cls==='warn'?'bad':cls}"><b>${pts===10?'Certo — 10 pontos.':pts?'Meio certo — '+pts+' pontos.':'Errado — 0 pontos.'}</b>${extra||''} ${x.e}</div>`}
+const ACT={};
+ACT.mc=el=>{const card=el.closest('.item'),x=EX.find(e=>e.id===card.dataset.id);if(card.dataset.done)return;card.dataset.done=1;
+  const j=+el.dataset.j;$$('.opt',card).forEach((b,i)=>{b.disabled=true;if(i===x.a)b.classList.add('ok');else if(b===el)b.classList.add('bad')});
+  const pts=j===x.a?10:0;fb(card,pts,x,pts?'':` A certa é a (${L4[x.a]}).`);record(x,pts)};
+ACT.gsel=el=>{const card=el.closest('.item');if(card.dataset.done)return;const g=el.dataset.g;
+  $$(`.gopt[data-g="${g}"]`,card).forEach(b=>b.classList.toggle('on',b===el));
+  const x=EX.find(e=>e.id===card.dataset.id),L='abcd';const sl=$(`[data-slot="${L[g]}"]`,card);if(sl)sl.innerHTML=`<b>${L[g]})</b> <u>${x.g[g][+el.dataset.o]}</u>`;
+  $('[data-a="gchk"]',card).disabled=$$('.gopt.on',card).length<x.g.length};
+ACT.gchk=el=>{const card=el.closest('.item'),x=EX.find(e=>e.id===card.dataset.id);if(card.dataset.done)return;card.dataset.done=1;el.disabled=true;
+  let c=0;x.g.forEach((g,gi)=>{$$(`.gopt[data-g="${gi}"]`,card).forEach(b=>{b.disabled=true;const oi=+b.dataset.o;if(oi===x.a[gi])b.classList.add('ok');else if(b.classList.contains('on'))b.classList.add('bad')});
+    const on=$(`.gopt.on[data-g="${gi}"]`,card);if(on&&+on.dataset.o===x.a[gi])c++});
+  const n=x.g.length,pts=c===n?10:(c>=2?5:0);
+  fb(card,pts,x,` Acertaste ${c} de ${n}. Chave: ${x.a.map((v,i)=>'abcd'[i]+') '+(v+1)).join(', ')}.`);record(x,pts)};
+ACT.pk=el=>{const card=el.closest('.item');if(card.dataset.done)return;const on=$$('.pk.on',card);
+  if(!el.classList.contains('on')&&on.length>=3)return;el.classList.toggle('on');$('[data-a="pchk"]',card).disabled=$$('.pk.on',card).length!==3};
+ACT.pchk=el=>{const card=el.closest('.item'),x=EX.find(e=>e.id===card.dataset.id);if(card.dataset.done)return;card.dataset.done=1;el.disabled=true;
+  let c=0;$$('.pk',card).forEach((b,j)=>{b.disabled=true;const want=x.pick.includes(j);if(want)b.classList.add('ok');else if(b.classList.contains('on'))b.classList.add('bad');if(want&&b.classList.contains('on'))c++});
+  const pts=c===3?10:(c===2?5:0);fb(card,pts,x,` Acertaste ${c} de 3. Chave: ${x.pick.map(j=>['I','II','III','IV','V'][j]).join(', ')}.`);record(x,pts)};
+
+/* ---------- vistas ---------- */
+let VIEW='inicio';
+function setMain(h){$('#main').innerHTML=h;window.scrollTo(0,0)}
+function inicio(){VIEW='inicio';R=null;
+  const P=pool(),bad=P.filter(isBad),fresh=P.filter(x=>!S.st[x.id]);
+  const tiles=Object.keys(TOP).map(t=>{const all=EX.filter(x=>x.t===t),ok=all.filter(isOk).length;
+    return `<button type="button" class="tile tsel ${S.topics[t]?'on':''}" data-a="tt" data-t="${t}"><div class="t-b">${TOP[t]}</div><div class="small">${all.length} itens · ${ok} certos</div><div class="bar"><div style="width:${Math.round(ok/all.length*100)}%"></div></div><div class="small">${S.topics[t]?'✓ incluído':'excluído'}</div></button>`}).join('');
+  const yrs=[2026,2025,2024,2023,2022,2021,2020].map(y=>`<button type="button" class="${yrOn(y)?'on':''}" data-a="yy" data-y="${y}">${y}</button>`).join('');
+  const exams=EXAMS.map(k=>{const [y,f]=k.split('-'),its=EX.filter(x=>x.k===k),ok=its.filter(isOk).length;
+    return `<button type="button" class="${ok===its.length?'done':''}" data-a="exam" data-k="${k}">${y} · ${f}.ª fase <span class="small">(${ok}/${its.length})</span></button>`}).join('');
+  setMain(`<div class="card"><h2>Escolhas múltiplas de exame · 2020–2026</h2>
+  <p class="lead">${EX.length} itens dos Exames Nacionais de Economia A (712), 1.ª e 2.ª fases, só da matéria do teste: circuito, Contabilidade Nacional e Produção. Incluí também consumo, rendimento e poupança, que é base e aparece misturado.</p>
+  <p class="small">Os enunciados estão adaptados, mas os dados e as opções são os do exame. Cada item tem a referência e o link para a prova oficial. As respostas foram todas recalculadas. Ficaram de fora os itens que dependem de gráficos impossíveis de reconstruir, os de IPC/inflação, os de balança de pagamentos e os de mercados.</p></div>
+  <div class="card"><h3>1. Escolhe a matéria</h3><div class="tiles">${tiles}</div>
+  <h3>2. Escolhe os anos</h3><div class="seg yrs">${yrs}</div>
+  <h3 style="margin-top:18px">3. Treina</h3>
+  <p class="small">${P.length} itens com estes filtros · ${fresh.length} nunca feitos · ${bad.length} errados da última vez</p>
+  <button type="button" class="btn" data-a="round" data-m="new" ${P.length?'':'disabled'}>Ronda de 10 (prioridade aos que nunca fizeste)</button>
+  <button type="button" class="btn sec" data-a="round" data-m="bad" ${bad.length?'':'disabled'}>Refazer os errados (${bad.length})</button>
+  <button type="button" class="btn ghost" data-a="round" data-m="all" ${P.length?'':'disabled'}>Todos baralhados (${P.length})</button></div>
+  <div class="card"><h3>Ou faz exame a exame</h3><p class="small">Pela ordem original, como saíram.</p><div class="lnav">${exams}</div></div>
+  <div class="card"><h3>Como usar</h3><ul class="list">
+  <li>Faz primeiro a Contabilidade Nacional, que é o grosso do teste. Os cálculos de PIB/VAB/impostos líquidos/SRRM/CCF saem quase todos os anos.</li>
+  <li>Em cada item, faz a conta no papel <b>antes</b> de olhar para as opções. As opções erradas são quase sempre os erros típicos: ano trocado, base errada, X e M trocados.</li>
+  <li>No fim, carrega em «Refazer os errados» até ficar a zero.</li></ul>
+  <button type="button" class="btn ghost mini" data-a="reset">Apagar progresso</button></div>`)}
+function startRound(m){const P=pool();let list;
+  if(m==='bad')list=shuffle(P.filter(isBad));
+  else if(m==='all')list=shuffle(P);
+  else{const a=shuffle(P.filter(x=>!S.st[x.id])),b=shuffle(P.filter(isBad)),c=shuffle(P.filter(isOk));list=[...a,...b,...c].slice(0,10)}
+  R={list,i:0,pts:0,max:0,res:[],cur:null,m};showR()}
+function showR(){VIEW='ronda';const x=R.list[R.i];if(!x)return endR();R.cur=x.id;
+  setMain(`<div class="rowcard"><button type="button" class="btn ghost" data-a="home">← Voltar</button><span class="small">Item ${R.i+1} de ${R.list.length} · ${R.pts}/${R.max} pontos</span></div><div class="bar"><div style="width:${Math.round(R.i/R.list.length*100)}%"></div></div>${itemHTML(x,R.i+1)}<button type="button" class="btn" id="nextb" data-a="next" hidden>${R.i+1<R.list.length?'Seguinte →':'Ver resultado →'}</button>`)}
+ACT.next=()=>{R.i++;showR()};
+function endR(){const pct=R.max?Math.round(R.pts/R.max*100):0;const wrong=R.res.filter(r=>r[1]<10).map(r=>EX.find(x=>x.id===r[0]));
+  setMain(`<div class="card"><h2>Resultado</h2><div class="score">${R.pts}/${R.max}</div><p class="lead">${pct>=90?'Muito bom. Isto é nível 18–20 nas escolhas múltiplas.':pct>=70?'Bom, mas ainda deixas pontos. Refaz os errados.':'Ainda há buracos. Revê a lição da matéria e refaz já os errados.'}</p>
+  ${wrong.length?`<h3>Erraste</h3><ul class="list">${wrong.map(x=>`<li>${ref(x)} — ${TOP[x.t]}</li>`).join('')}</ul>`:''}
+  <button type="button" class="btn" data-a="round" data-m="${R.m==='bad'?'bad':'new'}">${R.m==='bad'?'Refazer os que faltam':'Outra ronda'}</button><button type="button" class="btn sec" data-a="home">Início</button></div>`)}
+function examView(k){VIEW='exam';R=null;const [y,f]=k.split('-'),its=EX.filter(x=>x.k===k);
+  setMain(`<div class="rowcard"><button type="button" class="btn ghost" data-a="home">← Voltar</button><a class="small" href="${PDF[k]}" target="_blank" rel="noopener">Abrir a prova original ↗</a></div><div class="card"><h2>Exame ${y} · ${f}.ª fase${VER[k]?' · '+VER[k]:''}</h2><p class="small">${its.length} itens desta matéria, pela ordem da prova.</p></div>${its.map((x,i)=>itemHTML(x,i+1)).join('')}<button type="button" class="btn sec" data-a="home">Início</button>`)}
+ACT.home=inicio;ACT.round=el=>startRound(el.dataset.m);ACT.exam=el=>examView(el.dataset.k);
+ACT.tt=el=>{const t=el.dataset.t;S.topics[t]=S.topics[t]?0:1;save();inicio()};
+ACT.yy=el=>{const y=el.dataset.y;S.years[y]=yrOn(+y)?0:1;save();inicio()};
+ACT.reset=()=>{if(ACT._r){S.st={};save();prog();ACT._r=0;inicio()}else{ACT._r=1;$('[data-a="reset"]').textContent='Carrega outra vez para confirmar'}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(f){e.preventDefault&&el.tagName==='BUTTON'&&e.preventDefault();f(el,e)}});
+prog();inicio();
+</script></body></html>

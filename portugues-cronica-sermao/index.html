@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Português — Crónica de D. João I e Sermão de Santo António · Resumo e escrita</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#e4e2dc;--acc:#6b2d2d;--acc2:#2b4c7e;--ok:#1f7a4d;--okb:#e6f4ec;--bad:#b3261e;--badb:#fbeaea;--warnb:#fff4dc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--acc);color:#fff;padding:18px 20px 0}
+header h1{margin:0 0 4px;font-size:1.3rem}
+header p{margin:0 0 14px;opacity:.85;font-size:.92rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:transparent;border:0;color:#fff;opacity:.78;padding:10px 13px;font-size:.93rem;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--acc);opacity:1;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+h2{font-size:1.2rem;margin:0 0 10px}
+h3{font-size:1.03rem;margin:18px 0 6px;color:var(--acc)}
+h4{margin:14px 0 4px;font-size:.98rem}
+.gold{background:var(--warnb);border-left:4px solid #d99a00;padding:10px 14px;border-radius:6px;margin:10px 0}
+.trap{background:var(--badb);border-left:4px solid var(--bad);padding:10px 14px;border-radius:6px;margin:10px 0}
+.good{background:var(--okb);border-left:4px solid var(--ok);padding:10px 14px;border-radius:6px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f0efe9}
+.btn{background:var(--acc);color:#fff;border:0;padding:10px 16px;border-radius:9px;font-size:.97rem;cursor:pointer;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn.blue{background:var(--acc2)}
+.q{font-size:1.04rem;margin:6px 0 12px;font-weight:500}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:7px 0;font-size:.97rem;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.bad{background:var(--badb);border-color:var(--bad)}
+.fb{padding:12px 14px;border-radius:8px;margin-top:10px}
+.fb.ok{background:var(--okb)}.fb.bad{background:var(--badb)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.bar div{height:100%;background:var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk input{margin-top:5px;transform:scale(1.2);flex:none}
+.pill{display:inline-block;font-size:.76rem;padding:2px 8px;border-radius:20px;background:#f3e9e9;color:var(--acc);margin-left:6px;vertical-align:middle}
+.pill.rel{background:#e8eef8;color:var(--acc2)}
+.score{font-size:1.9rem;font-weight:700}
+.small{font-size:.86rem;color:var(--mut)}
+.ex{background:#fbfaf7;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-family:Georgia,serif;font-size:.97rem}
+.ex .src{font-family:system-ui,sans-serif;font-size:.82rem;color:var(--mut);margin-bottom:6px}
+.ln{display:grid;grid-template-columns:28px 1fr;gap:6px}
+.ln span:first-child{color:#a09d95;font-size:.78rem;text-align:right;padding-top:3px;font-family:system-ui}
+.notes{font-family:system-ui;font-size:.82rem;color:var(--mut);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.reveal{margin-top:12px;padding:12px 14px;border-radius:9px;background:#f7f4ee;border:1px solid var(--line)}
+.model{background:#fff;border-left:4px solid var(--ok);padding:10px 14px;margin:8px 0;border-radius:6px}
+.loc td:first-child{font-weight:700;color:var(--acc);width:34px;text-align:center}
+details summary{cursor:pointer;font-weight:600;color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.2rem}
+.mcopt{display:block;padding:6px 4px}
+.list li{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Português — Crónica de D. João I e Sermão de Santo António</h1>
+<p>Método para analisar o texto antes de ler as perguntas, pistas para cada capítulo, treino de respostas e simulados.</p>
+<nav id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+/* =================== EXCERTOS =================== */
+const EX = {
+E1:{src:"Crónica de D. João I, Fernão Lopes — cap. 11 (adaptado)",lines:[
+"O pajem do Mestre, que estava à porta, como lhe fora dito que fizesse, foi pela vila",
+"bradando, segundo já estava combinado: «Matam o Mestre! Matam o Mestre nos Paços da",
+"Rainha! Acorrei ao Mestre, que o matam!» E assim chegou a casa de Álvaro Pais, que era",
+"dali grande espaço. As gentes que isto ouviam saíam à rua a ver que coisa era; e,",
+"começando a falar uns com os outros, alvoroçavam-se nas vontades e começavam a tomar",
+"armas, cada um como melhor e mais depressa podia. Álvaro Pais, que estava pronto e",
+"armado, cavalgou logo à pressa num cavalo, e todos os seus aliados com ele, bradando a",
+"quantos achava: «Acorramos ao Mestre, amigos, acorramos ao Mestre, que é filho del-Rei",
+"D. Pedro!» Soou a voz do alvoroço pela cidade, ouvindo todos bradar que matavam o",
+"Mestre; e, assim como viúva que rei não tinha, e como se este lhe ficara em lugar de",
+"marido, se moveram todos de mão armada, correndo à pressa para onde diziam que se isto",
+"fazia, para lhe darem vida e escusarem a sua morte. A gente começou a juntar-se, e era",
+"tanta que era estranha coisa de ver. Não cabiam pelas ruas principais e atravessavam",
+"lugares escusos, desejando cada um ser o primeiro; e, perguntando uns aos outros quem",
+"matava o Mestre, não faltava quem respondesse que o matava o Conde João Fernandes, por",
+"mandado da Rainha."],notes:"pajem: jovem criado · escusos: secundários, escondidos · Conde João Fernandes: o Conde Andeiro",
+local:["Crónica, cap. 11 — o alvoroço (pistas: «Matam o Mestre», pajem, Álvaro Pais, Paços da Rainha).","Crise de 1383-85. O Mestre está nos Paços a matar o Conde Andeiro; o boato fora combinado com Álvaro Pais. A seguir, o povo cerca os Paços e o Mestre aparece à janela.","Narrador: Fernão Lopes. Discurso direto do pajem e de Álvaro Pais. O povo é a personagem coletiva.","Mobilização do povo pelo boato. Atitude do narrador: simpatia pelo povo e pelo Mestre (comparação da viúva).","Discurso direto (vivacidade, oralidade), verbos de movimento (dinamismo), comparação «como viúva que rei não tinha», hipérbole «estranha coisa de ver»."]},
+E2:{src:"Crónica de D. João I, Fernão Lopes — cap. 11 (adaptado)",lines:[
+"Chegados aos Paços, acharam as portas fechadas e começaram a bradar: «Onde matam o",
+"Mestre? Que é do Mestre? Quem fechou estas portas?» E, como ninguém lhes respondia,",
+"diziam uns aos outros: «Tragam lenha e venha fogo, e queimemos estes Paços e os que",
+"estão dentro!» Outros pediam escadas para subir por elas. De cima, dos Paços, não",
+"faltava quem dissesse que o Mestre estava vivo, mas o povo não o queria crer. Os do",
+"Mestre, vendo o perigo em que tudo estava, aconselharam-no a que se mostrasse. E ele",
+"chegou-se a uma janela que dava para a rua e disse: «Amigos, sossegai, que eu estou",
+"vivo e são, graças a Deus!» Quando o viram, foi entre eles tamanha alegria que uns",
+"choravam com prazer de o ver e outros diziam: «Ó Senhor, como vos quiseram matar por",
+"traição! Bendito seja Deus, que vos guardou deste traidor!» E assim, acompanhado de",
+"muita gente, que o seguia com grande alegria, desceu o Mestre e cavalgou pela cidade."],notes:"Que é do Mestre?: onde está o Mestre? · os do Mestre: os seus companheiros",
+local:["Crónica, cap. 11 — o povo nos Paços e o Mestre à janela.","Vem logo a seguir ao boato; o Mestre já matou o Andeiro. Depois: o Mestre sai acompanhado pela multidão (e, na sequência, o povo mata o Bispo).","Narrador + discurso direto do povo e do Mestre.","O povo passa da fúria à alegria; o Mestre surge como protegido de Deus. Atitude: valorização do Mestre e do povo.","Interrogações (desorientação), imperativos e exclamações (fúria), discurso direto, referências a Deus (providencialismo)."]},
+E3:{src:"Crónica de D. João I, Fernão Lopes — cap. 115 (adaptado)",lines:[
+"Quando o Mestre e os da cidade souberam da vinda del-Rei de Castela, logo foi ordenado",
+"que se recolhessem para a cidade os mantimentos que se pudessem haver: pão, carnes e",
+"quaisquer outras coisas. E iam às aldeias em barcas e batéis, e traziam muitos gados,",
+"que salgavam em tinas. Os muros da cidade foram bem reparados e as torres bem armadas;",
+"setenta e sete torres tinha a cidade ao redor de si. A guarda dos muros foi repartida",
+"por fidalgos e cidadãos honrados, homens de confiança, e em cada quadrilha havia um",
+"sino para tocar quando os vigias vissem algum perigo. As portas eram bem guardadas,",
+"de dia e de noite. O próprio Mestre corria muitas vezes, de noite, os muros e as",
+"torres, com tochas acesas diante de si, acompanhado dos seus, e todos estavam muito",
+"prestes a fazer o que ele mandava. Mandou também fazer uma cerca de estacas pela",
+"ribeira, para que os inimigos não pudessem chegar à cidade por aquela parte. E as",
+"moças, sem nenhum medo, apanhando pedra pelas herdades, cantavam em altas vozes:",
+"«Esta é Lisboa prezada, / mirá-la e deixá-la. / Se quiserdes carneiro, / qual deram",
+"ao Andeiro; / se quiserdes cabrito, / qual deram ao Bispo.»"],notes:"batéis: pequenos barcos · quadrilha: cada parte em que se dividiu a guarda · prestes: prontos · herdades: terrenos · mirá-la: olhá-la",
+local:["Crónica, cap. 115 — preparação da defesa (pistas: mantimentos, muros, 77 torres, quadrilhas, sinos, tochas, estacas, cantiga das moças).","O rei de Castela vem cercar Lisboa (1384). Fica entre o cap. 11 (causa) e o cap. 148 (consequências).","Narrador; a cantiga das moças surge em discurso direto.","Organização minuciosa e liderança do Mestre; participação de toda a população. Atitude: admiração e orgulho.","Enumeração (minúcia), verbos de ação, visualismo (tochas de noite), cantiga (coragem e ironia)."]},
+E4:{src:"Crónica de D. João I, Fernão Lopes — cap. 148 (adaptado)",lines:[
+"Estando a cidade assim cercada, como ouvistes, foi tão grande a míngua de mantimentos",
+"que na cidade não havia trigo para vender; e, se o havia, era muito pouco e tão caro",
+"que as pobres gentes não podiam chegar a ele. Começaram a comer pão de bagaço de",
+"azeitona, queijos das malvas e raízes de ervas, e outras coisas desacostumadas, pouco",
+"amigas da natureza. Comiam carnes de bestas, e não somente os pobres, mas também",
+"grandes pessoas da cidade. Muitos, por beberem muita água, morriam inchados e jaziam",
+"mortos pelas praças. Andavam os moços de três e quatro anos pedindo pão pela cidade,",
+"pelo amor de Deus, como lhes ensinavam suas mães; e muitos não tinham outra coisa que",
+"lhes dar senão lágrimas, que com eles choravam, que era triste coisa de ver. Faltava o",
+"leite àquelas que tinham crianças a seus peitos, por míngua de mantimento; e, vendo",
+"sofrer os seus filhos, a quem não podiam acudir, choravam muitas vezes sobre eles a",
+"morte que lhes viam vir. Toda a cidade estava cheia de nojo e de tristeza."],notes:"míngua: falta · bestas: animais de carga · nojo: luto, desgosto",
+local:["Crónica, cap. 148 — a fome no cerco (pistas: míngua de mantimentos, trigo caro, mortos inchados, crianças a pedir pão, mães sem leite).","O cerco durou mais do que o previsto e havia gente a mais dentro dos muros: é a consequência do que foi preparado no cap. 115.","Narrador que comenta («triste coisa de ver») e interpela o leitor («como ouvistes»).","Consequências económicas, sociais e humanas do cerco. Atitude: compaixão.","Visualismo (imagens chocantes), enumeração de alimentos impróprios, comentário subjetivo, imagens das crianças e das mães (apelo à emoção)."]},
+E5:{src:"Crónica de D. João I, Fernão Lopes — cap. 148 (adaptado)",lines:[
+"E porque a gente era muita e os mantimentos poucos, foi acordado lançar fora da cidade",
+"a gente minguada, que não era para defesa; e isto foi feito duas ou três vezes, até",
+"lançarem fora as mancebas e os judeus e outros semelhantes. O rei de Castela, ao",
+"princípio, recebia-os e mandava dar-lhes de comer; mas, quando entendeu que o Mestre",
+"os lançava fora para poupar os mantimentos, mandou que nenhum fosse recebido e que os",
+"fizessem voltar para a cidade, para que nela se gastasse mais depressa o pouco que",
+"havia. Ora olhai, como se fôsseis presentes, uma tal cidade assim desconfortada e sem",
+"nenhuma certa esperança do seu livramento: como viveriam em tão desvairados cuidados",
+"os que sofriam ondas de tais aflições? Ó geração que depois veio, povo bem-aventurado,",
+"que não soube parte de tantos males nem foi quinhoeiro de tais padecimentos!"],notes:"acordado: decidido · gente minguada: pobres, sem meios · mancebas: prostitutas · desvairados: variados, desordenados · quinhoeiro: participante",
+local:["Crónica, cap. 148 — expulsão dos «minguados» e apelo final ao leitor.","Cerco prolongado: o Mestre tenta poupar mantimentos e o rei de Castela responde. É o fecho emotivo do capítulo.","Narrador; interpelação do leitor («Ora olhai») e apóstrofe às gerações futuras.","Guerra pela fome; o narrador procura comover e preservar a memória do sacrifício (subjetividade).","Imperativo «Ora olhai», interrogação retórica, apóstrofe «Ó geração…», metáfora «ondas de tais aflições», exclamação."]},
+S0:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. I (adaptado)",lines:[
+"Pregava Santo António em Itália, na cidade de Arimino, contra os hereges, que nela eram",
+"muitos; e, como erros de entendimento são dificultosos de arrancar, não só não fazia",
+"fruto o santo, mas chegou o povo a levantar-se contra ele, e faltou pouco para que lhe",
+"não tirassem a vida. Que faria neste caso o ânimo generoso do grande António? Sacudiria",
+"o pó dos sapatos, como Cristo aconselha em outro lugar? Mas António, com os pés descalços,",
+"não podia fazer esta protestação; e uns pés a que se não pegou nada da terra não tinham",
+"que sacudir. Que faria logo? Retirar-se-ia? Calar-se-ia? Dissimularia? Daria tempo ao",
+"tempo? Isso ensinaria porventura a prudência ou a covardia humana; mas o zelo da glória",
+"divina, que ardia naquele peito, não se rendeu a semelhantes partidos. Pois que fez?",
+"Mudou somente o púlpito e o auditório, mas não desistiu da doutrina. Deixa as praças,",
+"vai-se às praias; deixa a terra, vai-se ao mar, e começa a dizer a altas vozes: «Já que",
+"me não querem ouvir os homens, ouçam-me os peixes.» Oh maravilhas do Altíssimo! Oh",
+"poderes do que criou o mar e a terra! Começam a ferver as ondas, começam a concorrer os",
+"peixes, os grandes, os maiores, os pequenos, e, postos todos por sua ordem com as cabeças",
+"de fora da água, António pregava e eles ouviam."],notes:"protestação: gesto de protesto · partidos: soluções, opções · concorrer: juntar-se",
+local:["Sermão, cap. I (exórdio) — Santo António em Arimino (texto que já saiu em teste).","Vieira, no Maranhão (1654), conta o exemplo do santo; logo a seguir decide imitá-lo e pregar aos peixes.","Orador: Vieira. ATENÇÃO: aqui quem muda de auditório é Santo António, não Vieira. Os homens de Arimino são hereges.","Rejeição da doutrina pelos homens; persistência do santo. Atitude: admiração pelo santo e crítica aos homens.","Interrogações retóricas em série (hipóteses rejeitadas), antíteses (praças/praias, terra/mar), exclamações «Oh maravilhas…» (admiração), gradação «os grandes, os maiores, os pequenos»."]},
+S1:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. I (adaptado)",lines:[
+"Vos estis sal terrae. Vós, diz Cristo, Senhor nosso, falando com os pregadores, sois o",
+"sal da terra; e chama-lhes sal da terra, porque quer que façam na terra o que faz o sal.",
+"O efeito do sal é impedir a corrupção; mas quando a terra se vê tão corrupta como está",
+"a nossa, havendo tantos nela que têm ofício de sal, qual será, ou qual pode ser, a causa",
+"desta corrupção? Ou é porque o sal não salga, ou porque a terra se não deixa salgar.",
+"Ou é porque o sal não salga, e os pregadores não pregam a verdadeira doutrina; ou porque",
+"a terra se não deixa salgar, e os ouvintes, sendo verdadeira a doutrina que lhes dão, a",
+"não querem receber. Ou é porque o sal não salga, e os pregadores dizem uma coisa e fazem",
+"outra; ou porque a terra se não deixa salgar, e os ouvintes querem antes imitar o que",
+"eles fazem do que fazer o que dizem. Ou é porque o sal não salga, e os pregadores se",
+"pregam a si e não a Cristo; ou porque a terra se não deixa salgar, e os ouvintes, em",
+"vez de servir a Cristo, servem os seus apetites. Não é tudo isto verdade? Ainda mal!"],notes:"Vos estis sal terrae: «Vós sois o sal da terra» (Mateus 5,13) · apetites: desejos, vontades",
+local:["Sermão, cap. I (exórdio) — o conceito predicável «Vos estis sal terrae».","Abertura do sermão: define o tema e pergunta qual é a causa da corrupção.","Vieira dirige-se aos ouvintes (homens) e cita Cristo.","Pregadores = sal; ouvintes = terra. A culpa é de uns ou de outros. Atitude: pesar e indignação («Ainda mal!»).","Metáfora/alegoria do sal, paralelismo e anáfora «Ou é porque…», interrogação retórica, exclamação."]},
+S2:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. I (adaptado)",lines:[
+"Os outros santos doutores da Igreja foram sal da terra; Santo António foi sal da terra e",
+"foi sal do mar. [...] Mas há muitos dias que tenho metido no pensamento que, nas festas",
+"dos santos, é melhor pregar como eles do que pregar deles. Quanto mais que o sal da minha",
+"doutrina, qualquer que ele seja, tem tido nesta terra uma fortuna tão parecida à de Santo",
+"António em Arimino, que é força segui-la em tudo. Muitas vezes vos tenho pregado nesta",
+"igreja, e noutras, de manhã e de tarde, de dia e de noite, sempre com doutrina muito",
+"clara, muito sólida, muito verdadeira, e a que mais necessária e importante é a esta",
+"terra para emenda e reforma dos vícios que a corrompem. O fruto que tenho colhido desta",
+"doutrina, e se a terra tem tomado o sal, ou se tem tomado dele, vós o sabeis, e eu por",
+"vós o sinto. Isto suposto, quero hoje, à imitação de Santo António, voltar-me da terra",
+"ao mar, e, já que os homens se não aproveitam, pregar aos peixes. O mar está tão perto",
+"que bem me ouvirão. Os demais podem deixar o sermão, pois não é para eles."],notes:"tomado o sal: aceitado a doutrina · tomado dele: irritado-se com ela (jogo de palavras)",
+local:["Sermão, cap. I — Vieira decide pregar aos peixes.","Depois do exemplo de Santo António; antes da invocação a Maria («Domina maris»).","Fala Vieira, na 1.ª pessoa («vos tenho pregado», «quero hoje»). Auditório real: os homens do Maranhão.","Fracasso da pregação aos homens; imitação do santo. Atitude: desalento e crítica irónica.","Enumeração «de manhã e de tarde, de dia e de noite», anáfora «muito clara, muito sólida, muito verdadeira», jogo de palavras «tomado o sal / tomado dele», ironia «Os demais podem deixar o sermão»."]},
+S3:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. II (adaptado)",lines:[
+"Falando dos peixes, Aristóteles diz que só eles, entre todos os animais, se não domam",
+"nem domesticam. Dos animais terrestres, o cão é tão doméstico, o cavalo tão sujeito, o",
+"boi tão serviçal, o bugio tão amigo ou tão lisonjeiro, e até os leões e os tigres com arte",
+"e benefícios se amansam. Dos animais do ar, afora aquelas aves que se criam e vivem",
+"connosco, o papagaio nos fala, o rouxinol nos canta, o açor nos ajuda e nos recreia; e",
+"até as grandes aves de rapina, encolhendo as unhas, reconhecem a mão de quem recebem o",
+"sustento. Os peixes, pelo contrário, lá se vivem nos seus mares e rios, lá se mergulham",
+"nos seus pegos, lá se escondem nas suas grutas, e não há nenhum tão grande que se fie do",
+"homem, nem tão pequeno que não fuja dele. Os autores comummente condenam esta condição dos",
+"peixes, e a deitam à pouca docilidade ou demasiada bruteza; mas eu sou de muito diferente",
+"opinião. Não condeno, antes louvo muito aos peixes este seu retiro, e me parece que, se não",
+"fora natureza, era grande prudência. Peixes! Quanto mais longe dos homens, tanto melhor;",
+"trato e familiaridade com eles, Deus vos livre!"],notes:"bugio: macaco · açor: ave de caça · pegos: zonas fundas · bruteza: rudeza",
+local:["Sermão, cap. II — louvores em geral (pistas: Aristóteles, animais domesticados, «Quanto mais longe dos homens…»).","Depois da divisão do sermão em louvor e repreensão.","Vieira fala aos peixes (auditório aparente), mas o alvo são os homens (os colonos).","O louvor do retiro dos peixes é uma crítica aos homens. Atitude: opinião própria, ironia, aviso.","Enumeração de animais, antítese peixes/outros animais, anáfora «lá se…» (afastamento), gradação, exclamação."]},
+S4:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. III (adaptado e resumido)",lines:[
+"Quem haverá que não admire a rémora? Este peixezinho, tão pequeno no corpo e tão grande",
+"na força e no poder, não sendo maior que um palmo, se se pega ao leme de uma nau da",
+"Índia, apesar das velas e dos ventos, e do seu próprio peso e grandeza, a prende e amarra",
+"mais que as mesmas âncoras, sem se poder mover nem ir por diante. Oh, se houvesse uma",
+"rémora na terra que tivesse tanta força como a do mar, que menos perigos haveria na vida",
+"e que menos naufrágios no mundo! Se alguma rémora houve na terra, foi a língua de Santo",
+"António, que, sendo pequena, deteve e fez voltar atrás tantas naus de vícios e paixões",
+"que corriam desenfreadas a perder-se."],notes:"rémora: pequeno peixe que se agarra a outros peixes e aos barcos · nau: navio grande",
+local:["Sermão, cap. III — louvores em particular: a rémora.","Depois dos louvores gerais; no mesmo capítulo: peixe de Tobias, torpedo, quatro-olhos.","Vieira; Santo António como modelo de pregador.","A força da palavra do pregador. Atitude: admiração.","Antítese pequeno/grande, interrogação retórica, exclamação, metáfora (naus = homens levados pelos vícios), comparação rémora–língua."]},
+S5:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. IV (adaptado)",lines:[
+"A primeira coisa que me desedifica, peixes, de vós, é que vos comeis uns aos outros.",
+"Grande escândalo é este, mas a circunstância o faz ainda maior. Não só vos comeis uns aos",
+"outros, senão que os grandes comem os pequenos. Se fora pelo contrário, era menos mal. Se",
+"os pequenos comessem os grandes, bastaria um grande para muitos pequenos; mas, como os",
+"grandes comem os pequenos, não bastam cem pequenos, nem mil, para um só grande. [...]",
+"Olhai, peixes, lá do mar para a terra. Não, não: não é isso o que vos digo. Vós virais os",
+"olhos para os matos e para o sertão? Para cá, para cá; para a cidade é que haveis de olhar.",
+"Cuidais que só os Tapuias se comem uns aos outros? Muito maior açougue é o de cá, muito",
+"mais se comem os Brancos. Vedes vós todo aquele bulir, vedes todo aquele andar, vedes",
+"aquele concorrer às praças e cruzar as ruas, vedes aquele subir e descer as calçadas, vedes",
+"aquele entrar e sair sem quietação nem sossego? Pois tudo aquilo é andarem buscando os",
+"homens como hão de comer, e como se hão de comer."],notes:"desedifica: escandaliza, dá mau exemplo · Tapuias: indígenas do interior · açougue: talho · bulir: agitação",
+local:["Sermão, cap. IV — repreensões em geral: comerem-se uns aos outros.","Depois dos louvores (II–III); antes das repreensões em particular (V).","Vieira fala aos peixes, mas manda-os olhar para a terra: os homens, os colonos («os Brancos»).","Exploração dos pequenos pelos grandes. Atitude: indignação e ironia.","Antítese grandes/pequenos, apóstrofe e imperativo «Olhai, peixes», anáfora «vedes», enumeração, jogo de palavras «como hão de comer / como se hão de comer»."]},
+S6:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. IV (adaptado)",lines:[
+"Morreu algum deles, vereis logo tantos sobre o miserável a despedaçá-lo e comê-lo. Comem-no",
+"os herdeiros, comem-no os testamenteiros, comem-no os legatários, comem-no os credores;",
+"comem-no os oficiais dos órfãos e os dos defuntos e ausentes; come-o o médico, que o curou",
+"ou ajudou a morrer; come-o o sangrador, que lhe tirou o sangue; come-o a mesma mulher, que",
+"de má vontade lhe dá para a mortalha o lençol mais velho da casa; come-o o que lhe abre a",
+"cova, o que lhe tange os sinos, e os que, cantando, o levam a enterrar; enfim, ainda o pobre",
+"defunto o não comeu a terra, e já o tem comido toda a terra."],notes:"testamenteiros/legatários: quem executa o testamento / quem recebe heranças · sangrador: quem fazia sangrias · tange: toca",
+local:["Sermão, cap. IV — o defunto «comido» por todos.","Continua a repreensão geral: os homens comem-se uns aos outros.","Vieira descreve os homens (a sociedade colonial).","Ganância de toda a sociedade. Atitude: ironia mordaz e indignação.","Anáfora «comem-no / come-o», enumeração, gradação, polissemia de «terra», paradoxo final."]},
+S7:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. V (adaptado)",lines:[
+"Mas já que estamos nas covas do mar, antes que saiamos delas, temos lá o irmão polvo,",
+"contra o qual têm suas queixas, e grandes, não menos que S. Basílio e Santo Ambrósio. O",
+"polvo, com aquele seu capelo na cabeça, parece um monge; com aqueles seus raios estendidos,",
+"parece uma estrela; com aquele não ter osso nem espinha, parece a mesma brandura, a mesma",
+"mansidão. E debaixo desta aparência tão modesta, ou desta hipocrisia tão santa, testemunham",
+"constantemente os dois grandes Doutores da Igreja latina e grega, que o dito polvo é o maior",
+"traidor do mar. Consiste esta traição do polvo primeiramente em se vestir ou pintar das",
+"mesmas cores de todas aquelas cores a que está pegado. [...] Se está nos limos, faz-se",
+"verde; se está na areia, faz-se branco; se está no lodo, faz-se pardo; e, se está em alguma",
+"pedra, como mais ordinariamente costuma estar, faz-se da cor da mesma pedra. E daqui que",
+"sucede? Sucede que outro peixe, inocente da traição, vai passando desacautelado, e o",
+"salteador, que está de emboscada dentro do seu próprio engano, lança-lhe os braços de",
+"repente e fá-lo prisioneiro. Fizera mais Judas? Não fizera mais, porque nem fez tanto.",
+"Judas abraçou a Cristo, mas outros o prenderam; o polvo é o que abraça e mais o que prende."],notes:"capelo: capuz de frade · limos: algas · desacautelado: desprevenido · salteador: ladrão",
+local:["Sermão, cap. V — repreensões em particular: o polvo.","Depois dos roncadores, pegadores e voadores.","Vieira; cita autoridades (S. Basílio e Santo Ambrósio).","Traição e hipocrisia. Atitude: indignação e condenação.","Comparações (monge, estrela), antítese aparência/realidade, paradoxo «hipocrisia tão santa», enumeração «se está nos limos…», interrogação retórica, comparação com Judas (hipérbole)."]},
+S9:{src:"Sermão de Santo António (aos peixes), Padre António Vieira — cap. VI (adaptado)",lines:[
+"Louvai, peixes, a Deus, os grandes e os pequenos, e, repartidos em dois coros tão",
+"inumeráveis, louvai-o todos uniformemente. Louvai a Deus, porque vos criou em tanto",
+"número. Louvai a Deus, que vos distinguiu em tantas espécies; louvai a Deus, que vos",
+"vestiu de tanta variedade e formosura; louvai a Deus, que vos habilitou de todos os",
+"instrumentos necessários para a vida; louvai a Deus, que vos deu um elemento tão largo e",
+"tão puro; louvai a Deus, que vos sustenta; louvai a Deus, que vos conserva; louvai a",
+"Deus, que vos multiplica; louvai a Deus, enfim, servindo e sustentando ao homem, que é o",
+"fim para que vos criou [...]. Como não sois capazes de glória nem graça, não acaba o",
+"vosso sermão em graça e glória."],notes:"Os sermões terminavam tradicionalmente com uma fórmula de «graça» e «glória».",
+local:["Sermão, cap. VI — peroração: «Louvai, peixes, a Deus».","Fim do sermão.","Vieira despede-se dos peixes.","Exortação ao louvor; os peixes cumprem o fim para que foram criados (ao contrário dos homens). Atitude: emoção religiosa.","Anáfora «Louvai a Deus», enumeração, imperativo, jogo final com «graça e glória»."]}
+};
+const LOCAL_KEYS=["L — Localiza","O — Ocasião","C — Comunicação","A — Assunto e atitude","L — Linguagem"];
+
+function exHTML(id,open){
+ const e=EX[id];
+ return `<details class="ex" ${open?'open':''}><summary class="src">${e.src} — clica para ${open?'esconder':'ver'} o texto</summary>
+ ${e.lines.map((l,i)=>`<div class="ln"><span>${i+1}</span><span>${l}</span></div>`).join("")}
+ <div class="notes">${e.notes}</div></details>`;
+}
+function localHTML(id){
+ return `<table class="loc">${EX[id].local.map((t,i)=>`<tr><td>${"LOCAL"[i]}</td><td><b>${LOCAL_KEYS[i].slice(4)}:</b> ${t}</td></tr>`).join("")}</table>`;
+}
+
+/* =================== CONTEÚDO DAS PÁGINAS =================== */
+const PAGES={};
+PAGES.metodo=`
+<div class="card"><h2>Passo 1 — Antes de leres as perguntas: o LOCAL (2–3 min por texto)</h2>
+<p>Lê o excerto uma vez e escreve na margem estas 5 linhas. Quando chegares às perguntas, já sabes de onde vem o excerto, quem fala e que tipo de resposta te vão pedir.</p>
+<table class="loc">
+<tr><td>L</td><td><b>Localiza</b> — Que obra? Que capítulo? Que momento? <span class="small">Usa as pistas dos separadores Crónica e Sermão. Escreve, por exemplo, «Cap. 148 — consequências do cerco».</span></td></tr>
+<tr><td>O</td><td><b>Ocasião (contexto)</b> — O que aconteceu antes e o que vem depois? Para que foi escrita a obra? <span class="small">Crónica: crise de 1383-85, legitimar o Mestre. Sermão: Maranhão, 1654, crítica aos colonos através da alegoria dos peixes.</span></td></tr>
+<tr><td>C</td><td><b>Comunicação</b> — Quem fala e para quem? <span class="small">Narrador (Fernão Lopes) ≠ personagens (Mestre, povo, Álvaro Pais). Orador (Vieira) ≠ Santo António. Auditório aparente (peixes) ≠ auditório real (homens/colonos). Sublinha o discurso direto.</span></td></tr>
+<tr><td>A</td><td><b>Assunto e atitude</b> — Qual é o tema do excerto e o que sente o narrador/orador? <span class="small">Admiração, orgulho, compaixão, indignação, ironia, lamento.</span></td></tr>
+<tr><td>L</td><td><b>Linguagem</b> — Escreve 2–3 recursos com o efeito ao lado. <span class="small">Ex.: «Olhai» → interpela, faz ver, comove.</span></td></tr>
+</table>
+<div class="gold"><b>E depois prevês:</b> cada capítulo tem perguntas típicas (estão nas fichas, em «Perguntas que costumam sair»). Depois do LOCAL já sabes 80% do que te vão perguntar.</div>
+</div>
+
+<div class="card"><h2>Passo 2 — Ler a pergunta: desmontar antes de escrever</h2>
+<ol class="list">
+<li><b>Sublinha o verbo de instrução</b> (tabela abaixo). Diz-te que tipo de resposta é.</li>
+<li><b>Numera as partes</b> da pergunta: ①②③. Ex.: «Explicite <u>dois traços</u> de Santo António, <u>relacionando-os</u> com <u>um sentimento</u> do orador» = ① traço 1 · ② traço 2 · ③ sentimento + ligação. A parte ③ é a que mais se esquece.</li>
+<li><b>Decide se é individual ou de relação.</b> Uma pergunta de relação tem sempre <u>dois elementos + a ligação</u>. Sem a frase que os liga, a resposta fica «vaga e imprecisa».</li>
+</ol>
+<table>
+<tr><th>Verbo</th><th>O que tens de fazer</th><th>Erro típico</th></tr>
+<tr><td><b>Identifique / Indique / Refira</b></td><td>Nomear com precisão cada elemento pedido, com uma prova curta (citação)</td><td>Contar a história em vez de nomear</td></tr>
+<tr><td><b>Explicite</b></td><td>Tornar claro e desenvolver: afirmação + citação + explicação</td><td>Ficar só na afirmação</td></tr>
+<tr><td><b>Explique</b></td><td>Dizer porquê ou como (razões, causas)</td><td>Descrever sem dar a razão</td></tr>
+<tr><td><b>Mostre de que modo / Demonstre</b></td><td>Provar com o texto, passo a passo, como acontece</td><td>Dizer «é valorizado» sem mostrar como</td></tr>
+<tr><td><b>Relacione / Estabeleça relação / Compare</b></td><td>Os dois elementos + o que os liga (semelhança, contraste, causa–efeito), com prova dos dois</td><td>Falar de cada um em separado</td></tr>
+<tr><td><b>Caracterize</b></td><td>Traços (adjetivos) + prova de cada um</td><td>Um só traço ou traços sem prova</td></tr>
+<tr><td><b>Interprete</b></td><td>Sentido simbólico ou profundo + prova</td><td>Repetir o que o texto diz literalmente</td></tr>
+</table>
+<h3>Tipos de pergunta de relação</h3>
+<table><tr><th>Relação</th><th>Exemplo</th></tr>
+<tr><td>Traço ↔ sentimento</td><td>Traços de Santo António ↔ admiração de Vieira</td></tr>
+<tr><td>Parte ↔ parte do excerto</td><td>Início (fúria do povo) ↔ fim (alegria)</td></tr>
+<tr><td>Excerto ↔ capítulo/obra</td><td>Cantiga das moças (115) ↔ morte do Andeiro (11)</td></tr>
+<tr><td>Causa ↔ consequência</td><td>Preparação da defesa (115) ↔ fome (148)</td></tr>
+<tr><td>Alegoria: peixes ↔ homens</td><td>«Os grandes comem os pequenos» ↔ colonos que exploram os índios e os pobres</td></tr>
+<tr><td>Recurso ↔ efeito</td><td>Anáfora «Louvai» ↔ intensidade, apelo emotivo</td></tr>
+<tr><td>Texto A ↔ Texto B</td><td>«Ora olhai» (Fernão Lopes) ↔ «Olhai, peixes» (Vieira)</td></tr></table>
+</div>
+
+<div class="card"><h2>Passo 3 — Escrever: o esqueleto da resposta</h2>
+<ol class="list">
+<li><b>Frase 1 responde logo</b>, com palavras da pergunta. Ex.: «Vieira critica os homens por dois motivos.»</li>
+<li><b>Para cada parte: Afirmação → Prova → Explicação.</b> A afirmação diz o que é, a prova é a citação com a linha («…», l. 3), e a explicação diz o que isso mostra.</li>
+<li><b>Se for de relação, escreve a frase-ponte</b> (lista abaixo).</li>
+<li><b>Frase final de síntese:</b> «Deste modo, …» / «Assim, …».</li>
+</ol>
+<p class="small">Aponta para 70–120 palavras, no presente do indicativo, com pelo menos 3 conectores. Alterna «Fernão Lopes / o cronista / o narrador» e «Vieira / o orador / o pregador».</p>
+<h3>Frases-ponte (decora 4)</h3>
+<ul class="list">
+<li>«Este traço relaciona-se com…, na medida em que…»</li>
+<li>«Este comportamento desperta no orador um sentimento de…, visível em «…» (l. x).»</li>
+<li>«Tal como…, também…» · «Ao contrário de…, …»</li>
+<li>«Assim, X surge como consequência de Y, pois…»</li>
+<li>«Deste modo, o excerto articula-se com o capítulo…, uma vez que…»</li>
+<li>«Por detrás do louvor aos peixes, Vieira critica os homens, pois…»</li>
+</ul>
+</div>
+
+<div class="card"><h2>Escolha múltipla: 4 regras</h2>
+<ol class="list">
+<li><b>«Comprovado através da leitura do excerto» = só o que está escrito NESTE excerto.</b> Uma frase pode ser verdade sobre a obra e não estar no excerto.</li>
+<li><b>Exclamação + interjeição «Oh» → emoção</b> (admiração, espanto, lamento), e não crítica. A interrogação retórica serve para captar a atenção e levar à reflexão. O imperativo e a apóstrofe servem para interpelar e envolver.</li>
+<li><b>Lê as 4 opções antes de escolher</b> e elimina as que têm uma palavra errada (um «sempre», um «apenas», a personagem errada).</li>
+<li><b>Em «complete a) / b)», as duas partes têm de estar certas.</b> Escolhe primeiro a mais óbvia e depois confirma a outra.</li>
+</ol>
+</div>
+
+<div class="card"><h2>Checklist antes de passares à pergunta seguinte</h2>
+<ul class="list">
+<li>☐ Respondi a <b>todas</b> as partes (contei-as)?</li>
+<li>☐ A primeira frase responde diretamente?</li>
+<li>☐ Cada ideia tem citação com linha?</li>
+<li>☐ Na relação, escrevi a frase que liga os dois elementos?</li>
+<li>☐ Não troquei narrador e personagem, nem Vieira e Santo António?</li>
+<li>☐ Usei 3 conectores, não repeti o mesmo nome e mantive o presente?</li>
+</ul></div>`;
+
+PAGES.cronica=`
+<div class="card"><h2>Crónica de D. João I — contexto (é isto que escreves no «O» do LOCAL)</h2>
+<h3>A crise de 1383-1385</h3>
+<ul class="list">
+<li><b>1383:</b> morre D. Fernando. A herdeira, D. Beatriz, filha de D. Fernando e de D. Leonor Teles, está casada com D. João I de Castela, o que põe em risco a independência.</li>
+<li>Fica regente <b>D. Leonor Teles</b>, odiada pelo povo e ligada ao <b>Conde Andeiro</b> (João Fernandes Andeiro), nobre galego e seu favorito, visto como traidor ao serviço de Castela.</li>
+<li><b>Dezembro de 1383:</b> o <b>Mestre de Avis</b> (D. João, filho natural de D. Pedro I) mata o Andeiro nos Paços, num plano combinado com <b>Álvaro Pais</b>. É o cap. 11.</li>
+<li>O rei de Castela invade e <b>cerca Lisboa (1384)</b>. O Mestre organiza a defesa (cap. 115) e a cidade passa fome (cap. 148). O cerco é levantado por causa da peste no arraial castelhano.</li>
+<li><b>1385:</b> o Mestre é aclamado rei nas Cortes de Coimbra (D. João I) e vence em Aljubarrota.</li>
+</ul>
+<h3>Fernão Lopes</h3>
+<ul class="list">
+<li>Guarda-mor da Torre do Tombo; foi encarregado por D. Duarte de escrever as crónicas dos reis. Escreveu a Crónica de D. João I por volta de 1443.</li>
+<li><b>Não assistiu aos acontecimentos</b>: era muito novo ou nem tinha nascido. Reconstitui-os a partir de documentos e testemunhos, mas narra como um «repórter».</li>
+<li>Procura a <b>verdade</b> e diz-se imparcial, mas é <b>subjetivo</b>: comenta, emociona-se, mostra simpatia pelo Mestre e pelo povo e chega a desculpar o Mestre (na expulsão do cap. 148).</li>
+<li>Finalidade: <b>legitimar o Mestre</b> e a nova dinastia de Avis, que o povo escolheu e Deus protegeu (providencialismo).</li>
+</ul>
+<h3>Marcas de estilo (servem para qualquer capítulo)</h3>
+<table><tr><th>Recurso</th><th>Efeito</th></tr>
+<tr><td>Visualismo (descrição de cenas, cores, multidões)</td><td>O leitor «vê» a cena: realismo e envolvimento</td></tr>
+<tr><td>Sensações auditivas (bradar, sinos, gritos)</td><td>Agitação, dramatismo</td></tr>
+<tr><td>Verbos de ação e movimento</td><td>Dinamismo, rapidez</td></tr>
+<tr><td>Discurso direto</td><td>Vivacidade, oralidade, dá voz ao povo</td></tr>
+<tr><td>Enumeração</td><td>Minúcia e organização (115), acumulação do sofrimento (148)</td></tr>
+<tr><td>Comparação, hipérbole</td><td>Intensidade emotiva</td></tr>
+<tr><td>Interpelação do leitor («como ouvistes», «Ora olhai»), apóstrofe, interrogação retórica</td><td>Envolver o leitor e comovê-lo; subjetividade do narrador</td></tr>
+<tr><td>Personagem coletiva (o povo, a «arraia-miúda»)</td><td>O povo como agente da História: consciência coletiva</td></tr>
+</table></div>
+
+<div class="card"><h2>Capítulo 11 — o alvoroço e a morte do Conde Andeiro</h2>
+<div class="gold"><b>Como reconheces:</b> «Matam o Mestre!», o pajem, Álvaro Pais a cavalo, Paços da Rainha, portas fechadas, lenha e fogo, o Mestre à janela, «filho del-Rei D. Pedro».</div>
+<h4>O que acontece (por ordem)</h4>
+<ol class="list"><li>O Mestre vai aos Paços matar o Andeiro. O pajem espalha, como estava combinado, que o estão a matar.</li>
+<li>Álvaro Pais cavalga pela cidade e chama o povo: «Acorramos ao Mestre… que é filho del-Rei D. Pedro!»</li>
+<li>O povo arma-se e corre aos Paços («como viúva que rei não tinha»). A multidão não cabe nas ruas.</li>
+<li>Encontram as portas fechadas e ameaçam queimar os Paços. Não acreditam que o Mestre está vivo.</li>
+<li>O Mestre aparece à janela, o povo chora de alegria e agradece a Deus. O Mestre sai acompanhado pela multidão.</li>
+<li>Na sequência do alvoroço, o povo mata o Bispo de Lisboa, suspeito de apoiar Castela por não mandar tocar os sinos.</li></ol>
+<h4>Ideias-chave</h4>
+<ul class="list"><li><b>Estratégia política:</b> o boato apela ao medo e à emoção para pôr o povo do lado do Mestre.</li>
+<li><b>Consciência coletiva:</b> pela primeira vez, o povo unido percebe a sua força e torna-se protagonista.</li>
+<li><b>Legitimação:</b> «filho del-Rei D. Pedro», e Deus guarda o Mestre (sobrevivência vista como sinal divino).</li>
+<li><b>Hostilidade à Rainha e ao Conde</b>, vistos como traidores.</li></ul>
+<h4>Perguntas que costumam sair</h4>
+<ul class="list"><li>Explique o plano/estratégia e o seu efeito no povo.</li><li>Caracterize o povo (personagem coletiva).</li><li>Identifique recursos que dão dinamismo ou visualismo, e o seu valor.</li><li>Interprete a comparação «como viúva que rei não tinha».</li><li>Explique a evolução da reação do povo (fúria → alegria).</li><li>Mostre como o Mestre surge como protegido de Deus.</li></ul></div>
+
+<div class="card"><h2>Capítulo 115 — a preparação da defesa de Lisboa</h2>
+<div class="gold"><b>Como reconheces:</b> mantimentos trazidos das aldeias em barcas e batéis, carnes salgadas, muros reparados, 77 torres, quadrilhas com sino, portas guardadas, o Mestre de noite com tochas, estacas na ribeira, moças a apanhar pedras e a cantar «Esta é Lisboa prezada».</div>
+<h4>O que acontece</h4>
+<ol class="list"><li>Sabendo que vem o rei de Castela, ordena-se recolher mantimentos (pão, carnes) das aldeias.</li>
+<li>Reparam-se muros e torres. A guarda é repartida em quadrilhas, com fidalgos e cidadãos de confiança, e cada quadrilha tem um sino de alerta.</li>
+<li>O Mestre fiscaliza pessoalmente, de noite, os muros e as torres. Todos lhe obedecem prontamente.</li>
+<li>Põem-se estacas na ribeira. As moças apanham pedras e cantam a provocar o inimigo.</li>
+<li>Batéis saem de noite pelo Tejo para trazer trigo, fugindo às galés. Quando os sinos repicam, os da cidade deixam o sono e pegam em armas.</li>
+<li>Há ainda o episódio do homem de Almada: o texto conta o que aconteceu mas não explica tudo, por isso escreve «o texto sugere…» e não inventes.</li></ol>
+<h4>Ideias-chave</h4>
+<ul class="list"><li><b>Liderança exemplar do Mestre:</b> planeia, organiza, manda e participa.</li>
+<li><b>Toda a população participa</b>, fidalgos, cidadãos e mulheres, com coragem e união.</li>
+<li><b>Os sinos</b> são símbolo de alerta e mobilização coletiva.</li>
+<li><b>A cantiga:</b> o «carneiro» lembra o Andeiro e o «cabrito» lembra o Bispo. É uma ameaça irónica: quem vier terá o mesmo fim dos traidores.</li>
+<li>Contraste com o cap. 11: ao alvoroço segue-se a ordem e a organização.</li></ul>
+<h4>Perguntas que costumam sair</h4>
+<ul class="list"><li>Mostre como o excerto evidencia a liderança do Mestre.</li><li>Explique o valor da enumeração.</li><li>Explicite o envolvimento coletivo na defesa.</li><li>Interprete a cantiga das moças, relacionando-a com o cap. 11.</li><li>Explique a importância dos sinos.</li></ul></div>
+
+<div class="card"><h2>Capítulo 148 — as tribulações de Lisboa por falta de mantimentos</h2>
+<div class="gold"><b>Como reconheces:</b> míngua de mantimentos, trigo caríssimo, pão de bagaço de azeitona, carnes de bestas, mortos inchados nas praças, moços de 3–4 anos a pedir pão, mães sem leite, expulsão da «gente minguada», «Ora olhai», «Ó geração que depois veio».</div>
+<h4>O que acontece</h4>
+<ol class="list"><li>O cerco dura mais do que o previsto e há gente a mais na cidade, por isso os mantimentos esgotam-se.</li>
+<li><b>Consequências económicas:</b> não há trigo e o pouco que há é tão caro que os pobres não lhe chegam (inflação).</li>
+<li><b>Consequências humanas:</b> comem-se alimentos impróprios, há quem procure grãos no chão, morre-se de fome e de beber água em excesso.</li>
+<li><b>Consequências sociais e psicológicas:</b> crianças a pedir pão, mães sem leite, tristeza («nojo»), discussões por coisas sem importância.</li>
+<li>Expulsam-se os que não servem para a defesa (mendigos, mancebas, judeus). O rei de Castela primeiro recebe-os e depois manda-os voltar, para que se gaste mais depressa a comida da cidade.</li>
+<li>Fernão Lopes <b>desculpa</b> o Mestre (verificou o pão que havia antes de expulsar), o que é uma marca de subjetividade.</li>
+<li>Fecho emotivo: «Ora olhai, como se fôsseis presentes…», «Ó geração que depois veio, povo bem-aventurado…».</li></ol>
+<h4>Ideias-chave</h4>
+<ul class="list"><li>O sofrimento extremo de um povo que resiste. O sacrifício coletivo é heroico.</li>
+<li>Os pobres são os primeiros a sofrer.</li>
+<li>O narrador procura <b>comover</b> e fazer as gerações futuras valorizar o sacrifício.</li>
+<li>Contraste com o 115: da organização à miséria. O 148 é a consequência do cerco que o 115 preparou.</li></ul>
+<h4>Perguntas que costumam sair</h4>
+<ul class="list"><li>Identifique consequências do cerco (económicas, sociais, psicológicas).</li><li>Explicite como o narrador comove o leitor.</li><li>Interprete a apóstrofe final.</li><li>Explique a estratégia do rei de Castela, relacionando-a com a do Mestre.</li><li>Mostre a subjetividade do narrador (desculpa do Mestre).</li><li>Relacione com o cap. 115.</li></ul></div>`;
+
+PAGES.sermao=`
+<div class="card"><h2>Sermão de Santo António (aos peixes) — contexto</h2>
+<ul class="list">
+<li><b>Padre António Vieira</b> (1608–1697): jesuíta, missionário, pregador e diplomata. Defendeu os índios contra a escravatura imposta pelos colonos e foi perseguido pela Inquisição.</li>
+<li>Pregado em <b>São Luís do Maranhão, a 13 de junho de 1654</b> (dia de Santo António), pouco antes de Vieira partir para Lisboa para defender os índios junto do rei.</li>
+<li><b>Barroco:</b> estilo engenhoso, cheio de contrastes, jogos de palavras e de conceitos (conceptismo).</li>
+<li><b>Objetivos da eloquência:</b> <i>docere</i> (ensinar), <i>delectare</i> (deleitar) e <i>movere</i> (comover/persuadir).</li>
+<li><b>Conceito predicável:</b> «Vos estis sal terrae» («Vós sois o sal da terra»). Os pregadores são o sal, os ouvintes são a terra.</li>
+<li><b>Alegoria:</b> fala aos peixes (auditório aparente) para criticar os homens, os colonos do Maranhão (auditório real). As virtudes e os vícios dos peixes são as virtudes e os vícios dos homens.</li>
+</ul>
+<div class="trap"><b>Não confundas:</b> <b>Vieira</b> é o orador. <b>Santo António</b> é o modelo de que ele fala. Em Arimino quem muda de auditório é Santo António; Vieira só o imita no fim do cap. I. Erro frequente: escrever «Vieira em vez de desistir da doutrina muda o seu auditório».</div>
+<h3>Estrutura</h3>
+<table><tr><th>Parte</th><th>Capítulo</th><th>Conteúdo</th></tr>
+<tr><td>Exórdio</td><td>I</td><td>Conceito predicável, causas da corrupção, exemplo de Santo António, decisão de pregar aos peixes, invocação a Maria («Domina maris»)</td></tr>
+<tr><td rowspan="2">Exposição / Confirmação</td><td>II – III</td><td>Louvores: em geral (II) e em particular (III)</td></tr>
+<tr><td>IV – V</td><td>Repreensões: em geral (IV) e em particular (V)</td></tr>
+<tr><td>Peroração</td><td>VI</td><td>Conclusão e exortação final: «Louvai, peixes, a Deus»</td></tr></table>
+<h3>Recursos típicos de Vieira e o seu efeito</h3>
+<table><tr><th>Recurso</th><th>Efeito</th></tr>
+<tr><td>Apóstrofe («Peixes!», «irmãos peixes») e imperativo («Olhai»)</td><td>Interpelar, envolver o auditório</td></tr>
+<tr><td>Interrogação retórica</td><td>Captar a atenção, levar à reflexão, persuadir</td></tr>
+<tr><td>Exclamação + interjeição «Oh»</td><td>Emoção: admiração, espanto, lamento</td></tr>
+<tr><td>Anáfora e paralelismo</td><td>Insistência, ritmo, clareza do raciocínio</td></tr>
+<tr><td>Antítese</td><td>Contraste (grandes/pequenos, aparência/realidade, terra/mar)</td></tr>
+<tr><td>Enumeração e gradação</td><td>Acumulação e intensificação</td></tr>
+<tr><td>Metáfora, alegoria, comparação</td><td>Crítica indireta, mais viva e memorável</td></tr>
+<tr><td>Exemplos bíblicos e citações de autoridades</td><td>Dar credibilidade ao argumento</td></tr>
+<tr><td>Ironia, jogos de palavras</td><td>Crítica mordaz, deleitar</td></tr></table></div>
+
+<div class="card"><h2>Cap. I — Exórdio</h2>
+<div class="gold"><b>Como reconheces:</b> «Vos estis sal terrae», «o sal não salga / a terra se não deixa salgar», Santo António em Arimino com os hereges, «pés descalços», «Mudou somente o púlpito e o auditório», «ouçam-me os peixes», «sal da terra e do mar», «Domina maris».</div>
+<ul class="list"><li><b>Causas da corrupção</b> em pares paralelos «ou… ou…»: os pregadores não pregam a verdadeira doutrina / os ouvintes não a recebem; os pregadores dizem uma coisa e fazem outra / os ouvintes imitam o que fazem; os pregadores pregam-se a si / os ouvintes servem os seus apetites.</li>
+<li>Cristo resolveu o problema do sal que não salga («lançá-lo fora»), mas não o da terra que não se deixa salgar. A solução vem de <b>Santo António</b>: muda de auditório, mas não de doutrina.</li>
+<li><b>Vieira imita-o:</b> como os homens do Maranhão não se aproveitam da doutrina, prega aos peixes. Isto já é uma crítica.</li>
+<li>Sentimentos: <b>admiração e orgulho</b> por Santo António, <b>crítica e desalento</b> perante os homens.</li></ul>
+<h4>Perguntas que costumam sair</h4><ul class="list"><li>Motivos da crítica aos homens.</li><li>Traços de Santo António + sentimento do orador.</li><li>Raciocínio sobre as causas da corrupção e recursos.</li><li>Relação Vieira ↔ Santo António.</li><li>Sentido da metáfora do sal.</li></ul></div>
+
+<div class="card"><h2>Cap. II — Louvores em geral</h2>
+<div class="gold"><b>Como reconheces:</b> «Nunca pior auditório», os peixes «ouvem e não falam», divisão do sermão (louvar virtudes / repreender vícios), Aristóteles: só os peixes não se domesticam, «lá se vivem… lá se escondem», «Quanto mais longe dos homens, tanto melhor».</div>
+<ul class="list"><li>Os peixes são bons ouvintes: ouvem e não falam. A única pena é que não se convertem.</li>
+<li>O sal tem duas propriedades: conservar o são e preservar da corrupção. Por isso o sermão terá duas partes, <b>louvar o bem e repreender o mal</b>.</li>
+<li>Louva o <b>retiro dos peixes</b>: ao contrário dos animais da terra e do ar, não se deixam domesticar e fogem do homem. Vieira diz que é prudência.</li>
+<li><b>A crítica escondida:</b> se é prudente fugir dos homens, é porque os homens são perigosos e exploradores. No Maranhão, os peixes podem representar os índios, que se devem afastar dos colonos para manter a liberdade.</li>
+<li>Estratégia: louva primeiro para tornar o auditório recetivo às críticas que vêm depois.</li></ul>
+<h4>Perguntas que costumam sair</h4><ul class="list"><li>Mostre como o louvor encerra uma crítica aos homens.</li><li>Valor da anáfora «lá» e da gradação (afastamento crescente).</li><li>Explique a opinião de Vieira contra a dos «autores».</li><li>Alegoria peixes ↔ índios/colonos.</li></ul></div>
+
+<div class="card"><h2>Cap. III — Louvores em particular</h2>
+<div class="gold"><b>Como reconheces:</b> peixe de Tobias, rémora, torpedo, quatro-olhos.</div>
+<table><tr><th>Peixe</th><th>Virtude</th><th>Ligação a Santo António / lição</th></tr>
+<tr><td>Peixe de Tobias</td><td>O fel cura a cegueira e o coração afasta os demónios</td><td>A pregação de Santo António cura a cegueira espiritual e afasta o mal</td></tr>
+<tr><td>Rémora</td><td>Pequena, mas detém naus enormes</td><td>A língua de Santo António, pequena, deteve os homens que corriam para os vícios</td></tr>
+<tr><td>Torpedo</td><td>Faz tremer o braço do pescador</td><td>A palavra do pregador faz tremer os pecadores</td></tr>
+<tr><td>Quatro-olhos</td><td>Dois olhos para cima e dois para baixo</td><td>Olhar para o Céu e para o Inferno: vigilância e prudência</td></tr></table>
+<p>Sentimento dominante: <b>admiração</b>. Os louvores servem para exaltar Santo António, o modelo de pregador.</p>
+<h4>Perguntas que costumam sair</h4><ul class="list"><li>Relação entre um peixe e Santo António.</li><li>Sentimento do orador + marcas.</li><li>Valor da antítese pequeno/grande.</li></ul></div>
+
+<div class="card"><h2>Cap. IV — Repreensões em geral</h2>
+<div class="gold"><b>Como reconheces:</b> «A primeira coisa que me desedifica», «vos comeis uns aos outros», «os grandes comem os pequenos», «Olhai, peixes, lá do mar para a terra», «Tapuias», o defunto «comido» por herdeiros, médico, mulher…, isca com um pano/trapo.</div>
+<ul class="list"><li><b>1.º vício: comerem-se uns aos outros</b>, e os grandes comerem os pequenos. Nos homens isto é a exploração dos fracos pelos poderosos: colonos que exploram os índios, ricos que exploram os pobres.</li>
+<li>Vieira manda olhar «para a cidade»: os colonos («os Brancos») comem-se mais do que os Tapuias. É uma antropofagia metafórica, ou seja, ganância.</li>
+<li>O defunto: todos se aproveitam dele antes de ser enterrado («ainda o pobre defunto o não comeu a terra, e já o tem comido toda a terra»).</li>
+<li><b>2.º vício: a cegueira/ignorância</b>. Os peixes deixam-se apanhar por um anzol com um pedaço de pano. Nos homens, é a vaidade que os faz cair no engano (vestidos, fitas, hábitos de ordens militares, dívidas). Vieira contrapõe a simplicidade de Santo António, que vestia de burel.</li>
+<li>Sentimentos: <b>indignação</b> e <b>ironia</b>.</li></ul>
+<h4>Perguntas que costumam sair</h4><ul class="list"><li>Explicite o vício e relacione-o com a sociedade do Maranhão.</li><li>Valor da anáfora/enumeração «vedes» e «comem-no».</li><li>Sentido do jogo de palavras «como hão de comer / como se hão de comer» e «terra».</li><li>Valor da antítese grandes/pequenos.</li></ul></div>
+
+<div class="card"><h2>Cap. V — Repreensões em particular</h2>
+<div class="gold"><b>Como reconheces:</b> roncadores, pegadores, voadores, polvo.</div>
+<table><tr><th>Peixe</th><th>Vício</th><th>Nos homens</th></tr>
+<tr><td>Roncadores</td><td>Arrogância, soberba: roncam muito sendo pequenos</td><td>Os que se gabam e fazem pouco (São Pedro gabou-se e negou Cristo; Golias). Contraste com o silêncio humilde de Santo António</td></tr>
+<tr><td>Pegadores</td><td>Parasitismo, oportunismo: vivem pegados aos grandes e morrem com eles</td><td>Os que vivem à sombra dos poderosos (governadores) para tirar proveito</td></tr>
+<tr><td>Voadores</td><td>Ambição, vaidade: querem ser aves e acabam presos nas velas e redes</td><td>Os que querem ser mais do que são. Moral: contentar-se com o seu elemento (Ícaro, Simão Mago)</td></tr>
+<tr><td>Polvo</td><td>Traição, hipocrisia: parece monge e estrela, muda de cor e prende os inocentes</td><td>Os traidores e hipócritas, «mais traidores que Judas»</td></tr></table>
+<h4>Perguntas que costumam sair</h4><ul class="list"><li>Traços de um peixe ↔ vício humano.</li><li>Valor da comparação polvo/Judas.</li><li>Antítese aparência/realidade, «hipocrisia tão santa».</li><li>Sentimento do orador (indignação).</li></ul></div>
+
+<div class="card"><h2>Cap. VI — Peroração</h2>
+<div class="gold"><b>Como reconheces:</b> os peixes não são oferecidos em sacrifício, «Louvai, peixes, a Deus», «não acaba o vosso sermão em graça e glória».</div>
+<ul class="list"><li>Os peixes não eram oferecidos em sacrifício porque não chegavam vivos ao altar, e a Deus não se oferece coisa morta. Vieira usa isto para criticar os homens que se aproximam do altar em pecado (com a alma «morta»).</li>
+<li>Exorta os peixes a <b>louvar a Deus</b> por todos os dons (anáfora «Louvai a Deus»). Os peixes cumprem o fim para que foram criados, servir o homem, e os homens não cumprem o seu.</li>
+<li>Fecha com um jogo de palavras: como os peixes não são capazes de graça nem de glória, o sermão não acaba «em graça e glória». O verdadeiro destinatário eram os homens.</li></ul>
+<h4>Perguntas que costumam sair</h4><ul class="list"><li>Valor da anáfora «Louvai a Deus».</li><li>Sentido do fecho.</li><li>Relação peroração ↔ exórdio (o sermão era para os homens).</li></ul></div>`;
+
+PAGES.relacoes=`
+<div class="card"><h2>Pontes entre a Crónica e o Sermão</h2>
+<p>Se sair uma pergunta que junte os dois textos, a resposta é quase sempre uma destas pontes. Para cada uma tens o que os textos têm em comum e o que os distingue. Diz sempre as duas coisas.</p>
+<table><tr><th>Ponte</th><th>Crónica</th><th>Sermão</th><th>Diferença</th></tr>
+<tr><td><b>Fazer «ver» o recetor</b></td><td>«Ora olhai, como se fôsseis presentes» (148)</td><td>«Olhai, peixes, lá do mar para a terra», «Vedes vós…» (IV)</td><td>Fernão Lopes quer comover e preservar a memória; Vieira quer denunciar e persuadir a mudar</td></tr>
+<tr><td><b>Os mais fracos são vítimas</b></td><td>Os pobres não chegam ao trigo; a gente minguada é expulsa (148)</td><td>«Os grandes comem os pequenos» (IV)</td><td>Na Crónica a causa é externa (a guerra); no Sermão é a própria sociedade. Compaixão vs indignação</td></tr>
+<tr><td><b>O coletivo</b></td><td>O povo unido «de um coração» salva o Mestre (11) e defende a cidade (115)</td><td>Os homens unem-se só para se «comerem» (IV)</td><td>Valorização da união vs crítica da ganância</td></tr>
+<tr><td><b>Modelo / líder</b></td><td>O Mestre, líder previdente e participativo (115)</td><td>Santo António, modelo de pregador persistente (I, III)</td><td>Liderança política vs exemplo moral e religioso</td></tr>
+<tr><td><b>A traição</b></td><td>Andeiro e a Rainha como traidores; a cantiga lembra os seus fins (11, 115)</td><td>O polvo, «o maior traidor do mar» (V)</td><td>Traição política (à pátria) vs traição moral (hipocrisia)</td></tr>
+<tr><td><b>Deus e o providencialismo</b></td><td>«Bendito seja Deus, que vos guardou» (11)</td><td>A doutrina, a fé, o louvor a Deus (I, VI)</td><td>Deus legitima o Mestre vs Deus como fim da conversão</td></tr>
+<tr><td><b>Subjetividade de quem conta</b></td><td>O cronista comenta, emociona-se e desculpa o Mestre</td><td>O orador opina («eu sou de muito diferente opinião») e ironiza</td><td>O cronista diz-se imparcial; o orador assume que quer persuadir</td></tr>
+<tr><td><b>Interrogação retórica e apóstrofe</b></td><td>«como viveriam…?», «Ó geração que depois veio» (148)</td><td>«Não é tudo isto verdade?», «Peixes!» (I, II)</td><td>Reflexão emotiva vs reflexão crítica e moral</td></tr>
+</table>
+<div class="gold"><b>Esqueleto de uma resposta A ↔ B:</b> «Ambos os textos… (semelhança + prova A + prova B). No entanto, enquanto Fernão Lopes…, Vieira… (diferença). Deste modo…»</div></div>
+<div class="card"><h2>Pontes dentro da mesma obra</h2>
+<table><tr><th>Obra</th><th>Relação</th><th>Ideia</th></tr>
+<tr><td>Crónica</td><td>11 → 115 → 148</td><td>Causa (alvoroço e aclamação) → preparação (ordem) → consequência (sofrimento). Do dinamismo à organização e depois à miséria</td></tr>
+<tr><td>Crónica</td><td>Cantiga (115) ↔ 11</td><td>«Carneiro» = Andeiro, «cabrito» = Bispo: os traidores mortos</td></tr>
+<tr><td>Sermão</td><td>Louvor ↔ repreensão</td><td>Louva primeiro para o auditório aceitar melhor a crítica</td></tr>
+<tr><td>Sermão</td><td>Peixes ↔ homens</td><td>Alegoria: o que se diz dos peixes aplica-se aos colonos</td></tr>
+<tr><td>Sermão</td><td>Santo António ↔ Vieira</td><td>Mesma situação (homens que não ouvem), mesma solução (mudar de auditório, não de doutrina)</td></tr>
+<tr><td>Sermão</td><td>Exórdio ↔ peroração</td><td>Começa com o sal e a terra corrupta; acaba a lembrar que o sermão era para quem tem alma, os homens</td></tr></table></div>`;
+
+/* =================== TREINO RÁPIDO =================== */
+const CR=["Crónica — cap. 11","Crónica — cap. 115","Crónica — cap. 148"];
+const SR=["Sermão — cap. I","Sermão — cap. II","Sermão — cap. III","Sermão — cap. IV","Sermão — cap. V","Sermão — cap. VI"];
+const ID=[
+["«Matam o Mestre! Matam o Mestre nos Paços da Rainha!»","C",0,"O boato do pajem: é o início do alvoroço."],
+["«setenta e sete torres tinha a cidade ao redor de si»; quadrilhas com sino","C",1,"Organização da defesa."],
+["«Andavam os moços de três e quatro anos pedindo pão pela cidade»","C",2,"Fome no cerco."],
+["«Esta é Lisboa prezada, / mirá-la e deixá-la»","C",1,"A cantiga das moças durante a preparação da defesa."],
+["«Ó geração que depois veio, povo bem-aventurado»","C",2,"Apóstrofe final às gerações futuras."],
+["«Amigos, sossegai, que eu estou vivo e são»","C",0,"O Mestre à janela dos Paços."],
+["O Mestre corria de noite os muros com tochas acesas","C",1,"Liderança participativa na defesa."],
+["Foi decidido lançar fora da cidade a «gente minguada»","C",2,"Expulsão para poupar mantimentos."],
+["«Acorramos ao Mestre, amigos… que é filho del-Rei D. Pedro!»","C",0,"Álvaro Pais a mobilizar o povo."],
+["Batéis saem de noite pelo Tejo para trazer trigo, fugindo às galés","C",1,"Esforço de abastecimento na defesa da cidade."],
+["«Ou é porque o sal não salga, ou porque a terra se não deixa salgar»","S",0,"Causas da corrupção: exórdio."],
+["«Ao menos têm os peixes duas boas qualidades de ouvintes: ouvem e não falam»","S",1,"Início dos louvores em geral."],
+["Aristóteles: só os peixes se não domam nem domesticam","S",1,"Louvor do retiro dos peixes."],
+["A rémora, pequena, prende uma nau da Índia","S",2,"Louvores em particular."],
+["O torpedo faz tremer o braço do pescador","S",2,"Louvores em particular."],
+["«os grandes comem os pequenos»","S",3,"Primeiro vício: repreensões em geral."],
+["«Olhai, peixes, lá do mar para a terra»","S",3,"Vieira manda os peixes olhar para os homens da cidade."],
+["«come-o a mesma mulher, que de má vontade lhe dá para a mortalha o lençol mais velho da casa»","S",3,"O defunto comido por todos."],
+["O polvo, «o maior traidor do mar»","S",4,"Repreensões em particular."],
+["Os roncadores, os pegadores e os voadores","S",4,"Repreensões em particular."],
+["«Louvai, peixes, a Deus, os grandes e os pequenos»","S",5,"Exortação da peroração."],
+["«Já que me não querem ouvir os homens, ouçam-me os peixes»","S",0,"Santo António em Arimino."],
+["Os peixes não eram oferecidos em sacrifício a Deus","S",5,"Peroração."],
+["«Dividirei, peixes, o vosso sermão em dois pontos: louvar as virtudes, repreender os vícios»","S",1,"Divisão do sermão, no início do cap. II."],
+["O fel do peixe de Tobias cura a cegueira","S",2,"Louvores em particular."],
+["Peixes que se deixam apanhar por um anzol com um pedaço de pano","S",3,"Segundo vício: a cegueira/vaidade."]
+];
+
+const MC=[
+[null,"No cap. 11, o plano para mobilizar o povo consistia em",["espalhar o boato de que estavam a matar o Mestre","convocar as Cortes para aclamar o Mestre","pedir ajuda ao rei de Castela","atacar o castelo com os fidalgos"],0,"O pajem grita, «segundo já estava combinado», que matam o Mestre: o boato apela ao medo e à emoção."],
+["E1","A comparação «assim como viúva que rei não tinha» (l. 10) sugere que o povo",["se sente desamparado e vê no Mestre um protetor","está de luto pela morte de D. Fernando","despreza a Rainha por ser viúva","não sabe quem é o Mestre"],0,"Sem rei, o povo é como uma viúva; o Mestre ocupa o «lugar de marido», ou seja, de protetor."],
+["E1","Álvaro Pais lembra que o Mestre é «filho del-Rei D. Pedro» (l. 8-9) para",["o legitimar como defensor do reino","acusar D. Pedro de traição","mostrar que o Mestre é castelhano","pedir ao povo que fique em casa"],0,"Ser filho de D. Pedro dá legitimidade ao Mestre perante o povo."],
+[null,"No cap. 11, o povo de Lisboa funciona como",["personagem coletiva e protagonista","simples cenário","narrador","antagonista do Mestre"],0,"O povo age em conjunto e decide os acontecimentos: personagem coletiva."],
+[null,"O discurso direto na Crónica serve sobretudo para",["dar vivacidade e dramatismo, aproximando o relato da oralidade","provar que Fernão Lopes assistiu aos factos","tornar o texto mais lento","esconder a opinião do narrador"],0,"As falas dão vida às cenas. Fernão Lopes não assistiu aos acontecimentos."],
+["E3","A enumeração das linhas 1 a 11 contribui sobretudo para",["sublinhar a minúcia e a organização da defesa","criticar a desorganização do Mestre","mostrar o medo dos fidalgos","descrever a fome na cidade"],0,"A acumulação de medidas mostra o planeamento cuidadoso."],
+["E3","O sino de cada quadrilha (l. 6-7) tinha a função de",["alertar para o perigo e mobilizar os defensores","chamar o povo à missa","anunciar a chegada do Mestre","marcar as horas das refeições"],0,"Tocava «quando os vigias vissem algum perigo»: é o símbolo da mobilização coletiva."],
+["E3","Na cantiga das moças, «carneiro» e «cabrito» remetem para",["a morte do Conde Andeiro e do Bispo","os mantimentos guardados","os animais que o rei de Castela oferecia","os presentes do Mestre ao povo"],0,"É uma ameaça irónica: quem vier terá o mesmo fim dos traidores mortos no início da revolta."],
+["E4","«tão caro que as pobres gentes não podiam chegar a ele» (l. 2-3) evidencia",["uma consequência económica que atinge sobretudo os pobres","a generosidade dos ricos","a abundância de trigo","a crueldade do Mestre"],0,"Escassez + preços altos = os pobres são os primeiros a sofrer."],
+["E5","A apóstrofe «Ó geração que depois veio» (l. 9) dirige-se",["às gerações futuras, para as levar a valorizar o sacrifício","aos castelhanos, para os ameaçar","ao Mestre, para o elogiar","aos mortos do cerco"],0,"Interpela os vindouros, que «não souberam» tais males: comover e preservar a memória."],
+["E5","O rei de Castela fez voltar para a cidade os expulsos (l. 4-7) para",["que os mantimentos se gastassem mais depressa","os poupar à fome","os trocar por prisioneiros","os converter"],0,"É uma estratégia de guerra pela fome."],
+[null,"A sequência correta dos três capítulos estudados é",["11: alvoroço e morte do Andeiro → 115: preparação da defesa → 148: consequências do cerco","11: cerco → 115: alvoroço → 148: aclamação","11: fome → 115: defesa → 148: morte do Andeiro","11: Aljubarrota → 115: cerco → 148: Cortes de Coimbra"],0,"Causa → preparação → consequência."],
+[null,"Fernão Lopes relata os acontecimentos de 1383-85",["sem os ter presenciado, a partir de documentos e testemunhos","como testemunha ocular de tudo","a partir apenas da imaginação","por ordem do rei de Castela"],0,"Era muito novo ou nem tinha nascido. Reconstitui os factos, mas narra como um repórter."],
+[null,"O conceito predicável do Sermão é",["«Vos estis sal terrae»","«Domina maris»","«Benedicite»","«Quanto mais longe dos homens, tanto melhor»"],0,"«Vós sois o sal da terra» (Mateus 5,13)."],
+["S1","Nas linhas 5 a 12, as causas da corrupção são apresentadas através de",["paralelismo e anáfora com disjunções «ou… ou…»","uma narrativa de viagem","diálogo entre Cristo e os peixes","enumeração de peixes"],0,"Pares simétricos (pregadores / ouvintes) dão clareza ao raciocínio (docere)."],
+["S0","Quem «mudou somente o púlpito e o auditório» (l. 10) foi",["Santo António","Padre António Vieira","Cristo","os hereges"],0,"Em Arimino é Santo António. Não confundas com Vieira."],
+["S2","Em «quero hoje, à imitação de Santo António, voltar-me da terra ao mar» (l. 10-11), quem fala é",["Vieira","Santo António","Cristo","um peixe"],0,"Verbo na 1.ª pessoa: o orador, Vieira, decide imitar o santo."],
+["S3","A repetição de «lá» nas linhas 7 e 8 sublinha",["o afastamento dos peixes em relação aos homens","a proximidade entre peixes e homens","a beleza do mar","a obediência dos peixes"],0,"Anáfora + gradação (mares → pegos → grutas): cada vez mais longe do homem."],
+["S3","Qual das afirmações pode ser comprovada pela leitura deste excerto?",["Vieira discorda dos autores que condenam o retiro dos peixes","O orador divide o sermão em louvor das virtudes e repreensão dos vícios","Os peixes grandes comem os pequenos","Santo António pregou aos peixes em Arimino"],0,"Só a primeira está NESTE excerto (l. 9-12). As outras são verdade sobre o sermão mas não estão aqui. Armadilha frequente."],
+["S0","As exclamações «Oh maravilhas do Altíssimo! Oh poderes…» (l. 12-13) evidenciam a intenção de",["exprimir admiração e emocionar","criticar os peixes","ironizar Santo António","acusar os hereges"],0,"Exclamação + «Oh» = emoção (admiração). Armadilha frequente."],
+["S5","«os grandes comem os pequenos» (l. 3) é uma alegoria",["da exploração dos mais fracos pelos poderosos","da cadeia alimentar marinha, sem outro sentido","da generosidade dos colonos","da fome no Maranhão"],0,"Peixes = homens: os colonos e os poderosos exploram os índios e os pobres."],
+["S5","Em «como hão de comer, e como se hão de comer» (l. 12) há",["um jogo de palavras: alimentar-se e explorar-se uns aos outros","uma repetição sem valor","uma referência à fome no cerco","uma pergunta retórica"],0,"«Comer» tem um sentido literal e um sentido figurado (aproveitar-se dos outros)."],
+[null,"O polvo simboliza",["a traição e a hipocrisia","a humildade","a ambição de voar","a arrogância"],0,"Parece monge e estrela, mas é «o maior traidor do mar»."],
+[null,"Os pegadores simbolizam",["o parasitismo e o oportunismo","a traição","a soberba","a pregação"],0,"Vivem pegados aos grandes e morrem com eles."],
+[null,"Os voadores simbolizam",["a ambição e a vaidade de quem quer ser mais do que é","a prudência","a hipocrisia","a obediência"],0,"Querem ser aves e acabam presos nas velas e redes."],
+[null,"Os roncadores simbolizam",["a arrogância e a soberba","a traição","o parasitismo","a humildade"],0,"Roncam muito, sendo pequenos: falam muito e fazem pouco."],
+[null,"A peroração do Sermão corresponde ao",["cap. VI","cap. I","cap. II","cap. IV"],0,"Exórdio: I · Exposição/Confirmação: II–V · Peroração: VI."],
+[null,"O auditório real do Sermão é constituído",["pelos colonos do Maranhão","pelos peixes","pelos índios","pelos hereges de Arimino"],0,"Os peixes são o auditório aparente; a crítica é para os homens."],
+["S7","Em «hipocrisia tão santa» (l. 5) associam-se ideias contraditórias, o que evidencia",["o contraste entre a aparência e a realidade do polvo","a santidade do polvo","a admiração do orador pelo polvo","a humildade do polvo"],0,"O paradoxo denuncia a falsa aparência de virtude."],
+["S6","Em «ainda o pobre defunto o não comeu a terra, e já o tem comido toda a terra» (l. 6-7), a palavra «terra» significa, respetivamente,",["o solo/sepultura e a sociedade dos homens","a sociedade e o solo","o Maranhão e Portugal","o mar e o céu"],0,"Polissemia: antes de ser enterrado, já todos os homens se aproveitaram dele."]
+];
+
+/* =================== TREINO DE ESCRITA =================== */
+const W=[
+{ex:["S0"],tag:"Motivos da crítica",rel:false,q:"Identifique dois motivos que justificam a crítica dirigida aos homens neste excerto.",
+partes:["① motivo 1","② motivo 2","Não narres: nomeia cada motivo e prova-o. E lembra-te de que aqui quem é perseguido e muda de auditório é Santo António."],
+modelo:"Os homens de Arimino são criticados por dois motivos. Em primeiro lugar, porque eram hereges e persistiam no erro, já que «erros de entendimento são dificultosos de arrancar» (l. 2): por isso, a pregação de Santo António «não fazia fruto» (l. 2-3). Em segundo lugar, porque reagiram com violência à doutrina, pois o povo levantou-se contra o santo e «faltou pouco para que lhe não tirassem a vida» (l. 3-4). Deste modo, os homens surgem como um auditório surdo e agressivo, o que justifica que o santo mude de auditório e pregue aos peixes.",
+top:["Motivo 1: heresia / persistência no erro (não aceitam a doutrina), com citação","Motivo 2: violência contra o pregador, com citação","Atribuí as ações a Santo António, não a Vieira"],
+arm:"Erro frequente: dizer que «Vieira» mudou de auditório e contar o episódio em vez de nomear os motivos."},
+{ex:["S0"],tag:"Traços + sentimento",rel:true,q:"Explicite dois traços caracterizadores de Santo António, relacionando-os com um dos sentimentos evidenciados pelo orador.",
+partes:["① traço 1 + prova","② traço 2 + prova","③ sentimento do orador + a ligação aos traços (foi isto que te faltou)"],
+modelo:"Santo António é caracterizado, em primeiro lugar, pela persistência e pelo zelo religioso: perante a rejeição, não se retira nem se cala, porque «o zelo da glória divina, que ardia naquele peito, não se rendeu a semelhantes partidos» (l. 8-9). Muda «somente o púlpito e o auditório», mas não desiste «da doutrina» (l. 10). Em segundo lugar, destaca-se a humildade e o desapego dos bens terrenos, visíveis nos «pés descalços» a que «se não pegou nada da terra» (l. 5-6). Estes traços despertam no orador um sentimento de admiração, expresso no elogio do «ânimo generoso do grande António» (l. 4) e nas exclamações «Oh maravilhas do Altíssimo!» (l. 12).",
+top:["Traço 1 (persistência/zelo) com citação","Traço 2 (humildade/desapego) com citação","Sentimento (admiração ou orgulho) com marca textual e ligação explícita aos traços"],
+arm:"Erro frequente: dar os traços mas esquecer o sentimento (só 1 tópico tratado)."},
+{ex:["E1"],rel:true,q:"Explique em que consistiu o plano que deu origem ao alvoroço, relacionando-o com a reação do povo.",
+partes:["① o plano (o que foi combinado)","② a reação do povo","③ a ligação causa → efeito"],
+modelo:"O alvoroço resulta de um plano previamente combinado: o pajem percorre a cidade a gritar, «segundo já estava combinado» (l. 2), que matam o Mestre, e Álvaro Pais junta-se-lhe, lembrando que o Mestre «é filho del-Rei D. Pedro» (l. 8-9). Este boato, que apela ao medo e à emoção, provoca exatamente a reação pretendida: o povo «alvoroçava-se nas vontades» e tomava armas (l. 5-6), juntando-se em tal número que «não cabiam pelas ruas principais» (l. 13). Assim, o plano político transforma o povo numa força coletiva ao lado do Mestre.",
+top:["Plano: boato combinado (pajem + Álvaro Pais), com citação","Reação: alvoroço, armas, multidão, com citação","Ligação causa → efeito escrita explicitamente"],arm:"Não fiques pela narração: diz qual era o objetivo do boato (mobilizar o povo)."},
+{ex:["E1"],rel:false,q:"Identifique dois recursos expressivos que contribuem para o dinamismo da narração e explicite o seu valor.",
+partes:["① recurso 1 + exemplo + valor","② recurso 2 + exemplo + valor"],
+modelo:"Um dos recursos que dão dinamismo à narração é o discurso direto, presente nos gritos do pajem, «Matam o Mestre!» (l. 2), e de Álvaro Pais, «Acorramos ao Mestre, amigos» (l. 8): o leitor «ouve» os gritos, o que confere vivacidade e oralidade à cena. Outro recurso são os verbos de movimento e ação, como «cavalgou», «correndo» e «atravessavam» (l. 7-13), que sugerem a rapidez e a agitação da multidão. Deste modo, Fernão Lopes torna o relato vivo e envolve o leitor no alvoroço.",
+top:["Recurso 1 identificado corretamente + citação + efeito","Recurso 2 identificado corretamente + citação + efeito"],arm:"Escrever «é usado para dar ênfase» não chega: diz que efeito tem neste excerto."},
+{ex:["E3"],rel:true,q:"Explique o sentido da cantiga das moças (l. 13-14), relacionando-a com acontecimentos narrados no capítulo 11.",
+partes:["① sentido da cantiga (coragem, desafio)","② ligação ao cap. 11 (Andeiro e Bispo)","③ conclusão: ameaça + participação de todos"],
+modelo:"A cantiga revela a coragem e o espírito de desafio do povo: as moças, «sem nenhum medo» (l. 12), apanham pedras para a defesa e provocam o inimigo, afirmando que Lisboa é «prezada» e que o rei de Castela poderá apenas «mirá-la e deixá-la» (l. 13), isto é, olhá-la sem a conquistar. Este sentido relaciona-se com o capítulo 11, pois o «carneiro» e o «cabrito» oferecidos ironicamente remetem para a morte do Conde Andeiro, morto pelo Mestre, e do Bispo, morto pelo povo, ambos vistos como aliados de Castela. Assim, a cantiga ameaça o inimigo com o destino dos traidores e mostra que toda a população participa na defesa.",
+top:["Sentido: coragem e desafio, com citação","Ligação explícita ao cap. 11: Andeiro e Bispo","Ironia/ameaça e participação coletiva"],arm:"Explicar a cantiga sem a ligar ao cap. 11 seria responder só a metade da pergunta."},
+{ex:["E4"],rel:false,q:"Identifique duas consequências do cerco e explicite o modo como o narrador procura comover o leitor.",
+partes:["① consequência 1","② consequência 2","③ modo de comover (recursos e efeito)"],
+modelo:"O excerto evidencia, em primeiro lugar, uma consequência económica: a escassez e a subida dos preços, pois o trigo era tão pouco e «tão caro que as pobres gentes não podiam chegar a ele» (l. 2-3). Em segundo lugar, uma consequência humana: a fome extrema, que leva a comer «coisas desacostumadas, pouco amigas da natureza» (l. 4-5) e causa a morte de muitos, que «jaziam mortos pelas praças» (l. 6-7). Para comover o leitor, o narrador recorre a imagens de grande carga emotiva, como as crianças que pedem pão «pelo amor de Deus» (l. 8) e as mães sem leite que choram «a morte que lhes viam vir» (l. 11-12), e comenta subjetivamente que «era triste coisa de ver» (l. 9).",
+top:["Consequência 1 com citação","Consequência 2 com citação","Modo de comover: imagens/visualismo + comentário subjetivo, com citação"],arm:"Há 3 partes. Não te esqueças da terceira."},
+{ex:["E4"],rel:true,q:"Relacione a situação descrita no excerto com a preparação da defesa narrada no capítulo 115.",
+partes:["① o que se fez no 115","② o que se vê no 148","③ ligação: consequência/contraste"],
+modelo:"A situação descrita é a consequência do cerco que o Mestre procurara preparar no capítulo 115. Nesse capítulo, recolheram-se mantimentos das aldeias, salgaram-se carnes e organizou-se a cidade, num ambiente de ordem e confiança. No entanto, como o cerco durou mais do que o previsto e havia muita gente dentro dos muros, os mantimentos esgotaram-se, e Lisboa passou da organização para a «míngua de mantimentos» (l. 1), sem sequer haver «trigo para vender» (l. 2). Deste modo, o contraste entre os dois capítulos acentua a dimensão do sacrifício do povo, que resistiu apesar do sofrimento extremo.",
+top:["Preparação no 115 (mantimentos, organização)","Situação do 148, com citação","Ligação explícita: consequência + contraste"],arm:"Escreve a palavra «consequência» ou «contraste»: é ela que mostra a relação."},
+{ex:["S2"],rel:true,q:"Explique por que razão Vieira decide pregar aos peixes, relacionando a sua atitude com a de Santo António.",
+partes:["① razão (os homens não se aproveitam)","② semelhança com Santo António","③ ligação e sentido crítico"],
+modelo:"Vieira decide pregar aos peixes porque a sua pregação no Maranhão, apesar de feita «de manhã e de tarde, de dia e de noite» (l. 6) e com doutrina «muito clara, muito sólida, muito verdadeira» (l. 6-7), não deu fruto, já que os homens «se não aproveitam» (l. 11). A sua situação é, assim, «tão parecida à de Santo António em Arimino» (l. 4-5), que também não foi ouvido pelos homens. Por isso, Vieira age «à imitação de Santo António» (l. 10): tal como ele, muda de auditório, voltando-se «da terra ao mar», mas mantém a doutrina. Esta escolha é, ao mesmo tempo, uma crítica aos ouvintes humanos, que se revelam piores do que os peixes.",
+top:["Razão: fracasso da pregação aos homens, com citação","Semelhança com Santo António, com citação","Ligação + crítica implícita aos homens"],arm:"Aqui quem fala é Vieira (1.ª pessoa); Santo António é o modelo."},
+{ex:["S1"],rel:false,q:"Explicite o raciocínio de Vieira sobre as causas da corrupção da terra, referindo dois recursos expressivos que o estruturam.",
+partes:["① raciocínio (sal/terra; duas hipóteses)","② recurso 1 + efeito","③ recurso 2 + efeito"],
+modelo:"Vieira parte da metáfora bíblica do sal: os pregadores são o «sal da terra» e devem impedir a corrupção (l. 1-3). Como a terra está corrupta, só há duas hipóteses: ou «o sal não salga», e a culpa é dos pregadores, ou «a terra se não deixa salgar», e a culpa é dos ouvintes (l. 5). Estas hipóteses desdobram-se em três pares, organizados por paralelismo e anáfora («Ou é porque…; ou porque…», l. 5-12), o que dá clareza e rigor lógico ao raciocínio. O excerto termina com uma interrogação retórica, «Não é tudo isto verdade?», e com a exclamação «Ainda mal!» (l. 12), que levam o auditório a reconhecer a verdade do diagnóstico e revelam o pesar do orador.",
+top:["Raciocínio: metáfora do sal + as duas hipóteses","Recurso 1 (paralelismo/anáfora) com efeito","Recurso 2 (interrogação retórica/exclamação ou metáfora) com efeito"],arm:"Diz o efeito: clareza (ensinar) e envolvimento (persuadir)."},
+{ex:["S3"],rel:true,q:"Mostre de que modo o louvor dos peixes encerra uma crítica aos homens.",
+partes:["① o louvor (o que se elogia)","② a crítica escondida","③ ligação ao Maranhão (alegoria)"],
+modelo:"Vieira louva os peixes por serem os únicos animais que «se não domam nem domesticam» (l. 1-2) e por viverem afastados do homem, ao contrário dos animais da terra e do ar, que trocam a liberdade pelo «sustento» (l. 2-7). Este louvor encerra uma crítica: se é «grande prudência» (l. 12) fugir dos homens, é porque o homem é perigoso e explorador, como mostra a exclamação «Quanto mais longe dos homens, tanto melhor; trato e familiaridade com eles, Deus vos livre!» (l. 12-13). No contexto do Maranhão, a alegoria aponta para os colonos, que escravizavam os índios, sugerindo que o afastamento é a única forma de preservar a liberdade.",
+top:["Louvor: não se domesticam / afastam-se, com citação","Crítica: o homem é perigoso, com citação","Alegoria: colonos/índios no Maranhão"],arm:"Escreve «por detrás do louvor, Vieira critica…»: é essa frase que faz a relação."},
+{ex:["S4"],rel:true,q:"Explicite a relação entre a rémora e Santo António, identificando o sentimento do orador.",
+partes:["① qualidade da rémora","② aplicação a Santo António","③ sentimento + marca"],
+modelo:"A rémora é louvada por ser «tão pequeno no corpo e tão grande na força» (l. 1-2), capaz de prender uma nau da Índia mais do que as próprias âncoras (l. 2-4). Esta qualidade aplica-se a Santo António, cuja língua foi a verdadeira «rémora» da terra (l. 6-7): apesar de pequena, deteve e fez voltar atrás muitos homens que corriam para a perdição, metaforizados nas «naus de vícios e paixões» (l. 7). O orador revela admiração, visível na interrogação «Quem haverá que não admire a rémora?» (l. 1) e na exclamação «Oh, se houvesse uma rémora na terra…» (l. 4-6), que exprime também o desejo de que houvesse pregadores assim.",
+top:["Qualidade da rémora (antítese pequeno/grande)","Aplicação à língua/pregação de Santo António","Sentimento (admiração) com marca textual"],arm:"Liga sempre o peixe a Santo António ou aos homens. Descrever o peixe não chega."},
+{ex:["S5"],rel:true,q:"Explicite o vício repreendido no excerto e relacione-o com a realidade do Maranhão.",
+partes:["① o vício","② a aplicação aos homens do Maranhão","③ um recurso que reforça a crítica"],
+modelo:"O vício repreendido é o facto de os peixes se comerem uns aos outros, agravado pela circunstância de «os grandes comem os pequenos» (l. 2-3), uma antítese que sublinha a injustiça. Vieira manda então os peixes olhar «lá do mar para a terra», e precisamente «para a cidade» (l. 6-7): os colonos, «os Brancos» (l. 9), comem-se uns aos outros mais do que os Tapuias, numa antropofagia metafórica que representa a exploração e a ganância. A anáfora «vedes» (l. 9-11) e a enumeração do movimento da cidade mostram que toda a vida social é a procura do lucro à custa dos outros, o que o jogo de palavras final resume: «como hão de comer, e como se hão de comer» (l. 12).",
+top:["Vício: comerem-se / grandes comem pequenos, com citação","Aplicação aos colonos do Maranhão, com citação","Recurso (anáfora/enumeração/jogo de palavras) com efeito"],arm:"Diz explicitamente quem são os peixes grandes e os pequenos na sociedade."},
+{ex:["S9"],rel:false,q:"Explicite o sentido da peroração presente no excerto, referindo o valor da anáfora.",
+partes:["① sentido (exortação ao louvor; o fim dos peixes)","② valor da anáfora","③ sentido do fecho («graça e glória»)"],
+modelo:"Na peroração, Vieira despede-se dos peixes, exortando-os a louvar a Deus por todos os dons recebidos: a criação, a variedade, o sustento e a conservação (l. 1-7). A anáfora «Louvai a Deus» intensifica a exortação e confere ao discurso o ritmo de uma oração, apelando à emoção do auditório. Ao lembrar que os peixes cumprem o fim para que foram criados, servir «ao homem» (l. 7-8), o orador sugere, por contraste, que os homens não cumprem o seu. O fecho, «não acaba o vosso sermão em graça e glória» (l. 8-9), joga com a fórmula final dos sermões e recorda que o verdadeiro destinatário, capaz de graça e de glória, sempre foram os homens.",
+top:["Sentido: exortação ao louvor, com citação","Anáfora: intensidade, ritmo de oração, emoção","Fecho: jogo com «graça e glória», sermão era para os homens"],arm:"Não te fiques pelo «é repetido»: explica o efeito."},
+{ex:["E4","S5"],tag:"Relação entre as duas obras",rel:true,q:"Relacione a forma como os mais fracos surgem no excerto da Crónica (cap. 148) e no excerto do Sermão (cap. IV).",
+partes:["① semelhança + prova da Crónica","② semelhança + prova do Sermão","③ diferença (causa e atitude de quem fala)"],
+modelo:"Em ambos os textos, os mais fracos surgem como vítimas. Na Crónica, os pobres são os primeiros a sofrer, já que o trigo era «tão caro que as pobres gentes não podiam chegar a ele» (l. 2-3), e o narrador destaca as crianças e as mães sem leite. No Sermão, a mesma ideia é expressa pela alegoria «os grandes comem os pequenos» (l. 3), que denuncia a exploração dos fracos pelos poderosos. No entanto, enquanto Fernão Lopes mostra um sofrimento causado por uma ameaça externa, o cerco castelhano, e reage com compaixão, Vieira denuncia uma injustiça criada pela própria sociedade e reage com indignação e ironia, procurando levar os homens a mudar.",
+top:["Semelhança + citação da Crónica","Semelhança + citação do Sermão","Diferença: causa externa vs sociedade; compaixão vs indignação"],arm:"Diz uma semelhança E uma diferença, cada uma com prova dos dois textos."}
+];
+
+/* =================== SIMULADOS =================== */
+const SIM=[
+{t:"Simulado 1",partes:[
+{lab:"Parte A",ex:"E2",qs:[
+{d:true,q:"Explicite a evolução do estado de espírito do povo ao longo do excerto.",pts:20,modelo:"Num primeiro momento, o povo mostra desorientação e fúria: ao encontrar as portas fechadas, multiplica as perguntas «Onde matam o Mestre? Que é do Mestre?» (l. 1-2) e ameaça queimar os Paços, «Tragam lenha e venha fogo» (l. 3), recusando-se a acreditar que o Mestre está vivo (l. 5). Quando o Mestre aparece à janela, a fúria transforma-se em «tamanha alegria» que muitos «choravam com prazer de o ver» (l. 8-9). Esta evolução, da ira ao júbilo, revela a forte ligação afetiva entre o povo e o Mestre.",top:["Momento 1: desorientação/fúria, com citação","Momento 2: alegria/emoção, com citação","Ligação: evolução que revela o afeto pelo Mestre"]},
+{d:true,q:"Explique de que modo o excerto sugere que o Mestre foi protegido por Deus, relacionando essa ideia com a intenção de Fernão Lopes.",pts:20,modelo:"O excerto sugere a proteção divina através das palavras do próprio Mestre, que está vivo «graças a Deus» (l. 8), e da reação do povo, que exclama «Bendito seja Deus, que vos guardou deste traidor!» (l. 10). A sobrevivência do Mestre é, assim, vista como um sinal de Deus. Esta ideia relaciona-se com a intenção de Fernão Lopes de legitimar o Mestre, filho natural de D. Pedro, apresentando-o como o escolhido de Deus e do povo para defender o reino e dar início à nova dinastia.",top:["Marcas da proteção divina, com citação","Interpretação: sinal/escolha divina","Ligação à intenção: legitimar o Mestre"]},
+{d:false,q:"As interrogações das linhas 1 e 2 traduzem",pts:8,opts:["a desorientação e a ansiedade do povo","a ironia do narrador","a dúvida do Mestre","uma acusação aos castelhanos"],a:0}]},
+{lab:"Parte B",ex:"S6",qs:[
+{d:true,q:"Explicite o sentido da afirmação «ainda o pobre defunto o não comeu a terra, e já o tem comido toda a terra» (l. 6-7).",pts:20,modelo:"A afirmação assenta num jogo com a palavra «terra», usada em dois sentidos: na primeira ocorrência, é o solo, a sepultura que um dia «comerá» o corpo; na segunda, é a sociedade dos homens. O sentido é que, antes mesmo de ser enterrado, o defunto já foi «comido», isto é, explorado, por todos os que o rodeiam. Esta conclusão paradoxal resume a crítica de Vieira à ganância generalizada da sociedade colonial, em que todos se aproveitam uns dos outros.",top:["Dois sentidos de «terra»","Sentido: o defunto já foi explorado por todos","Ligação à crítica da ganância (comerem-se uns aos outros)"]},
+{d:true,q:"Mostre de que modo a anáfora e a enumeração contribuem para a crítica presente no excerto.",pts:20,modelo:"A anáfora «comem-no / come-o» (l. 1-6) repete com insistência a ideia de que todos se aproveitam do morto, o que dá ao texto um ritmo martelado e acusador. Esta repetição acompanha uma enumeração extensa de figuras sociais, como herdeiros, credores, o médico, o sangrador e até «a mesma mulher» (l. 4), que culmina no coveiro e no sineiro (l. 5-6). A acumulação mostra que nenhum grupo escapa à ganância, nem os mais próximos. Deste modo, os dois recursos intensificam a crítica, chocam o auditório e tornam-na mais persuasiva.",top:["Anáfora: insistência/acusação","Enumeração: toda a sociedade, gradação até aos mais próximos","Efeito na crítica/persuasão"]},
+{d:false,q:"Neste excerto, o verbo «comer» é usado em sentido",pts:8,opts:["figurado, significando explorar ou aproveitar-se de alguém","literal, significando alimentar-se","religioso, significando comungar","irónico, significando ajudar"],a:0}]},
+{lab:"Parte C — relação",ex:null,qs:[
+{d:true,q:"Compare a atitude coletiva do povo de Lisboa (Parte A) com a da sociedade retratada na Parte B.",pts:20,modelo:"Ambos os excertos retratam comportamentos coletivos, mas com valores opostos. Na Crónica, o povo une-se para salvar o Mestre e, ao vê-lo vivo, todos choram «com prazer» (A, l. 9) e o acompanham «com grande alegria» (A, l. 11): é uma união solidária, valorizada pelo narrador. No Sermão, a sociedade também se junta, mas só para se aproveitar do morto, «tantos sobre o miserável a despedaçá-lo e comê-lo» (B, l. 1): é uma união movida pela ganância. Assim, enquanto Fernão Lopes celebra a força e a solidariedade do coletivo, Vieira denuncia o egoísmo de uma sociedade em que todos se exploram uns aos outros.",top:["Semelhança: comportamento coletivo","A: união solidária, com citação","B: ganância, com citação + contraste de atitudes (celebrar vs denunciar)"]}]}]},
+{t:"Simulado 2",partes:[
+{lab:"Parte A",ex:"E3",qs:[
+{d:true,q:"Mostre de que modo o excerto evidencia as qualidades do Mestre como líder.",pts:20,modelo:"O excerto apresenta o Mestre como um líder previdente e organizado: logo que sabe da vinda do rei de Castela, manda recolher mantimentos (l. 1-3), reparar os muros e armar as torres (l. 4), repartir a guarda por «homens de confiança» com um sino em cada quadrilha (l. 6-7) e fazer «uma cerca de estacas pela ribeira» (l. 10-11). É também um líder exemplar e participativo, pois «o próprio Mestre corria muitas vezes, de noite, os muros e as torres» (l. 8-9). Por isso, conquista a obediência de todos, que «estavam muito prestes a fazer o que ele mandava» (l. 9-10).",top:["Previdência/organização, com citação","Participação pessoal, com citação","Obediência/confiança que inspira"]},
+{d:true,q:"Explicite dois aspetos que revelam o envolvimento de toda a população na defesa da cidade.",pts:20,modelo:"Um dos aspetos é a repartição da guarda dos muros por «fidalgos e cidadãos honrados» (l. 6), organizados em quadrilhas, cada uma com um sino de alerta (l. 6-7), o que mostra que várias classes sociais partilham a responsabilidade da defesa. Outro aspeto é a participação das mulheres: as moças, «sem nenhum medo», apanham pedras pelas herdades e cantam em desafio ao inimigo (l. 11-14). Deste modo, a defesa de Lisboa surge como um esforço coletivo, em que até os que não combatem contribuem com coragem e união.",top:["Aspeto 1 (fidalgos e cidadãos / quadrilhas e sinos), com citação","Aspeto 2 (as moças), com citação","Conclusão: esforço coletivo"]},
+{d:false,q:"A enumeração presente nas linhas 1 a 11 contribui sobretudo para",pts:8,opts:["sublinhar a minúcia e a organização da defesa","criticar a desorganização da cidade","mostrar o medo dos fidalgos","descrever a fome dos sitiados"],a:0}]},
+{lab:"Parte B",ex:"S7",qs:[
+{d:true,q:"Explicite dois traços do polvo, relacionando-os com o comportamento humano que Vieira pretende criticar.",pts:20,modelo:"O primeiro traço do polvo é a aparência enganadora de virtude: com o seu «capelo», parece «um monge», e sem osso nem espinha parece «a mesma brandura, a mesma mansidão» (l. 3-5). O segundo é a capacidade de dissimulação, pois muda de cor conforme o lugar onde está (l. 8-10) para apanhar de surpresa o peixe «inocente» e «desacautelado» (l. 11). Estes traços representam os homens hipócritas e traidores, que se fingem virtuosos e amigos para enganar e aproveitar-se dos outros, tornando-se assim, como o polvo, «o maior traidor» (l. 6-7).",top:["Traço 1: aparência de santidade, com citação","Traço 2: dissimulação/traição, com citação","Ligação aos homens hipócritas/traidores"]},
+{d:true,q:"Explique o valor da comparação entre o polvo e Judas (l. 13-14).",pts:20,modelo:"Judas é, na tradição cristã, o maior símbolo da traição, por ter entregado Cristo. Ao perguntar «Fizera mais Judas?» e responder que «nem fez tanto» (l. 13), Vieira afirma que o polvo é ainda pior: Judas «abraçou a Cristo, mas outros o prenderam», enquanto o polvo «é o que abraça e mais o que prende» (l. 14). A comparação, reforçada pela interrogação retórica e pela antítese, funciona como uma hipérbole que intensifica a condenação da traição e revela a indignação do orador.",top:["Judas como símbolo da traição","O polvo supera Judas (abraça e prende), com citação","Efeito: intensificação da condenação / indignação"]},
+{d:false,q:"Na expressão «hipocrisia tão santa» (l. 5) associam-se ideias contraditórias, o que evidencia",pts:8,opts:["o contraste entre a aparência e a realidade do polvo","a verdadeira santidade do polvo","a admiração do orador pelo polvo","a humildade dos peixes"],a:0}]},
+{lab:"Parte C — relação",ex:null,qs:[
+{d:true,q:"Tendo em conta a cantiga das moças (Parte A, l. 13-14) e a Parte B, mostre como ambos os textos condenam a traição.",pts:20,modelo:"Ambos os textos condenam a traição como um dos piores males. Na Crónica, a cantiga lembra, com ironia, o fim do Conde Andeiro e do Bispo (A, l. 13-14), vistos como traidores aliados de Castela: o povo afirma a sua lealdade e ameaça o inimigo com o mesmo destino. No Sermão, o polvo é «o maior traidor do mar» (B, l. 6-7), ainda pior do que Judas (B, l. 13-14). No entanto, enquanto na Crónica se trata de uma traição política, contra a independência do reino, no Sermão é uma traição moral, a hipocrisia dos que fingem virtude para enganar os outros.",top:["Crónica: cantiga ↔ Andeiro e Bispo como traidores","Sermão: polvo como maior traidor, com citação","Diferença: traição política vs moral"]}]}]},
+{t:"Simulado 3",partes:[
+{lab:"Parte A",ex:"E5",qs:[
+{d:true,q:"Explique a estratégia do rei de Castela (l. 3-7), relacionando-a com a decisão do Mestre.",pts:20,modelo:"Para poupar os mantimentos, o Mestre decide lançar fora da cidade «a gente minguada, que não era para defesa» (l. 1-2). O rei de Castela, ao princípio, recebe estas pessoas e dá-lhes de comer (l. 3-4), mas, quando percebe a intenção do Mestre, manda que nenhuma seja recebida e que voltem para a cidade, «para que nela se gastasse mais depressa o pouco que havia» (l. 5-7). A sua estratégia anula, assim, a medida do Mestre e usa a fome como arma, mostrando que o cerco é uma guerra de resistência em que o alimento decide a vitória.",top:["Decisão do Mestre, com citação","Estratégia do rei de Castela, com citação","Ligação: anula a medida, guerra pela fome"]},
+{d:true,q:"Interprete as linhas 7 a 10, referindo dois recursos expressivos e o seu efeito.",pts:20,modelo:"Nas linhas 7 a 10, o narrador interrompe o relato para se dirigir ao leitor. Através do imperativo «Ora olhai, como se fôsseis presentes» (l. 7), convida-o a imaginar a cidade desesperada, transformando-o em testemunha, e a interrogação retórica «como viveriam em tão desvairados cuidados…?» (l. 8-9) leva-o a refletir sobre a dimensão do sofrimento. Depois, a apóstrofe «Ó geração que depois veio, povo bem-aventurado» (l. 9) contrapõe as gerações futuras, que não sofreram, aos que viveram o cerco. Estes recursos revelam a subjetividade do cronista e visam comover o leitor e fazê-lo valorizar o sacrifício dos antepassados.",top:["Recurso 1 (imperativo/interpelação ou interrogação) + efeito","Recurso 2 (apóstrofe/exclamação/metáfora) + efeito","Interpretação global: comover, memória do sacrifício, subjetividade"]},
+{d:false,q:"A expressão «gente minguada, que não era para defesa» (l. 2) refere-se a",pts:8,opts:["pessoas pobres e sem utilidade para a defesa","soldados castelhanos","fidalgos de confiança","doentes do arraial castelhano"],a:0}]},
+{lab:"Parte B",ex:"S1",qs:[
+{d:true,q:"Explicite o sentido da metáfora do sal, tendo em conta as linhas 1 a 5.",pts:20,modelo:"Partindo das palavras de Cristo, Vieira explica que os pregadores são o «sal da terra» (l. 1-2) porque devem fazer na sociedade o que o sal faz aos alimentos: «impedir a corrupção» (l. 3), isto é, preservar os homens do pecado. A «terra» representa os ouvintes. Daí nasce o problema central do sermão: se há «tantos» com «ofício de sal» e a terra está «tão corrupta» (l. 3-4), é preciso descobrir a causa. A metáfora funciona, assim, como conceito predicável, a partir do qual se organiza todo o raciocínio.",top:["Sal = pregadores; função de impedir a corrupção, com citação","Terra = ouvintes / sociedade","Problema e papel de conceito predicável"]},
+{d:true,q:"Mostre de que modo a estrutura das linhas 5 a 12 serve o objetivo de ensinar (docere) e de persuadir.",pts:20,modelo:"Nas linhas 5 a 12, Vieira apresenta as causas da corrupção em três pares paralelos, introduzidos pela anáfora «Ou é porque o sal não salga… ou porque a terra se não deixa salgar». Cada par opõe uma falha dos pregadores a uma falha dos ouvintes, o que torna o raciocínio claro, simétrico e fácil de seguir, servindo o objetivo de ensinar. No final, a interrogação retórica «Não é tudo isto verdade?» e a exclamação «Ainda mal!» (l. 12) levam o auditório a concordar com o diagnóstico e revelam o pesar do orador, contribuindo para o persuadir e o comover.",top:["Paralelismo/anáfora em pares (pregadores vs ouvintes)","Efeito: clareza e lógica (docere)","Interrogação/exclamação final: persuadir/comover"]},
+{d:false,q:"Qual das afirmações pode ser comprovada pela leitura deste excerto?",pts:8,opts:["Vieira admite que a culpa da corrupção pode ser dos pregadores ou dos ouvintes","Vieira decide pregar aos peixes porque os homens não o ouvem","Santo António foi sal da terra e do mar","Os peixes ouvem e não falam"],a:0}]},
+{lab:"Parte C — relação",ex:null,qs:[
+{d:true,q:"Relacione o modo como Fernão Lopes (Parte A, l. 7-10) e Vieira (Parte B, l. 3-5 e l. 12) recorrem à interrogação retórica para envolver o recetor.",pts:20,modelo:"Ambos os autores usam a interrogação retórica para envolver ativamente o recetor. Fernão Lopes pergunta «como viveriam em tão desvairados cuidados os que sofriam ondas de tais aflições?» (A, l. 8-9), levando o leitor a imaginar e a sentir o sofrimento dos sitiados. Vieira pergunta «qual pode ser, a causa desta corrupção?» (B, l. 4-5) e «Não é tudo isto verdade?» (B, l. 12), levando os ouvintes a examinar a sua própria culpa. No entanto, a interrogação do cronista tem uma finalidade sobretudo emotiva, a compaixão e a memória, enquanto a do orador é argumentativa e moral, porque quer levar à emenda dos vícios.",top:["Semelhança: envolver o recetor","Crónica: compaixão, com citação","Sermão: reflexão crítica/moral, com citação + diferença de finalidade"]}]}]}
+];
+
+/* =================== TAREFAS =================== */
+const TASKS=[
+["k1","Lê o separador <b>Método</b> e escreve à mão, numa folha, o <b>LOCAL</b>, a tabela dos verbos, 4 frases-ponte e as 4 regras de escolha múltipla. Esta é a tua <b>folha de método</b>."],
+["k2","Lê o separador <b>Crónica</b> e faz à mão uma ficha por capítulo (11, 115, 148) com: como o reconheço · o que acontece · 3 ideias-chave · 2 citações · 3 recursos com o efeito."],
+["k3","Faz o mesmo para o <b>Sermão</b> (cap. I a VI). Os quadros dos caps. III e V podem ser copiados tal como estão."],
+["k4","<b>Treino rápido → Onde estou?</b> até acertares <b>100%</b> numa ronda."],
+["k5","<b>Treino rápido → Escolha múltipla</b> até <b>≥ 90%</b> numa ronda e, depois, «Refazer só os erros» até não sobrar nenhum."],
+["k6","<b>Escrita:</b> faz as 2 primeiras perguntas no papel e compara com o modelo."],
+["k7","<b>Escrita:</b> faz as restantes 12 perguntas no papel, sempre com o LOCAL e a desmontagem <i>antes</i> de escrever, e autocorrige com a grelha."],
+["k8","Lê o separador <b>Relações</b> e escreve de cor, sem olhar, 3 pontes entre a Crónica e o Sermão (semelhança + diferença)."],
+["k9","Faz o <b>Simulado 1</b> cronometrado (45 min), corrige com as grelhas."],
+["k10","Faz o <b>Simulado 2</b> cronometrado, corrige com as grelhas."],
+["k11","Faz o <b>Simulado 3</b> cronometrado, corrige com as grelhas. Meta: em todas as perguntas, todos os tópicos tratados."],
+["k12","Revisão final: relê só a folha de método, as fichas e os teus erros. Nada de matéria nova."]
+];
+
+/* =================== ESTADO =================== */
+let store={};try{store=JSON.parse(localStorage.getItem("treinoPT2txt")||"{}")}catch(e){store={}}
+store.tasks=store.tasks||{};store.best=store.best||{};
+function save(){try{localStorage.setItem("treinoPT2txt",JSON.stringify(store))}catch(e){}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>document.querySelector(s);
+const TABS=[["inicio","Início"],["metodo","Método"],["cronica","Crónica"],["sermao","Sermão"],["relacoes","Relações"],["rapido","Treino rápido"],["escrita","Escrita"],["simulados","Simulados"]];
+function nav(cur){$("#nav").innerHTML=TABS.map(([k,n])=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${n}</button>`).join("")}
+let timerInt=null;
+function go(k){clearInterval(timerInt);nav(k);window.scrollTo(0,0);
+ if(k==="inicio")home();else if(k==="rapido")rapido();else if(k==="escrita")escritaList();else if(k==="simulados")simList();else $("#main").innerHTML=PAGES[k];
+ try{location.hash=k}catch(e){}}
+
+/* =================== INÍCIO =================== */
+function home(){
+$("#main").innerHTML=`
+<div class="card"><h2>O que deve sair</h2>
+<p>No 1.º teste, o Grupo I tinha uma <b>Parte A</b> (Sermão) e uma <b>Parte B</b> (Lusíadas). Cada parte tinha 2 perguntas de desenvolvimento de 20 pontos, 15 de conteúdo e 5 de estruturação e correção linguística, e 1 ou 2 de escolha múltipla. O mais provável é que agora a estrutura seja igual, com um excerto da <b>Crónica</b> e outro do <b>Sermão</b>, de qualquer capítulo, e perguntas individuais e de relação (dentro do excerto, com o resto da obra ou entre os dois textos). Isto é uma previsão, não uma certeza.</p></div>
+
+<div class="card"><h2>Erros frequentes no Grupo I</h2>
+<table><tr><th>Pergunta</th><th>O erro</th><th>A regra que corrige isso</th></tr>
+<tr><td>«Identifique dois motivos…»</td><td>Contar o episódio em vez de nomear dois motivos.</td><td>«Identifique» = nomear cada motivo com «Em primeiro lugar… Em segundo lugar…» + citação. <i>Treino: Escrita, 1.ª pergunta.</i></td></tr>
+<tr><td>Quem muda de auditório</td><td>Dizer que foi «Vieira». Em Arimino foi Santo António.</td><td>Passo C do LOCAL: quem fala e de quem se fala. <i>Treino: Escrita 1, 2 e 8 e Escolha múltipla.</i></td></tr>
+<tr><td>«…dois traços… relacionando-os com um sentimento»</td><td>Esquecer o sentimento e tratar só um tópico.</td><td>Numerar as partes da pergunta (①②③) antes de escrever. <i>Treino: Escrita 2 e 11.</i></td></tr>
+<tr><td>Escolha múltipla sobre o efeito</td><td>Escolher «criticar» quando há exclamação + «Oh» (é «emocionar»).</td><td>Regra 2 da escolha múltipla.</td></tr>
+<tr><td>«comprovadas pelo excerto»</td><td>Escolher algo verdadeiro sobre a obra mas que não está naquele excerto.</td><td>Regra 1: só o que está NESTE excerto.</td></tr>
+<tr><td>«Mostre…» / «Explicite a relação…»</td><td>Falar dos elementos sem escrever a ligação («vaga e imprecisa»).</td><td>Frase-ponte obrigatória e uma citação por ideia. <i>Treino: todas as perguntas de relação.</i></td></tr></table>
+<div class="good">Saber o conteúdo não chega: a forma como se responde é o que mais pesa, e isso treina-se depressa.</div></div>
+
+<div class="card"><h2>Checklist: se fizeres isto, estás pronto</h2>
+<p class="small">Faz tudo, pela ordem que quiseres, e vai marcando. Quando estiver tudo marcado, estás pronto.</p>
+${TASKS.map(([id,t])=>`<label class="chk"><input type="checkbox" ${store.tasks[id]?'checked':''} onchange="store.tasks['${id}']=this.checked;save()"><span>${t}</span></label>`).join("")}
+<p class="small" style="margin-top:10px">Os excertos são adaptados dos textos originais, com a grafia atualizada, e podem não coincidir palavra a palavra com o teu manual. No teste vale a versão do manual.</p></div>
+<div class="card"><h2>Melhores resultados</h2><table>
+<tr><td>Onde estou?</td><td>${store.best.id!=null?store.best.id+"%":"—"}</td></tr>
+<tr><td>Escolha múltipla</td><td>${store.best.mc!=null?store.best.mc+"%":"—"}</td></tr>
+${SIM.map((s,i)=>`<tr><td>${s.t}</td><td>${store.best["sim"+i]!=null?"feito (escolha múltipla: "+store.best["sim"+i]+")":"—"}</td></tr>`).join("")}
+</table></div>`;}
+
+/* =================== TREINO RÁPIDO =================== */
+function rapido(){
+$("#main").innerHTML=`<div class="card"><h2>Onde estou? <span class="pill">${ID.length} pistas</span></h2>
+<p>Recebes uma pista do texto e dizes de que capítulo é. É o passo L do LOCAL, e tem de ser automático.</p>
+<button class="btn" onclick="startQuiz('id')">Começar</button></div>
+<div class="card"><h2>Escolha múltipla <span class="pill">${MC.length} perguntas</span></h2>
+<p>Perguntas como as do teste, algumas com excerto. As opções aparecem baralhadas.</p>
+<button class="btn" onclick="startQuiz('mc')">Começar</button></div>`;}
+let quiz=null;
+function startQuiz(kind,only){
+ let pool=(kind==="id"?ID:MC).map((q,i)=>({q,i}));
+ if(only)pool=pool.filter(o=>only.includes(o.i));
+ quiz={kind,list:shuffle(pool),pos:0,right:0,wrong:[],retry:!!only};showQ();}
+function showQ(){
+ const {list,pos,kind}=quiz;if(pos>=list.length)return endQuiz();
+ const q=list[pos].q;let opts,stem,exb="";
+ if(kind==="id"){const base=q[1]==="C"?CR:SR;let others=shuffle(base.filter((_,j)=>j!==q[2])).slice(0,3);opts=shuffle([{t:base[q[2]],ok:true},...others.map(t=>({t,ok:false}))]);stem="De onde é esta pista?<br><i>"+q[0]+"</i>";}
+ else{opts=shuffle(q[2].map((t,i)=>({t,ok:i===q[3]})));stem=q[1];if(q[0])exb=exHTML(q[0],true);}
+ quiz.cur=opts;
+ $("#main").innerHTML=`<div class="card"><div class="small">${kind==="id"?"Onde estou?":"Escolha múltipla"} — ${pos+1} de ${list.length}</div>
+ <div class="bar"><div style="width:${pos/list.length*100}%"></div></div>${exb}
+ <div class="q">${stem}</div>${opts.map((o,i)=>`<button class="opt" onclick="answer(${i})">(${"ABCD"[i]}) ${o.t}</button>`).join("")}<div id="fb"></div></div>`;}
+function answer(i){
+ const o=quiz.cur,it=quiz.list[quiz.pos],good=o[i].ok;
+ if(good)quiz.right++;else quiz.wrong.push(it.i);
+ document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(o[j].ok)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
+ const exp=quiz.kind==="id"?it.q[3]:it.q[4];
+ $("#fb").innerHTML=`<div class="fb ${good?'ok':'bad'}"><b>${good?'Certo.':'Errado.'}</b> ${exp}</div><button class="btn" style="margin-top:12px" onclick="quiz.pos++;showQ()">Seguinte →</button>`;}
+function endQuiz(){
+ const tot=quiz.list.length,r=quiz.right,pct=Math.round(r/tot*100),meta=quiz.kind==="id"?100:90;
+ if(!quiz.retry){store.best[quiz.kind]=Math.max(store.best[quiz.kind]||0,pct);save();}
+ $("#main").innerHTML=`<div class="card"><h2>${quiz.kind==="id"?"Onde estou?":"Escolha múltipla"}</h2><div class="score">${r}/${tot} (${pct}%)</div>
+ <p>${pct>=meta?'Meta cumprida.':'Ainda abaixo da meta ('+meta+'%). Refaz os erros e depois faz uma ronda completa.'}</p>
+ ${quiz.wrong.length?`<button class="btn" onclick="startQuiz('${quiz.kind}',[${quiz.wrong.join(",")}])">Refazer só os erros (${quiz.wrong.length})</button>`:''}
+ <button class="btn sec" onclick="startQuiz('${quiz.kind}')">Nova ronda completa</button><button class="btn sec" onclick="go('rapido')">Voltar</button></div>`;}
+
+/* =================== ESCRITA =================== */
+function escritaList(){
+$("#main").innerHTML=`<div class="card"><h2>Treino de escrita</h2>
+<p>Para cada pergunta: <b>1)</b> lês o excerto e fazes o LOCAL na margem · <b>2)</b> desmontas a pergunta · <b>3)</b> escreves <b>no papel</b> · <b>4)</b> só então abres o modelo e a grelha.</p></div>
+${W.map((w,i)=>`<div class="card"><div class="small">Pergunta ${i+1} · ${w.ex.map(e=>EX[e].src.split(" — ")[1].replace(" (adaptado)","").replace(" (adaptado e resumido)","")).join(" + ")} — ${w.ex[0][0]==="E"?"Crónica":"Sermão"}${w.ex.length>1?" + Sermão":""}
+<span class="pill ${w.rel?'rel':''}">${w.rel?'Relação':'Individual'}</span>${w.tag?`<span class="pill">${w.tag}</span>`:''}</div>
+<div class="q">${w.q}</div><button class="btn" onclick="openW(${i})">Treinar esta</button></div>`).join("")}`;}
+function openW(i){
+ const w=W[i];
+ $("#main").innerHTML=`<div class="card"><div class="small">Pergunta ${i+1} de ${W.length} <span class="pill ${w.rel?'rel':''}">${w.rel?'Relação':'Individual'}</span>${w.tag?`<span class="pill">${w.tag}</span>`:''}</div>
+ ${w.ex.map(e=>exHTML(e,true)).join("")}
+ <div class="q">${w.q}</div>
+ <button class="btn sec" onclick="this.nextElementSibling.style.display='block'">1 · Fiz o LOCAL — comparar</button>
+ <div class="reveal" style="display:none">${w.ex.map(e=>localHTML(e)).join("<hr>")}</div>
+ <button class="btn sec" onclick="this.nextElementSibling.style.display='block'">2 · Desmontei a pergunta — comparar</button>
+ <div class="reveal" style="display:none"><b>${w.rel?'Pergunta de RELAÇÃO':'Pergunta INDIVIDUAL'}</b><ul class="list">${w.partes.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+ <button class="btn" onclick="this.nextElementSibling.style.display='block'">3 · Já escrevi no papel — ver correção</button>
+ <div class="reveal" style="display:none">${gradeHTML("w"+i,w.top,w.modelo,w.arm)}</div>
+ <div style="margin-top:14px">${i>0?`<button class="btn sec" onclick="openW(${i-1})">← Anterior</button>`:''}${i<W.length-1?`<button class="btn sec" onclick="openW(${i+1})">Seguinte →</button>`:''}<button class="btn sec" onclick="go('escrita')">Lista</button></div></div>`;}
+const GEN=["A primeira frase responde diretamente à pergunta","Cada ideia tem uma citação com a linha","Usei conectores (pelo menos 3) e não repeti o mesmo nome","Não troquei quem fala (narrador/personagem, Vieira/Santo António)","Não tenho erros de concordância nem de pontuação (reli)"];
+function gradeHTML(id,top,modelo,arm){
+ return `<h4>Resposta modelo</h4><div class="model">${modelo}</div>
+ <h4>Grelha — marca só o que fizeste mesmo</h4>
+ <div id="g_${id}">${top.map((t,j)=>`<label class="chk"><input type="checkbox" data-k="t" onchange="calc('${id}',${top.length})"><span><b>Tópico ${j+1}:</b> ${t}</span></label>`).join("")}
+ ${GEN.map(t=>`<label class="chk"><input type="checkbox" data-k="g" onchange="calc('${id}',${top.length})"><span>${t}</span></label>`).join("")}</div>
+ <p id="s_${id}" class="small">Estimativa: marca a grelha.</p>
+ ${arm?`<div class="trap"><b>Cuidado:</b> ${arm}</div>`:''}`;}
+function calc(id,n){
+ const box=document.getElementById("g_"+id);const t=[...box.querySelectorAll('[data-k="t"]')].filter(x=>x.checked).length;const g=[...box.querySelectorAll('[data-k="g"]')].filter(x=>x.checked).length;
+const cont=n===3?[0,6,9,15][t]:(n===2?[0,9,15][t]:Math.round(15*t/n));
+ const est=Math.min(5,Math.round(g*1));
+ document.getElementById("s_"+id).innerHTML=`Estimativa: <b>${cont+est}/20</b> (conteúdo ${cont}/15 + estrutura e língua ${est}/5). ${t<n?'Falta-te pelo menos um tópico, e é isso que mais pesa na nota.':''}`;}
+
+/* =================== SIMULADOS =================== */
+function simList(){
+$("#main").innerHTML=`<div class="card"><h2>Simulados do Grupo I</h2>
+<p>Cada simulado tem uma Parte A (Crónica), uma Parte B (Sermão) e uma Parte C de relação entre as duas obras. Faz como no teste: <b>45 minutos</b>, LOCAL na margem e respostas no papel. Na escolha múltipla clicas aqui. Só no fim carregas em «Corrigir».</p></div>
+${SIM.map((s,i)=>`<div class="card"><h2>${s.t}</h2><p class="small">${s.partes.filter(p=>p.ex).map(p=>EX[p.ex].src.split(", ")[0].split(" (")[0]+" — "+EX[p.ex].src.split(" — ")[1].replace(/ \(adaptado.*\)/,"")).join(" · ")} · relação</p>
+<button class="btn" onclick="openSim(${i})">Começar ${s.t}</button>${store.best["sim"+i]!=null?'<span class="pill">feito</span>':''}</div>`).join("")}`;}
+let simState=null;
+function openSim(i){
+ const s=SIM[i];simState={i,ans:{},perm:{}};let qn=0;
+ let html=`<div class="card"><h2>${s.t}</h2><p>Tempo: <span class="timer" id="tm">45:00</span> <button class="btn sec" onclick="startTimer()">Iniciar cronómetro</button></p></div>`;
+ s.partes.forEach((p,pi)=>{html+=`<div class="card"><h2>${p.lab}</h2>${p.ex?exHTML(p.ex,true):'<p class="small">Responde com base nos excertos das Partes A e B.</p>'}`;
+  p.qs.forEach((q,qi)=>{qn++;const key=pi+"_"+qi;
+   html+=`<div style="margin:16px 0 6px"><div class="q">${qn}. ${q.q} <span class="pill">${q.pts} pts</span></div>`;
+   if(q.d)html+=`<p class="small">Responde no papel.</p>`;
+   else{const perm=shuffle(q.opts.map((_,oi)=>oi));simState.perm[key]=perm;html+=perm.map((oi,pos)=>`<label class="mcopt"><input type="radio" name="r${key}" onchange="simState.ans['${key}']=${oi}"> (${"ABCD"[pos]}) ${q.opts[oi]}</label>`).join("");}
+   html+=`<div id="c_${key}"></div></div>`;});
+  html+=`</div>`;});
+ html+=`<div class="card"><button class="btn" onclick="corrigirSim()">Terminei — corrigir</button><button class="btn sec" onclick="go('simulados')">Sair</button></div>`;
+ $("#main").innerHTML=html;}
+function startTimer(){clearInterval(timerInt);let t=45*60;timerInt=setInterval(()=>{t--;const el=document.getElementById("tm");if(!el){clearInterval(timerInt);return}
+ el.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");if(t<=0){clearInterval(timerInt);el.textContent="Tempo!"}},1000)}
+function corrigirSim(){
+ clearInterval(timerInt);const s=SIM[simState.i];let mcR=0,mcT=0;
+ s.partes.forEach((p,pi)=>p.qs.forEach((q,qi)=>{const key=pi+"_"+qi,box=document.getElementById("c_"+key);
+  if(q.d)box.innerHTML=`<div class="reveal">${gradeHTML("s"+simState.i+"_"+key,q.top,q.modelo,"")}</div>`;
+  else{mcT++;const a=simState.ans[key],ok=a===q.a;if(ok)mcR++;box.innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Certo.':'Errado.'} Resposta: (${"ABCD"[simState.perm[key].indexOf(q.a)]}) ${q.opts[q.a]}</div>`;}}));
+ store.best["sim"+simState.i]=mcR+"/"+mcT;save();
+ window.scrollTo(0,0);
+ $("#main").insertAdjacentHTML("afterbegin",`<div class="card"><h2>Correção</h2><p>Escolha múltipla: <b>${mcR}/${mcT}</b>. Para as perguntas de desenvolvimento, abre a grelha de cada uma, compara com o modelo e marca o que fizeste.</p></div>`);}
+
+/* =================== ARRANQUE =================== */
+let start="inicio";try{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))start=h}catch(e){}
+go(start);
+</script>
+</body>
+</html>

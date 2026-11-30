@@ -278,7 +278,7 @@ function validate() {
   draft.categorias.forEach((c, ci) => c.links.forEach((l, li) => {
     const sel = f => document.querySelector(`input[data-c="${ci}"][data-l="${li}"][data-f="${f}"]`);
     l.url = (l.url || "").trim();
-    if (l.url && !/^https?:\/\//i.test(l.url)) l.url = "https://" + l.url;
+    if (l.url && !/^(https?:\/\/|\/)/i.test(l.url)) l.url = "https://" + l.url;
     if (!l.url) { problems.push(`"${l.nome || "um link"}" não tem link`); sel("url")?.classList.add("bad"); }
     if (!l.nome?.trim()) l.nome = host(l.url);
     const k = (l.atalho || "").toLowerCase();

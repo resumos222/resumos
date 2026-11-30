@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Português — Gramática: coesão, funções sintáticas, orações, «que» e modalidade · Resumo e exercícios</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#e4e2dc;--acc:#2b4c7e;--ok:#1f7a4d;--okb:#e6f4ec;--bad:#b3261e;--badb:#fbeaea;--warn:#8a5a00;--warnb:#fff4dc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--acc);color:#fff;padding:18px 20px 0}
+header h1{margin:0 0 4px;font-size:1.35rem}
+header p{margin:0 0 14px;opacity:.85;font-size:.92rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:transparent;border:0;color:#fff;opacity:.75;padding:10px 14px;font-size:.95rem;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--acc);opacity:1;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+h2{font-size:1.2rem;margin:0 0 10px}
+h3{font-size:1.02rem;margin:18px 0 6px;color:var(--acc)}
+.gold{background:var(--warnb);border-left:4px solid #d99a00;padding:10px 14px;border-radius:6px;margin:10px 0}
+.trap{background:var(--badb);border-left:4px solid var(--bad);padding:10px 14px;border-radius:6px;margin:10px 0}
+.ex{color:var(--mut);font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f0efe9}
+.btn{background:var(--acc);color:#fff;border:0;padding:11px 18px;border-radius:9px;font-size:1rem;cursor:pointer;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.q{font-size:1.05rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin:7px 0;font-size:.98rem;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.bad{background:var(--badb);border-color:var(--bad)}
+.fb{padding:12px 14px;border-radius:8px;margin-top:10px}
+.fb.ok{background:var(--okb)}.fb.bad{background:var(--badb)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.bar div{height:100%;background:var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.chk input{margin-top:5px;transform:scale(1.25)}
+.pill{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:20px;background:#eef1f7;color:var(--acc);margin-left:6px}
+.score{font-size:2rem;font-weight:700}
+.hl{background:#fff2a8;padding:0 2px;border-radius:3px}
+.small{font-size:.88rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+<h1>Português — Gramática: coesão, funções sintáticas, orações, «que» e modalidade</h1>
+<p>Tudo o que saiu no Grupo II do teste 1 + coesão textual. Primeiro os truques, depois o treino.</p>
+<nav id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+/* ---------- DADOS ---------- */
+const MODS = {
+coesao:{nome:"Coesão textual", teoria:`
+<h2>Coesão textual</h2>
+<p>Um texto só é texto se for <b>coerente</b> (não se contradiz, é relevante e <b>progride</b> — não repete a mesma ideia) e <b>coeso</b> (as partes estão bem ligadas). A coesão divide-se em duas famílias:</p>
+<div class="gold"><b>Regra de ouro para separar as famílias:</b><br>
+A palavra que liga tem <b>significado próprio</b> (nome, adjetivo, verbo: <i>peixe, orador, tristeza</i>)? → <b>LEXICAL</b>.<br>
+É uma palavra "gramatical" (pronome, determinante, conector, tempo verbal, concordância) ou uma <b>omissão</b>? → <b>GRAMATICAL</b>.</div>
+
+<h3>1. Coesão GRAMATICAL (5 tipos)</h3>
+<table>
+<tr><th>Tipo</th><th>O que é</th><th>Exemplo típico</th><th>Truque</th></tr>
+<tr><td><b>Referencial — anáfora</b></td><td>Referente aparece primeiro, depois é <b>retomado</b> por pronome/determinante</td><td class="ex">«Vieira pregou aos peixes. <span class="hl">Ele</span> sabia que os homens não <span class="hl">o</span> ouviam.»</td><td>Pronome olha para <b>trás</b> ⬅</td></tr>
+<tr><td><b>Referencial — catáfora</b></td><td>O pronome aparece <b>antes</b> e só depois o referente</td><td class="ex">«Digo-vos <span class="hl">isto</span>: estudem gramática.»</td><td>Pronome olha para <b>a frente</b> ➡ (muitas vezes seguido de «:»)</td></tr>
+<tr><td><b>Referencial — elipse</b></td><td>Um elemento é <b>omitido</b> porque se subentende (sobretudo o sujeito)</td><td class="ex">«O João chegou tarde. [Ø] Esqueceu-se do teste.»</td><td>Pergunta «quem?» e o sujeito <b>não está escrito</b> → elipse</td></tr>
+<tr><td><b>Frásica</b></td><td>Frase bem construída: <b>concordância</b> (género/número, sujeito–verbo), <b>ordem</b>, <b>regência</b> (verbos/adjetivos que exigem preposição), pontuação</td><td class="ex">«Este é o livro <span class="hl">de</span> que eu mais gosto.» (gostar <b>de</b>)<br>«Os alunos estav<span class="hl">am</span>»</td><td>Na pergunta aparece sublinhada uma <b>preposição</b> ou uma <b>terminação</b> de concordância → frásica</td></tr>
+<tr><td><b>Interfrásica</b></td><td><b>Conectores</b> que ligam frases/orações/parágrafos (conjunções, locuções, advérbios conectivos)</td><td class="ex">e, mas, porém, contudo, porque, pois, logo, portanto, embora, por um lado… por outro lado, em suma</td><td>É uma "palavrinha de ligação" — até o «e» conta</td></tr>
+<tr><td><b>Temporal</b></td><td>Tempos verbais coerentes entre si e com as marcas de tempo (ontem, hoje, amanhã…)</td><td class="ex">«<span class="hl">Hoje em dia</span>, as redes sociais <span class="hl">disseminam</span> o ódio.» / «Quando cheguei, ela já <span class="hl">tinha saído</span>.»</td><td>Sublinhado em <b>verbos</b> ou <b>advérbios de tempo</b> → temporal. Erro típico: «Ontem vou»</td></tr>
+</table>
+
+<h3>2. Coesão LEXICAL (5 tipos)</h3>
+<table>
+<tr><th>Tipo</th><th>O que é</th><th>Exemplo</th><th>Teste rápido</th></tr>
+<tr><td><b>Repetição</b></td><td>A mesma palavra volta a aparecer</td><td class="ex">«<span class="hl">Peixes</span>… ó <span class="hl">peixes</span>…»</td><td>Palavra igual</td></tr>
+<tr><td><b>Sinonímia</b> (inclui expressões equivalentes e eufemismos)</td><td>Palavra/expressão com sentido equivalente retoma outra</td><td class="ex">«Vieira… <span class="hl">o pregador jesuíta</span>»; «morreu… <span class="hl">a sua partida</span>»</td><td>Posso trocar uma pela outra sem mudar o sentido?</td></tr>
+<tr><td><b>Antonímia</b></td><td>Palavras de sentido oposto</td><td class="ex">«online / offline», «riqueza / pobreza»</td><td>São contrários?</td></tr>
+<tr><td><b>Hiperonímia / hiponímia</b></td><td>Geral ↔ específico (relação de <b>tipo</b>)</td><td class="ex">«<span class="hl">sentimentos</span>» (hiperónimo) → «angústia, tristeza, inquietude» (hipónimos)</td><td>«X é <b>um tipo de</b> Y?» → sim = hiponímia</td></tr>
+<tr><td><b>Holonímia / meronímia</b></td><td>Todo ↔ parte</td><td class="ex">«<span class="hl">bicicleta</span>» (holónimo) → «guiador, pneus» (merónimos)</td><td>«X é <b>uma parte de</b> Y?» → sim = meronímia</td></tr>
+</table>
+<div class="trap"><b>Armadilha nº1:</b> «pneu» NÃO é hipónimo de «bicicleta». Um pneu não é <i>um tipo de</i> bicicleta, é <i>uma parte</i> dela → <b>holonímia/meronímia</b>. Já «sardinha» é <i>um tipo de</i> peixe → <b>hiponímia</b>.</div>
+<div class="trap"><b>Armadilha nº2:</b> «Ele/o/este» a retomar um nome é <b>referencial (gramatical)</b>, não sinonímia. Sinonímia só quando quem retoma é uma palavra com significado (nome/expressão).</div>
+<div class="trap"><b>Armadilha nº3:</b> Quando perguntam o <b>valor</b> do conector, não basta dizer «interfrásica». Valores: adição (e, além disso), oposição (mas, porém, contudo, todavia), causa (porque, visto que, como), explicação (pois), conclusão (logo, portanto, por isso, assim), concessão (embora, apesar de), condição (se, caso), finalidade (para que), tempo (quando, enquanto), síntese (em suma, em conclusão).</div>
+
+<h3>3. Coesão nas respostas escritas (vale pontos!)</h3>
+<p>Em cada pergunta de desenvolvimento do Grupo I há <b>2 pontos</b> só para «mecanismos de coesão» e no Grupo III o parâmetro de organização e coesão vale <b>10 pontos</b>. Para os garantir:</p>
+<ul>
+<li><b>Interfrásica:</b> abre cada ideia com um conector (Em primeiro lugar / Além disso / Contudo / Deste modo / Em suma).</li>
+<li><b>Referencial + lexical:</b> não repitas o nome 5 vezes — alterna: «Vieira» → «o orador» → «o pregador» → «ele» → [elipse].</li>
+<li><b>Temporal:</b> escolhe o presente para analisar o texto («Camões <i>engrandece</i>…») e não mudes a meio.</li>
+<li><b>Frásica:</b> relê só as concordâncias (sujeito plural → verbo plural) e as preposições (gostar <b>de</b>, referir-se <b>a</b>, lembrar-se <b>de</b>, assistir <b>a</b>).</li>
+</ul>`},
+
+funcoes:{nome:"Funções sintáticas", teoria:`
+<h2>Funções sintáticas</h2>
+<p>Saiu no teste 1 (pergunta 4: «de racismo» = complemento do nome; «aos escravos» = complemento indireto). O método é sempre <b>substituir</b> e <b>perguntar</b>.</p>
+<table>
+<tr><th>Função</th><th>Truque infalível</th><th>Exemplo</th></tr>
+<tr><td><b>Sujeito</b></td><td>Pergunta «quem/o que é que + verbo?»; concorda com o verbo; substitui por <i>ele/eles</i></td><td class="ex"><u>Os homens</u> perseguiam Santo António.</td></tr>
+<tr><td><b>Complemento direto</b></td><td>Substitui por <b>o, a, os, as</b> (ou -lo, -no)</td><td class="ex">Vieira escreveu <u>sermões</u> → escreveu-<b>os</b></td></tr>
+<tr><td><b>Complemento indireto</b></td><td>Substitui por <b>lhe / lhes</b> (normalmente «a + pessoa»)</td><td class="ex">Deu conselhos <u>aos colonos</u> → deu-<b>lhes</b></td></tr>
+<tr><td><b>Complemento oblíquo</b></td><td>É <b>exigido pelo verbo</b> mas NÃO dá «lhe»; substitui por <i>a ele, disso, lá, aí</i></td><td class="ex">Gosto <u>de Português</u>; Vivem <u>no mar</u>; Refere-se <u>aos escravos</u> (→ a eles, não «refere-lhes»)</td></tr>
+<tr><td><b>Complemento agente da passiva</b></td><td>Frase passiva (ser + particípio) + «por/pelo»: é quem faz a ação</td><td class="ex">Foi perseguido <u>pelos homens</u></td></tr>
+<tr><td><b>Predicativo do sujeito</b></td><td>Depois de verbo <b>copulativo</b> (ser, estar, parecer, ficar, permanecer, continuar, tornar-se); caracteriza o sujeito</td><td class="ex">Vieira era <u>um missionário</u>; Os peixes ficaram <u>atentos</u></td></tr>
+<tr><td><b>Predicativo do complemento direto</b></td><td>Caracteriza o CD (verbos considerar, achar, eleger, nomear, chamar, julgar)</td><td class="ex">Consideravam Vieira <u>um traidor</u></td></tr>
+<tr><td><b>Complemento do nome</b></td><td>É <b>exigido</b> por um nome (normalmente nome que vem de verbo: acusação ← acusar <i>de</i>; medo ← temer)</td><td class="ex">A acusação <u>de racismo</u>; a defesa <u>dos índios</u>; o medo <u>do escuro</u></td></tr>
+<tr><td><b>Complemento do adjetivo</b></td><td>Exigido por um adjetivo</td><td class="ex">Orgulhoso <u>do trabalho</u>; fiel <u>à doutrina</u></td></tr>
+<tr><td><b>Modificador restritivo do nome</b></td><td>Restringe o nome, <b>não é exigido</b>, sem vírgulas</td><td class="ex">Uma mesa <u>de madeira</u>; os peixes <u>grandes</u>; o livro <u>que li</u></td></tr>
+<tr><td><b>Modificador apositivo do nome</b></td><td>Informação extra <b>entre vírgulas</b> sobre o nome</td><td class="ex">Vieira, <u>o grande orador</u>, nasceu em Lisboa</td></tr>
+<tr><td><b>Modificador (do grupo verbal)</b></td><td>Circunstância (tempo, lugar, modo) que pode sair sem estragar a frase</td><td class="ex"><u>Ontem</u>, estudei; Pregou <u>com fervor</u></td></tr>
+<tr><td><b>Modificador de frase</b></td><td>Comenta a frase toda (felizmente, infelizmente, sinceramente), normalmente com vírgula</td><td class="ex"><u>Felizmente</u>, o teste correu bem</td></tr>
+<tr><td><b>Vocativo</b></td><td>Chamamento; entre vírgulas / com «ó»</td><td class="ex"><u>Peixes</u>, ouvi-me!</td></tr>
+</table>
+<div class="gold"><b>Complemento do nome vs modificador restritivo:</b> transforma o nome em verbo. «acusação de racismo» → «acusar <b>de</b> racismo» funciona → complemento do nome. «mesa de madeira» → não há verbo «mesar» → modificador restritivo.</div>
+<div class="trap"><b>Armadilha:</b> ter «a» não faz um CI. Testa sempre o «lhe»: «Refere-se aos escravos» → «refere-lhes»? ✗ → <b>oblíquo</b>. «Obedece aos pais» → «obedece-lhes» ✓ → CI.</div>`},
+
+oracoes:{nome:"Orações", teoria:`
+<h2>Divisão e classificação de orações</h2>
+<p>Saiu no teste 1 (pergunta 5: oração com «que» = adjetiva relativa explicativa). Método em 3 perguntas:</p>
+<div class="gold"><b>1.</b> A oração faz sentido sozinha? Sim → <b>coordenada</b>. Não → <b>subordinada</b>.<br>
+<b>2.</b> Se é subordinada, faz o papel de quê? <b>Nome</b> (troca por «isso») → substantiva · <b>Adjetivo</b> (tem antecedente, caracteriza um nome) → adjetiva relativa · <b>Advérbio</b> (circunstância) → adverbial.<br>
+<b>3.</b> Olha para o conector para saber o subtipo.</div>
+<h3>Coordenadas</h3>
+<table><tr><th>Tipo</th><th>Conectores</th><th>Exemplo</th></tr>
+<tr><td>Copulativa</td><td>e, nem, não só… mas também</td><td class="ex">Estudei e fiz exercícios.</td></tr>
+<tr><td>Adversativa</td><td>mas, porém, contudo, todavia</td><td class="ex">Estudei, mas tive má nota.</td></tr>
+<tr><td>Disjuntiva</td><td>ou, ou… ou, quer… quer</td><td class="ex">Ou estudas ou descansas.</td></tr>
+<tr><td>Conclusiva</td><td>logo, portanto, por isso</td><td class="ex">Estudei, logo estou preparado.</td></tr>
+<tr><td>Explicativa</td><td>pois, que (= pois)</td><td class="ex">Estuda, pois tens teste.</td></tr></table>
+<h3>Subordinadas substantivas</h3>
+<table><tr><th>Tipo</th><th>Truque</th><th>Exemplo</th></tr>
+<tr><td><b>Completiva</b></td><td>Vem depois de verbo/nome/adjetivo; troca-se por «<b>isso</b>»; «que» ou «se» <b>sem antecedente</b></td><td class="ex">Penso <u>que o texto é claro</u> → penso isso; Não sei <u>se vem</u>; É importante <u>que estudes</u></td></tr>
+<tr><td><b>Relativa (sem antecedente)</b></td><td>Começa por <b>quem / onde / o que</b> sem nome antes</td><td class="ex"><u>Quem tudo quer</u> tudo perde</td></tr></table>
+<h3>Subordinadas adjetivas relativas</h3>
+<table><tr><th>Tipo</th><th>Truque</th><th>Exemplo</th></tr>
+<tr><td><b>Restritiva</b></td><td><b>Sem vírgulas</b>; restringe (só aqueles)</td><td class="ex">Os peixes <u>que ouviam o santo</u> eram muitos.</td></tr>
+<tr><td><b>Explicativa</b></td><td><b>Entre vírgulas</b>; informação extra sobre todos</td><td class="ex">Vieira, <u>que era jesuíta</u>, pregou no Maranhão.</td></tr></table>
+<h3>Subordinadas adverbiais</h3>
+<table><tr><th>Tipo</th><th>Conectores</th><th>Exemplo</th></tr>
+<tr><td>Causal</td><td>porque, como (no início), visto que, já que</td><td class="ex">Como estava doente, faltou.</td></tr>
+<tr><td>Final</td><td>para que, a fim de que, para + infinitivo</td><td class="ex">Estudo para que tenha boa nota.</td></tr>
+<tr><td>Temporal</td><td>quando, enquanto, logo que, assim que</td><td class="ex">Quando cheguei, ela saiu.</td></tr>
+<tr><td>Condicional</td><td>se, caso, desde que</td><td class="ex">Se estudares, passas.</td></tr>
+<tr><td>Concessiva</td><td>embora, ainda que, apesar de, mesmo que</td><td class="ex">Embora estude, não percebo.</td></tr>
+<tr><td>Consecutiva</td><td><b>tão / tanto / tal … que</b>, de modo que</td><td class="ex">Falou tanto que ficou rouco.</td></tr>
+<tr><td>Comparativa</td><td>(mais/menos/tão…) do que, como, quanto</td><td class="ex">Estudou mais do que eu pensava.</td></tr></table>
+<div class="trap"><b>Armadilha — adversativa vs concessiva:</b> tenta mudar a ordem. «Mas tive má nota, estudei» ✗ → coordenada adversativa. «Tirei má nota, embora tenha estudado» ✓ → concessiva (pode mudar de lugar).</div>
+<div class="trap"><b>Armadilha — «porque» causal vs «pois» explicativa:</b> «pois» depois de vírgula, a justificar uma ordem/opinião → coordenada explicativa. «porque» a dar a causa de um facto → subordinada causal.</div>`},
+
+que:{nome:"Classe do «que»", teoria:`
+<h2>Classe de palavras: o «que»</h2>
+<p>Exemplo de teste: em «Penso, aliás, <b>que</b> em ambos os casos…» é <b>conjunção</b>; em «escravos africanos <b>que</b> por razões económicas lá não chegavam» é <b>pronome</b> (relativo). Resposta certa: conjunção na 1.ª, pronome na 2.ª.</p>
+<div class="gold"><b>Truque de 2 segundos:</b><br>
+1. Tem um <b>nome logo antes</b> a que se refere? Troca «que» por «<b>o qual / a qual / os quais</b>». Funciona → <b>pronome relativo</b>.<br>
+2. Vem depois de um <b>verbo</b> (penso, disse, sei, quero, é importante) e a oração troca-se por «<b>isso</b>»? → <b>conjunção subordinativa completiva</b>.<br>
+3. Há um «<b>tão / tanto / tal</b>» antes? → <b>conjunção consecutiva</b>.<br>
+4. Há «<b>mais / menos</b>» antes? → <b>conjunção comparativa</b>.<br>
+5. Está numa pergunta antes de um nome («<b>Que</b> livro?») → <b>determinante interrogativo</b>; sozinho («<b>Que</b> fazes?») → <b>pronome interrogativo</b>.</div>
+<table><tr><th>Frase</th><th>Teste</th><th>Classe</th></tr>
+<tr><td class="ex">O livro <b>que</b> li é bom.</td><td>o livro <i>o qual</i> li ✓</td><td>Pronome relativo</td></tr>
+<tr><td class="ex">Penso <b>que</b> vais passar.</td><td>penso <i>isso</i> ✓</td><td>Conjunção subordinativa completiva</td></tr>
+<tr><td class="ex">Estava <b>tão</b> cansado <b>que</b> adormeceu.</td><td>tão… que</td><td>Conjunção subordinativa consecutiva</td></tr>
+<tr><td class="ex">É mais alto <b>(do) que</b> o irmão.</td><td>mais… que</td><td>Conjunção subordinativa comparativa</td></tr>
+<tr><td class="ex"><b>Que</b> livro preferes?</td><td>antes de nome, pergunta</td><td>Determinante interrogativo</td></tr>
+<tr><td class="ex"><b>Que</b> fazes aqui?</td><td>sozinho, pergunta</td><td>Pronome interrogativo</td></tr></table>
+<div class="trap"><b>Armadilha:</b> «O <b>que</b> ele pretendia era…» — aqui «o que» = «aquilo que» (relativa sem antecedente). Não te deixes enganar por haver um «que» em todo o lado: faz sempre o teste do «o qual» e do «isso».</div>`},
+
+modal:{nome:"Modalidade", teoria:`
+<h2>Modalidade</h2>
+<p>Saiu no teste 1 (pergunta 6: «Vieira era um missionário…» = epistémica com valor de certeza). A modalidade é a <b>atitude do locutor</b> perante o que diz.</p>
+<table><tr><th>Modalidade</th><th>Valor</th><th>Marcas típicas</th><th>Exemplo</th></tr>
+<tr><td rowspan="2"><b>Epistémica</b> (o que o locutor sabe/acredita)</td><td>Certeza</td><td>Afirmação de facto no indicativo, «certamente», «sem dúvida», «é evidente que»</td><td class="ex">Vieira era um missionário. / A Terra gira à volta do Sol.</td></tr>
+<tr><td>Probabilidade</td><td>talvez, possivelmente, provavelmente, «dever» de suposição, «é possível que», futuro/condicional de suposição</td><td class="ex">Talvez chova. / Ele deve estar em casa.</td></tr>
+<tr><td rowspan="2"><b>Deôntica</b> (regras, deveres)</td><td>Obrigação</td><td>ter de, dever, é obrigatório, imperativo</td><td class="ex">Tens de entregar o trabalho. / Deves respeitar os outros.</td></tr>
+<tr><td>Permissão</td><td>poder, é permitido</td><td class="ex">Podes sair mais cedo.</td></tr>
+<tr><td><b>Apreciativa</b></td><td>Avaliação/juízo de valor</td><td>felizmente, infelizmente, é uma pena, é lamentável, adjetivos valorativos</td><td class="ex">Infelizmente, perdemos.</td></tr></table>
+<div class="trap"><b>Armadilha — o verbo «dever» e «poder»:</b> pergunta-te: é uma <b>regra</b> ou uma <b>suposição</b>?<br>«Deves estudar» = regra → <b>deôntica</b>. «Ele deve estar a dormir» = suposição → <b>epistémica (probabilidade)</b>.<br>«Podes entrar» = permissão → <b>deôntica</b>. «Pode chover» = possibilidade → <b>epistémica</b>.</div>
+<div class="gold"><b>Regra de ouro:</b> uma frase "normal", afirmativa, no indicativo, sem talvez/deve → <b>epistémica de certeza</b>.</div>`}
+};
+
+const Q = [
+/* COESÃO */
+["coesao","«Vieira pregou aos peixes. <b>Ele</b> sabia que os homens não o ouviam.» O pronome destacado assegura a coesão",["referencial (anáfora)","referencial (catáfora)","lexical por sinonímia","interfrásica"],0,"«Ele» retoma «Vieira», que apareceu antes → olha para trás → anáfora (coesão gramatical referencial)."],
+["coesao","«Digo-vos apenas <b>isto</b>: estudem gramática.» O pronome destacado assegura a coesão",["referencial (anáfora)","referencial (catáfora)","referencial (elipse)","temporal"],1,"«isto» aparece antes daquilo a que se refere («estudem gramática») → antecipa → catáfora."],
+["coesao","«O João chegou tarde. Esqueceu-se do teste.» Na segunda frase a coesão é assegurada por",["repetição","elipse","catáfora","coesão frásica"],1,"O sujeito «O João» está omitido na 2.ª frase mas subentende-se → elipse (referencial)."],
+["coesao","«Os peixes ouviam; os homens, <b>porém</b>, não.» A palavra destacada assegura a coesão",["interfrásica, com valor de oposição","interfrásica, com valor conclusivo","lexical por antonímia","frásica"],0,"«porém» é conector → interfrásica. Valor: oposição/contraste."],
+["coesao","A frase «Ontem estudo para o teste» apresenta um erro de coesão",["frásica","interfrásica","temporal","lexical"],2,"«Ontem» (passado) não combina com «estudo» (presente) → falha a coesão temporal. Correto: «Ontem estudei»."],
+["coesao","A frase «Este é o livro que eu mais gosto» apresenta um erro de coesão",["temporal","frásica (regência)","referencial","interfrásica"],1,"«gostar» exige a preposição «de»: «o livro de que eu mais gosto» → coesão frásica (exigência verbal)."],
+["coesao","A frase «Os alunos estava cansados» apresenta um erro de coesão",["frásica (concordância)","temporal","referencial","lexical"],0,"Sujeito plural «Os alunos» → verbo tem de estar no plural: «estavam». Concordância = coesão frásica."],
+["coesao","«Sardinhas, roncadores e polvos — todos estes <b>peixes</b> ouviam o santo.» A relação entre «peixes» e as palavras anteriores é de",["holonímia/meronímia","hiperonímia/hiponímia","sinonímia","antonímia"],1,"Sardinha é <i>um tipo de</i> peixe → «peixes» é o hiperónimo (geral) e os outros são hipónimos."],
+["coesao","«A bicicleta estava velha: o <b>guiador</b> estava torto e os <b>pneus</b> furados.» A coesão lexical estabelece-se por",["hiperonímia/hiponímia","holonímia/meronímia","sinonímia","repetição"],1,"Guiador e pneus são <i>partes de</i> uma bicicleta (não tipos de bicicleta) → holonímia/meronímia."],
+["coesao","«O cozinheiro preparou a refeição. A <b>sopa</b>, o <b>prato principal</b> e a <b>sobremesa</b> estavam ótimos.» Estas palavras relacionam-se com «refeição» por",["holonímia/meronímia","hiperonímia/hiponímia","antonímia","elipse"],0,"Sopa, prato principal e sobremesa são partes que compõem a refeição (o todo) → holonímia/meronímia."],
+["coesao","«Vieira foi um orador notável. <b>O pregador jesuíta</b> defendeu os índios.» A expressão destacada assegura coesão",["lexical por sinonímia (expressão equivalente)","referencial por catáfora","interfrásica","temporal"],0,"É uma expressão com significado próprio que retoma «Vieira» → coesão lexical por substituição sinonímica."],
+["coesao","«A riqueza de uns contrasta com a <b>pobreza</b> de outros.» A coesão lexical é assegurada por",["sinonímia","antonímia","hiponímia","repetição"],1,"Riqueza ↔ pobreza são contrários → antonímia."],
+["coesao","«O avô morreu em março. A sua <b>partida</b> deixou-nos tristes.» A palavra destacada assegura coesão lexical por",["antonímia","sinonímia (eufemismo)","holonímia","hiperonímia"],1,"«partida» é um eufemismo de «morte»; os eufemismos contam como sinonímia."],
+["coesao","«Estudei muito; <b>por isso</b>, tive boa nota.» O conector tem valor",["causal","conclusivo","concessivo","adversativo"],1,"«por isso» introduz a consequência/conclusão → valor conclusivo (coesão interfrásica)."],
+["coesao","«<b>Embora</b> estivesse cansado, continuou a estudar.» O conector tem valor",["concessivo","causal","adversativo","condicional"],0,"«embora» introduz um obstáculo que não impede a ação → valor concessivo."],
+["coesao","Qual das frases respeita a coesão temporal?",["Amanhã fui ao cinema.","Quando cheguei, ela já tinha saído.","Ontem vou estudar.","No ano passado, viajarei."],1,"Pretérito perfeito («cheguei») + mais-que-perfeito («tinha saído») para uma ação anterior → coerente."],
+["coesao","Qual das frases NÃO tem erro de coesão frásica?",["Lembrei-me o nome dele.","Assisti o jogo ontem.","Os alunos de quem te falei chegaram.","A turma chegaram cedo."],2,"«falar de» → «de quem te falei» ✓. As outras: lembrar-se <b>de</b>, assistir <b>a</b>, «a turma» é singular → «chegou»."],
+["coesao","«Os homens perseguiam Santo António. <b>Este</b>, contudo, não desistiu.» O demonstrativo destacado assegura coesão",["referencial (anáfora)","interfrásica","lexical por repetição","referencial (catáfora)"],0,"«Este» retoma «Santo António», que vem antes → anáfora."],
+["coesao","Um texto que repete sempre a mesma ideia sem avançar falha sobretudo",["a coesão temporal","a coerência (progressão textual)","a coesão frásica","a coesão lexical"],1,"Repetir sem avançar viola o princípio da progressão → problema de coerência."],
+["coesao","«Peixes! Ó <b>peixes</b>, ouvi-me!» A coesão lexical é assegurada por",["sinonímia","repetição","hiperonímia","holonímia"],1,"A mesma palavra volta a surgir → repetição."],
+["coesao","Em «<b>Hoje em dia</b>, o discurso de ódio espalha-se nas redes sociais», a expressão destacada contribui para a coesão",["temporal","interfrásica","lexical","referencial"],0,"Marca o tempo presente e obriga o verbo a estar no presente («espalha-se») → coesão temporal."],
+["coesao","Em «<b>Por um lado</b>, as redes informam; <b>por outro lado</b>, desinformam», as expressões asseguram coesão",["interfrásica","referencial","lexical por antonímia","temporal"],0,"São conectores que organizam e ligam as ideias → interfrásica."],
+/* FUNÇÕES */
+["funcoes","«Vieira escreveu <b>sermões</b>.» A expressão destacada desempenha a função de",["complemento direto","complemento indireto","predicativo do sujeito","complemento oblíquo"],0,"Escreveu-<b>os</b> → CD."],
+["funcoes","«O pregador deu conselhos <b>aos colonos</b>.» A expressão destacada é",["complemento oblíquo","complemento indireto","complemento direto","modificador"],1,"Deu-<b>lhes</b> conselhos → CI."],
+["funcoes","«O texto refere-se <b>aos escravos</b>.» A expressão destacada é",["complemento indireto","complemento oblíquo","complemento do nome","complemento agente da passiva"],1,"Exigido pelo verbo, mas «refere-lhes» ✗; «refere-se a eles» ✓ → oblíquo."],
+["funcoes","«Santo António foi perseguido <b>pelos homens</b>.» A expressão destacada é",["complemento oblíquo","complemento agente da passiva","modificador","sujeito"],1,"Frase passiva (foi + perseguido) + «pelos» = quem pratica a ação → agente da passiva."],
+["funcoes","«Vieira era <b>um missionário</b>.» A expressão destacada é",["complemento direto","predicativo do sujeito","modificador apositivo","predicativo do complemento direto"],1,"Verbo copulativo «ser» + caracterização do sujeito → predicativo do sujeito."],
+["funcoes","«Os colonos consideravam Vieira <b>um traidor</b>.» A expressão destacada é",["predicativo do sujeito","predicativo do complemento direto","complemento direto","modificador do nome"],1,"Caracteriza «Vieira», que é o CD de «consideravam» → predicativo do CD."],
+["funcoes","«A acusação <b>de racismo</b> é injusta.» A expressão destacada é",["modificador restritivo do nome","complemento do nome","complemento oblíquo","complemento indireto"],1,"Acusação ← acusar <b>de</b> algo: o nome exige o complemento → complemento do nome (saiu no teste 1)."],
+["funcoes","«Comprei uma mesa <b>de madeira</b>.» A expressão destacada é",["complemento do nome","modificador restritivo do nome","complemento oblíquo","complemento direto"],1,"«mesa» não vem de verbo e não exige nada; «de madeira» só restringe → modificador restritivo do nome."],
+["funcoes","«Vieira, <b>o grande orador</b>, nasceu em Lisboa.» A expressão destacada é",["modificador apositivo do nome","vocativo","sujeito","predicativo do sujeito"],0,"Informação extra sobre o nome, entre vírgulas → modificador apositivo."],
+["funcoes","«<b>Felizmente</b>, o teste correu bem.» A palavra destacada é",["modificador do grupo verbal","modificador de frase","vocativo","complemento oblíquo"],1,"Comenta a frase inteira (atitude do locutor) → modificador de frase."],
+["funcoes","«<b>Peixes</b>, ouvi-me!» A palavra destacada é",["sujeito","vocativo","complemento direto","modificador apositivo"],1,"Chamamento/interpelação → vocativo."],
+["funcoes","«O aluno estava orgulhoso <b>do seu trabalho</b>.» A expressão destacada é",["complemento do nome","complemento do adjetivo","complemento oblíquo","modificador"],1,"É exigida pelo adjetivo «orgulhoso» (orgulhoso de algo) → complemento do adjetivo."],
+["funcoes","«Gosto <b>de Português</b>.» A expressão destacada é",["complemento direto","complemento oblíquo","complemento indireto","complemento do nome"],1,"«gostar» exige «de»; não dá «o» nem «lhe» (gosto disso) → oblíquo."],
+["funcoes","«<b>Ontem</b>, estudei gramática.» A palavra destacada é",["modificador (do grupo verbal)","modificador de frase","complemento oblíquo","sujeito"],0,"Indica circunstância de tempo e pode sair sem estragar a frase → modificador do grupo verbal."],
+["funcoes","«A defesa <b>dos índios</b> custou caro a Vieira.» A expressão destacada é",["complemento do nome","modificador restritivo do nome","complemento indireto","complemento direto"],0,"Defesa ← defender os índios: o nome exige o complemento → complemento do nome."],
+["funcoes","«Os homens não ouviam <b>Santo António</b>.» A expressão destacada é",["complemento indireto","complemento direto","sujeito","complemento oblíquo"],1,"Não o ouviam → CD."],
+/* ORAÇÕES */
+["oracoes","«Os peixes <b>que ouviam Santo António</b> eram muitos.» A oração destacada é",["subordinada adjetiva relativa restritiva","subordinada adjetiva relativa explicativa","subordinada substantiva completiva","coordenada explicativa"],0,"Tem antecedente («peixes») e não tem vírgulas → relativa restritiva."],
+["oracoes","«Vieira, <b>que era jesuíta</b>, pregou no Maranhão.» A oração destacada é",["subordinada adjetiva relativa explicativa","subordinada adjetiva relativa restritiva","subordinada adverbial causal","subordinada substantiva relativa"],0,"Antecedente + entre vírgulas → relativa explicativa."],
+["oracoes","«Penso <b>que o texto é claro</b>.» A oração destacada é",["subordinada substantiva completiva","subordinada adjetiva relativa restritiva","subordinada adverbial consecutiva","coordenada explicativa"],0,"Penso <i>isso</i>; não há antecedente → completiva."],
+["oracoes","«<b>Quem tudo quer</b> tudo perde.» A oração destacada é",["subordinada substantiva relativa","subordinada adjetiva relativa restritiva","subordinada substantiva completiva","subordinada adverbial condicional"],0,"«Quem» sem antecedente → substantiva relativa."],
+["oracoes","«Não sei <b>se ele vem</b>.» A oração destacada é",["subordinada adverbial condicional","subordinada substantiva completiva","coordenada disjuntiva","subordinada adjetiva relativa"],1,"Não sei <i>isso</i> → completiva (o «se» aqui não é condição)."],
+["oracoes","«Falou tanto <b>que ficou rouco</b>.» A oração destacada é",["subordinada adverbial consecutiva","subordinada substantiva completiva","subordinada adjetiva relativa restritiva","subordinada adverbial causal"],0,"«tanto … que» → consecutiva."],
+["oracoes","«Estudo <b>para que tenha boa nota</b>.» A oração destacada é",["subordinada adverbial final","subordinada adverbial causal","subordinada adverbial consecutiva","coordenada conclusiva"],0,"«para que» = finalidade → final."],
+["oracoes","«<b>Embora estude</b>, não percebo.» A oração destacada é",["subordinada adverbial concessiva","coordenada adversativa","subordinada adverbial condicional","subordinada adverbial causal"],0,"«embora» → concessiva (pode mudar de lugar: «Não percebo, embora estude»)."],
+["oracoes","«<b>Como estava doente</b>, faltou.» A oração destacada é",["subordinada adverbial comparativa","subordinada adverbial causal","subordinada adverbial temporal","subordinada substantiva completiva"],1,"«Como» no início = porque → causal."],
+["oracoes","«<b>Se estudares</b>, passas.» A oração destacada é",["subordinada adverbial condicional","subordinada substantiva completiva","subordinada adverbial final","coordenada disjuntiva"],0,"«se» = condição → condicional."],
+["oracoes","«Estudei, <b>mas tive má nota</b>.» A oração destacada é",["coordenada adversativa","subordinada adverbial concessiva","coordenada conclusiva","coordenada explicativa"],0,"«mas» e não pode trocar de lugar → coordenada adversativa."],
+["oracoes","«Estuda, <b>pois tens teste</b>.» A oração destacada é",["coordenada explicativa","subordinada adverbial causal","coordenada conclusiva","subordinada adverbial final"],0,"«pois» a justificar uma ordem → coordenada explicativa."],
+["oracoes","«Estudei, <b>logo estou preparado</b>.» A oração destacada é",["coordenada conclusiva","coordenada explicativa","subordinada adverbial consecutiva","coordenada copulativa"],0,"«logo» → conclusiva."],
+["oracoes","«É importante <b>que estudes</b>.» A oração destacada é",["subordinada substantiva completiva","subordinada adjetiva relativa","subordinada adverbial final","subordinada adverbial consecutiva"],0,"«Isso é importante» → substantiva completiva (aqui é o sujeito)."],
+["oracoes","«Estudou mais <b>do que eu pensava</b>.» A oração destacada é",["subordinada adverbial comparativa","subordinada adverbial consecutiva","subordinada substantiva completiva","coordenada adversativa"],0,"«mais … do que» + verbo («pensava») → comparativa. Atenção: só é oração se tiver verbo."],
+["oracoes","«<b>Quando cheguei</b>, ela já tinha saído.» A oração destacada é",["subordinada adverbial temporal","subordinada adverbial causal","subordinada adverbial condicional","subordinada substantiva relativa"],0,"«quando» = tempo → temporal."],
+["oracoes","«O livro <b>de que gosto</b> é este.» A oração destacada é",["subordinada adjetiva relativa restritiva","subordinada substantiva completiva","subordinada adjetiva relativa explicativa","subordinada adverbial causal"],0,"Antecedente «livro», sem vírgulas → relativa restritiva."],
+/* QUE */
+["que","«Penso <b>que</b> vais passar.» O «que» é",["pronome relativo","conjunção subordinativa completiva","conjunção consecutiva","pronome interrogativo"],1,"Depois de verbo, sem antecedente; penso <i>isso</i> → conjunção completiva."],
+["que","«O livro <b>que</b> li é bom.» O «que» é",["conjunção completiva","pronome relativo","determinante interrogativo","conjunção comparativa"],1,"O livro <i>o qual</i> li ✓ → pronome relativo."],
+["que","«… dos escravos africanos <b>que</b> por razões económicas lá não chegavam.» O «que» é",["pronome relativo","conjunção completiva","conjunção causal","conjunção consecutiva"],0,"Antecedente «escravos»: os escravos <i>os quais</i> lá não chegavam → pronome relativo."],
+["que","«Penso, aliás, <b>que</b> em ambos os casos o que está em causa é a missão.» O «que» destacado é",["pronome relativo","conjunção subordinativa completiva","pronome interrogativo","advérbio"],1,"Vem depois de «Penso», sem antecedente → conjunção completiva (a 1.ª ocorrência da pergunta 7 do teste 1)."],
+["que","«Estava tão cansado <b>que</b> adormeceu.» O «que» é",["conjunção consecutiva","pronome relativo","conjunção completiva","conjunção comparativa"],0,"«tão … que» → conjunção consecutiva."],
+["que","«<b>Que</b> livro preferes?» O «que» é",["pronome interrogativo","determinante interrogativo","pronome relativo","conjunção completiva"],1,"Está antes de um nome («livro») numa pergunta → determinante interrogativo."],
+["que","«<b>Que</b> fazes aqui?» O «que» é",["pronome interrogativo","determinante interrogativo","conjunção completiva","pronome relativo"],0,"Sozinho, a substituir a coisa perguntada → pronome interrogativo."],
+["que","«Disse <b>que</b> viria amanhã.» O «que» é",["pronome relativo","conjunção completiva","conjunção causal","conjunção consecutiva"],1,"Disse <i>isso</i> → conjunção completiva."],
+["que","«A menina <b>que</b> conheci é simpática.» O «que» é",["pronome relativo","conjunção completiva","determinante relativo","conjunção consecutiva"],0,"A menina <i>a qual</i> conheci ✓ → pronome relativo."],
+["que","«Ele é mais rápido <b>que</b> o irmão.» O «que» é",["conjunção comparativa","pronome relativo","conjunção consecutiva","conjunção completiva"],0,"«mais … que» → conjunção comparativa."],
+/* MODALIDADE */
+["modal","«Vieira era um missionário e tinha um ideal evangélico.» Esta frase exemplifica a modalidade",["epistémica, com valor de certeza","epistémica, com valor de probabilidade","deôntica, com valor de obrigação","apreciativa"],0,"Afirmação de facto, no indicativo, sem dúvida → epistémica de certeza (saiu no teste 1)."],
+["modal","«<b>Talvez</b> chova amanhã.» Modalidade",["epistémica, valor de probabilidade","epistémica, valor de certeza","deôntica, valor de permissão","apreciativa"],0,"«talvez» = dúvida/possibilidade → epistémica de probabilidade."],
+["modal","«<b>Tens de</b> entregar o trabalho.» Modalidade",["deôntica, valor de obrigação","deôntica, valor de permissão","epistémica, valor de certeza","apreciativa"],0,"«ter de» = obrigação → deôntica."],
+["modal","«<b>Podes</b> sair mais cedo.» Modalidade",["deôntica, valor de permissão","epistémica, valor de probabilidade","deôntica, valor de obrigação","apreciativa"],0,"Alguém dá autorização → deôntica de permissão."],
+["modal","«<b>Infelizmente</b>, perdemos o jogo.» Modalidade",["apreciativa","epistémica, valor de certeza","deôntica","epistémica, valor de probabilidade"],0,"Juízo de valor do locutor → apreciativa."],
+["modal","«A luz está acesa; ele <b>deve</b> estar em casa.» Modalidade",["deôntica, valor de obrigação","epistémica, valor de probabilidade","epistémica, valor de certeza","apreciativa"],1,"Aqui «deve» é uma suposição, não uma regra → epistémica de probabilidade."],
+["modal","«<b>Deves</b> respeitar os mais velhos.» Modalidade",["epistémica, valor de probabilidade","deôntica, valor de obrigação","apreciativa","deôntica, valor de permissão"],1,"É uma regra/dever → deôntica de obrigação."],
+["modal","«<b>É uma pena</b> que não venhas à festa.» Modalidade",["apreciativa","deôntica","epistémica, valor de certeza","epistémica, valor de probabilidade"],0,"Avaliação do locutor (pena) → apreciativa."],
+["modal","«<b>Certamente</b> ele chegará a horas.» Modalidade",["epistémica, valor de certeza","epistémica, valor de probabilidade","deôntica, valor de obrigação","apreciativa"],0,"«certamente» marca convicção → epistémica de certeza."],
+["modal","«<b>Pode</b> chover à tarde.» Modalidade",["deôntica, valor de permissão","epistémica, valor de probabilidade","apreciativa","epistémica, valor de certeza"],1,"Ninguém dá autorização à chuva 😄 → possibilidade → epistémica de probabilidade."]
+];
+
+const TASKS = [
+["t1","Lê os Truques de cada um dos 5 separadores e <b>reescreve à mão</b> numa única folha A4 a «regra de ouro» e as armadilhas de cada um. Essa folha é a tua cábula de revisão."],
+["t2","Faz o treino de <b>Coesão textual</b> até teres <b>≥ 90%</b> numa ronda completa."],
+["t3","Faz o treino de <b>Funções sintáticas</b> até teres <b>≥ 90%</b> numa ronda completa."],
+["t4","Faz o treino de <b>Orações</b> até teres <b>≥ 90%</b> numa ronda completa."],
+["t5","Faz o treino de <b>Classe do «que»</b> e de <b>Modalidade</b> até teres <b>100%</b> (são curtos, não há desculpa)."],
+["t6","Depois de cada ronda carrega em <b>«Refazer só os erros»</b> até não sobrar nenhum, e lê a explicação de cada erro em voz alta."],
+["t7","Faz o <b>Simulador</b> 3 vezes. Meta: <b>≥ 13/14</b> nas duas últimas."],
+["t8","Pega numa resposta escrita tua e reescreve-a usando: 3 conectores diferentes, a mesma pessoa retomada de 3 formas (nome → expressão → pronome) e só presente do indicativo."],
+["t9","Revisão final: só a folha A4 + 1 Simulador. Nada de matéria nova."]
+];
+
+/* ---------- ESTADO ---------- */
+let store={};
+try{store=JSON.parse(localStorage.getItem("treinoPT2")||"{}")}catch(e){store={}}
+function save(){try{localStorage.setItem("treinoPT2",JSON.stringify(store))}catch(e){}}
+store.tasks=store.tasks||{};store.best=store.best||{};
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>document.querySelector(s);
+const TABS=[["inicio","Início"],["coesao","Coesão"],["funcoes","Funções"],["oracoes","Orações"],["que","«Que»"],["modal","Modalidade"],["sim","Simulador"]];
+
+function nav(cur){ $("#nav").innerHTML=TABS.map(([k,n])=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${n}</button>`).join("") }
+function go(k){ nav(k); window.scrollTo(0,0); if(k==="inicio")home(); else if(k==="sim")simIntro(); else modPage(k); try{location.hash=k}catch(e){} }
+
+/* ---------- INÍCIO ---------- */
+function home(){
+ const best=Object.keys(MODS).map(k=>`<tr><td>${MODS[k].nome}</td><td>${store.best[k]!=null?store.best[k]+"%":"—"}</td></tr>`).join("")+`<tr><td><b>Simulador</b></td><td>${store.best.sim!=null?store.best.sim+"/14":"—"}</td></tr>`;
+ $("#main").innerHTML=`
+ <div class="card"><h2>O que vai sair</h2>
+ <p>O Grupo II costuma ter <b>7 perguntas de escolha múltipla (8 pontos cada = 56 pontos)</b>: 3 de compreensão do texto e 4 de gramática — funções sintáticas, classificação de orações, modalidade e classe de palavras (o «que»). Junta-se ainda a <b>coesão textual</b>.</p>
+ <p>A parte de coesão também serve para escrever melhor as respostas do Grupo I, porque cada resposta escrita tem 2 pontos só para coesão.</p></div>
+
+ <div class="card"><h2>Checklist: se fizeres isto, estás pronto</h2>
+ <p class="small">Faz tudo, pela ordem que quiseres, e vai marcando. Quando estiver tudo marcado, estás pronto.</p>
+ ${TASKS.map(([id,t])=>`<label class="chk"><input type="checkbox" ${store.tasks[id]?'checked':''} onchange="store.tasks['${id}']=this.checked;save()"><span>${t}</span></label>`).join("")}
+ </div>
+
+ <div class="card"><h2>Melhores resultados</h2><table><tr><th>Módulo</th><th>Melhor</th></tr>${best}</table>
+ <p class="small">Guardados só neste browser.</p></div>`;
+}
+
+/* ---------- MÓDULO ---------- */
+function modPage(k){
+ const n=Q.filter(q=>q[0]===k).length;
+ $("#main").innerHTML=`<div class="card">${MODS[k].teoria}</div>
+ <div class="card"><h2>Treinar ${MODS[k].nome} <span class="pill">${n} perguntas</span></h2>
+ <p>As perguntas e as opções aparecem baralhadas. A correção é imediata.</p>
+ <button class="btn" onclick="startQuiz('${k}')">Começar treino</button></div>`;
+}
+
+let quiz=null;
+function startQuiz(k,onlyIdx){
+ let pool=Q.map((q,i)=>({q,i})).filter(o=>o.q[0]===k);
+ if(onlyIdx)pool=pool.filter(o=>onlyIdx.includes(o.i));
+ quiz={k,list:shuffle(pool),pos:0,right:0,wrong:[],sim:false};
+ showQ();
+}
+function showQ(){
+ const {list,pos}=quiz; if(pos>=list.length)return endQuiz();
+ const {q}=list[pos];
+ const opts=shuffle(q[2].map((t,i)=>({t,ok:i===q[3]})));
+ quiz.cur=opts;
+ const title=quiz.sim?"Simulador":MODS[quiz.k].nome;
+ $("#main").innerHTML=`<div class="card"><div class="small">${title} — pergunta ${pos+1} de ${list.length}</div>
+ <div class="bar"><div style="width:${pos/list.length*100}%"></div></div>
+ <div class="q">${q[1]}</div>
+ <div id="opts">${opts.map((o,i)=>`<button class="opt" onclick="answer(${i})">(${"ABCD"[i]}) ${o.t}</button>`).join("")}</div>
+ <div id="fb"></div></div>`;
+}
+function answer(i){
+ const o=quiz.cur, it=quiz.list[quiz.pos], good=o[i].ok;
+ if(good)quiz.right++; else quiz.wrong.push(it.i);
+ const bs=document.querySelectorAll(".opt");
+ if(quiz.sim){ quiz.pos++; return showQ(); }
+ bs.forEach((b,j)=>{b.disabled=true; if(o[j].ok)b.classList.add("ok"); else if(j===i)b.classList.add("bad")});
+ $("#fb").innerHTML=`<div class="fb ${good?'ok':'bad'}"><b>${good?'Certo.':'Errado.'}</b> ${it.q[4]}</div>
+ <button class="btn" style="margin-top:12px" onclick="quiz.pos++;showQ()">Seguinte →</button>`;
+}
+function endQuiz(){
+ const tot=quiz.list.length, r=quiz.right;
+ let html;
+ if(quiz.sim){
+  if(!quiz.retry){ store.best.sim=Math.max(store.best.sim||0,r); save(); }
+  const wrongs=quiz.wrong.map(i=>Q[i]);
+  html=`<div class="card"><h2>Resultado do simulador</h2><div class="score">${r}/${tot}</div>
+  <p>${r>=13?'Nível de teste: estás pronto para esta parte.':r>=11?'Perto. Revê os erros abaixo e volta a fazer.':'Ainda não. Volta aos Truques dos módulos onde erraste e repete.'}</p></div>
+  ${wrongs.length?`<div class="card"><h2>Os teus erros</h2>${wrongs.map(q=>`<p><b>${MODS[q[0]].nome}:</b> ${q[1]}<br>✔ <b>${q[2][q[3]]}</b> — ${q[4]}</p>`).join("<hr style='border:0;border-top:1px solid #e4e2dc'>")}</div>`:''}
+  <div class="card"><button class="btn" onclick="simStart()">Novo simulador</button><button class="btn sec" onclick="go('inicio')">Início</button></div>`;
+ }else{
+  const pct=Math.round(r/tot*100);
+  if(!quiz.retry){ store.best[quiz.k]=Math.max(store.best[quiz.k]||0,pct); save(); }
+  html=`<div class="card"><h2>${MODS[quiz.k].nome}</h2><div class="score">${r}/${tot} (${pct}%)</div>
+  <p>${pct>=90?'Objetivo cumprido (≥ 90%).':'Ainda abaixo dos 90%. Refaz os erros e depois uma ronda completa.'}</p>
+  ${quiz.wrong.length?`<button class="btn" onclick="retryWrong()">Refazer só os erros (${quiz.wrong.length})</button>`:''}
+  <button class="btn sec" onclick="startQuiz('${quiz.k}')">Nova ronda completa</button>
+  <button class="btn sec" onclick="go('${quiz.k}')">Voltar aos truques</button></div>`;
+ }
+ $("#main").innerHTML=html;
+}
+function retryWrong(){ const w=quiz.wrong.slice(), k=quiz.k; startQuiz(k,w); quiz.retry=true; }
+
+/* ---------- SIMULADOR ---------- */
+function simIntro(){
+ $("#main").innerHTML=`<div class="card"><h2>Simulador de teste</h2>
+ <p><b>14 perguntas</b> misturadas de todos os módulos (4 de coesão, 3 de funções, 3 de orações, 2 de «que», 2 de modalidade), como num teste: <b>sem correção até ao fim</b>. No fim vês a nota e a explicação de cada erro.</p>
+ <p>Meta: <b>≥ 13/14</b>. Faz em silêncio, sem olhar para a folha A4.</p>
+ <button class="btn" onclick="simStart()">Começar</button></div>`;
+}
+function simStart(){
+ const pick=(k,n)=>shuffle(Q.map((q,i)=>({q,i})).filter(o=>o.q[0]===k)).slice(0,n);
+ const list=shuffle([...pick("coesao",4),...pick("funcoes",3),...pick("oracoes",3),...pick("que",2),...pick("modal",2)]);
+ quiz={k:"sim",list,pos:0,right:0,wrong:[],sim:true};
+ showQ();
+}
+
+/* ---------- ARRANQUE ---------- */
+let start="inicio"; try{const h=location.hash.slice(1); if(TABS.some(t=>t[0]===h))start=h}catch(e){}
+go(start);
+</script>
+</body>
+</html>

@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economia — Contabilidade Nacional, circuito e produção · Resumo e exercícios</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Ideia de layout: cabeçalho em "folha quadriculada" com separadores; conteúdo em cartões numa coluna de 920px;
+     três cores funcionais (seno, cosseno, tangente) repetidas em todos os desenhos e fórmulas-chave. */
+  --bg:#f2f5f4; --card:#ffffff; --ink:#16201e; --mut:#566562; --line:#d7dfdd; --soft:#e4efed;
+  --acc:#1b6b67; --acc-ink:#ffffff; --head:#17625e; --head-ink:#ffffff;
+  --sen:#cc3b2a; --cos:#1f66cc; --tg:#7d3fc4; --alvo:#b86e00;
+  --ok:#1b7548; --okb:#e5f4eb; --bad:#b3261e; --badb:#fbe9e7; --warn:#8a5a00; --warnb:#fff3d6;
+  --grid:rgba(22,32,30,.075);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1514; --card:#172120; --ink:#e6eeec; --mut:#9db0ac; --line:#2c3b39; --soft:#1c302e;
+    --acc:#56c2ba; --acc-ink:#04201e; --head:#123f3c; --head-ink:#eafffb;
+    --sen:#ff8573; --cos:#74acff; --tg:#c495ff; --alvo:#ffb347;
+    --ok:#62d69c; --okb:#12301f; --bad:#ff9087; --badb:#3b1a17; --warn:#f2c865; --warnb:#3a2e10;
+    --grid:rgba(230,238,236,.08);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --card:#172120; --ink:#e6eeec; --mut:#9db0ac; --line:#2c3b39; --soft:#1c302e;
+  --acc:#56c2ba; --acc-ink:#04201e; --head:#123f3c; --head-ink:#eafffb;
+  --sen:#ff8573; --cos:#74acff; --tg:#c495ff; --alvo:#ffb347;
+  --ok:#62d69c; --okb:#12301f; --bad:#ff9087; --badb:#3b1a17; --warn:#f2c865; --warnb:#3a2e10;
+  --grid:rgba(230,238,236,.08);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.58;font-size:16.5px}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.2}
+header.top{background-color:var(--head);color:var(--head-ink);padding:18px 20px 0;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:22px 22px}
+.top-in{max-width:920px;margin:0 auto}
+header.top h1{margin:0 0 2px;font-size:1.45rem;font-weight:700;letter-spacing:-.01em}
+header.top p{margin:0 0 10px;opacity:.9;font-size:.93rem;max-width:68ch}
+.prog{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.85rem}
+.prog .bar{flex:1;max-width:260px;margin:0;background:rgba(255,255,255,.22)}
+.prog .bar div{background:#fff}
+nav#nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav#nav button{font-family:var(--f-display);background:transparent;border:0;color:var(--head-ink);opacity:.82;padding:10px 14px;font-size:.96rem;cursor:pointer;border-radius:9px 9px 0 0;white-space:nowrap;font-weight:600}
+nav#nav button:hover{opacity:1}
+nav#nav button.on{background:var(--bg);color:var(--acc);opacity:1}
+main{max-width:920px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card>h2:first-child,.card>h3:first-child{margin-top:0}
+h2{font-size:1.24rem;margin:0 0 10px}
+h3{font-size:1.06rem;margin:20px 0 6px;color:var(--acc)}
+h4{font-size:.98rem;margin:14px 0 4px}
+p{margin:8px 0}
+.lead{font-size:1.05rem}
+.small{font-size:.87rem;color:var(--mut)}
+a{color:var(--acc)}
+b.sen,.c-sen{color:var(--sen)} b.cos,.c-cos{color:var(--cos)} b.tg,.c-tg{color:var(--tg)}
+.gold,.trap,.good,.why{padding:10px 14px;border-radius:8px;margin:12px 0;border-left:4px solid}
+.gold{background:var(--warnb);border-color:var(--warn)}
+.trap{background:var(--badb);border-color:var(--bad)}
+.good{background:var(--okb);border-color:var(--ok)}
+.why{background:var(--soft);border-color:var(--acc)}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-family:var(--f-display);font-weight:600}
+td.c,th.c{text-align:center}
+.btn{font-family:var(--f-body);font-weight:700;background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc);padding:9px 15px;border-radius:9px;font-size:.96rem;cursor:pointer;margin:4px 6px 4px 0}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:var(--card);color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--mut);border-color:var(--line);font-weight:400}
+.btn.mini{padding:5px 10px;font-size:.86rem;margin:2px 4px 2px 0}
+.btn.on{background:var(--acc);color:var(--acc-ink)}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--alvo);outline-offset:2px}
+.q{font-size:1.04rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font-family:inherit;color:var(--ink);line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:7px 0;font-size:.98rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.bad{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.optg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.optg .opt{margin:0}
+.fb{padding:10px 14px;border-radius:8px;margin-top:8px}
+.fb.ok{background:var(--okb)} .fb.bad{background:var(--badb)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.bar div{height:100%;background:var(--acc);transition:width .25s}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk input{margin-top:5px;transform:scale(1.2);flex:none;accent-color:var(--acc)}
+.chk .auto{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:3px;display:grid;place-items:center;font-size:.75rem;color:var(--acc-ink)}
+.chk .auto.done{background:var(--ok);border-color:var(--ok)}
+.pill{display:inline-block;font-size:.76rem;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--acc);margin-left:6px;vertical-align:middle;font-family:var(--f-body);font-weight:700;white-space:nowrap}
+.pill.done{background:var(--okb);color:var(--ok)}
+.pill.warn{background:var(--warnb);color:var(--warn)}
+.score{font-family:var(--f-display);font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem}
+.list li{margin:5px 0}
+ol.list,ul.list{padding-left:22px}
+.reveal{margin-top:12px;padding:12px 14px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.model{background:var(--card);border-left:4px solid var(--ok);padding:10px 14px;margin:8px 0;border-radius:6px}
+details{border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin:10px 0;background:var(--card)}
+details>summary{cursor:pointer;font-weight:700;color:var(--acc)}
+/* lições */
+.lnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.lnav button{font-family:var(--f-body);font-size:.84rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 11px;cursor:pointer}
+.lnav button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.lnav button.done:not(.on){border-color:var(--ok);color:var(--ok)}
+.lnav .sep{flex-basis:100%;font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.lesson h2{font-size:1.4rem}
+.lesson .src{font-size:.82rem;color:var(--mut);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+.formula{background:var(--soft);border-radius:9px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.box h4{margin-top:2px}
+.mini .qq{padding:12px 0;border-bottom:1px solid var(--line)}
+.mini .qq:last-child{border-bottom:0}
+.write{border:2px dashed var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+/* widgets */
+.widget{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--card);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.w-title{font-family:var(--f-display);font-weight:700;font-size:.98rem;margin:0 0 8px;color:var(--acc)}
+.w-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.w-row>.w-c{flex:0 1 300px;min-width:240px}
+.w-row>.w-g{flex:1 1 380px;min-width:260px}
+.w-ctrl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}
+.w-ctrl label{font-size:.88rem;color:var(--mut);display:flex;align-items:center;gap:6px}
+.w-ctrl input[type=range]{width:min(100%,260px);accent-color:var(--acc)}
+.w-ctrl .grow{flex:1 1 220px}
+.w-ctrl .grow input[type=range]{width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{font-family:var(--f-body);border:0;background:transparent;color:var(--ink);padding:6px 11px;font-size:.88rem;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--acc);color:var(--acc-ink);font-weight:700}
+.readout{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-variant-numeric:tabular-nums}
+.readout span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.readout b{font-weight:700}
+.w-out{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+svg .t-mut{fill:var(--mut)} svg .t-b{font-weight:700} svg .t-sm{font-size:10.5px}
+svg .halo{paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+svg .ax{stroke:var(--mut);stroke-width:1.2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .thin{stroke-width:1}
+svg .dash{stroke-dasharray:5 4}
+svg .dot{stroke-dasharray:2 4}
+svg .cv{stroke:var(--acc);stroke-width:2.4;fill:none;stroke-linejoin:round}
+svg .ghost{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:5 4;opacity:.8}
+svg .s-sen{stroke:var(--sen)} svg .s-cos{stroke:var(--cos)} svg .s-tg{stroke:var(--tg)} svg .s-acc{stroke:var(--acc)} svg .s-alvo{stroke:var(--alvo)} svg .s-mut{stroke:var(--mut)} svg .s-ink{stroke:var(--ink)}
+svg .f-sen{fill:var(--sen)} svg .f-cos{fill:var(--cos)} svg .f-tg{fill:var(--tg)} svg .f-acc{fill:var(--acc)} svg .f-alvo{fill:var(--alvo)} svg .f-ink{fill:var(--ink)} svg .f-card{fill:var(--card)} svg .f-mut{fill:var(--mut)}
+svg .shade{fill:var(--acc);fill-opacity:.16;stroke:var(--acc);stroke-width:1.6}
+svg .shade2{fill:var(--alvo);fill-opacity:.2;stroke:var(--alvo);stroke-width:1.4}
+svg .w3{stroke-width:3.2} svg .w4{stroke-width:4.5}
+.figbox{margin:10px 0;display:flex;justify-content:center}
+.figbox svg{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+/* fichas */
+.ex{border-top:1px solid var(--line);padding:14px 0}
+.ex:first-of-type{border-top:0}
+.ex-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.ex-n{font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.part{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--soft)}
+.steps{margin:8px 0}
+.step{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;background:var(--bg);margin:5px 0;border:1px solid var(--line)}
+.step input{margin-top:6px;transform:scale(1.15);flex:none;accent-color:var(--acc)}
+.step .pt{margin-left:auto;flex:none;font-size:.78rem;color:var(--mut);white-space:nowrap;padding-left:6px}
+.step>div{min-width:0;overflow-x:auto}
+.ans{font-weight:700}
+.exsum{font-size:.9rem;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.tile .n{font-family:var(--f-display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .l{font-size:.82rem;color:var(--mut)}
+.rowcard{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.rowcard>div:first-child{flex:1 1 320px}
+/* cartões */
+.fc{border:2px solid var(--line);border-radius:14px;min-height:170px;display:grid;place-items:center;text-align:center;padding:22px;font-size:1.15rem;background:var(--card);margin:10px 0}
+.fc .side{font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.fc .back{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;color:var(--ok)}
+.sticky{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:0 0 12px 12px;padding:8px 14px;margin:-4px 0 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.katex{font-size:1.06em}
+.katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media (max-width:560px){body{font-size:15.5px}.card{padding:14px 14px}header.top h1{font-size:1.2rem}main{padding:14px 12px 70px}}
+@media (prefers-reduced-motion:reduce){.bar div{transition:none}}
+
+.sl{padding:4px 0}.sl-l{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--mut)}.sl-l b{color:var(--ink)}.sl input[type=range]{width:100%;accent-color:var(--acc)}
+.sl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 22px;margin:6px 0}.sl-l b[data-v]{white-space:nowrap}
+
+.opt.sel{border-color:var(--acc);background:var(--soft);box-shadow:inset 0 0 0 1px var(--acc)}
+.clock{font-family:var(--f-display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.clock.over{color:var(--bad)}
+.steps{margin:6px 0}
+.figbox svg{max-width:100%;height:auto}
+.optg .opt svg{display:block;margin:4px auto 0;max-width:100%;height:auto}
+
+</style>
+<style>
+/* Economia: bordô (Matemática é verde-azulado) */
+:root{--bg:#f6f2f3;--card:#ffffff;--ink:#22161a;--mut:#6b5a60;--line:#e3d6da;--soft:#f4e6eb;
+  --acc:#8a2846;--acc-ink:#ffffff;--head:#7a2340;--head-ink:#ffffff;--grid:rgba(34,22,26,.07)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#141012;--card:#211a1d;--ink:#f1e7ea;--mut:#b8a3aa;--line:#3d2c33;--soft:#33212a;
+    --acc:#f08fab;--acc-ink:#2b0a15;--head:#4d1729;--head-ink:#fff0f4;--grid:rgba(241,231,234,.08)}
+}
+:root[data-theme="dark"]{--bg:#141012;--card:#211a1d;--ink:#f1e7ea;--mut:#b8a3aa;--line:#3d2c33;--soft:#33212a;
+  --acc:#f08fab;--acc-ink:#2b0a15;--head:#4d1729;--head-ink:#fff0f4;--grid:rgba(241,231,234,.08)}
+</style>
+<style>td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}input.num{width:150px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><h1>Economia — Contabilidade Nacional, circuito e produção</h1><p>Contabilidade Nacional, circuito económico e Tema 3 (Produção). Primeiro perceber, depois calcular e treinar.</p><div class="prog" id="prog"></div><nav id="nav" aria-label="Separadores"></nav></div></header>
+<main id="main"></main>
+<script>
+// ===================== CHECKLIST =====================
+
+
+// ===================== FÓRMULAS =====================
+const FORM = [
+  ['Valor acrescentado bruto (VAB)','VAB = VBP − Consumos intermédios','O que a empresa acrescentou ao que comprou a outras.'],
+  ['Valor bruto da produção (VBP)','VBP = VAB + Consumos intermédios','O valor de tudo o que se vendeu inclui o que se comprou a outras empresas.'],
+  ['Produto (ótica da produção)','Produto = Σ VAB = Σ valor dos bens finais','Evita a múltipla contagem.'],
+  ['PIB a preços de base','PIBpb = Σ VAB a preços de base','Soma dos VAB dos ramos/setores.'],
+  ['PIB a preços de mercado (a partir de pb)','PIBpm = PIBpb + impostos líquidos de subsídios sobre os produtos','O comprador paga também o IVA, por exemplo.'],
+  ['Produto líquido','Líquido = Bruto − Consumo de capital fixo (amortizações)','Parte da produção só repõe o capital gasto.'],
+  ['Produto nacional','PNB = PIB + (rend. primários recebidos do RM − pagos ao RM)','Nacional = residentes, onde quer que estejam.'],
+  ['Rendimento nacional bruto','RNB = PIBpm + saldo dos rendimentos primários com o RM','É o PNBpm visto como rendimento.'],
+  ['Rendimento nacional líquido','RNL = RNB − Consumo de capital fixo','Diferença RNB − RNL = CCF.'],
+  ['Consumo total','Consumo total = Consumo privado + Consumo público','Famílias + Administrações públicas.'],
+  ['Investimento (FBC)','Investimento = FBCF + Variação de existências','Equipamentos + stocks.'],
+  ['Procura interna','PI = Consumo total + Investimento','Despesa feita pelos residentes.'],
+  ['Procura externa líquida','PEL = Exportações − Importações','Pode ser negativa.'],
+  ['Procura global','PG = Procura interna + Exportações = PIBpm + Importações','Tudo o que foi procurado = tudo o que estava disponível.'],
+  ['Despesa interna','DI = PI + X − M = PIBpm','Ótica da despesa.'],
+  ['Despesa nacional','DN = DI + saldo dos rendimentos primários com o RM = PNBpm','Passa de interno para nacional.'],
+  ['PIB ótica do rendimento','PIBpm = Remunerações + EBE/rendimento misto + impostos s/ produção e importação líq. de subsídios','Como se repartiu o rendimento.'],
+  ['Taxa de variação','t = (Vfinal − Vinicial) / Vinicial × 100','De 50 para 150: +200%.'],
+  ['Multiplicador','Vfinal = Vinicial × (1 + t)','−10% → ×0,90 ; +6% → ×1,06'],
+  ['Deflator do PIB','Deflator = PIB preços correntes / PIB preços constantes × 100','Acima de 100 → preços subiram face ao ano-base.'],
+  ['Taxa de atividade','TA = População ativa / População total × 100','Ativos por cada 100 residentes.'],
+  ['Taxa de desemprego','TD = População desempregada / População ativa × 100','Desempregados por cada 100 ativos.'],
+  ['População ativa','PA = Empregados + Desempregados ; PT = PA + Inativos','Inativos: estudantes, reformados, domésticas.'],
+  ['Produtividade média do trabalho','Pmédia = Quantidade produzida / Nº de trabalhadores','Quanto produz, em média, cada trabalhador.'],
+  ['Produtividade marginal','Pmg = Δ Produção / Δ Fator variável','O que o último trabalhador acrescentou.'],
+  ['Custo total','CT = Custos fixos + Custos variáveis','Fixos não dependem da quantidade.'],
+  ['Custo médio','CM = Custo total / Quantidade produzida','Custo por unidade.'],
+  ['Custo variável unitário','CV unitário = Custos variáveis / Quantidade','Ex.: robôs, 170 € cada.'],
+  ['Fluxo de compensação','Valor = |X − M| ; M > X → entra (RM → IF) ; X > M → sai (IF → RM)','Fecha a conta do Resto do Mundo.'],
+  ['Equilíbrio no circuito','Recursos = Empregos (para cada agente)','O que entra = o que sai.']
+];
+
+// ===================== TERMOS =====================
+const TERMS = [
+  ['Agente económico','Entidade que intervém na atividade económica com autonomia de decisão.'],
+  ['Fluxo real','Entrega física de bens, serviços ou fatores entre agentes (horas de trabalho, metros de tecido).'],
+  ['Fluxo monetário','Contrapartida em dinheiro de um fluxo real.'],
+  ['Circuito económico','Representação simplificada dos fluxos monetários entre os agentes de uma economia.'],
+  ['Fluxo de compensação','Fluxo entre o Resto do Mundo e as instituições financeiras que equilibra a diferença entre exportações e importações.'],
+  ['Contabilidade Nacional','Conjunto de técnicas de cálculo dos agregados que quantificam a atividade económica de um país num período.'],
+  ['Unidade institucional','Centro elementar de decisão económica, com autonomia, função principal e recursos próprios.'],
+  ['Setor institucional','Conjunto de unidades institucionais com comportamento económico semelhante (mesma função e recursos).'],
+  ['ISFLSF','Setor que presta serviços não mercantis às famílias, financiado sobretudo por contribuições voluntárias.'],
+  ['Território económico','Território geográfico mais enclaves no estrangeiro e meios explorados por residentes, menos enclaves de outros países.'],
+  ['Unidade residente','Agente com centro de interesse económico no território há um ano ou mais, seja qual for a nacionalidade.'],
+  ['Unidade de produção homogénea','Unidade que produz um só produto com um mesmo processo produtivo.'],
+  ['Ramo de atividade','Conjunto de unidades de produção homogénea que produzem o mesmo produto.'],
+  ['Consumo intermédio','Bens e serviços utilizados e transformados no processo produtivo.'],
+  ['Múltipla contagem','Contar mais do que uma vez os consumos intermédios ao somar o valor bruto da produção.'],
+  ['Valor acrescentado bruto','Valor bruto da produção menos os consumos intermédios.'],
+  ['Consumo de capital fixo','Desgaste do capital fixo ao longo do ano (amortizações).'],
+  ['Saldo dos rendimentos primários com o RM','Rendimentos do trabalho, propriedade e empresa recebidos do RM menos os pagos ao RM.'],
+  ['FBCF','Aquisição de bens de capital fixo (máquinas, edifícios, equipamentos).'],
+  ['Variação de existências','Diferença entre os stocks no fim e no início do ano.'],
+  ['Procura interna','Consumo total mais investimento.'],
+  ['Procura global','Procura interna mais exportações (= PIBpm + importações).'],
+  ['Despesa interna','Procura interna mais exportações menos importações; igual ao PIBpm.'],
+  ['Despesa nacional','Despesa interna mais o saldo dos rendimentos primários com o RM; igual ao PNBpm.'],
+  ['Excedente bruto de exploração','Parte do valor acrescentado que remunera o capital (lucros, rendas, juros).'],
+  ['Rendimento misto','Rendimento dos trabalhadores por conta própria, que mistura remuneração do trabalho e do capital.'],
+  ['Preços correntes','Valorização das quantidades aos preços do próprio ano (valor nominal).'],
+  ['Preços constantes','Valorização das quantidades aos preços de um ano-base (valor real, em volume).'],
+  ['Deflator do PIB','PIB a preços correntes a dividir pelo PIB a preços constantes, vezes 100.'],
+  ['Taxa de desemprego','Percentagem de desempregados na população ativa.'],
+  ['Taxa de atividade','Percentagem da população ativa na população total.'],
+  ['Desemprego de longa duração','Desemprego de quem procura emprego há mais de um ano.'],
+  ['Desemprego tecnológico','Desemprego causado pela substituição de trabalhadores por máquinas e tecnologia.'],
+  ['Capital fixo','Bens de produção duradouros, usados em vários processos produtivos.'],
+  ['Capital circulante','Bens de produção não duradouros, incorporados ou gastos num só processo produtivo.'],
+  ['Produtividade marginal','Acréscimo de produção resultante de mais uma unidade do fator variável.'],
+  ['Lei dos rendimentos decrescentes','Com um fator fixo, acréscimos sucessivos do fator variável geram, a partir de certo ponto, acréscimos de produção cada vez menores.'],
+  ['Economias de escala','Diminuição do custo médio quando a quantidade produzida aumenta.'],
+  ['Deseconomias de escala','Aumento do custo médio quando a quantidade produzida aumenta.'],
+  ['Terciarização','Aumento do peso do setor terciário na produção e no emprego.']
+];
+
+// ===================== RONDAS =====================
+// formato: {q, o:[...], a: índice certo, e: explicação}
+const ROUNDS = {
+ circ: {name:'Circuito e agentes', qs:[
+  {q:'A função principal das famílias é', o:['consumir','produzir bens e serviços mercantis','redistribuir o rendimento','trocar bens e capitais com o exterior'], a:0, e:'Famílias → consumir.'},
+  {q:'A função principal das Administrações públicas é', o:['satisfazer necessidades coletivas e redistribuir o rendimento','captar poupanças e conceder crédito','produzir bens mercantis não financeiros','consumir'], a:0, e:'Estado/AP: necessidades coletivas + redistribuição.'},
+  {q:'As instituições financeiras têm como função principal', o:['prestar serviços financeiros (captar poupança, conceder crédito, seguros)','produzir bens e serviços não mercantis','redistribuir o rendimento','fornecer bens e serviços não mercantis aos indivíduos'], a:0, e:'IF = serviços financeiros.'},
+  {q:'«1000 horas de trabalho fornecidas pelas famílias às empresas» é um fluxo', o:['real','monetário','de compensação','financeiro'], a:0, e:'É uma entrega física (horas). A contrapartida em euros seria o fluxo monetário.'},
+  {q:'Porque se monetarizam os fluxos reais?', o:['Para os exprimir na mesma unidade e assim os poder comparar e somar','Porque os fluxos reais não existem','Para calcular a inflação','Porque o Estado o exige'], a:0, e:'Horas, metros, litros não se comparam; euros sim.'},
+  {q:'Verdadeiro ou falso: o circuito económico representa apenas fluxos monetários.', o:['Verdadeiro','Falso'], a:0, e:'Os slides dizem: no circuito usamos exclusivamente os fluxos monetários.'},
+  {q:'No circuito de uma economia aberta, as exportações são um fluxo monetário', o:['do Resto do Mundo para as empresas não financeiras','das empresas não financeiras para o Resto do Mundo','das instituições financeiras para o Resto do Mundo','do Estado para o Resto do Mundo'], a:0, e:'Quem exporta recebe dinheiro do RM.'},
+  {q:'X = 700 u.m. e M = 550 u.m. O fluxo de compensação é', o:['150 u.m., das instituições financeiras para o Resto do Mundo (saída de capitais)','150 u.m., do Resto do Mundo para as instituições financeiras (entrada de capitais)','1250 u.m., para o Resto do Mundo','inexistente, porque X > M'], a:0, e:'Superavit (X > M): sai a diferença para o RM.'},
+  {q:'X = 400 u.m. e M = 520 u.m. O fluxo de compensação é', o:['120 u.m., do Resto do Mundo para as instituições financeiras','120 u.m., das instituições financeiras para o Resto do Mundo','120 u.m., das empresas para o Resto do Mundo','920 u.m., do Resto do Mundo para as famílias'], a:0, e:'Défice (M > X): entram capitais do RM (empréstimos/créditos externos) nas IF.'},
+  {q:'As famílias recebem 800 de salários, 40 de juros e 60 de subsídios; pagam 120 de impostos e gastam 650 em consumo. Os depósitos (poupança) são', o:['130','250','1550','10'], a:0, e:'Recursos = 900; empregos sem depósitos = 770; depósitos = 900 − 770 = 130.'},
+  {q:'Verdadeiro ou falso: num circuito equilibrado, para cada agente, recursos = empregos.', o:['Verdadeiro','Falso'], a:0, e:'É a necessidade de equilíbrio entre recursos e empregos.'},
+  {q:'Fluxo monetário das famílias para o Estado:', o:['impostos e contribuições sociais','vencimentos e subsídios','depósitos','exportações'], a:0, e:'Vencimentos e subsídios vão do Estado para as famílias.'},
+  {q:'Fluxos monetários do Estado para as empresas não financeiras:', o:['despesas de consumo público e subsídios à produção','impostos e contribuições sociais','salários e lucros','depósitos e juros'], a:0, e:'O Estado compra às empresas e dá subsídios.'},
+  {q:'O Sr. Paulo recebe a pensão e coloca 150 € num depósito a prazo. As atividades económicas são', o:['redistribuição dos rendimentos e utilização dos rendimentos','distribuição e consumo','distribuição e redistribuição','produção e utilização'], a:0, e:'Pensão = redistribuição (Estado); depósito = utilização (poupança). Teste 1, item 3 (C).'}
+ ]},
+ cn: {name:'Conceitos da CN', qs:[
+  {q:'Unidade institucional é', o:['um centro elementar de decisão económica, com autonomia e recursos próprios','um conjunto de empresas do mesmo ramo','uma empresa de capitais públicos','uma unidade que produz um só produto'], a:0, e:'A última é a UPH.'},
+  {q:'Cada setor institucional agrupa as', o:['unidades institucionais que têm comportamento económico semelhante','empresas do mesmo setor de atividade','unidades sem capacidade de decisão autónoma','empresas do mesmo ramo de atividade'], a:0, e:'Exame 2007, 1.ª fase.'},
+  {q:'Associação de solidariedade social, financiada por donativos, que ajuda famílias carenciadas:', o:['ISFLSF','Administrações públicas','Sociedades não financeiras','Famílias'], a:0, e:'Serviços não mercantis + contribuições voluntárias.'},
+  {q:'Câmara Municipal de Faro:', o:['Administrações públicas','ISFLSF','Sociedades não financeiras','Resto do Mundo'], a:0, e:'Produtor não mercantil controlado pelo Estado.'},
+  {q:'Lusitânia Seguros:', o:['Sociedades financeiras','Sociedades não financeiras','ISFLSF','Administrações públicas'], a:0, e:'Seguros = serviços financeiros.'},
+  {q:'Família Smith, que vive em Londres e compra vinho português:', o:['Resto do Mundo','Famílias','ISFLSF','Sociedades não financeiras'], a:0, e:'Não residente → Resto do Mundo.'},
+  {q:'É residente num país o agente que', o:['tem lá o centro de interesse económico há um ano ou mais, seja qual for a nacionalidade','tem a nacionalidade desse país','trabalha nesse país, mesmo vivendo noutro','tem lá a sede há mais de seis meses'], a:0, e:'Residente ≠ nacional.'},
+  {q:'O Luís vive em Portugal e trabalha todos os dias em Espanha. É residente em', o:['Portugal','Espanha','nos dois países','nenhum dos dois'], a:0, e:'Centro de interesse económico = onde vive. (Teste 1, item 17.)'},
+  {q:'A embaixada de Espanha em Lisboa pertence ao território económico', o:['espanhol','português','dos dois países','de nenhum país'], a:0, e:'Enclaves de outros países não são território económico nacional.'},
+  {q:'Uma plataforma de petróleo da Galp (residente em PT) em águas internacionais é território económico', o:['português','de nenhum país','do país mais próximo','internacional'], a:0, e:'Explorada por residente → TE português.'},
+  {q:'Empresa de construção, de capitais espanhóis, a operar em Portugal há 3 anos:', o:['unidade residente em Portugal','unidade não residente, porque os sócios são espanhóis','unidade provisória','Resto do Mundo'], a:0, e:'Conta o tempo e o local de atividade, não o capital. (Tarefa 2, q. 9: B.)'},
+  {q:'Padaria que produz pão e bolos e também serve café ao balcão:', o:['sociedade não financeira; pelo menos dois ramos de atividade','famílias; um ramo','sociedade financeira; quatro ramos','sociedade não financeira; um ramo'], a:0, e:'Dois produtos com processos diferentes = 2 UPH = 2 ramos. (Tarefa 2, 10.3: C.)'},
+  {q:'Hotel que também explora termas:', o:['duas UPH e dois ramos de atividade','uma UPH e um ramo','uma UPH e dois ramos','duas UPH e um ramo'], a:0, e:'Teste 1, item 18 (V1: B).'},
+  {q:'Um dos objetivos da Contabilidade Nacional é', o:['registar, de forma quantificada, o conjunto da atividade económica de um país','aprovar medidas de política económica','elaborar as contas de cada empresa','decidir as operações dos agentes'], a:0, e:'Exame 2011, 2.ª fase.'},
+  {q:'A base militar do país A situada no país E pertence ao território económico de', o:['A','E','A e E','nenhum'], a:0, e:'Enclave de A no estrangeiro.'}
+ ]},
+ agr: {name:'Agregados e óticas', qs:[
+  {q:'O valor do produto numa economia pode determinar-se adicionando', o:['o valor acrescentado de todas as empresas','o valor bruto das vendas de todas as empresas','as quantidades produzidas','os salários pagos'], a:0, e:'Ficha de revisões teste 2, item 1 (C).'},
+  {q:'No método dos produtos finais só se contabiliza o', o:['valor dos bens que não voltam a ser transformados na economia','valor acrescentado das empresas residentes','valor dos consumos intermédios','valor consumido pelo Estado e pelas empresas'], a:0, e:'Ficha, item 2 (A).'},
+  {q:'O método dos valores acrescentados permite', o:['evitar que o valor de um bem seja contabilizado mais do que uma vez','avaliar o preço a custo de fatores','determinar exportações e importações','medir de acordo com os rendimentos'], a:0, e:'Ficha, item 3 (D).'},
+  {q:'PIBpm = 900 e PNBpm = 800. Então o saldo dos rendimentos primários com o RM foi', o:['negativo','positivo','nulo','impossível de saber'], a:0, e:'PNB = PIB + saldo → saldo = −100. Ficha, item 6 (A).'},
+  {q:'O consumo de capital fixo serve para calcular o', o:['produto líquido a partir do produto bruto','produto interno a partir do nacional','produto a preços correntes a partir de constantes','produto a preços de base a partir de mercado'], a:0, e:'Ficha, item 9 (A).'},
+  {q:'A procura global calcula-se', o:['somando à procura interna as exportações','somando à procura interna as importações','subtraindo à despesa interna as importações','somando consumo e investimento'], a:0, e:'Exame 2015. Também PG = PIBpm + M.'},
+  {q:'A despesa interna é igual a', o:['procura interna + exportações − importações','procura interna + importações','consumo total + exportações','procura global + importações'], a:0, e:'DI = PIBpm.'},
+  {q:'A despesa nacional obtém-se somando à despesa interna', o:['o saldo dos rendimentos primários com o RM','as importações','o consumo de capital fixo','os impostos líquidos de subsídios'], a:0, e:'DN = PNBpm.'},
+  {q:'O investimento (FBC) é composto por', o:['FBCF + variação de existências','consumo + poupança','exportações − importações','FBCF + consumo público'], a:0, e:''},
+  {q:'Na ótica do rendimento, o PIBpm é a soma de', o:['remunerações + EBE/rendimento misto + impostos sobre a produção e importação líquidos de subsídios','consumo + investimento + exportações − importações','VAB dos ramos + impostos sobre os produtos','salários + consumo de capital fixo'], a:0, e:'As outras são as óticas da despesa e da produção.'},
+  {q:'A diferença entre o RNB e o RNL corresponde', o:['ao consumo de capital fixo','aos impostos líquidos','aos consumos intermédios','aos subsídios'], a:0, e:'Tarefa 5, questão de exame 1 (C).'},
+  {q:'A ótica que nos diz o destino (utilização) dado à produção é a ótica', o:['da despesa','do rendimento','da produção','dos valores acrescentados'], a:0, e:'Tarefa 5, q. 1.'},
+  {q:'Para comparar o PIB ao longo de vários anos devem usar-se preços', o:['constantes','correntes','variáveis','de mercado do próprio ano'], a:0, e:'Só assim se vê a evolução das quantidades. (Tarefa 3, G. II, q. 5a: 3.)'},
+  {q:'O PIB nominal foi igual em 2019 e 2020, mas a quantidade produzida aumentou em 2020. O nível de preços em 2020 foi', o:['inferior','igual','superior','impossível de saber'], a:0, e:'Mesmo valor com mais quantidade → preços mais baixos. (q. 5c: 1.)'},
+  {q:'A taxa de variação real do PIB foi inferior à nominal. Isto deve-se', o:['ao aumento do nível médio de preços','à redução do nível de preços','à manutenção dos preços','à redução das quantidades'], a:0, e:'(q. 5d: 1.)'},
+  {q:'Verdadeiro ou falso: a procura interna inclui as exportações.', o:['Falso','Verdadeiro'], a:0, e:'PI = consumo total + investimento. Exportações são procura externa.'},
+  {q:'PIBpb = soma dos VAB = 4300; impostos líquidos de subsídios sobre os produtos = 700. O PIBpm é', o:['5000','4300','3600','7100'], a:0, e:'PIBpm = 4300 + 700.'}
+ ]},
+ t3: {name:'Tema 3 — Produção', qs:[
+  {q:'A gasolina é um bem económico. A afirmação é', o:['verdadeira, porque é necessário produzi-la','verdadeira, porque todos os bens são económicos','falsa, porque é muito cara','falsa, porque todos precisam dela'], a:0, e:'Ficha Tema 3, item 4 (B).'},
+  {q:'Automóvel e gasolina são bens', o:['complementares','sucedâneos','livres','não duradouros'], a:0, e:'Usados em conjunto.'},
+  {q:'É um recurso natural renovável', o:['a força do vento','o petróleo','o trabalho humano','a farinha'], a:0, e:'Item 5 (C).'},
+  {q:'Incluem-se na população ativa', o:['os desempregados e a população empregada','as donas de casa e os estudantes','os desempregados e os reformados','os empregados e as donas de casa'], a:0, e:'Item 8 (D).'},
+  {q:'A taxa de desemprego traduz', o:['a percentagem de desempregados na população ativa','a percentagem de inativos na população total','o número de desempregados','o número de inativos'], a:0, e:'Item 9 (A).'},
+  {q:'Na fábrica de secretárias, é capital circulante', o:['as placas de madeira','as secretárias','os camiões de transporte','os armazéns'], a:0, e:'Item 11 (A). Camiões e armazéns = capital fixo.'},
+  {q:'100 trabalhadores produzem 500 unidades; com 101 trabalhadores produzem 507. A produtividade marginal é', o:['7 unidades','5 unidades','0,5 unidades','5,07 unidades'], a:0, e:'507 − 500 = 7. Item 12 (C).'},
+  {q:'O acréscimo de 200 unidades com o 20.º trabalhador mede a', o:['produtividade marginal do trabalho','produtividade média do trabalho','produtividade média do capital','produtividade marginal do capital'], a:0, e:'Item 20 (B).'},
+  {q:'Os custos fixos', o:['não variam com a quantidade produzida','aumentam com a quantidade','são sempre zero a curto prazo','são os gastos em matérias-primas'], a:0, e:'Ex.: renda dos edifícios.'},
+  {q:'Quando a dimensão da empresa aumenta e o custo médio diminui, há', o:['economias de escala','deseconomias de escala','rendimentos decrescentes','custos totais decrescentes'], a:0, e:'Item 16 (B).'},
+  {q:'Um fator que explica deseconomias de escala é', o:['a dificuldade de gestão de empresas de maior dimensão','o aumento da produtividade','o melhor aproveitamento dos fatores','a redução dos custos'], a:0, e:'Item 17 (C).'},
+  {q:'Produção +10% e custo médio −18% a longo prazo:', o:['economias de escala','deseconomias de escala','rendimentos marginais constantes','rendimentos marginais decrescentes'], a:0, e:'Item 27 (A).'},
+  {q:'Desemprego de longa duração é o de quem procura emprego há mais de', o:['um ano','seis meses','três meses','dois anos'], a:0, e:''},
+  {q:'Terciarização é', o:['o aumento do peso do setor terciário na produção e no emprego','a redução do setor terciário','a passagem de empresas para o Estado','a automação das fábricas'], a:0, e:''},
+  {q:'Segundo a ficha do professor, a combinação ótima a curto prazo corresponde', o:['à máxima produtividade marginal','à máxima produção total','ao menor número de trabalhadores','à produtividade marginal negativa'], a:0, e:'Ficha Tema 3, p. 17.'},
+  {q:'A lei dos rendimentos decrescentes aplica-se', o:['a curto prazo, com pelo menos um fator fixo','a longo prazo, com todos os fatores variáveis','só ao fator capital','só quando a produção diminui'], a:0, e:''},
+  {q:'País com 44% do emprego no setor primário, 37% no secundário e 19% no terciário é provavelmente', o:['menos desenvolvido','muito desenvolvido','terciarizado','industrializado avançado'], a:0, e:'Muito peso no primário.'}
+ ]},
+ verbos: {name:'O que pede a pergunta?', qs:[
+  {q:'«Calcule… Apresente as fórmulas e todos os cálculos efetuados.» O que tens de escrever?', o:['Fórmula → substituição com os números → resultado → unidade (ex.: milhões de euros)','Só o resultado final','O resultado e uma frase','A fórmula, sem números'], a:0, e:'Só o resultado = 0 nessa etapa. Sem unidade = −1 ponto.'},
+  {q:'«Explique…»', o:['Dizer porquê/como, ligando causa e efeito com os conceitos e os dados','Apenas nomear o conceito','Copiar o texto do enunciado','Dar uma definição decorada'], a:0, e:''},
+  {q:'«Identifique…»', o:['Nomear (ex.: o setor institucional), sem desenvolver','Escrever um parágrafo explicativo','Calcular','Comparar duas situações'], a:0, e:''},
+  {q:'«Identifique e caracterize o setor institucional»', o:['Nome do setor + função principal + principais recursos','Só o nome','Só exemplos','Função das famílias'], a:0, e:'Critério do Teste 1, item 16.'},
+  {q:'«Justifique se o Luís é residente em…»', o:['Dar a resposta e a razão, usando os conceitos de residente e de território económico','Dizer só sim ou não','Falar da nacionalidade','Descrever o emprego dele'], a:0, e:''},
+  {q:'«Compare o custo de oportunidade… Ilustre com valores monetários»', o:['Calcular para cada caso, em euros, e dizer se é igual, maior ou menor','Descrever o gráfico','Definir custo de oportunidade','Calcular só para uma empresa'], a:0, e:'Teste 1, item 4: 80 × 600 = 48 000 € para cada empresa.'},
+  {q:'«Explique a complementaridade entre X e Y, com base na notícia. Comece por identificar no texto…»', o:['1) identificar no texto o que corresponde a X e a Y; 2) explicar como um depende do outro e vice-versa','Descrever todos os agentes económicos','Dar a definição de X','Resumir a notícia'], a:0, e:'Identifica primeiro no texto, depois explica a ligação nos dois sentidos.'}
+ ]}
+};
+
+const MINI = {
+ comp: {name:'Mini-ficha · Fluxo de compensação', qs:[
+  {q:'X = 300, M = 380. O fluxo de compensação:', o:['entrada de 80 do RM nas instituições financeiras','saída de 80 das IF para o RM','saída de 680','não existe'], a:0, e:'Défice → entram capitais.'},
+  {q:'X = 900, M = 640. O fluxo de compensação:', o:['saída de 260 das IF para o RM','entrada de 260 do RM nas IF','entrada de 1540','saída de 640'], a:0, e:'Superavit → saem capitais.'},
+  {q:'Os fluxos do país A para o RM são inferiores aos do RM para o país A. Então', o:['há um fluxo de compensação de saída de valores monetários','há um fluxo de compensação de entrada','a economia fica sempre desequilibrada','o fluxo de compensação é igual às exportações'], a:0, e:'Entra mais do que sai → a diferença sai. Teste 1, item 12 (V1: A).'},
+  {q:'O saldo comercial é negativo. Isto significa que', o:['as importações superaram as exportações e há entrada de capitais (empréstimos externos)','as exportações superaram as importações','há saída de capitais','o PIB caiu'], a:0, e:''},
+  {q:'Entre que agentes se estabelece o fluxo de compensação?', o:['Resto do Mundo e instituições financeiras','Resto do Mundo e empresas não financeiras','Estado e famílias','Famílias e instituições financeiras'], a:0, e:'As trocas de bens são RM ↔ empresas; a compensação é RM ↔ IF.'}
+ ]},
+ resid: {name:'Mini-ficha · Residência e território', qs:[
+  {q:'A Luísa, espanhola, passa a maior parte do ano numa plataforma da Galp em águas internacionais. É residente em', o:['Portugal','Espanha','nenhum país','no país mais próximo da plataforma'], a:0, e:'A plataforma é TE português e o centro de interesse dela está lá.'},
+  {q:'A família Santos, portuguesa, vive em Paris há 14 meses. Para Portugal é', o:['não residente (Resto do Mundo)','residente','residente só nas férias','ISFLSF'], a:0, e:'Mais de um ano em França.'},
+  {q:'Giovane trabalha no Algarve há 11 meses. É', o:['não residente em Portugal (ainda não fez um ano)','residente em Portugal','residente em Itália por ser italiano','residente nos dois'], a:0, e:'Tarefa 2, q. 6.'},
+  {q:'Uma pastelaria de capitais ingleses, cujos donos vivem no Algarve, produz e vende só no Reino Unido desde 2024. É residente', o:['no Reino Unido','em Portugal','nos dois','em nenhum'], a:0, e:'Conta onde exerce a atividade (Teste 1, item 15, IV verdadeira).'},
+  {q:'O espaço aéreo de Portugal faz parte', o:['do território geográfico e do território económico português','só do território geográfico','só do território económico','de nenhum'], a:0, e:'Teste 1, item 15, V.'}
+ ]},
+ taxa: {name:'Mini-ficha · Taxas de variação', qs:[
+  {q:'A produção passou de 50 para 150 unidades. A taxa de variação foi', o:['+200%','+300%','+100%','+66,7%'], a:0, e:'(150 − 50)/50 × 100 = 200%.'},
+  {q:'De 200 para 180, a taxa de variação é', o:['−10%','−20%','−11,1%','+10%'], a:0, e:'(180 − 200)/200 = −0,10.'},
+  {q:'PIB de 169 400 com taxa de variação de −10%. O novo PIB é', o:['152 460','186 340','169 390','16 940'], a:0, e:'169 400 × 0,90.'},
+  {q:'O PIB de 2016 foi 165 000 e cresceu 10% desde 2010. O PIB de 2010 foi', o:['150 000','148 500','181 500','155 000'], a:0, e:'165 000 / 1,10. (Não é × 0,90!)'},
+  {q:'A poupança era 2800 e variou −3,5%. Passou a ser', o:['2702','2798','2898','2702,5'], a:0, e:'2800 × 0,965. (Teste 1, item 8.)'},
+  {q:'A taxa de desemprego passou de 8,0% para 8,3%. Aumentou', o:['0,3 pontos percentuais (≈ +3,75%)','0,3%','3%','8,3%'], a:0, e:'Diferença entre percentagens = pontos percentuais.'}
+ ]},
+ tab: {name:'Mini-ficha · Ler tabelas e impostos', qs:[
+  {q:'A tabela dá "Consumo total 150" e "Investimento bruto 35". A procura interna é', o:['185','150','185 + FBCF','220'], a:0, e:'Não voltes a somar componentes que já estão no agregado.'},
+  {q:'A tabela dá "Investimento bruto 35" e "FBCF 34". A variação de existências é', o:['1','69','35','34'], a:0, e:'Investimento = FBCF + VE.'},
+  {q:'Para passar do VAB a preços de base ao PIB a preços de mercado somam-se', o:['os impostos líquidos de subsídios sobre os produtos','os impostos sobre a produção e importação líquidos','as amortizações','as importações'], a:0, e:'Tarefa 5, questão de exame 4.2.'},
+  {q:'Tabela com VAB 400, 900, 3000 e "impostos líquidos de subsídios 700". O PIB a preços DE BASE é', o:['4300','5000','7100','6400'], a:0, e:'Ficha, itens 5 e 7 (C).'},
+  {q:'Com VAB 790 e 380 e consumos intermédios 257 e 185, o valor bruto da produção é', o:['1612','1170','442','728'], a:0, e:'VBP = VAB + CI = 1170 + 442. Ficha, item 4 (B).'}
+ ]}
+};
+// ===================== FICHAS RESOLVIDAS =====================
+// tipo mc: o, a ; sol: html
+function T(rows){ // tabela simples: [[cab...],[...]]
+  let h='<table>'; rows.forEach((r,i)=>{h+='<tr>'+r.map((c,j)=>i==0?'<th'+(j?' class="n"':'')+'>'+c+'</th>':'<td'+(j?' class="n"':'')+'>'+c+'</td>').join('')+'</tr>'}); return h+'</table>';
+}
+const FICHAS = [
+ {g:'Ficha de revisões — 2.º teste (p. 1–3)', items:[
+  {n:'1', q:'O valor do produto numa economia, durante um certo período de tempo, pode ser determinado adicionando', o:['as quantidades dos bens produzidos pelas empresas.','o valor bruto das vendas de todas as empresas.','o valor acrescentado de todas as empresas.','os salários pagos pelas empresas aos trabalhadores.'], a:2, sol:'Produto = Σ VAB. As vendas brutas têm múltipla contagem; quantidades não se somam.'},
+  {n:'2', q:'Quando se calcula o valor do produto segundo o método dos produtos finais, apenas se contabiliza o', o:['valor dos bens vendidos que não voltam a sofrer transformações na economia.','valor acrescentado pelas empresas residentes.','valor dos consumos intermédios.','valor dos bens consumidos pelo Estado e pelas empresas.'], a:0, sol:'Bens finais = não voltam a ser transformados.'},
+  {n:'3', q:'Na ótica da produção, o método dos valores acrescentados permite', o:['avaliar o preço de um bem a custo de fatores.','determinar importações e exportações.','medir o valor dos bens de acordo com os rendimentos.','evitar que o valor de um bem seja contabilizado mais do que uma vez.'], a:3, sol:'Resolve a múltipla contagem.'},
+  {n:'4', q:'Economia com dois produtores em 2013 (milhares de u.m.):'+T([['Produtor','VAB','Consumos intermédios'],['A','790','257'],['B','380','185']])+'O valor (bruto) da produção foi', o:['1047','1612','728','442'], a:1, sol:'VBP = VAB + CI = (790 + 380) + (257 + 185) = 1170 + 442 = <b>1612 milhares de u.m.</b>'},
+  {n:'5 e 7', q:'Contas nacionais do país A:'+T([['Setor','VAB (u.m.)','Valor total da produção'],['Primário','400','600'],['Secundário','900','2300'],['Terciário','3000','3500'],['Impostos líq. de subsídios','700','700']])+'O PIB a preços de base foi', o:['7100 u.m.','5000 u.m.','4300 u.m.','6400 u.m.'], a:2, sol:'PIBpb = Σ VABpb = 400 + 900 + 3000 = <b>4300 u.m.</b> Os impostos só entram no PIB a preços de mercado (5000). A coluna do valor da produção é uma armadilha.'},
+  {n:'6', q:'PIBpm = 900 M€ e PNBpm = 800 M€. Podemos afirmar que', o:['o saldo dos rendimentos com o resto do mundo foi negativo.','o saldo dos rendimentos com o resto do mundo foi positivo.','os impostos indiretos líquidos foram negativos.','os impostos indiretos líquidos foram positivos.'], a:0, sol:'PNB = PIB + saldo → 800 = 900 + saldo → saldo = −100.'},
+  {n:'8', q:'Contas de 2014 (milhões de euros):'+T([['Agregado','Valor'],['Produto interno líquido pm','200 000'],['Despesa nacional','255 000'],['Saldo rend. trabalho, propriedade e empresa com RM','25 000'],['Importações','40 000']])+'Podemos afirmar que', o:['as amortizações foram 55 000','as amortizações foram 30 000','o PIBpm foi 215 000','o PIBpm foi 225 000'], a:1, sol:'Despesa nacional = PNBpm = 255 000 → PIBpm = 255 000 − 25 000 = 230 000. CCF = PIBpm − PILpm = 230 000 − 200 000 = <b>30 000 M€</b>.'},
+  {n:'9', q:'O instituto de estatística obteve o valor do consumo de capital fixo (100 mil €). Esse valor serve para calcular o', o:['produto líquido a partir do produto bruto.','produto interno a partir do nacional.','produto a preços correntes a partir de constantes.','produto a preços de base a partir de mercado.'], a:0, sol:'Líquido = Bruto − CCF.'}
+ ]},
+ {g:'Tarefa 2 — Conceitos da Contabilidade Nacional', items:[
+  {n:'2', q:'Um dos objetivos da Contabilidade Nacional é', o:['decidir as operações dos agentes residentes.','elaborar as contas de cada empresa.','aprovar medidas de política económica.','registar, de forma quantificada, o conjunto da atividade económica de um país.'], a:3, sol:'Exame 2011.'},
+  {n:'3.3', q:'Setor institucional de: a) Maxmat; b) BPI; c) Câmara de Faro; d) CIMPOR; e) Família Silva (Évora); f) Família Smith (Londres); g) "Futuro Viver" (solidariedade); h) Lusitânia Seguros; i) importadoras da Zona Euro; j) Universidade do Porto.', sol:'a) Sociedades não financeiras · b) Sociedades financeiras · c) Administrações públicas · d) Sociedades não financeiras · e) Famílias · f) Resto do Mundo · g) ISFLSF · h) Sociedades financeiras · i) Resto do Mundo · j) Administrações públicas.'},
+  {n:'4', q:'Cada setor institucional agrupa as', o:['empresas do mesmo setor de atividade.','unidades institucionais sem capacidade de decisão autónoma.','unidades institucionais que têm comportamento económico semelhante.','empresas do mesmo ramo de atividade.'], a:2, sol:'Exame 2007.'},
+  {n:'5', q:'Unidades que fornecem serviços não mercantis para consumo individual, com recursos de contribuições voluntárias:', o:['Sociedades de Capital de Risco','Sociedades não Financeiras','Instituições sem Fim Lucrativo ao Serviço das Famílias','Instituições de Segurança Social'], a:2, sol:'ISFLSF.'},
+  {n:'6', q:'Residentes ou não em Portugal? I. Mineira chinesa instalada há 13 meses no Alentejo. II. Giovane trabalha há 11 meses no Algarve. III. Família Santos (portugueses) vive em Paris há 14 meses. IV. Malha de Seda, Lda., sede em Lisboa. V. Cadeia de hambúrgueres em Portugal desde 1991.', sol:'<b>Residentes:</b> I, IV, V (atividade em PT há ≥ 1 ano). <b>Não residentes:</b> II (menos de 1 ano) e III (centro de interesse em França há mais de 1 ano).'},
+  {n:'7', q:'Pertencem ao território económico português: a) espaço aéreo da Madeira; b) embaixada de Espanha em Lisboa; c) embaixada de Portugal no Brasil; d) terreno no Alentejo de uma fábrica alemã; e) plataforma da Galp em águas internacionais; f) base das Lajes (usada pela Força Aérea dos EUA).', sol:'<b>a, c, d, e.</b> b) é território económico espanhol. f) Seguindo o critério do Teste 1 (base de Al Udeid, no Catar, considerada falsa como território do Catar na V1), a parcela usada por forças de outro país conta para esse país. <i>Dúvida a confirmar com o professor.</i>'},
+  {n:'8', q:'Parcelas: I – base militar de A no país E; II – embaixada de B em A; III – base militar de C em A; IV – embaixada de A em D. Constituem território económico de A:', o:['I e IV','II e III','I e II','III e IV'], a:0, sol:'Enclaves de A no estrangeiro (I e IV). Exame 2019, época especial.'},
+  {n:'9', q:'Empresa de construção de capitais espanhóis, a operar em Portugal há três anos, construiu uma estrada nos Açores durante seis meses. É uma', o:['unidade externa (capitais espanhóis)','unidade residente em Portugal (atividade há três anos)','unidade não residente (sócios espanhóis)','unidade provisória (estrada de seis meses)'], a:1, sol:'O que conta é o centro de interesse económico há ≥ 1 ano.'},
+  {n:'10.2', q:'Os ramos de atividade agrupam as unidades de produção que', o:['exercem uma atividade idêntica ou similar.','dependem do mesmo setor.','exercem funções no mesmo setor.','dependem do mesmo centro de decisão.'], a:0, sol:''},
+  {n:'10.3', q:'Padaria que produz pão e bolos e serve café ao balcão:', o:['famílias; pelo menos dois ramos','sociedades não financeiras; mais de quatro ramos','sociedades não financeiras; pelo menos dois ramos','sociedades financeiras; mais de quatro ramos'], a:2, sol:'Duas UPH → dois ramos.'}
+ ]},
+ {g:'Tarefa 3 — Ótica da produção, agregados e preços', items:[
+  {n:'G.I 2', q:'Economia fechada que só produz iogurte (25 000) usando leite (4 000), fruta (6 000) e eletricidade (2 000). Explique o problema da múltipla contagem com os valores.', sol:'Somando todas as produções obtém-se 37 000 u.m. Mas o leite, a fruta e a eletricidade já estão incorporados no valor do iogurte (são consumos intermédios); somá-los conta-os duas vezes. O produto é apenas <b>25 000 u.m.</b> (valor do bem final), ou a soma dos VAB: iogurte 25 000 − 12 000 = 13 000; leite 4 000; fruta 6 000; eletricidade 2 000 → 25 000.'},
+  {n:'G.I 3', q:'A (agrícola): fruta às famílias 1500, cereais à moagem 2500, algodão à fábrica de tecidos 2250. B (moagem): farinha à padaria 3500. C (tecidos): às famílias 1000, à têxtil 3500. D (padaria): pão 5000. E (têxtil): vestuário 6000. Valor do produto pelos dois métodos.', sol:'<b>Produtos finais:</b> fruta 1500 + tecidos às famílias 1000 + pão 5000 + vestuário 6000 = <b>13 500 u.m.</b><br><b>Valores acrescentados:</b> A = 6250 − 0 = 6250; B = 3500 − 2500 = 1000; C = 4500 − 2250 = 2250; D = 5000 − 3500 = 1500; E = 6000 − 3500 = 2500. Soma = <b>13 500 u.m.</b>'},
+  {n:'G.I 4', q:T([['Empresa','VAB','Consumo intermédio'],['A','161 993','47 854'],['B','169 642','50 608'],['C','177 465','53 398']])+'Calcule 4.1 o valor da produção; 4.2 o valor do produto.', sol:'4.1 VBP = Σ VAB + Σ CI = 509 100 + 151 860 = <b>660 960 u.m.</b><br>4.2 Produto = Σ VAB = <b>509 100 u.m.</b>'},
+  {n:'G.I 5', q:'PIB = 500 000 M€. VAB em % do PIB: primário 8, secundário 32, terciário 60. VBP: 100 000, 250 000, 400 000. 5.1 VAB de cada setor; 5.2 consumo intermédio.', sol:'5.1 Primário 0,08 × 500 000 = <b>40 000</b>; secundário <b>160 000</b>; terciário <b>300 000</b> M€.<br>5.2 CI = VBP − VAB = (100 000 − 40 000) + (250 000 − 160 000) + (400 000 − 300 000) = <b>250 000 M€</b>.'},
+  {n:'G.II 2', q:'PIB 150 900; PIL 148 300 (milhões u.m.). 2.1 CCF? 2.2 Se os rendimentos pagos ao RM = recebidos, PNB?', sol:'2.1 CCF = PIB − PIL = <b>2 600 milhões u.m.</b><br>2.2 Saldo = 0 → PNB = PIB = <b>150 900 milhões u.m.</b>, porque PNB = PIB + saldo dos rendimentos primários com o RM.'},
+  {n:'G.II 4', q:'País C, 2019: PNB 175 900; CI 60 500; CCF 30 200; saldo com o RM 6 500. PIB em 2020, sabendo que variou −10%.', sol:'PIB<sub>2019</sub> = PNB − saldo = 175 900 − 6 500 = 169 400 M€.<br>PIB<sub>2020</sub> = 169 400 × (1 − 0,10) = <b>152 460 M€</b>. (CI e CCF são distratores.)'},
+  {n:'G.II 5', q:'Completar: a) para comparar o PIB ao longo dos anos usam-se preços ___; b) aumento do PIB a preços de um ano-base → aumento ___; c) PIB nominal igual e quantidade superior → nível de preços ___; d) variação real < nominal devido ___ dos preços.', sol:'a) <b>3</b> constantes · b) <b>2</b> da quantidade produzida · c) <b>1</b> inferior · d) <b>1</b> ao aumento.'},
+  {n:'G.II 6', q:T([['Ano','Preços correntes','Preços constantes 2019'],['2019','200','200'],['2020','200','260'],['2021','200','240']])+'Preço em 2019 = 4 €. a) quantidades; b) preços; 6.3 deflator.', sol:'a) Q = valor a preços constantes / preço de 2019: 2019: 50; 2020: 65; 2021: 60.<br>b) P = valor corrente / Q: 2019: 4 €; 2020: 3,08 €; 2021: 3,33 €.<br>6.2 A preços correntes o produto parece estagnado (200), mas as quantidades subiram e os preços desceram; só a preços constantes se vê a evolução real.<br>6.3 Deflator 2020 = 200/260 × 100 = <b>76,9</b>; 2021 = 200/240 × 100 = <b>83,3</b>. Os preços ficaram abaixo de 2019, mas subiram de 2020 para 2021.'},
+  {n:'G.II 7', q:'2022: correntes 3200, constantes 3200; 2023: correntes 3000, constantes 3300. De 2022 para 2023:', o:['crescimento real 6,25%; preços −9,09%','decréscimo real 6,25%; preços +3,125%','crescimento real 3,125%; preços −9,09%','crescimento real 3,125%; preços −6,25%'], a:2, sol:'Real: (3300 − 3200)/3200 = 3,125%. Deflator 2023 = 3000/3300 × 100 = 90,91 → −9,09%.'}
+ ]},
+ {g:'Tarefa 4 — Ótica da despesa', items:[
+  {n:'2', q:T([['País A, 2021 (M€)','Valor'],['Consumo privado','200 000'],['Investimento','50 000'],['Procura interna','320 000'],['Exportações','80 000'],['Importações','95 000']])+'a) consumo público; b) exportações líquidas; c) procura global; d) despesa interna; e) PIBpm.', sol:'a) Cpub = PI − CP − I = 320 000 − 200 000 − 50 000 = <b>70 000 M€</b><br>b) X − M = <b>−15 000 M€</b><br>c) PG = PI + X = <b>400 000 M€</b><br>d) DI = PI + X − M = <b>305 000 M€</b><br>e) PIBpm = DI = <b>305 000 M€</b>'},
+  {n:'3', q:T([['2020 (M€)','Valor'],['Despesa interna','5830'],['Consumo privado','3210'],['Consumo público','900'],['Investimento','1020'],['Importações','60'],['Saldo rend. primários com RM','−200']])+'a) procura externa; b) procura interna; c) consumo total; d) procura global; e) despesa nacional.', sol:'b) PI = 3210 + 900 + 1020 = <b>5130</b><br>a) DI = PI + X − M → X = 5830 − 5130 + 60 = <b>760</b><br>c) Consumo total = 3210 + 900 = <b>4110</b><br>d) PG = PI + X = <b>5890</b> (= DI + M)<br>e) DN = DI + saldo = 5830 − 200 = <b>5630</b> (M€)'},
+  {n:'4', q:T([['2011 (M€)','Valor'],['Consumo total','150'],['Investimento bruto','35'],['FBCF','34'],['Procura interna','185'],['Exportações','55'],['Procura externa líquida','−15']])+'Taxa de crescimento do PIB entre 2010 e 2011 (PIB 2010 = 160).', sol:'PIB<sub>2011</sub> = PI + PEL = 185 − 15 = 170 M€.<br>t = (170 − 160)/160 × 100 = <b>6,25%</b>.'},
+  {n:'5', q:T([['País C, 2011 (M€)','Valor'],['Consumo privado','110 400'],['Investimento','30 200'],['Procura interna','175 900'],['Exportações','60 500'],['Procura global','236 400'],['Importações','67 000']])+'PIB em 2012, sabendo que variou −10%.', sol:'PIB<sub>2011</sub> = PG − M = 236 400 − 67 000 = 169 400 M€.<br>PIB<sub>2012</sub> = 169 400 × 0,90 = <b>152 460 M€</b>.'},
+  {n:'6', q:T([['Portugal 2008 (M€)','Valor'],['Procura interna','189 306,0'],['Despesa nacional','165 835,6'],['Exportações','55 801,8'],['Importações','73 124,7']])+'Saldo dos rendimentos com o RM.', sol:'DI = PI + X − M = 189 306,0 + 55 801,8 − 73 124,7 = 171 983,1 M€.<br>Saldo = DN − DI = 165 835,6 − 171 983,1 = <b>−6 147,5 M€</b>.'},
+  {n:'7', q:T([['2012 (M€)','Valor'],['Procura interna','190'],['Despesa nacional','165'],['Exportações','40'],['Importações','75'],['Amortizações','30']])+'Produto Interno Líquido pm.', sol:'PIBpm = PI + X − M = 190 + 40 − 75 = 155. PILpm = 155 − 30 = <b>125 M€</b>.'},
+  {n:'8', q:T([['2013 (M€)','Valor'],['Despesa interna','7500'],['Exportações','500'],['Importações','800'],['Saldo rend. com RM','−200'],['Consumo privado','2500']])+'a) procura interna; b) despesa nacional.', sol:'a) PI = DI − X + M = 7500 − 500 + 800 = <b>7800 M€</b><br>b) DN = 7500 − 200 = <b>7300 M€</b>'},
+  {n:'9', q:T([['2015 (M€)','Valor'],['Despesa interna','3820'],['Consumo privado','1700'],['Consumo público','850'],['Investimento','1030'],['Importações','780']])+'a) procura global; b) exportações.', sol:'a) PG = DI + M = 3820 + 780 = <b>4600 M€</b><br>b) PI = 1700 + 850 + 1030 = 3580; X = PG − PI = <b>1020 M€</b>'},
+  {n:'10', q:T([['(M€)','2014','2015'],['PIL pm','119,0','153,6'],['Procura interna','103,1','150,0'],['Exportações','27,0','28,0'],['Exportações líquidas','20,0','23,1']])+'a) CCF em 2014; b) procura global em 2015.', sol:'a) PIB<sub>2014</sub> = PI + XL = 103,1 + 20,0 = 123,1; CCF = 123,1 − 119,0 = <b>4,1 M€</b><br>b) PG<sub>2015</sub> = PI + X = 150,0 + 28,0 = <b>178,0 M€</b>'},
+  {n:'11', q:'2010: consumo total = 77% do PIB; procura interna = 159 000 M€. Em 2016 o PIB foi 165 000 e variou +10% entre 2010 e 2016. Investimento em 2010?', sol:'PIB<sub>2010</sub> = 165 000 / 1,10 = 150 000. Consumo total = 0,77 × 150 000 = 115 500. I = PI − Ct = 159 000 − 115 500 = <b>43 500 M€</b>.'},
+  {n:'12', q:T([['País A, 2017 (M€)','Valor'],['Despesa nacional','160 000'],['Consumo total','120 000'],['Procura global','185 000'],['Exportações','45 000'],['Saldo rend. com RM','−10 000']])+'Importações.', sol:'PIBpm = DN − saldo = 160 000 + 10 000 = 170 000. M = PG − PIBpm = 185 000 − 170 000 = <b>15 000 M€</b>.'}
+ ]},
+ {g:'Tarefa 5 — Ótica do rendimento', items:[
+  {n:'1', q:'Completa com a ótica: soma de remunerações, impostos líquidos e EBE → ___; contributo dos ramos → ___; procura interna + procura externa líquida → ___; destino da produção → ___; repartição do rendimento → ___.', sol:'do rendimento · da produção · da despesa · da despesa · do rendimento.'},
+  {n:'2', q:T([['2020 (M€)','Valor'],['EBE','5450'],['Remunerações do trabalho','8670'],['Rend. primários pagos ao RM','750'],['Rend. primários recebidos do RM','860'],['Impostos s/ produção e importação','1100'],['Subsídios','910']])+'a) Rendimento interno; b) RNBpm.', sol:'a) PIBpm (ótica do rendimento) = 8670 + 5450 + (1100 − 910) = <b>14 310 M€</b>. (Se o professor definir rendimento interno a custo de fatores, é só remunerações + EBE = 14 120 M€)<br>b) RNBpm = 14 310 + (860 − 750) = <b>14 420 M€</b>'},
+  {n:'3', q:T([['(M€)','PIBpm','Remunerações','EBE','Impostos líq.'],['2017','(A)','86 097,3','82 658,4','27 191,5'],['2018','205 184,1','(B)','84 646,0','28 905,0'],['2019','214 374,6','97 099,3','(C)','29 959,7'],['2020','200 087,6','97 625,1','78 320,5','(D)']]), sol:'PIBpm = R + EBE + Imp. líq.<br>(A) = 86 097,3 + 82 658,4 + 27 191,5 = <b>195 947,2</b> · (B) = 205 184,1 − 84 646,0 − 28 905,0 = <b>91 633,1</b> · (C) = 214 374,6 − 97 099,3 − 29 959,7 = <b>87 315,6</b> · (D) = 200 087,6 − 97 625,1 − 78 320,5 = <b>24 142,0</b>'},
+  {n:'4', q:T([['(M€)','Valor'],['Valor da produção','317 058'],['Consumo final','143 444'],['Investimento','38 824'],['Consumos intermédios','171 360'],['Impostos líq. sobre os produtos','23 039'],['Impostos s/ produção e importação líq.','22 173'],['Exportações líquidas','−13 531'],['Remunerações','82 876'],['EBE e rendimento misto','63 688']])+'Comprove a igualdade básica.', sol:'Produção: 317 058 − 171 360 + 23 039 = <b>168 737</b>. Despesa: 143 444 + 38 824 − 13 531 = <b>168 737</b>. Rendimento: 82 876 + 63 688 + 22 173 = <b>168 737</b>. Produto = Despesa = Rendimento.'},
+  {n:'Exame 2', q:T([['(M€)','2018','2019','2020'],['Remunerações','91 633','95 859','96 972'],['Impostos líq. s/ prod. e importação','28 905','29 974','24 124'],['Exportações','89 144','93 163','74 303'],['Importações','88 194','92 349','78 402'],['PIBpm','205 184','213 949','202 440']])+'O EBE/rendimento misto foi', o:['118 090 em 2019','121 600 em 2020','88 116 em 2019','92 873 em 2020'], a:2, sol:'EBE = PIBpm − R − Imp. 2019: 213 949 − 95 859 − 29 974 = <b>88 116</b>.'},
+  {n:'Exame 3', q:T([['(M€)','2001','2021'],['VABpb','119 098','182 428'],['EBE/rend. misto','54 668','2669'],['Impostos líq. s/ prod. e imp.','15 712','105 559'],['Despesa interna','135 775','211 280'],['Procura global','186 901','306 584']])+'Remunerações em 2001 e 2021:', o:['81 107; 208 611','65 395; 103 052','64 430; 179 753','48 718; 74 194'], a:1, sol:'Despesa interna = PIBpm. R = PIBpm − EBE − Imp.: 2001: 135 775 − 54 668 − 15 712 = 65 395; 2021: 211 280 − 2669 − 105 559 = 103 052.'},
+  {n:'Exame 4.1', q:T([['(M€)','2020','2021'],['PIBpm','200 088','211 280'],['Impostos líq. s/ produtos','25 790','28 852'],['Impostos líq. s/ prod. e importação','101 485','105 559'],['Exportações','74 097','88 822'],['Importações','78 323','95 304']])+'Procura global em 2020:', o:['274 185','121 765','278 411','125 991'], a:2, sol:'PG = PIBpm + M = 200 088 + 78 323 = <b>278 411</b>.'},
+  {n:'Exame 4.2', q:'Com a mesma tabela, o VAB a preços de base em 2021 foi', o:['182 428','105 721','225 878','240 132'], a:0, sol:'VABpb = PIBpm − impostos líq. sobre os produtos = 211 280 − 28 852 = <b>182 428</b>.'},
+  {n:'Exame 6', q:'Circuito de 2019 (M€): famílias recebem salários 147 (das sociedades não financeiras) e 25 (das financeiras); gastam 101 em consumo, pagam 4 de impostos diretos e depositam 67. AP recebem impostos 4 (famílias) + 2 (financeiras) e gastam 6 em consumo. RM paga 65 de exportações às SNF; SF pagam 65 de amortizações ao RM; SNF depositam 25 nas SF. Completa: procura interna ___; despesa interna ___; ótica do rendimento: soma ___; AP com recursos ___ aos empregos.', sol:'a) PI = consumo privado + público = 101 + 6 = <b>107 M€</b> (3) · b) DI = PI + X − M = 107 + 65 − 0 = <b>172 M€</b> (2) (as amortizações são fluxo financeiro, não importação) · c) das remunerações dos fatores produtivos (1): 147 + 25 = 172 · d) <b>igual</b> (1): recursos 6 = empregos 6.'},
+  {n:'Exame 7', q:'Empresa E (sem consumos intermédios) vende farinha por 8000; empresa F acrescenta 15 000 ao valor da farinha. Salários 10 000, rendas 7000, lucros 6000. O produto foi ___ (15 000 / 17 000 / 23 000); corresponde também, pela ótica ___, à soma das remunerações; o produto é distinto do valor ___, que é a soma do consumo final e do valor ___.', sol:'a) <b>23 000</b> (8000 + 15 000) · b) <b>do rendimento</b> (10 000 + 7000 + 6000 = 23 000) · c) <b>bruto da produção</b> (31 000) · d) <b>dos consumos intermédios</b> (8000).'}
+ ]},
+ {g:'Ficha de revisões — Tema 3 (Produção)', items:[
+  {n:'Ex. 2.4', q:T([['','País A','País B'],['Setor I','20%','44%'],['Setor II','45%','37%'],['Setor III','35%','19%']])+'Classifique os países quanto ao desenvolvimento.', sol:'B é menos desenvolvido (44% no primário, pouco terciário). A está mais desenvolvido (industrializado), mas ainda sem terciarização forte.'},
+  {n:'Ex. 5.3', q:'País Alfa, 2012 (milhares): população total 12 678; empregada 6678; desempregada 897. a) população ativa; b) composição da população total; c) taxa de atividade; d) taxa de desemprego.', sol:'a) PA = 6678 + 897 = <b>7575 milhares</b><br>b) PT = ativa 7575 + inativa 5103<br>c) TA = 7575/12 678 × 100 = <b>59,7%</b> (quase 60 em cada 100 residentes estão disponíveis para trabalhar)<br>d) TD = 897/7575 × 100 = <b>11,8%</b> (cerca de 12 em cada 100 ativos estão desempregados)'},
+  {n:'Ex. 8.3', q:'Empresa produz 3200 unidades por mês, vendidas a 100 u.m. cada, com 12 trabalhadores. Produtividade média do trabalho em termos monetários.', sol:'Valor da produção = 3200 × 100 = 320 000 u.m. Pmédia = 320 000 / 12 = <b>26 666,7 u.m. por trabalhador</b> (por mês).'},
+  {n:'Ex. 9', q:T([['Capital','Trabalhadores','Produção'],['4 máquinas','20','300'],['','21','350'],['','22','420'],['','23','500'],['','24','550'],['','25','590']])+'Complete a produtividade marginal e indique a combinação ótima.', sol:'Pmg: 21.º = 50; 22.º = 70; 23.º = <b>80</b>; 24.º = 50; 25.º = 40. Combinação ótima (máxima Pmg, segundo a ficha): <b>4 máquinas e 23 trabalhadores</b>. A partir do 24.º verifica-se a lei dos rendimentos decrescentes.'},
+  {n:'Ex. 10.2', q:'1000 unidades; custos fixos 200 u.m.; custos variáveis 1300 u.m. Custo médio?', sol:'CT = 200 + 1300 = 1500. CM = 1500/1000 = <b>1,5 u.m. por unidade</b>.'},
+  {n:'Item 30', q:'Duas empresas usam 15 000 horas de trabalho e 5 máquinas. a) As máquinas fazem parte do seu capital ___. b) Mais 2 trabalhadores e 2 máquinas → quantidade +5% e custo médio −10%: a empresa obteve ___.', sol:'a) <b>técnico fixo</b> · b) <b>economias de escala</b>.'},
+  {n:'Constr. 7', q:'Em novembro: 25 trabalhadores, produtividade média 215 000 iogurtes. Em dezembro: 26 trabalhadores, 5 643 750 iogurtes. Produtividade marginal do 26.º.', sol:'Produção de novembro = Pmédia × L = 215 000 × 25 = 5 375 000.<br>Pmg = ΔQ/ΔL = (5 643 750 − 5 375 000)/(26 − 25) = <b>268 750 iogurtes</b>.'},
+  {n:'Constr. 8', q:'1500 robôs; custo médio 250 €; custo fixo mensal 120 000 €. Custo variável por robô?', sol:'CT = CM × Q = 250 × 1500 = 375 000 €. CV = CT − CF = 255 000 €. CV por robô = 255 000/1500 = <b>170 €</b>.'},
+  {n:'Constr. 6', q:'Texto TGV: explicite por que razão produzir mais faz descer o custo unitário (identifique o fenómeno e compare quantidade com custo total).', sol:'Fenómeno: <b>economias de escala</b>. Ao aumentar a quantidade produzida, o custo total aumenta proporcionalmente menos do que a quantidade, porque os custos fixos (investimentos iniciais, "despesas permanentes") se repartem por mais unidades. Logo, o custo médio (unitário) diminui.'}
+ ]}
+];
+
+// ===================== ESCRITA =====================
+const ESCRITA = [
+ {q:'Explique em que consiste o problema da múltipla contagem e as formas de o ultrapassar, com base na situação: o agricultor vende trigo à moagem por 2000 u.m.; a moagem vende farinha à padaria por 3500 u.m.; a padaria vende pão às famílias por 6000 u.m.',
+  model:'O problema da múltipla contagem consiste em contabilizar várias vezes o valor dos consumos intermédios quando se soma o valor bruto da produção de todas as empresas. Somando 2000 + 3500 + 6000 = 11 500 u.m., o trigo seria contado três vezes (no trigo, na farinha e no pão) e a farinha duas vezes. Para o ultrapassar pode usar-se o método dos produtos finais, somando apenas o valor dos bens finais (pão: 6000 u.m.), ou o método dos valores acrescentados, somando o VAB de cada empresa (VAB = VBP − CI): 2000 + (3500 − 2000) + (6000 − 3500) = 6000 u.m. Ambos dão o mesmo valor do produto.',
+  grid:[['Define múltipla contagem (CI contados várias vezes)',3],['Usa os valores do enunciado (11 500 vs 6000)',2],['Método dos produtos finais com valor',2],['Método dos VA com cálculo',2],['Terminologia e clareza',1]]},
+ {q:'O saldo dos rendimentos primários com o resto do mundo foi −1200 M€ em 2023 e +300 M€ em 2024. Identifique um ano em que o PIB foi superior ao PNB e um em que foi inferior. Justifique com os conceitos de PIB e PNB.',
+  model:'Em 2023 o PIB foi superior ao PNB e em 2024 foi inferior. O PIB mede a produção realizada no território económico do país, por unidades residentes e não residentes; o PNB mede a produção (rendimento) das unidades residentes, onde quer que estejam. PNB = PIB + saldo dos rendimentos primários com o RM. Em 2023 o saldo foi negativo (os rendimentos pagos ao RM superaram os recebidos), logo PNB < PIB; em 2024 foi positivo, logo PNB > PIB.',
+  grid:[['Identifica corretamente os dois anos',2],['Define PIB (território, residentes e não residentes)',2],['Define PNB (residentes)',2],['Relaciona o sinal do saldo com a diferença PIB/PNB',3],['Terminologia e clareza',1]]},
+ {q:'O Pierre, francês, vive há 5 anos em Tui (Espanha) e atravessa diariamente a fronteira para trabalhar numa fábrica em Valença (Portugal). A Inês, portuguesa, trabalha há 2 anos numa plataforma de extração de petróleo da GALP situada em águas internacionais, onde passa a maior parte do ano. Justifique se cada um é residente em território económico português ou espanhol.',
+  model:'O Pierre é residente em Espanha: apesar de trabalhar em Portugal, regressa todos os dias a casa, em Espanha, onde tem o seu centro de interesse económico há mais de um ano; a nacionalidade francesa é irrelevante. A Inês é residente em Portugal: a plataforma em águas internacionais é explorada por uma empresa residente em Portugal (a GALP), pelo que faz parte do território económico português; como a Inês tem aí o seu centro de interesse económico (passa lá a maior parte do ano) há mais de um ano, é residente em Portugal.',
+  grid:[['Pierre: resposta correta (Espanha)',2],['Pierre: justifica com centro de interesse/onde vive',2],['Inês: resposta correta (Portugal)',2],['Inês: plataforma = território económico português (explorada por residente)',3],['Terminologia e clareza',1]]},
+ {q:'«A Associação Coração Amarelo apoia idosos isolados com visitas e acompanhamento gratuitos, financiando-se com donativos e quotas dos associados.» Identifique e caracterize o setor institucional em que se integra esta unidade.',
+  model:'A associação integra-se no setor das Instituições sem fim lucrativo ao serviço das famílias (ISFLSF). Este setor tem como função principal produzir bens e serviços não mercantis (sem fins lucrativos), fornecidos gratuitamente ou a preços simbólicos às famílias, como as visitas a idosos. Os seus principais recursos são as contribuições voluntárias (donativos, quotas), podendo também receber transferências do Estado e rendimentos de propriedade.',
+  grid:[['Identifica ISFLSF',2],['Função: serviços não mercantis às famílias, gratuitos ou preço simbólico',4],['Recursos: contribuições voluntárias (+ transferências, rend. propriedade)',3],['Terminologia e clareza',1]]},
+ {q:'Explique por que razão não é indiferente calcular o produto a preços correntes ou a preços constantes, com base nos dados: PIB a preços correntes: 2023 = 200, 2024 = 220; PIB a preços constantes de 2023: 2023 = 200, 2024 = 205.',
+  model:'A preços correntes o PIB cresceu 10% [(220 − 200)/200 × 100], mas a preços constantes cresceu apenas 2,5% [(205 − 200)/200 × 100]. O produto a preços correntes valoriza as quantidades aos preços de cada ano, incluindo o efeito da variação dos preços; o produto a preços constantes valoriza-as aos preços do ano-base, mostrando só a evolução das quantidades produzidas. A diferença deve-se ao aumento do nível médio de preços (deflator de 2024 = 220/205 × 100 ≈ 107,3, ou seja, preços cerca de 7,3% acima de 2023). Por isso, para avaliar o crescimento real da produção, é necessário usar preços constantes.',
+  grid:[['Calcula as duas taxas (10% e 2,5%)',3],['Explica preços correntes (inclui variação de preços)',2],['Explica preços constantes (só quantidades)',2],['Conclui: diferença = subida de preços; usar constantes',2],['Terminologia e clareza',1]]},
+ {q:'Justifique, com base no circuito económico, a necessidade de equilíbrio entre recursos e empregos numa economia aberta em que as exportações foram 500 u.m. e as importações 620 u.m.',
+  model:'No circuito económico, cada agente só pode utilizar (empregos) os recursos que recebe, pelo que, para cada agente e para a economia no seu conjunto, os recursos têm de igualar os empregos. Numa economia aberta, as importações (620 u.m.) superam as exportações (500 u.m.), gerando um défice comercial de 120 u.m.: saiu mais dinheiro para o Resto do Mundo do que entrou. Para restabelecer o equilíbrio, existe um fluxo de compensação de 120 u.m. do Resto do Mundo para as instituições financeiras (entrada de capitais, sob a forma de empréstimos ou créditos externos).',
+  grid:[['Explica recursos = empregos (para cada agente)',3],['Calcula o défice (120) com os dados',2],['Fluxo de compensação: valor e direção corretos (RM → IF, entrada)',4],['Terminologia e clareza',1]]},
+ {q:'Explique a complementaridade entre a produção e a distribuição dos rendimentos, a partir da notícia: «Fábrica de baterias em Sines vai criar 1800 postos de trabalho».',
+  model:'Na notícia, a produção corresponde à atividade da fábrica de baterias e a distribuição dos rendimentos ao pagamento de salários aos 1800 novos trabalhadores. As duas atividades são complementares: a produção gera rendimentos que são distribuídos pelos detentores dos fatores produtivos (salários aos trabalhadores, lucros, rendas e juros); por outro lado, esses rendimentos permitem consumo e poupança/investimento, o que estimula a procura e uma nova produção.',
+  grid:[['Identifica no texto produção e distribuição',3],['Explica produção → rendimentos distribuídos',3],['Explica rendimentos → consumo/investimento → nova produção',3],['Terminologia e clareza',1]]}
+];
+
+// ===================== SIMULADO FINAL =====================
+const SIM_MC = [
+ {q:'As famílias receberam 500 u.m. de salários das empresas e 80 u.m. de subsídios do Estado; pagaram 60 u.m. de impostos e gastaram 450 u.m. em consumo. O resto foi depositado. Os depósitos foram', o:['70 u.m.','130 u.m.','10 u.m.','590 u.m.'], a:0, e:'500 + 80 − 60 − 450 = 70.'},
+ {q:'Numa economia aberta, as exportações foram 520 u.m. e as importações 450 u.m. Para equilibrar, há um fluxo de compensação', o:['de 70 u.m., das instituições financeiras para o Resto do Mundo','de 70 u.m., do Resto do Mundo para as instituições financeiras','de 970 u.m., do Resto do Mundo para as empresas','de 70 u.m., das empresas não financeiras para as famílias'], a:0, e:'Superavit → saída de capitais.'},
+ {q:'Considere: I. Companhia de seguros. II. Câmara Municipal. III. Associação de proteção de animais financiada por donativos. IV. Supermercado. Referem-se, respetivamente, a sociedades financeiras, ISFLSF e sociedades não financeiras:', o:['I, III e IV','II, III e IV','I, II e IV','III, I e IV'], a:0, e:''},
+ {q:'Pertencem ao território económico português: I. embaixada de Portugal em Madrid; II. embaixada do Brasil em Lisboa; III. navio de pesca de empresa residente em Portugal, em águas internacionais; IV. base militar portuguesa no estrangeiro.', o:['I, III e IV','I e II','II e III','II, III e IV'], a:0, e:'II é território económico brasileiro.'},
+ {q:'Uma empresa produz vinho e organiza visitas turísticas às vinhas. Constitui', o:['duas unidades de produção homogénea, registadas em dois ramos de atividade','uma unidade de produção homogénea, num ramo','uma unidade de produção homogénea, em dois ramos','duas unidades de produção homogénea, num só ramo'], a:0, e:''},
+ {q:'Empresas: A vende trigo a B por 800 (sem CI); B vende farinha a C por 1500; C vende pão às famílias por 2600. O produto e o valor bruto da produção foram', o:['2600 e 4900','4900 e 2600','2600 e 2600','1800 e 4900'], a:0, e:'Produto = bem final = Σ VAB (800 + 700 + 1100). VBP = 800 + 1500 + 2600.'},
+ {q:'VAB a preços de base: primário 300, secundário 1200, terciário 2500 (M€); impostos líquidos de subsídios sobre os produtos: 600 M€. O PIB a preços de mercado foi', o:['4600 M€','4000 M€','3400 M€','5200 M€'], a:0, e:'4000 + 600.'},
+ {q:'Consumo privado 120; consumo público 30; FBCF 40; variação de existências 5; exportações 60; importações 70 (M€). Então,', o:['a procura global foi 255 M€ e a despesa interna 185 M€','a procura global foi 185 M€ e a despesa interna 255 M€','a procura interna foi 255 M€ e o PIBpm 185 M€','a procura interna foi 190 M€ e o PIBpm 185 M€'], a:0, e:'PI = 195; PG = 195 + 60 = 255; DI = 255 − 70 = 185.'},
+ {q:'PIBpm = 400 000 M€; rendimentos primários recebidos do RM = 12 000; pagos ao RM = 20 000; CCF = 50 000. O PNLpm foi', o:['342 000 M€','358 000 M€','392 000 M€','350 000 M€'], a:0, e:'PNB = 400 000 − 8000 = 392 000; PNL = 392 000 − 50 000.'},
+ {q:'PIB a preços correntes: 2024 = 1000; 2025 = 1050. PIB a preços constantes de 2024: 2025 = 1020. De 2024 para 2025,', o:['o produto real cresceu 2% e o nível de preços cerca de 2,9%','o produto real cresceu 5% e os preços 2%','o produto real cresceu 2,9% e os preços 2%','o produto real cresceu 5% e os preços 2,9%'], a:0, e:'Real: 1020/1000 → +2%. Deflator = 1050/1020 × 100 = 102,94.'},
+ {q:'Remunerações 90; EBE/rendimento misto 70; impostos sobre a produção e importação líquidos de subsídios 25; saldo dos rendimentos primários com o RM −5 (M€). Então,', o:['PIBpm = 185 e RNB = 180','PIBpm = 160 e RNB = 155','PIBpm = 185 e RNB = 190','PIBpm = 180 e RNB = 185'], a:0, e:'PIBpm = 90 + 70 + 25; RNB = PIBpm + saldo.'},
+ {q:'População total 10 000 mil; população ativa 5000 mil; desempregados 400 mil. Então,', o:['taxa de atividade 50% e taxa de desemprego 8%','taxa de atividade 50% e taxa de desemprego 4%','taxa de atividade 46% e taxa de desemprego 8%','taxa de atividade 54% e taxa de desemprego 8%'], a:0, e:'400/5000 = 8% (sobre a ativa!).'},
+ {q:'Trabalhadores 4, 5, 6, 7 → produção 100, 130, 150, 155 (capital fixo). Então,', o:['a produtividade marginal do 6.º trabalhador é 20 e a produtividade média com 6 trabalhadores é 25','a produtividade marginal do 6.º é 150 e a média com 6 é 20','a produtividade marginal do 7.º é 22,1','não se verifica a lei dos rendimentos decrescentes'], a:0, e:'Pmg: 30, 20, 5. Pmédia(6) = 150/6 = 25.'},
+ {q:'Uma empresa aumentou a produção em 20% e o custo total em 10%, a longo prazo. Obteve', o:['economias de escala, porque o custo médio diminuiu','deseconomias de escala, porque o custo total aumentou','rendimentos decrescentes','economias de escala, porque o custo médio aumentou'], a:0, e:'CT cresce menos do que Q → CM ↓.'}
+];
+const SIM_CON = [
+ {q:'Contas nacionais (M€): consumo total 180 000; investimento 50 000; procura global 330 000; importações 95 000; saldo dos rendimentos primários com o RM −6 000; consumo de capital fixo 35 000. Calcule o PIBpm e o PNLpm. Apresente as fórmulas e todos os cálculos.',
+  model:'PI = Ct + I = 180 000 + 50 000 = 230 000 M€.<br>X = PG − PI = 330 000 − 230 000 = 100 000 M€.<br>PIBpm = PI + X − M = 230 000 + 100 000 − 95 000 = <b>235 000 M€</b> (ou PG − M).<br>PNBpm = PIBpm + saldo = 235 000 − 6 000 = 229 000 M€.<br>PNLpm = PNBpm − CCF = 229 000 − 35 000 = <b>194 000 M€</b>.',
+  grid:[['Fórmula e cálculo de PI (ou PG − M)',2],['PIBpm correto com fórmula',3],['PNBpm com fórmula',2],['PNLpm com fórmula e resultado',2],['Unidade (milhões de euros) em todos os resultados',1]]},
+ {q:'Num país, o PIB de 2024 a preços constantes foi 160 000 M€. Em 2025 o PIB real variou −2,5% e o deflator de 2025 (base 2024) foi 104. Calcule o PIB de 2025 a preços correntes. Apresente as fórmulas e os cálculos.',
+  model:'PIB real<sub>2025</sub> = 160 000 × (1 − 0,025) = 156 000 M€.<br>Deflator = PIB corrente / PIB constante × 100 → 104 = PIB corrente / 156 000 × 100.<br>PIB corrente<sub>2025</sub> = 156 000 × 1,04 = <b>162 240 M€</b>.',
+  grid:[['Multiplicador / taxa de variação bem aplicados',3],['PIB real 2025 = 156 000',2],['Fórmula do deflator',2],['Resultado 162 240',2],['Unidade',1]]},
+ {q:'Uma empresa produziu 2000 unidades com custo total de 50 000 €, dos quais 14 000 € de custos fixos. No ano seguinte, após expandir as instalações, produziu 2500 unidades com custo total de 60 000 €. Calcule o custo variável unitário no 1.º ano e diga, justificando com o custo médio, se houve economias de escala.',
+  model:'CV = CT − CF = 50 000 − 14 000 = 36 000 €; CV unitário = 36 000 / 2000 = <b>18 €</b>.<br>CM<sub>1</sub> = 50 000 / 2000 = 25 €; CM<sub>2</sub> = 60 000 / 2500 = 24 €.<br>O custo médio diminuiu (o custo total cresceu 20% e a quantidade 25%), logo houve <b>economias de escala</b>.',
+  grid:[['CV e CV unitário com fórmulas',3],['Custo médio dos dois anos',3],['Conclusão: economias de escala, justificada',3],['Unidades (euros)',1]]},
+ {q:'Numa economia aberta, as exportações foram 300 u.m. e as importações 380 u.m. Explique como se restabelece o equilíbrio entre recursos e empregos.',
+  model:'O valor das importações (380) supera o das exportações (380 > 300), pelo que o saldo comercial é negativo (défice de 80 u.m.): saem mais valores monetários para o Resto do Mundo do que entram. Como, no circuito, os recursos têm de igualar os empregos, gera-se um fluxo de compensação de 80 u.m. do Resto do Mundo para as instituições financeiras, que corresponde a uma entrada de capitais (empréstimos/créditos externos), restabelecendo o equilíbrio.',
+  grid:[['Identifica défice de 80',3],['Recursos = empregos',2],['Fluxo de compensação: direção RM → IF (entrada)',3],['Natureza: empréstimos/créditos externos',1],['Clareza',1]]},
+ {q:'O Pierre, francês, vive há 5 anos em Tui (Espanha) e trabalha diariamente em Valença (Portugal). A Inês, portuguesa, trabalha há 2 anos numa plataforma da GALP em águas internacionais, onde passa a maior parte do ano. Justifique a residência de cada um.',
+  model:'O Pierre é residente em Espanha: o seu centro de interesse económico é onde vive (Tui) há mais de um ano; trabalhar em Portugal e ser francês não altera a residência. A Inês é residente em Portugal: a plataforma é explorada por uma empresa residente em Portugal, logo faz parte do território económico português, e é aí que a Inês tem o centro de interesse económico há mais de um ano.',
+  grid:[['Pierre correto + justificação',5],['Inês correta + plataforma = território económico PT',5]]},
+ {q:'Explique por que razão não é indiferente calcular o produto a preços correntes ou constantes: PIB a preços correntes 2023 = 200, 2024 = 220; a preços constantes de 2023: 2023 = 200, 2024 = 205.',
+  model:'Nominal: +10%; real: +2,5%. A preços correntes as quantidades são valorizadas aos preços de cada ano (inclui o efeito da subida de preços); a preços constantes, aos preços do ano-base (mostra só a evolução das quantidades). A diferença deve-se à subida do nível de preços (deflator 2024 ≈ 107,3). Para medir o crescimento real da produção usam-se preços constantes.',
+  grid:[['Duas taxas calculadas',3],['Correntes vs constantes explicados',4],['Conclusão (subida de preços; usar constantes)',2],['Clareza',1]]}
+];
+const fmt=(x,d=0)=>{const v=Number(x);return v.toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});};
+const rnd=(a,b,step=1)=>a+step*Math.floor(Math.random()*((b-a)/step+1));
+function parseNum(s){ if(s==null) return NaN; s=String(s).trim().replace(/\s/g,'').replace(/€|%/g,''); if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.');} return parseFloat(s); }
+const GEN = {
+ prod:{name:'Ótica da produção', f:()=>{
+  const a=rnd(400,3000,100), b=a+rnd(300,2500,100), c=b+rnd(400,4000,100);
+  return {enun:'Economia fechada, sem Estado: a empresa A (sem consumos intermédios) vende matéria-prima à empresa B por <b>'+fmt(a)+'</b> u.m.; B transforma-a e vende à empresa C por <b>'+fmt(b)+'</b> u.m.; C vende o bem final às famílias por <b>'+fmt(c)+'</b> u.m.',
+   ask:[['Valor bruto da produção',a+b+c,'u.m.'],['VAB da empresa B',b-a,'u.m.'],['Valor do produto',c,'u.m.']],
+   sol:'VBP = '+fmt(a)+' + '+fmt(b)+' + '+fmt(c)+' = <b>'+fmt(a+b+c)+' u.m.</b><br>VAB<sub>B</sub> = VBP<sub>B</sub> − CI<sub>B</sub> = '+fmt(b)+' − '+fmt(a)+' = <b>'+fmt(b-a)+' u.m.</b><br>Produto = Σ VAB = '+fmt(a)+' + '+fmt(b-a)+' + '+fmt(c-b)+' = <b>'+fmt(c)+' u.m.</b> (= valor do bem final)'};}},
+ pbpm:{name:'VAB → PIBpb → PIBpm', f:()=>{
+  const v1=rnd(2,15,1)*1000, v2=rnd(15,60,1)*1000, v3=rnd(60,160,1)*1000, im=rnd(8,30,1)*1000, ci=rnd(80,200,1)*1000;
+  return {enun:'VAB a preços de base (M€): primário '+fmt(v1)+'; secundário '+fmt(v2)+'; terciário '+fmt(v3)+'. Impostos líquidos de subsídios sobre os produtos: '+fmt(im)+'. Consumos intermédios totais: '+fmt(ci)+'.',
+   ask:[['PIB a preços de base',v1+v2+v3,'M€'],['PIB a preços de mercado',v1+v2+v3+im,'M€'],['Valor bruto da produção',v1+v2+v3+ci,'M€']],
+   sol:'PIBpb = Σ VABpb = '+fmt(v1)+' + '+fmt(v2)+' + '+fmt(v3)+' = <b>'+fmt(v1+v2+v3)+' M€</b><br>PIBpm = PIBpb + impostos líq. s/ produtos = <b>'+fmt(v1+v2+v3+im)+' M€</b><br>VBP = Σ VAB + Σ CI = <b>'+fmt(v1+v2+v3+ci)+' M€</b>'};}},
+ agr:{name:'PIB ↔ PNB ↔ PIL ↔ PNL', f:()=>{
+  const pib=rnd(150,300,1)*1000, rec=rnd(5,20,1)*1000, pag=rnd(5,25,1)*1000, ccf=rnd(20,50,1)*1000, s=rec-pag;
+  return {enun:'Contas nacionais (M€): PIBpm '+fmt(pib)+'; rendimentos primários recebidos do RM '+fmt(rec)+'; rendimentos primários pagos ao RM '+fmt(pag)+'; consumo de capital fixo '+fmt(ccf)+'.',
+   ask:[['Saldo dos rendimentos primários com o RM',s,'M€'],['PNBpm',pib+s,'M€'],['PILpm',pib-ccf,'M€'],['PNLpm',pib+s-ccf,'M€']],
+   sol:'Saldo = recebidos − pagos = '+fmt(rec)+' − '+fmt(pag)+' = <b>'+fmt(s)+' M€</b><br>PNBpm = PIBpm + saldo = '+fmt(pib)+' + ('+fmt(s)+') = <b>'+fmt(pib+s)+' M€</b><br>PILpm = PIBpm − CCF = <b>'+fmt(pib-ccf)+' M€</b><br>PNLpm = PNBpm − CCF = <b>'+fmt(pib+s-ccf)+' M€</b>'};}},
+ desp:{name:'Despesa', f:()=>{
+  const cp=rnd(100,180,1)*1000, cg=rnd(25,50,1)*1000, fbcf=rnd(30,60,1)*1000, ve=rnd(-3,6,1)*1000, x=rnd(60,120,1)*1000, m=rnd(60,130,1)*1000, s=rnd(-8,4,1)*1000;
+  const pi=cp+cg+fbcf+ve, pib=pi+x-m;
+  return {enun:'Contas nacionais (M€): consumo privado '+fmt(cp)+'; consumo público '+fmt(cg)+'; FBCF '+fmt(fbcf)+'; variação de existências '+fmt(ve)+'; exportações '+fmt(x)+'; importações '+fmt(m)+'; saldo dos rendimentos primários com o RM '+fmt(s)+'.',
+   ask:[['Procura interna',pi,'M€'],['Procura global',pi+x,'M€'],['PIBpm (despesa interna)',pib,'M€'],['Despesa nacional',pib+s,'M€']],
+   sol:'Investimento = FBCF + VE = '+fmt(fbcf+ve)+'<br>PI = CP + Cpub + I = '+fmt(cp)+' + '+fmt(cg)+' + '+fmt(fbcf+ve)+' = <b>'+fmt(pi)+' M€</b><br>PG = PI + X = <b>'+fmt(pi+x)+' M€</b><br>DI = PIBpm = PI + X − M = '+fmt(pi)+' + '+fmt(x)+' − '+fmt(m)+' = <b>'+fmt(pib)+' M€</b> (verificação: PG − M = '+fmt(pi+x-m)+')<br>DN = DI + saldo = <b>'+fmt(pib+s)+' M€</b>'};}},
+ desp2:{name:'Despesa ao contrário', f:()=>{
+  const pi=rnd(150,250,1)*1000, x=rnd(60,120,1)*1000, m=rnd(60,130,1)*1000, s=rnd(-10,5,1)*1000, pib=pi+x-m, pg=pi+x, dn=pib+s;
+  const v=rnd(0,1,1);
+  if(v==0) return {enun:'Contas nacionais (M€): despesa nacional '+fmt(dn)+'; procura global '+fmt(pg)+'; exportações '+fmt(x)+'; saldo dos rendimentos primários com o RM '+fmt(s)+'.',
+   ask:[['PIBpm',pib,'M€'],['Importações',m,'M€'],['Procura interna',pi,'M€']],
+   sol:'DN = PIBpm + saldo → PIBpm = DN − saldo = '+fmt(dn)+' − ('+fmt(s)+') = <b>'+fmt(pib)+' M€</b><br>PG = PIBpm + M → M = PG − PIBpm = <b>'+fmt(m)+' M€</b><br>PG = PI + X → PI = PG − X = <b>'+fmt(pi)+' M€</b>'};
+  return {enun:'Contas nacionais (M€): despesa interna '+fmt(pib)+'; procura interna '+fmt(pi)+'; importações '+fmt(m)+'; saldo dos rendimentos primários com o RM '+fmt(s)+'.',
+   ask:[['Exportações',x,'M€'],['Procura global',pg,'M€'],['Despesa nacional',dn,'M€']],
+   sol:'DI = PI + X − M → X = DI − PI + M = '+fmt(pib)+' − '+fmt(pi)+' + '+fmt(m)+' = <b>'+fmt(x)+' M€</b><br>PG = PI + X (= DI + M) = <b>'+fmt(pg)+' M€</b><br>DN = DI + saldo = <b>'+fmt(dn)+' M€</b>'};}},
+ rend:{name:'Rendimento e RNB', f:()=>{
+  const r=rnd(80,120,1)*1000, ebe=rnd(60,100,1)*1000, imp=rnd(25,35,1)*1000, sub=rnd(2,8,1)*1000, rec=rnd(5,15,1)*1000, pag=rnd(5,20,1)*1000, ccf=rnd(25,45,1)*1000;
+  const pib=r+ebe+imp-sub, rnb=pib+rec-pag;
+  return {enun:'Contas nacionais (M€): remunerações dos empregados '+fmt(r)+'; EBE/rendimento misto '+fmt(ebe)+'; impostos sobre a produção e a importação '+fmt(imp)+'; subsídios '+fmt(sub)+'; rendimentos primários recebidos do RM '+fmt(rec)+'; pagos ao RM '+fmt(pag)+'; CCF '+fmt(ccf)+'.',
+   ask:[['PIBpm (ótica do rendimento)',pib,'M€'],['RNB',rnb,'M€'],['RNL',rnb-ccf,'M€']],
+   sol:'PIBpm = R + EBE + (impostos − subsídios) = '+fmt(r)+' + '+fmt(ebe)+' + ('+fmt(imp)+' − '+fmt(sub)+') = <b>'+fmt(pib)+' M€</b><br>RNB = PIBpm + recebidos − pagos = <b>'+fmt(rnb)+' M€</b><br>RNL = RNB − CCF = <b>'+fmt(rnb-ccf)+' M€</b>'};}},
+ mult:{name:'Multiplicador e taxas de variação', f:()=>{
+  const vi=rnd(100,250,1)*1000, t=rnd(-12,12,0.5)||3.5, vf=Math.round(vi*(1+t/100)), v2=rnd(120,300,1)*1000, t2=rnd(5,15,1), vb=Math.round(v2/(1+t2/100)*10)/10;
+  return {enun:'a) O PIB de um país era '+fmt(vi)+' M€ e registou uma taxa de variação de '+fmt(t,1)+'%. b) Noutro país, o PIB de 2025 foi '+fmt(v2)+' M€, depois de crescer '+t2+'% face a 2024. c) A produção passou de '+fmt(vi)+' para '+fmt(vf)+'.',
+   ask:[['a) Novo valor do PIB',vf,'M€'],['b) PIB de 2024',vb,'M€'],['c) Taxa de variação (%)',Math.round((vf-vi)/vi*1000)/10,'%']],
+   sol:'a) V<sub>f</sub> = V<sub>i</sub> × (1 + t) = '+fmt(vi)+' × '+fmt(1+t/100,3)+' = <b>'+fmt(vf)+' M€</b><br>b) V<sub>i</sub> = V<sub>f</sub> / (1 + t) = '+fmt(v2)+' / '+fmt(1+t2/100,2)+' = <b>'+fmt(vb,1)+' M€</b> (não multipliques por 0,'+(100-t2)+'!)<br>c) t = (V<sub>f</sub> − V<sub>i</sub>)/V<sub>i</sub> × 100 = <b>'+fmt((vf-vi)/vi*100,1)+'%</b>',tol:0.006};}},
+ defl:{name:'Deflator e crescimento real', f:()=>{
+  const p0=rnd(150,300,1)*10, r=rnd(-3,6,1), q=Math.round(p0*(1+r/100)), pr=rnd(-2,8,1), c1=Math.round(q*(1+pr/100));
+  const def=Math.round(c1/q*10000)/100;
+  return {enun:'PIB a preços correntes: 2024 = '+fmt(p0)+'; 2025 = '+fmt(c1)+'. PIB a preços constantes de 2024: 2024 = '+fmt(p0)+'; 2025 = '+fmt(q)+' (M€).',
+   ask:[['Taxa de crescimento real 2025 (%)',Math.round((q-p0)/p0*10000)/100,'%'],['Taxa de crescimento nominal (%)',Math.round((c1-p0)/p0*10000)/100,'%'],['Deflator 2025 (base 2024)',def,'']],
+   sol:'Real: ('+fmt(q)+' − '+fmt(p0)+')/'+fmt(p0)+' × 100 = <b>'+fmt((q-p0)/p0*100,2)+'%</b><br>Nominal: ('+fmt(c1)+' − '+fmt(p0)+')/'+fmt(p0)+' × 100 = <b>'+fmt((c1-p0)/p0*100,2)+'%</b><br>Deflator = corrente/constante × 100 = '+fmt(c1)+'/'+fmt(q)+' × 100 = <b>'+fmt(def,2)+'</b> → preços '+(def>=100?'subiram ':'desceram ')+fmt(Math.abs(def-100),2)+'% face a 2024.',tol:0.02};}},
+ desemp:{name:'Atividade e desemprego', f:()=>{
+  const pt=rnd(80,120,1)*100, ta=rnd(45,60,1), pa=Math.round(pt*ta/100), td=rnd(4,14,0.5), pd=Math.round(pa*td/100), emp=pa-pd, ina=pt-pa;
+  return {enun:'Num país (milhares de indivíduos): população total '+fmt(pt)+'; população inativa '+fmt(ina)+'; população empregada '+fmt(emp)+'.',
+   ask:[['População ativa',pa,'milhares'],['População desempregada',pd,'milhares'],['Taxa de atividade (%)',Math.round(pa/pt*1000)/10,'%'],['Taxa de desemprego (%)',Math.round(pd/pa*1000)/10,'%']],
+   sol:'PA = PT − inativos = '+fmt(pt)+' − '+fmt(ina)+' = <b>'+fmt(pa)+'</b><br>Desempregados = PA − empregados = <b>'+fmt(pd)+'</b><br>TA = PA/PT × 100 = <b>'+fmt(pa/pt*100,1)+'%</b><br>TD = desempregados/<u>PA</u> × 100 = <b>'+fmt(pd/pa*100,1)+'%</b>',tol:0.01};}},
+ prodv:{name:'Produtividade', f:()=>{
+  const L0=rnd(3,20,1); let q=[rnd(50,300,10)]; const inc=[rnd(30,60,5)]; inc.push(inc[0]+rnd(5,20,5)); inc.push(inc[1]-rnd(15,30,5)); inc.push(Math.max(0,inc[2]-rnd(10,25,5)));
+  inc.forEach(d=>q.push(q[q.length-1]+d));
+  const k=rnd(1,4,1), n=rnd(0,4,1);
+  const rows=[['Trabalhadores','Produção']].concat(q.map((v,i)=>[L0+i,v]));
+  return {enun:'Capital fixo (máquinas constantes). '+T(rows),
+   ask:[['Produtividade marginal do '+(L0+k)+'.º trabalhador',q[k]-q[k-1],'unid.'],['Produtividade média com '+(L0+n)+' trabalhadores',Math.round(q[n]/(L0+n)*100)/100,'unid./trab.']],
+   sol:'Pmg = Q('+(L0+k)+') − Q('+(L0+k-1)+') = '+q[k]+' − '+q[k-1]+' = <b>'+(q[k]-q[k-1])+'</b><br>Pmédia = Q/L = '+q[n]+'/'+(L0+n)+' = <b>'+fmt(q[n]/(L0+n),2)+'</b><br>Todas as Pmg: '+inc.join(', ')+' → a maior Pmg (combinação ótima, segundo a ficha) é com '+(L0+1+inc.indexOf(Math.max(...inc)))+' trabalhadores; depois verifica-se a lei dos rendimentos decrescentes.',tol:0.01};}},
+ custos:{name:'Custos e escala', f:()=>{
+  const cf=rnd(10,60,2)*1000, cvu=rnd(5,40,1), q1=rnd(1,5,1)*1000, g=rnd(10,60,10), q2=q1*(1+g/100), cvu2=cvu+rnd(-4,8,1);
+  const ct1=cf+cvu*q1, ct2=cf+cvu2*q2, cm1=ct1/q1, cm2=ct2/q2;
+  return {enun:'Uma empresa tem custos fixos de '+fmt(cf)+' € e custo variável de '+cvu+' € por unidade, produzindo '+fmt(q1)+' unidades. A longo prazo passa a produzir '+fmt(q2)+' unidades, com custo variável de '+cvu2+' € por unidade (custos fixos iguais).',
+   ask:[['Custo total inicial',ct1,'€'],['Custo médio inicial',Math.round(cm1*100)/100,'€'],['Custo médio final',Math.round(cm2*100)/100,'€']],
+   sol:'CT<sub>1</sub> = CF + CV = '+fmt(cf)+' + '+cvu+' × '+fmt(q1)+' = <b>'+fmt(ct1)+' €</b><br>CM<sub>1</sub> = CT/Q = <b>'+fmt(cm1,2)+' €</b><br>CT<sub>2</sub> = '+fmt(cf)+' + '+cvu2+' × '+fmt(q2)+' = '+fmt(ct2)+' € → CM<sub>2</sub> = <b>'+fmt(cm2,2)+' €</b><br>'+(cm2<cm1?'Custo médio diminuiu → <b>economias de escala</b>.':cm2>cm1?'Custo médio aumentou → <b>deseconomias de escala</b>.':'Custo médio constante → nem economias nem deseconomias.'),tol:0.01};}}
+};
+/* ===================== LIÇÕES (Perceber) ===================== */
+/* g: 'circ' = revisão do 1.º teste (circuito) · 'cn' = Contabilidade Nacional (nova) · 't3' = Tema 3 do 10.º ano */
+const LESSONS=[];
+const SVG_ARROWS='<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" class="f-acc"/></marker><marker id="ahr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" style="fill:var(--alvo)"/></marker></defs>';
+function bx(x,y,w,h,l1,l2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" class="f-card s-ink" style="stroke-width:1.3"/>'+(l2?'<text x="'+(x+w/2)+'" y="'+(y+h/2-3)+'" text-anchor="middle" class="t-b">'+l1+'</text><text x="'+(x+w/2)+'" y="'+(y+h/2+13)+'" text-anchor="middle" class="t-b">'+l2+'</text>':'<text x="'+(x+w/2)+'" y="'+(y+h/2+5)+'" text-anchor="middle" class="t-b">'+l1+'</text>');}
+function ar(x1,y1,x2,y2,red){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="ln'+(red?'':' s-acc')+'" style="stroke-width:2'+(red?';stroke:var(--alvo)':'')+'" marker-end="url(#'+(red?'ahr':'ah')+')"/>';}
+function tx(x,y,t,cls,anchor){return '<text x="'+x+'" y="'+y+'" class="t-sm '+(cls||'')+'"'+(anchor?' text-anchor="'+anchor+'"':'')+'>'+t+'</text>';}
+
+const SVG_CIRC='<div class="figbox"><svg viewBox="0 0 720 330" width="720">'+SVG_ARROWS+
+ bx(20,20,150,44,'Famílias')+bx(550,20,150,44,'Instituições','financeiras')+bx(285,140,150,44,'Estado /','Adm. públicas')+bx(20,260,150,44,'Empresas não','financeiras')+bx(550,260,150,44,'Resto do Mundo')+
+ ar(60,255,60,70)+'<text x="80" y="165" text-anchor="middle" class="t-sm" transform="rotate(-90 80 165)">salários, rendas, lucros</text>'+
+ ar(130,70,130,255)+tx(138,210,'consumo')+
+ ar(175,36,545,36)+tx(360,30,'depósitos, juros e amortizações, prémios de seguro','','middle')+
+ ar(545,54,175,54)+tx(360,72,'juros, empréstimos, indemnizações','','middle')+
+ ar(185,66,315,135)+tx(262,92,'impostos, contrib. sociais')+
+ ar(282,150,165,80)+tx(145,164,'vencimentos, subsídios')+
+ ar(545,282,175,282)+tx(360,276,'exportações (RM → empresas)','','middle')+
+ ar(175,298,545,298)+tx(360,318,'importações (empresas → RM)','','middle')+
+ ar(625,255,625,70,1)+'<text x="633" y="150" class="t-sm" style="fill:var(--alvo)">fluxo de</text><text x="633" y="164" class="t-sm" style="fill:var(--alvo)">compensação</text><text x="633" y="178" class="t-sm" style="fill:var(--alvo)">(se M &gt; X)</text>'+
+ '</svg></div>';
+
+const SVG_AGR='<div class="figbox"><svg viewBox="0 0 620 210" width="620">'+SVG_ARROWS+
+ bx(30,30,140,46,'PIBpm')+bx(440,30,150,46,'PNBpm','= RNB = Desp. nacional')+bx(30,140,140,46,'PILpm')+bx(440,140,150,46,'PNLpm')+
+ ar(175,53,435,53)+tx(305,45,'+ saldo dos rendimentos primários com o RM','','middle')+
+ ar(175,163,435,163)+tx(305,155,'+ saldo dos rendimentos primários com o RM','','middle')+
+ ar(100,80,100,135)+tx(108,112,'− consumo de capital fixo')+ar(515,80,515,135)+tx(523,112,'− CCF')+'</svg></div>';
+
+/* ---------- REVISÃO DO 1.º TESTE: CIRCUITO ---------- */
+LESSONS.push({id:'r1',g:'circ',t:'Agentes económicos e fluxos',min:15,
+src:'Slides «1. Agentes económicos e circuito económico»; manual p. 6–12; Teste 1, itens 3 e 10.',
+html:`<p class="lead">A economia é feita por <b>agentes económicos</b>: entidades que tomam decisões e fazem operações com <b>autonomia</b>. Não interessa cada pessoa, interessa o conjunto dos que têm a mesma função.</p>
+<div class="tw"><table><tr><th>Agente</th><th>Função principal</th></tr>
+<tr><td>Famílias</td><td>Consumir</td></tr>
+<tr><td>Empresas não financeiras</td><td>Produzir bens e serviços mercantis não financeiros</td></tr>
+<tr><td>Instituições financeiras</td><td>Prestar serviços financeiros: captar poupanças, conceder crédito, seguros</td></tr>
+<tr><td>Estado / Administrações públicas</td><td>Satisfazer necessidades coletivas e redistribuir o rendimento</td></tr>
+<tr><td>Resto do Mundo</td><td>Trocar bens, serviços e capitais com o país</td></tr></table></div>
+<h3>Fluxo real e fluxo monetário</h3>
+<div class="two"><div class="box"><h4>Real</h4><p>O que se entrega fisicamente: 1000 horas de trabalho, 200 metros de tecido.</p></div><div class="box"><h4>Monetário</h4><p>O dinheiro que paga isso, no sentido contrário: 8000 € de salários.</p></div></div>
+<div class="why"><b>Porquê monetarizar?</b> Horas, metros e litros não se somam nem se comparam. Em euros, sim. Por isso o circuito económico só usa fluxos monetários.</div>
+<h3>As atividades económicas</h3>
+<p>Produção → distribuição dos rendimentos (salários, rendas, juros, lucros) → redistribuição (o Estado tira com impostos e devolve com pensões e subsídios) → utilização (consumo e poupança). São <b>complementares</b>: a produção gera os rendimentos, e os rendimentos gastos em consumo e investimento fazem as empresas voltar a produzir.</p>
+<div class="trap"><b>Erro frequente:</b> descrever os agentes sem explicar a complementaridade. Quando a pergunta diz «explique a complementaridade entre X e Y», tens de dizer como X depende de Y e Y depende de X, usando o texto.</div>`,
+mini:[
+ {q:'A função principal das famílias é',o:['consumir','produzir bens mercantis','redistribuir o rendimento','conceder crédito'],a:0,e:'Famílias → consumir.'},
+ {q:'«1000 horas de trabalho fornecidas pelas famílias às empresas» é um fluxo',o:['real','monetário','de compensação','financeiro'],a:0,e:'É uma entrega física. A contrapartida em euros é o fluxo monetário.'},
+ {q:'Porque se monetarizam os fluxos reais?',o:['Para os exprimir na mesma unidade e poder comparar e somar','Porque os fluxos reais não existem','Para calcular a inflação','Porque o Estado obriga'],a:0,e:''},
+ {q:'O Sr. Paulo recebe a pensão e põe 150 € num depósito a prazo. As atividades são',o:['redistribuição e utilização dos rendimentos','distribuição e consumo','produção e utilização','distribuição e redistribuição'],a:0,e:'Pensão = redistribuição; depósito = utilização (poupança). Teste 1, item 3.'}],
+write:{p:'Explica a complementaridade entre a produção e a distribuição dos rendimentos, com o exemplo «fábrica de baterias em Sines cria 1800 empregos».',m:'A produção é a atividade da fábrica; a distribuição é o pagamento de salários aos 1800 trabalhadores (e de lucros, rendas e juros aos donos dos outros fatores). A produção gera os rendimentos distribuídos; esses rendimentos são gastos em consumo e investimento, o que cria procura e leva a nova produção. Uma depende da outra.'}});
+
+LESSONS.push({id:'r2',g:'circ',t:'Circuito económico e fluxo de compensação',min:20,
+src:'Slides «1. Agentes económicos e circuito económico» (economia aberta); Teste 1, itens 12, 13.1 e 13.2.',
+html:`<p class="lead">O circuito económico liga os agentes com setas de dinheiro. Duas regras chegam para resolver qualquer figura.</p>`+SVG_CIRC+`
+<h3>Regra 1: recursos = empregos</h3>
+<p>Para cada agente, <b>tudo o que entra (recursos) = tudo o que sai (empregos)</b>. O que as famílias não gastam vai para depósitos: isso também é um emprego.</p>
+<div class="why"><b>Porquê?</b> Ninguém gasta dinheiro que não recebeu, e o que sobra fica aplicado em algum lado. Se falta uma seta na figura, calcula-a pela diferença.</div>
+<div class="gold"><b>Método para ler uma figura (itens 13.1 e 13.2):</b> 1) descobre quem é cada agente pelos fluxos (quem recebe impostos é o Estado; quem recebe depósitos são as instituições financeiras; quem recebe consumo e exportações são as empresas); 2) soma as setas que entram e as que saem de cada um; 3) o que falta para igualar é o fluxo desconhecido.</div>
+<h3>Regra 2: o fluxo de compensação (erro frequente)</h3>
+<div class="tw"><table><tr><th>Situação</th><th>Saldo</th><th>Fluxo de compensação</th></tr>
+<tr><td>X &gt; M: entra mais dinheiro pelas exportações do que sai pelas importações</td><td>positivo</td><td><b>Saída</b> de capitais: das instituições financeiras <b>para</b> o RM, no valor de X − M</td></tr>
+<tr><td>X &lt; M: sai mais dinheiro do que entra</td><td>negativo (défice)</td><td><b>Entrada</b> de capitais: do RM <b>para</b> as instituições financeiras (empréstimos, créditos externos), no valor de M − X</td></tr></table></div>
+<div class="why"><b>Como pensar:</b> o fluxo de compensação fecha a conta do Resto do Mundo. Se o RM recebeu mais (M &gt; X), tem de «devolver» a diferença, e entra dinheiro cá. Se o RM pagou mais (X &gt; M), a diferença sai daqui para lá.</div>
+<div class="trap">Erro muito frequente. Antes de escolher, escreve sempre: «X ? M → entra/sai».</div>`,
+mini:[
+ {q:'X = 700 u.m. e M = 550 u.m. O fluxo de compensação é',o:['150, das instituições financeiras para o Resto do Mundo','150, do Resto do Mundo para as instituições financeiras','1250, para o Resto do Mundo','não existe, porque X > M'],a:0,e:'Superavit: sai a diferença para o RM.'},
+ {q:'X = 400 u.m. e M = 520 u.m. O fluxo de compensação é',o:['120, do Resto do Mundo para as instituições financeiras','120, das instituições financeiras para o Resto do Mundo','120, das empresas para o Resto do Mundo','920, do Resto do Mundo para as famílias'],a:0,e:'Défice: entram capitais (empréstimos externos) nas IF.'},
+ {q:'As famílias recebem 800 de salários, 40 de juros e 60 de subsídios; pagam 120 de impostos e gastam 650 em consumo. Os depósitos são',o:['130','250','1550','10'],a:0,e:'Recursos 900 − (120 + 650) = 130.'},
+ {q:'Os fluxos do país A para o RM são inferiores aos do RM para o país A. Então',o:['há um fluxo de compensação de saída','há um fluxo de compensação de entrada','a economia fica desequilibrada','o fluxo de compensação é igual às exportações'],a:0,e:'Entra mais do que sai, por isso a diferença sai. Teste 1, item 12.'}],
+write:{p:'Explica o que acontece no circuito quando X = 300 e M = 380, usando «recursos» e «empregos».',m:'As importações (380) superam as exportações (300): há um défice comercial de 80. Como os recursos têm de igualar os empregos, existe um fluxo de compensação de 80, que é uma entrada de capitais do Resto do Mundo nas instituições financeiras (empréstimos ou créditos externos).'}});
+
+/* ---------- CONTABILIDADE NACIONAL ---------- */
+LESSONS.push({id:'c1',g:'cn',t:'Contabilidade Nacional e setores institucionais',min:20,
+src:'Slides «3. Contabilidade Nacional»; Tarefa 2; Teste 1, itens 14 e 16.',
+html:`<p class="lead">A <b>Contabilidade Nacional</b> é o conjunto de técnicas que calculam os grandes números de um país num período (normalmente um ano): quanto se <b>produziu</b>, que <b>rendimentos</b> se distribuíram e quanto se <b>gastou</b>.</p>
+<p><b>Para que serve:</b> quantificar a atividade económica, comparar no tempo e entre países, fazer previsões, definir políticas e avaliar se resultaram.</p>
+<h3>Unidade institucional e setor institucional</h3>
+<p><b>Unidade institucional</b> = um centro de decisão económica, com autonomia, função principal e recursos próprios. <b>Setor institucional</b> = conjunto de unidades homogéneas, ou seja, com a mesma função e os mesmos recursos.</p>
+<div class="tw"><table><tr><th>Setor</th><th>Função principal</th><th>Recursos</th><th>Exemplos</th></tr>
+<tr><td>Sociedades não financeiras</td><td>Produzir bens e serviços mercantis não financeiros</td><td>Vendas</td><td>Maxmat, padaria, hotel</td></tr>
+<tr><td>Sociedades financeiras</td><td>Intermediação financeira e seguros</td><td>Juros, prémios</td><td>BPI, Lusitânia Seguros</td></tr>
+<tr><td>Famílias</td><td>Consumir (e produzir, como empresários em nome individual)</td><td>Salários, rendimentos, transferências</td><td>Família Silva (Évora)</td></tr>
+<tr><td>Administrações públicas</td><td>Serviços não mercantis e redistribuição do rendimento</td><td>Impostos e contribuições sociais</td><td>Câmara Municipal, Universidade do Porto</td></tr>
+<tr><td>ISFLSF</td><td>Serviços não mercantis às famílias, gratuitos ou a preço simbólico</td><td>Contribuições voluntárias (donativos)</td><td>Cruz Vermelha</td></tr>
+<tr><td>Resto do Mundo</td><td>Unidades <b>não residentes</b> que fazem transações com residentes</td><td>—</td><td>Família Smith (Londres)</td></tr></table></div>
+<div class="gold"><b>Árvore de decisão (slides):</b> é residente? Não → Resto do Mundo. Sim → é uma família? Sim → Famílias. Não → vende no mercado? Não → é controlada pelo Estado? Sim → AP; não → ISFLSF. Sim → presta serviços financeiros? Sim → Sociedades financeiras; não → Sociedades não financeiras.</div>
+<div class="why"><b>No teste:</b> «identifique e caracterize o setor» = nome + função principal + recursos. Os três, sempre (critério do item 16).</div>`,
+mini:[
+ {q:'Cada setor institucional agrupa as',o:['unidades institucionais com comportamento económico semelhante','empresas do mesmo setor de atividade','unidades sem autonomia de decisão','empresas do mesmo ramo'],a:0,e:'Exame 2007.'},
+ {q:'Associação de solidariedade, financiada por donativos, que apoia famílias carenciadas:',o:['ISFLSF','Administrações públicas','Sociedades não financeiras','Famílias'],a:0,e:'Serviços não mercantis + contribuições voluntárias.'},
+ {q:'Câmara Municipal de Faro:',o:['Administrações públicas','ISFLSF','Sociedades não financeiras','Resto do Mundo'],a:0,e:''},
+ {q:'Família Smith, que vive em Londres e compra vinho português:',o:['Resto do Mundo','Famílias','ISFLSF','Sociedades financeiras'],a:0,e:'Não residente → Resto do Mundo.'}],
+write:{p:'Identifica e caracteriza o setor institucional da Cruz Vermelha (identificação + função + recursos).',m:'A Cruz Vermelha integra-se nas Instituições sem fim lucrativo ao serviço das famílias (ISFLSF). A sua função principal é produzir serviços não mercantis, prestados gratuitamente ou a preços simbólicos às famílias. Os seus principais recursos são contribuições voluntárias (donativos), transferências do Estado e rendimentos de propriedade.'}});
+
+LESSONS.push({id:'c2',g:'cn',t:'Território económico e residência',min:15,
+src:'Slides «3. Contabilidade Nacional»; Tarefa 2 (q. 6–9); Teste 1, itens 15 e 17.',
+html:`<p class="lead">Duas perguntas diferentes: <b>onde</b> fica o território económico de um país, e <b>quem</b> é residente nele.</p>
+<h3>Território económico</h3>
+<div class="formula">Território económico = território geográfico (terra, espaço aéreo, águas territoriais, plataforma continental) + navios, aviões e plataformas explorados por residentes + enclaves no estrangeiro (embaixadas, consulados, bases militares) − enclaves de outros países cá</div>
+<p>A embaixada de Espanha em Lisboa é território económico <b>espanhol</b>. A plataforma da Galp em águas internacionais é território económico <b>português</b>.</p>
+<h3>Residente</h3>
+<p>Um agente é <b>residente</b> num país se tem lá o seu <b>centro de interesse económico</b> há <b>um ano ou mais</b>, seja qual for a nacionalidade. Residente não é o mesmo que nacional.</p>
+<div class="tw"><table><tr><th>Caso</th><th>Resposta</th><th>Porquê</th></tr>
+<tr><td>Luís vive em Portugal e trabalha todos os dias em Espanha</td><td>Residente em Portugal</td><td>O centro de interesse é onde vive</td></tr>
+<tr><td>Luísa vive a maior parte do ano numa plataforma da GALP em águas internacionais</td><td>Residente em Portugal</td><td>A plataforma é território económico português</td></tr>
+<tr><td>Empresa de capitais espanhóis a operar em Portugal há 3 anos</td><td>Residente em Portugal</td><td>O capital não interessa; conta onde opera</td></tr>
+<tr><td>Giovane trabalha em Portugal há 11 meses</td><td>Ainda não é residente</td><td>Menos de um ano</td></tr>
+<tr><td>Família portuguesa a viver em Paris há 14 meses</td><td>Não residente em Portugal</td><td>O centro de interesse está em França há mais de um ano</td></tr></table></div>
+<div class="trap"><b>Erro frequente:</b> dizer que o Luís é residente em Espanha porque trabalha lá. O que conta é onde vive.</div>`,
+mini:[
+ {q:'O Luís vive em Portugal e trabalha todos os dias em Espanha. É residente em',o:['Portugal','Espanha','nos dois','em nenhum'],a:0,e:'Centro de interesse = onde vive.'},
+ {q:'A embaixada de Espanha em Lisboa pertence ao território económico',o:['espanhol','português','dos dois','de nenhum'],a:0,e:''},
+ {q:'Uma plataforma da Galp (residente em PT) em águas internacionais é território económico',o:['português','de nenhum país','do país mais próximo','internacional'],a:0,e:''},
+ {q:'Giovane trabalha no Algarve há 11 meses. É',o:['não residente em Portugal (ainda não fez um ano)','residente em Portugal','residente em Itália por ser italiano','residente nos dois'],a:0,e:'Tarefa 2, q. 6.'}],
+write:{p:'O Pierre, francês, vive em Tui (Espanha) e trabalha todos os dias em Valença (Portugal). A Inês trabalha há 2 anos numa plataforma da GALP em águas internacionais. Justifica a residência de cada um.',m:'O Pierre é residente em Espanha, porque o seu centro de interesse económico é onde vive há mais de um ano; trabalhar em Portugal e ser francês não muda isso. A Inês é residente em Portugal: a plataforma é explorada por uma empresa residente em Portugal, logo é território económico português, e é aí que ela tem o centro de interesse económico há mais de um ano.'}});
+
+LESSONS.push({id:'c3',g:'cn',t:'Unidades de produção homogénea e ramos',min:8,
+src:'Slides «3. Contabilidade Nacional»; Tarefa 2 (q. 10); Teste 1, item 18.',
+html:`<p class="lead">Os setores institucionais agrupam <b>quem decide</b>. Os ramos agrupam <b>o que se produz</b>.</p>
+<div class="two"><div class="box"><h4>Unidade de produção homogénea (UPH)</h4><p>Produz <b>um só produto</b>, com o mesmo processo produtivo.</p></div><div class="box"><h4>Ramo de atividade</h4><p>Conjunto de UPH que fazem o mesmo produto. Cada ramo corresponde a um produto.</p></div></div>
+<p>Uma empresa que faz dois produtos com processos diferentes tem <b>duas UPH</b> e conta em <b>dois ramos</b>, mas continua a ser <b>uma</b> unidade institucional (um setor).</p>
+<div class="gold">Exemplos: hotel que também explora termas → 2 UPH, 2 ramos (Teste 1, item 18: B). Padaria que faz pão e serve café → sociedade não financeira em pelo menos dois ramos.</div>`,
+mini:[
+ {q:'Padaria que produz pão e bolos e serve café ao balcão:',o:['sociedade não financeira; pelo menos dois ramos','famílias; um ramo','sociedade financeira; quatro ramos','sociedade não financeira; um ramo'],a:0,e:'Tarefa 2, 10.3 (C).'},
+ {q:'Hotel que também explora termas:',o:['duas UPH e dois ramos','uma UPH e um ramo','uma UPH e dois ramos','duas UPH e um ramo'],a:0,e:'Teste 1, item 18.'},
+ {q:'Os ramos de atividade agrupam as unidades de produção que',o:['exercem uma atividade idêntica ou similar','dependem do mesmo setor','dependem do mesmo centro de decisão','têm o mesmo dono'],a:0,e:''}],
+write:{p:'Explica a diferença entre setor institucional e ramo de atividade, com o exemplo do hotel com termas.',m:'O setor institucional agrupa unidades institucionais (centros de decisão) com a mesma função e recursos; o ramo agrupa unidades de produção homogénea que fazem o mesmo produto. O hotel com termas é uma só unidade institucional (sociedade não financeira), mas tem duas UPH (alojamento e termas), por isso conta em dois ramos de atividade.'}});
+
+LESSONS.push({id:'c4',g:'cn',t:'Três óticas e múltipla contagem',min:20,
+src:'Tarefa 3 (Grupo I); Ficha de revisões do 2.º teste, itens 1–3.',
+html:`<p class="lead">O PIB calcula-se de três maneiras e dá sempre o mesmo valor: <b>Produto = Despesa = Rendimento</b>.</p>
+<div class="why"><b>Porquê?</b> Tudo o que se produz é comprado por alguém (despesa). O dinheiro dessas vendas paga quem produziu: salários, rendas, juros e lucros (rendimento). É o mesmo valor visto de três lados.</div>
+<div class="tw"><table><tr><th>Ótica</th><th>Pergunta</th><th>Cálculo</th></tr>
+<tr><td>Produção</td><td>Quanto se produziu, e em que ramos?</td><td>Soma dos valores acrescentados</td></tr>
+<tr><td>Despesa</td><td>Para onde foi a produção?</td><td>Procura interna + exportações − importações</td></tr>
+<tr><td>Rendimento</td><td>Como se repartiu o rendimento gerado?</td><td>Remunerações + EBE + impostos líquidos</td></tr></table></div>
+<h3>O problema da múltipla contagem</h3>
+<div class="tw"><table><tr><th>Empresa</th><th class="c">Vende (VBP)</th><th class="c">Compra (CI)</th><th class="c">VAB = VBP − CI</th></tr>
+<tr><td>Agricultor (trigo → moagem)</td><td class="c">2000</td><td class="c">0</td><td class="c">2000</td></tr>
+<tr><td>Moagem (farinha → padaria)</td><td class="c">3500</td><td class="c">2000</td><td class="c">1500</td></tr>
+<tr><td>Padaria (pão → famílias)</td><td class="c">6000</td><td class="c">3500</td><td class="c">2500</td></tr>
+<tr><th>Total</th><th class="c">11 500</th><th class="c">5500</th><th class="c">6000</th></tr></table></div>
+<p>Somar as vendas (11 500) está errado: o trigo é contado 3 vezes (no trigo, na farinha e no pão) e a farinha 2 vezes. O produto é <b>6000</b>.</p>
+<div class="two"><div class="box"><h4>Método dos produtos finais</h4><p>Somar só os bens que não voltam a ser transformados: o pão, 6000.</p></div><div class="box"><h4>Método dos valores acrescentados</h4><p>Somar o VAB de cada empresa: 2000 + 1500 + 2500 = 6000.</p></div></div>`,
+mini:[
+ {q:'O valor do produto pode determinar-se adicionando',o:['o valor acrescentado de todas as empresas','o valor bruto das vendas de todas as empresas','as quantidades produzidas','os salários pagos'],a:0,e:'Ficha de revisões, item 1.'},
+ {q:'No método dos produtos finais só se contabiliza o',o:['valor dos bens que não voltam a ser transformados','valor acrescentado das empresas residentes','valor dos consumos intermédios','valor consumido pelo Estado'],a:0,e:'Ficha, item 2.'},
+ {q:'Trigo vendido por 2000, farinha por 3500 e pão por 6000. O produto é',o:['6000','11 500','5500','3500'],a:0,e:'É o valor do bem final, ou a soma dos VAB.'},
+ {q:'A ótica que diz o destino dado à produção é a ótica',o:['da despesa','do rendimento','da produção','dos valores acrescentados'],a:0,e:''}],
+write:{p:'Explica o problema da múltipla contagem e as duas formas de o ultrapassar, com o exemplo trigo, farinha e pão.',m:'Ao somar os valores brutos da produção de todas as empresas (2000 + 3500 + 6000 = 11 500), os consumos intermédios são contados várias vezes: o trigo três vezes e a farinha duas. Ultrapassa-se pelo método dos produtos finais (somar só o pão, 6000) ou pelo método dos valores acrescentados (2000 + 1500 + 2500 = 6000).'}});
+
+LESSONS.push({id:'c5',g:'cn',t:'VAB, VBP e preços de base vs de mercado',min:15,
+src:'Ficha de revisões do 2.º teste, itens 4, 5 e 7; Tarefa 5, questão 4.2.',
+html:`<div class="formula">VAB = VBP − consumos intermédios &nbsp;·&nbsp; VBP = VAB + consumos intermédios</div>
+<p>O VAB dos ramos é medido a <b>preços de base</b>, que é o que o produtor recebe. O comprador paga mais: paga também os impostos sobre os produtos, como o IVA. Por isso:</p>
+<div class="formula">PIBpb = Σ VAB a preços de base &nbsp;→&nbsp; PIBpm = PIBpb + impostos líquidos de subsídios sobre os produtos</div>
+<div class="trap"><b>Armadilha da ficha (itens 5 e 7):</b> a tabela tem VAB 400, 900 e 3000, uma linha «impostos líquidos 700» e uma coluna «valor total da produção». O PIB a preços <b>de base</b> é só 400 + 900 + 3000 = <b>4300</b>. A preços de mercado seria 5000.</div>
+<div class="gold">Ficha, item 4: VAB 790 e 380, consumos intermédios 257 e 185. VBP = (790 + 380) + (257 + 185) = <b>1612</b>.</div>`,
+mini:[
+ {q:'VAB 790 e 380; consumos intermédios 257 e 185. O valor bruto da produção é',o:['1612','1170','442','1047'],a:0,e:'VBP = VAB + CI.'},
+ {q:'VAB 400, 900 e 3000; impostos líquidos sobre os produtos 700. O PIB a preços de base é',o:['4300','5000','7100','3600'],a:0,e:'Só a soma dos VAB.'},
+ {q:'Para passar do PIB a preços de base ao PIB a preços de mercado somam-se',o:['os impostos líquidos de subsídios sobre os produtos','as amortizações','as importações','os consumos intermédios'],a:0,e:''}],
+write:{p:'Explica a diferença entre PIB a preços de base e PIB a preços de mercado.',m:'O PIB a preços de base é a soma dos VAB, valorizados ao preço que o produtor recebe. O PIB a preços de mercado valoriza a produção ao preço que o comprador paga, que inclui os impostos sobre os produtos (como o IVA) e desconta os subsídios: PIBpm = PIBpb + impostos líquidos de subsídios sobre os produtos.'}});
+
+LESSONS.push({id:'c6',g:'cn',t:'Bruto/líquido e interno/nacional',min:15,
+src:'Tarefa 3 (Grupo II, q. 2–4); Ficha de revisões do 2.º teste, itens 6, 8 e 9.',
+html:`<p class="lead">O nome de cada agregado tem dois «interruptores».</p>
+<div class="two"><div class="box"><h4>Bruto → Líquido</h4><p>Tira-se o <b>consumo de capital fixo</b> (amortizações). Parte da produção só serve para repor as máquinas gastas.</p></div>
+<div class="box"><h4>Interno → Nacional</h4><p><b>Interno</b> = produzido <b>no território</b>, por residentes e não residentes. <b>Nacional</b> = produzido por <b>residentes</b>, estejam onde estiverem. Soma-se o saldo dos rendimentos primários com o RM (recebidos − pagos).</p></div></div>`+SVG_AGR+`
+<div class="formula">PNB = PIB + saldo dos rendimentos primários com o RM &nbsp;·&nbsp; Líquido = Bruto − CCF</div>
+<div class="why">Saldo negativo: saiu do país mais rendimento do que entrou, logo PNB &lt; PIB. Ficha, item 6: PIB 900 e PNB 800 → saldo negativo.</div>
+<div class="gold"><b>Ficha, item 8:</b> PILpm 200 000; despesa nacional 255 000; saldo 25 000. A despesa nacional é o PNBpm, logo PIBpm = 255 000 − 25 000 = 230 000. CCF = 230 000 − 200 000 = <b>30 000</b>.</div>`,
+mini:[
+ {q:'PIBpm = 900 e PNBpm = 800. O saldo dos rendimentos primários com o RM foi',o:['negativo','positivo','nulo','impossível de saber'],a:0,e:'800 = 900 + saldo.'},
+ {q:'O consumo de capital fixo serve para calcular o',o:['produto líquido a partir do bruto','produto interno a partir do nacional','produto a preços constantes','produto a preços de base'],a:0,e:'Ficha, item 9.'},
+ {q:'PIBpm 400 000; saldo dos rendimentos primários −8000; CCF 50 000. O PNLpm é',o:['342 000','358 000','392 000','350 000'],a:0,e:'400 000 − 8000 − 50 000.'},
+ {q:'O PNB mede a produção',o:['das unidades residentes, onde quer que estejam','feita dentro do território','das empresas estrangeiras','do Estado'],a:0,e:''}],
+write:{p:'Explica a diferença entre PIB e PNB e entre bruto e líquido, e diz como passas do PIBpm para o PNLpm.',m:'O PIB mede a produção feita no território económico, por residentes e não residentes; o PNB mede a produção dos residentes, estejam onde estiverem: PNB = PIB + saldo dos rendimentos primários com o RM. O bruto inclui a parte que só repõe o capital gasto; o líquido retira o consumo de capital fixo. De PIBpm para PNLpm: soma-se o saldo com o RM e subtrai-se o CCF.'}});
+
+LESSONS.push({id:'c7',g:'cn',t:'Ótica da despesa',min:25,
+src:'Tarefa 4.',
+html:`<div class="tw"><table><tr><th>Componente</th><th>O que é</th></tr>
+<tr><td>Consumo privado</td><td>Gasto das famílias (e ISFLSF) em bens de consumo</td></tr>
+<tr><td>Consumo público</td><td>Serviços que as administrações públicas prestam (saúde, educação…)</td></tr>
+<tr><td>Investimento (FBC)</td><td><b>FBCF</b> (máquinas, edifícios) <b>+ variação de existências</b> (stocks)</td></tr>
+<tr><td>Exportações (X)</td><td>O que o Resto do Mundo gasta em produção nacional</td></tr>
+<tr><td>Importações (M)</td><td>Gasto em produção estrangeira, que é preciso <b>tirar</b></td></tr></table></div>
+<div class="formula">Procura interna = consumo total + investimento</div>
+<div class="formula">Procura global = procura interna + X = PIBpm + M</div>
+<div class="formula">Despesa interna = procura interna + X − M = PIBpm</div>
+<div class="formula">Despesa nacional = despesa interna + saldo dos rendimentos primários com o RM = PNBpm</div>
+<div class="why"><b>Porquê tirar as importações?</b> Quando compras um telemóvel feito na China, o gasto entra no consumo, mas a produção não foi cá. Para medir o que foi produzido no país, retira-se M. <b>Porquê procura global = PIB + M?</b> É tudo o que estava disponível (produzido cá + importado) e alguém procurou.</div>
+<div class="trap"><b>Cuidado:</b> as tabelas trazem muitas vezes valores já agregados, como «consumo total», «investimento bruto» ou «procura interna». Não voltes a somar as componentes.</div>
+<div class="gold"><b>Tabelas «ao contrário»:</b> escreve primeiro a fórmula completa (PIBpm = PI + X − M) e isola o que falta. Se conheces PIB, PI e M: X = PIB − PI + M.</div>`,
+mini:[
+ {q:'A procura global calcula-se',o:['somando à procura interna as exportações','somando à procura interna as importações','tirando à despesa interna as importações','somando consumo e investimento'],a:0,e:'Exame 2015.'},
+ {q:'Consumo privado 120; público 30; FBCF 40; variação de existências 5; X 60; M 70. O PIBpm é',o:['185','255','195','265'],a:0,e:'PI = 195; 195 + 60 − 70.'},
+ {q:'A tabela dá «consumo total 150» e «investimento bruto 35». A procura interna é',o:['185','150','220','35'],a:0,e:'Não voltes a somar componentes.'},
+ {q:'A despesa nacional obtém-se somando à despesa interna',o:['o saldo dos rendimentos primários com o RM','as importações','o consumo de capital fixo','os impostos'],a:0,e:''}],
+write:{p:'Explica porque se tiram as importações no cálculo do PIB pela ótica da despesa, o que é a procura global e como chegas à despesa nacional.',m:'PIBpm = procura interna (consumo + investimento) + exportações − importações. Tiram-se as importações porque essa despesa foi em bens produzidos no estrangeiro. A procura global é tudo o que foi procurado (procura interna + X) e é igual a tudo o que estava disponível (PIBpm + M). A despesa nacional = despesa interna + saldo dos rendimentos primários com o RM.'}});
+
+LESSONS.push({id:'c8',g:'cn',t:'Ótica do rendimento e RNB',min:15,
+src:'Tarefa 5.',
+html:`<div class="formula">PIBpm = remunerações dos empregados + EBE/rendimento misto + impostos sobre a produção e a importação líquidos de subsídios</div>
+<div class="two"><div class="box"><h4>Remunerações</h4><p>Pagamento do trabalho: salários e contribuições dos empregadores.</p></div><div class="box"><h4>EBE e rendimento misto</h4><p>O <b>EBE</b> remunera o capital (lucros, rendas, juros). O <b>rendimento misto</b> é o dos trabalhadores por conta própria, que mistura trabalho e capital.</p></div></div>
+<div class="formula">RNB = PIBpm + rendimentos primários recebidos do RM − pagos ao RM &nbsp;·&nbsp; RNL = RNB − CCF</div>
+<div class="trap">Há dois impostos diferentes. «Impostos <b>sobre os produtos</b>» servem para passar de VABpb a PIBpm. «Impostos <b>sobre a produção e a importação</b>» são a terceira parcela da ótica do rendimento. Lê qual dos dois a tabela dá.</div>
+<div class="gold">Tarefa 5, q. 4. Produção: 317 058 − 171 360 + 23 039 = <b>168 737</b>. Despesa: 143 444 + 38 824 − 13 531 = <b>168 737</b>. Rendimento: 82 876 + 63 688 + 22 173 = <b>168 737</b>.</div>`,
+mini:[
+ {q:'Na ótica do rendimento, o PIBpm é a soma de',o:['remunerações + EBE/rendimento misto + impostos sobre a produção e a importação líquidos','consumo + investimento + X − M','VAB + impostos sobre os produtos','salários + amortizações'],a:0,e:''},
+ {q:'A diferença entre o RNB e o RNL é',o:['o consumo de capital fixo','os impostos líquidos','os consumos intermédios','os subsídios'],a:0,e:'Tarefa 5, exame 1.'},
+ {q:'O EBE remunera',o:['o capital (lucros, rendas, juros)','o trabalho','o Estado','o Resto do Mundo'],a:0,e:''},
+ {q:'Remunerações 90; EBE 70; impostos líquidos 25; saldo com o RM −5. O RNB é',o:['180','185','190','160'],a:0,e:'PIBpm 185; RNB = 185 − 5.'}],
+write:{p:'Explica as três parcelas da ótica do rendimento e como passas do PIBpm ao RNB e ao RNL.',m:'O PIBpm é a soma das remunerações dos empregados (paga o trabalho), do EBE/rendimento misto (paga o capital, ou os trabalhadores por conta própria) e dos impostos sobre a produção e a importação líquidos de subsídios. RNB = PIBpm + rendimentos primários recebidos do RM − pagos ao RM; RNL = RNB − consumo de capital fixo.'}});
+
+LESSONS.push({id:'c9',g:'cn',t:'Preços correntes e constantes, deflator, taxas de variação',min:20,
+src:'Tarefa 3 (Grupo II, q. 5–7); Teste 1, itens 4 e 8.',
+html:`<div class="two"><div class="box"><h4>Preços correntes (nominal)</h4><p>Quantidades × preços <b>desse ano</b>. Mistura a variação das quantidades com a dos preços.</p></div><div class="box"><h4>Preços constantes (real)</h4><p>Quantidades × preços de um <b>ano-base</b>. Mostra só a evolução das quantidades.</p></div></div>
+<div class="why"><b>Porquê preços constantes para comparar anos?</b> Se os preços sobem 10% e se produz o mesmo, o PIB nominal sobe 10% sem o país produzir nada a mais. A preços constantes isso não acontece.</div>
+<div class="formula">Taxa de variação = (V<sub>final</sub> − V<sub>inicial</sub>) / V<sub>inicial</sub> × 100</div>
+<div class="formula">V<sub>final</sub> = V<sub>inicial</sub> × (1 + t) &nbsp;← o «multiplicador»: −10% → × 0,90; +6% → × 1,06</div>
+<div class="formula">Deflator = PIB a preços correntes / PIB a preços constantes × 100</div>
+<p>Um deflator de 103 quer dizer preços 3% acima do ano-base.</p>
+<div class="gold">Tarefa 3, q. 7. 2022: corrente 3200, constante 3200. 2023: corrente 3000, constante 3300. Real: (3300 − 3200)/3200 = <b>+3,125%</b>. Deflator 2023 = 3000/3300 × 100 = 90,91 → preços <b>−9,09%</b>.</div>
+<div class="trap"><b>Erro frequente:</b> de 50 para 150 é (150 − 50)/50 = <b>+200%</b>, não +300%. Para voltar atrás divide-se: se o PIB de 2016 é 165 000 depois de +10%, o de 2010 era 165 000 / 1,10 = 150 000. Não é × 0,90!</div>`,
+mini:[
+ {q:'A produção passou de 50 para 150. A taxa de variação foi',o:['+200%','+300%','+100%','+66,7%'],a:0,e:'(150 − 50)/50 × 100.'},
+ {q:'PIB de 169 400 com variação de −10%. O novo PIB é',o:['152 460','186 340','16 940','169 390'],a:0,e:'169 400 × 0,90.'},
+ {q:'PIB corrente: 1000 → 1050; PIB a preços constantes de 2024 em 2025: 1020. Então',o:['crescimento real 2% e preços cerca de +2,9%','real 5% e preços +2%','real 2,9% e preços +2%','real 5% e preços +2,9%'],a:0,e:'Deflator = 1050/1020 × 100 = 102,9.'},
+ {q:'O PIB nominal ficou igual e a quantidade produzida aumentou. O nível de preços',o:['desceu','subiu','ficou igual','não se sabe'],a:0,e:'Tarefa 3, 5c.'}],
+write:{p:'Explica porque se usam preços constantes para comparar o PIB entre anos, o que mede o deflator e como usas o multiplicador.',m:'A preços correntes a variação do PIB mistura quantidades e preços; a preços constantes (do ano-base) mostra só a evolução das quantidades, ou seja, o crescimento real. O deflator (PIB corrente / PIB constante × 100) mede o nível de preços face ao ano-base: 105 = preços 5% acima. Valor final = valor inicial × (1 + taxa).'}});
+
+/* ---------- TEMA 3: PRODUÇÃO (10.º ano) ---------- */
+LESSONS.push({id:'p1',g:'t3',t:'Bens e setores de atividade',min:12,
+src:'Ficha de revisões do Tema 3, p. 1–7.',
+html:`<div class="tw"><table><tr><th>Classificação</th><th>Tipos</th></tr>
+<tr><td>Escassez</td><td><b>Livres</b> (ar, sol: sem custo) vs <b>económicos</b> (escassos, têm de ser produzidos: gasolina)</td></tr>
+<tr><td>Natureza</td><td><b>Materiais</b> (livros) vs <b>serviços</b> (consulta médica: produzem-se e consomem-se ao mesmo tempo)</td></tr>
+<tr><td>Destino</td><td><b>De consumo</b> (famílias) vs <b>de produção</b> (de equipamento, como máquinas; matérias-primas e subsidiárias)</td></tr>
+<tr><td>Duração</td><td><b>Duradouros</b> (várias utilizações) vs <b>não duradouros</b> (uma só)</td></tr>
+<tr><td>Relação</td><td><b>Sucedâneos</b> (azeite ou óleo) vs <b>complementares</b> (automóvel e gasolina)</td></tr></table></div>
+<h3>Setores de atividade (Colin Clark)</h3>
+<p><b>Primário</b>: tira diretamente da natureza (agricultura, pesca). <b>Secundário</b>: transforma (indústria, construção, energia; em Portugal inclui a indústria extrativa). <b>Terciário</b>: serviços (comércio, bancos, saúde, turismo).</p>
+<div class="why">Muito emprego no primário → país menos desenvolvido. Muito no terciário → desenvolvido. <b>Terciarização</b> = aumento do peso do terciário na produção e no emprego.</div>`,
+mini:[
+ {q:'A gasolina é um bem económico. A afirmação é',o:['verdadeira, porque é preciso produzi-la','verdadeira, porque todos os bens são económicos','falsa, porque é cara','falsa, porque todos precisam dela'],a:0,e:'Ficha Tema 3, item 4.'},
+ {q:'Automóvel e gasolina são bens',o:['complementares','sucedâneos','livres','não duradouros'],a:0,e:''},
+ {q:'País com 44% do emprego no primário, 37% no secundário e 19% no terciário:',o:['menos desenvolvido','muito desenvolvido','terciarizado','industrializado avançado'],a:0,e:''}],
+write:{p:'Explica o que é a terciarização e o que o peso de cada setor diz sobre o desenvolvimento de um país.',m:'Terciarização é o aumento do peso do setor terciário (serviços) na produção e no emprego. Um país com muito peso do setor primário é, em regra, menos desenvolvido; com o desenvolvimento, o peso passa para o secundário e depois para o terciário, que domina nos países desenvolvidos.'}});
+
+LESSONS.push({id:'p2',g:'t3',t:'Fatores de produção e indicadores do trabalho',min:18,
+src:'Ficha de revisões do Tema 3, p. 8–14 e exercício 5.3.',
+html:`<div class="two"><div class="box"><h4>Recursos naturais</h4><p>Renováveis (vento, sol, floresta) e não renováveis (petróleo, carvão).</p></div><div class="box"><h4>Trabalho</h4><p>Esforço físico ou intelectual, remunerado, aplicado na produção.</p></div></div><div class="box" style="margin-top:12px"><h4>Capital</h4><p><b>Técnico fixo</b>: bens de produção duradouros (máquinas, camiões, armazéns). <b>Técnico circulante</b>: gasta-se ou incorpora-se num só processo (matérias-primas, placas de madeira, cola). Há também capital financeiro (próprio ou alheio), natural e humano (conhecimentos, experiência). <b>Capital ≠ riqueza</b>: riqueza é ter bens; capital é aplicá-los na produção.</p></div>
+<h3>População e desemprego</h3>
+<div class="formula">População total = ativa + inativa &nbsp;·&nbsp; Ativa = empregada + desempregada</div>
+<div class="formula">Taxa de atividade = ativa / total × 100 &nbsp;·&nbsp; Taxa de desemprego = desempregados / <u>ativa</u> × 100</div>
+<div class="why">Inativos: estudantes, reformados, domésticas. Não trabalham nem procuram emprego, por isso não contam como desempregados. Taxa de desemprego de 8% = 8 desempregados em cada 100 <b>ativos</b>, não em cada 100 residentes.</div>
+<p><b>Tipos de desemprego:</b> tecnológico (máquinas substituem pessoas), repetitivo (passar de emprego precário em emprego precário), de longa duração (procura há mais de um ano). <b>Automação, informatização e robotização</b> tornam a produção mais eficiente, mas podem gerar desemprego tecnológico. A resposta é a formação ao longo da vida, que aumenta a empregabilidade.</p>
+<div class="gold">Exercício 5.3: total 12 678; empregados 6678; desempregados 897 (milhares). Ativa = 7575. Taxa de atividade = 59,7%. Taxa de desemprego = 897/7575 = 11,8%.</div>`,
+mini:[
+ {q:'Na fábrica de secretárias, é capital circulante',o:['as placas de madeira','os camiões','as secretárias','os armazéns'],a:0,e:'Ficha, item 11.'},
+ {q:'Incluem-se na população ativa',o:['os desempregados e os empregados','os estudantes e as domésticas','os reformados e os desempregados','os empregados e os reformados'],a:0,e:'Ficha, item 8.'},
+ {q:'População ativa 5000 mil, desempregados 400 mil. A taxa de desemprego é',o:['8%','4%','12,5%','40%'],a:0,e:'400/5000 × 100.'},
+ {q:'Um estudante a tempo inteiro é',o:['inativo','desempregado','empregado','ativo'],a:0,e:''}],
+write:{p:'Explica a diferença entre taxa de atividade e taxa de desemprego (sobre que população se calcula cada uma) e porque um estudante não conta como desempregado.',m:'A taxa de atividade (ativa / total × 100) mostra quantos, em cada 100 residentes, estão disponíveis para trabalhar. A taxa de desemprego (desempregados / ativa × 100) mostra quantos, em cada 100 ativos, procuram emprego sem o ter. Um estudante a tempo inteiro não trabalha nem procura emprego: é inativo e não entra na população ativa.'}});
+
+LESSONS.push({id:'p3',g:'t3',t:'Produtividade e lei dos rendimentos decrescentes',min:18,
+src:'Ficha de revisões do Tema 3, p. 15–18; exercícios 8.3 e 9; construção 7.',
+html:`<p class="lead">A <b>curto prazo</b> as máquinas (capital) são <b>fixas</b>: só se pode mudar o número de trabalhadores.</p>
+<div class="formula">Produtividade média = quantidade produzida / n.º de trabalhadores</div>
+<div class="formula">Produtividade marginal = acréscimo de produção / acréscimo de trabalhadores</div>
+<div class="tw"><table><tr><th>Trabalhadores (10 máquinas)</th><th class="c">Produção</th><th class="c">P. marginal</th><th class="c">P. média</th></tr>
+<tr><td>30</td><td class="c">50</td><td class="c">—</td><td class="c">1,67</td></tr><tr><td>31</td><td class="c">56</td><td class="c">6</td><td class="c">1,81</td></tr>
+<tr><td>32</td><td class="c">66</td><td class="c"><b>10</b></td><td class="c">2,06</td></tr><tr><td>33</td><td class="c">74</td><td class="c">8</td><td class="c">2,24</td></tr>
+<tr><td>34</td><td class="c">78</td><td class="c">4</td><td class="c">2,29</td></tr><tr><td>35</td><td class="c">76</td><td class="c">−2</td><td class="c">2,17</td></tr></table></div>
+<p><b>Lei dos rendimentos decrescentes:</b> com um fator fixo, cada trabalhador a mais acrescenta, a partir de certo ponto, cada vez menos produção. Pode chegar a acrescentar zero ou até menos.</p>
+<div class="why"><b>Porquê?</b> As 10 máquinas são sempre as mesmas. Os trabalhadores a mais têm cada vez menos máquinas para usar e começam a atrapalhar-se.</div>
+<div class="gold">Segundo a ficha do professor, a <b>combinação ótima</b> a curto prazo é a de <b>máxima produtividade marginal</b>: aqui, 10 máquinas e 32 trabalhadores.</div>`,
+mini:[
+ {q:'100 trabalhadores produzem 500; com 101 produzem 507. A produtividade marginal é',o:['7','5','0,5','5,07'],a:0,e:'507 − 500.'},
+ {q:'Com 6 trabalhadores produzem-se 150 unidades. A produtividade média é',o:['25','150','20','6'],a:0,e:'150/6.'},
+ {q:'Segundo a ficha, a combinação ótima a curto prazo é a de',o:['máxima produtividade marginal','máxima produção total','menos trabalhadores','produtividade marginal negativa'],a:0,e:''},
+ {q:'A lei dos rendimentos decrescentes aplica-se',o:['a curto prazo, com um fator fixo','a longo prazo, com tudo variável','só ao capital','só quando a produção diminui'],a:0,e:''}],
+write:{p:'Explica a lei dos rendimentos decrescentes e porque acontece.',m:'A curto prazo, com o capital fixo, ao juntar trabalhadores sucessivos a produção aumenta, mas a partir de certo ponto cada novo trabalhador acrescenta cada vez menos (a produtividade marginal diminui, podendo ficar nula ou negativa). Acontece porque as máquinas são as mesmas: cada trabalhador extra tem menos capital para usar.'}});
+
+LESSONS.push({id:'p4',g:'t3',t:'Custos e economias de escala',min:15,
+src:'Ficha de revisões do Tema 3, p. 18–21; itens 16, 17, 27 e 30; construções 6 e 8.',
+html:`<p class="lead">A <b>longo prazo</b> todos os fatores podem variar: a empresa pode crescer.</p>
+<div class="formula">Custo total = custos fixos + custos variáveis &nbsp;·&nbsp; Custo médio = custo total / quantidade</div>
+<div class="two"><div class="box"><h4>Custos fixos</h4><p>Não mudam com a quantidade: renda, seguros, amortizações.</p></div><div class="box"><h4>Custos variáveis</h4><p>Mudam com a quantidade: matérias-primas, energia.</p></div></div>
+<div class="two"><div class="box"><h4>Economias de escala</h4><p>Produz-se mais e o <b>custo médio desce</b>: o custo total sobe menos (em %) do que a quantidade, porque os custos fixos se repartem por mais unidades.</p></div><div class="box"><h4>Deseconomias de escala</h4><p>Produz-se mais e o <b>custo médio sobe</b>: o custo total sobe mais do que a quantidade (gestão difícil, desperdício).</p></div></div>
+<div class="gold">Item 27: quantidade +10% e custo médio −18% → economias de escala. Construção 8: CT = 250 × 1500 = 375 000 €; CV = 375 000 − 120 000 = 255 000 €; por robô = <b>170 €</b>.</div>
+<p><b>Rendimentos à escala:</b> crescentes (a produção cresce mais do que os fatores), constantes ou decrescentes.</p><p><b>Medidas para combinar melhor os fatores:</b> organização do processo produtivo, progresso técnico, formação, investigação e desenvolvimento.</p>`,
+mini:[
+ {q:'Os custos fixos',o:['não variam com a quantidade produzida','aumentam com a quantidade','são as matérias-primas','são sempre zero'],a:0,e:''},
+ {q:'Quantidade +10% e custo médio −18% a longo prazo:',o:['economias de escala','deseconomias de escala','rendimentos decrescentes','custos fixos negativos'],a:0,e:'Item 27.'},
+ {q:'Um fator que explica deseconomias de escala é',o:['a dificuldade de gestão de uma empresa muito grande','o aumento da produtividade','o melhor aproveitamento das máquinas','a redução dos custos'],a:0,e:'Item 17.'},
+ {q:'1500 robôs, custo médio 250 €, custos fixos 120 000 €. O custo variável por robô é',o:['170 €','250 €','80 €','255 €'],a:0,e:'(375 000 − 120 000)/1500.'}],
+write:{p:'Explica, como no texto do TGV, porque é que produzir mais pode fazer descer o custo unitário. Começa por identificar o fenómeno.',m:'É uma situação de economias de escala. Ao produzir mais, o custo total aumenta, mas proporcionalmente menos do que a quantidade, porque os custos fixos (despesas permanentes) se repartem por mais unidades. Por isso o custo médio (unitário) diminui.'}});
+/* ===================== BASE ===================== */
+'use strict';
+const KEY='treinoECON2';
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+for(const k of ['best','les','mini','cards','ex','misc','streak','maxStreak','sim'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=(s,el)=>(el||document).querySelector(s);
+const $$=(s,el)=>[...(el||document).querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L4='ABCD';
+const hm=m=>{const h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+String(r).padStart(2,'0'):'')):(r+' min')};
+const ACT={},CHG={},VIEWS={};
+let QCTX={items:{},on:null},CUR='inicio';
+
+/* item: {q, o:[...], a: índice certo, e} */
+function prepItem(it){const idx=shuffle(it.o.map((_,i)=>i));return {q:it.q,e:it.e||'',opts:idx.map(i=>({t:it.o[i],ok:i===it.a})),grid:it.o.every(o=>String(o).length<=22),src:it}}
+function itemHTML(p,n,pre){return `<div class="q">${pre||''}${p.q}</div><div class="${p.grid?'optg':''}">${p.opts.map((o,j)=>`<button type="button" class="opt" data-a="ans" data-n="${n}" data-j="${j}"><b>(${L4[j]})</b> ${o.t}</button>`).join('')}</div><div data-fb="${n}"></div>`}
+
+/* ===================== NAVEGAÇÃO ===================== */
+const TABS=[['inicio','Início'],['perceber','Perceber'],['calc','Cálculos'],['cartoes','Cartões'],['treino','Treino'],['fichas','Fichas'],['simulado','Simulado']];
+function navHTML(){$('#nav').innerHTML=TABS.map(t=>`<button type="button" data-a="go" data-k="${t[0]}" class="${t[0]===CUR?'on':''}">${t[1]}</button>`).join('')}
+function setMain(html){QCTX={items:{},on:null};$('#main').innerHTML=html}
+function go(k,keep){if(!VIEWS[k])k='inicio';CUR=k;navHTML();VIEWS[k]();if(!keep)window.scrollTo(0,0);try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}refreshProg()}
+ACT.go=el=>go(el.dataset.k);
+ACT.reveal=el=>{const t=el.nextElementSibling;if(t){t.hidden=false;el.disabled=true}};
+ACT.ans=el=>{const n=el.dataset.n,j=+el.dataset.j,p=QCTX.items[n];if(!p||p.done)return;p.done=true;const ok=!!p.opts[j].ok;
+  const box=el.closest('[data-qbox]')||document;
+  $$('.opt',box).forEach(b=>{if(b.dataset.n!==n)return;b.disabled=true;const o=p.opts[+b.dataset.j];if(o.ok)b.classList.add('ok');else if(b===el)b.classList.add('bad')});
+  const fb=$(`[data-fb="${n}"]`,box);if(fb)fb.innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Certo.':'Errado.'}</b> ${p.e||''}</div>`;
+  if(QCTX.on)QCTX.on(n,ok,p,box,fb)};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(f)f(el,e)});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el)return;const f=CHG[el.dataset.c];if(f)f(el,e)});
+window.addEventListener('hashchange',()=>{let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!==CUR&&VIEWS[h])go(h)});
+
+/* ===================== PERCEBER ===================== */
+const GROUPS=[['circ','Revisão do 1.º teste: circuito económico','Sai outra vez no 2.º teste (está na ficha de revisões).'],['cn','Contabilidade Nacional (matéria nova)','O grosso do teste.'],['t3','Tema 3 do 10.º ano: Produção','O professor indicou que também sai.']];
+const lessonsOf=g=>LESSONS.filter(l=>l.g===g);
+const lesDone=g=>lessonsOf(g).filter(l=>S.les[l.id]).length;
+const lesNum=l=>LESSONS.indexOf(l)+1;
+function miniState(l){const m=S.mini[l.id]||{};return l.mini.filter((_,i)=>m[i]).length}
+VIEWS.perceber=function(){
+  const cur=LESSONS.find(l=>l.id===S.misc.lesOpen);
+  if(!cur)return roteiro();
+  const i=LESSONS.indexOf(cur),prev=LESSONS[i-1],next=LESSONS[i+1];
+  const navb=`<div class="rowcard"><div>${prev?`<button type="button" class="btn sec" data-a="les" data-id="${prev.id}">← Anterior</button>`:''}<button type="button" class="btn ghost" data-a="les" data-id="">Roteiro</button></div><div>${next?`<button type="button" class="btn" data-a="les" data-id="${next.id}">Seguinte: ${next.t} →</button>`:`<button type="button" class="btn" data-a="go" data-k="calc">Seguinte: Cálculos →</button>`}</div></div>`;
+  const gname=GROUPS.find(g=>g[0]===cur.g)[1];
+  setMain(`<div class="card lesson"><div class="small">${gname} · lição ${lesNum(cur)} de ${LESSONS.length} <span id="lesPill">${S.les[cur.id]?'<span class="pill done">concluída</span>':''}</span></div>
+  <h2>${cur.t}</h2>${cur.html}<div class="src"><b>Fontes:</b> ${cur.src}</div></div>
+  <div class="card mini"><h2>Confirma que percebeste <span class="pill" id="miniPill"></span></h2><p class="small">Responde sem voltar atrás no texto. Se errares, lê a explicação e tenta outra vez: a lição só fica concluída com todas certas.</p><div id="miniBox"></div></div>
+  <div class="card"><h2>Escreve à mão</h2><div class="write">${cur.write.p}</div><button type="button" class="btn sec" data-a="reveal">Já escrevi: ver o modelo</button><div class="reveal" hidden><div class="model">${cur.write.m}</div><p class="small">Tens os mesmos conceitos e termos? Se faltou algum, reescreve.</p></div></div>
+  <div class="card">${navb}</div>`);
+  const box=$('#miniBox');
+  function drawQ(k){const p=prepItem(cur.mini[k]);QCTX.items['m'+k]=p;const done=(S.mini[cur.id]||{})[k];
+    return `<div class="qq" data-qbox="1" data-k="${k}">${itemHTML(p,'m'+k,`<b>${k+1}.</b> ${done?'<span class="pill done">já acertaste</span> ':''}`)}</div>`}
+  box.innerHTML=cur.mini.map((_,k)=>drawQ(k)).join('');
+  function pill(){const n=miniState(cur);$('#miniPill').textContent=n+'/'+cur.mini.length+' certas';$('#miniPill').classList.toggle('done',n===cur.mini.length);
+    if(n===cur.mini.length&&!S.les[cur.id]){S.les[cur.id]=1;save();refreshProg()}
+    $('#lesPill').innerHTML=S.les[cur.id]?'<span class="pill done">concluída</span>':''}
+  QCTX.on=(n,ok,p,qb,fb)=>{const k=+n.slice(1);if(!S.mini[cur.id])S.mini[cur.id]={};
+    if(ok){S.mini[cur.id][k]=1;save()}else if(fb)fb.insertAdjacentHTML('beforeend',`<button type="button" class="btn mini sec" data-a="miniRetry" data-k="${k}">Tentar outra vez</button>`);
+    pill()};
+  ACT.miniRetry=el=>{const k=+el.dataset.k,qb=$(`.qq[data-k="${k}"]`,box);if(!qb)return;qb.outerHTML=drawQ(k)};
+  pill();
+};
+ACT.les=el=>{S.misc.lesOpen=el.dataset.id||'';save();go('perceber')};
+function roteiro(){
+  const row=l=>{const n=miniState(l),d=!!S.les[l.id];return `<div class="chk"><span class="auto ${d?'done':''}">${d?'✓':''}</span><div style="flex:1"><b>${lesNum(l)}.</b> ${l.t} ${n&&!d?`<span class="pill">${n}/${l.mini.length} certas</span>`:''}</div><button type="button" class="btn mini ${d?'sec':''}" data-a="les" data-id="${l.id}">${d?'Rever':'Abrir'}</button></div>`};
+  const first=LESSONS.find(l=>!S.les[l.id]);
+  setMain(`<div class="card"><h2>Perceber primeiro</h2>
+  <p class="lead">Cada lição explica o porquê, com exemplos tirados das fichas e tarefas. Acaba com perguntas rápidas (a lição só conta com todas certas) e um bloco para escreveres à mão: ler sem escrever não te fica.</p>
+  ${first?`<button type="button" class="btn" data-a="les" data-id="${first.id}">${Object.keys(S.les).length?'Continuar':'Começar'}: ${first.t} →</button>`:'<div class="good">Lições todas concluídas. Passa aos Cálculos e ao Treino.</div>'}</div>
+  ${GROUPS.map(g=>`<div class="card"><h2>${g[1]} <span class="pill ${lesDone(g[0])===lessonsOf(g[0]).length?'done':''}">${lesDone(g[0])}/${lessonsOf(g[0]).length}</span></h2><p class="small">${g[2]}</p>${lessonsOf(g[0]).map(row).join('')}</div>`).join('')}`);
+}
+
+/* ===================== CÁLCULOS ===================== */
+const CALC_META=3;
+let CRUN=null;
+VIEWS.calc=function(){
+  if(CRUN)return calcShow();
+  setMain(`<div class="card"><h2>Cálculos com números sempre novos</h2><p>Cada exercício é gerado ao acaso. Faz no papel com <b>fórmula → substituição → resultado → unidade</b> (é isso que conta na cotação) e escreve aqui só o resultado. Meta: <b>${CALC_META} certos seguidos</b> em cada tipo. Abrir a resolução antes de responder põe a sequência a zero.</p></div>
+  ${Object.entries(GEN).map(([k,g])=>{const m=S.maxStreak[k]||0;return `<div class="card rowcard"><div><h2>${g.name} ${m?`<span class="pill ${m>=CALC_META?'done':''}">melhor sequência: ${m}</span>`:''}</h2></div><button type="button" class="btn" data-a="cStart" data-k="${k}">Treinar</button></div>`}).join('')}`);
+};
+ACT.cStart=el=>{CRUN={k:el.dataset.k,ex:GEN[el.dataset.k].f(),checked:false};go('calc')};
+ACT.cNew=()=>{CRUN.ex=GEN[CRUN.k].f();CRUN.checked=false;go('calc',true)};
+ACT.cQuit=()=>{CRUN=null;go('calc')};
+function calcShow(){
+  const g=GEN[CRUN.k],ex=CRUN.ex,st=S.streak[CRUN.k]||0;
+  setMain(`<div class="card"><div class="rowcard small"><div>${g.name}</div><div><span class="pill ${st>=CALC_META?'done':''}">${st} seguidos</span> · meta ${CALC_META}</div></div>
+  <div class="q" style="margin-top:10px">${ex.enun}</div>
+  ${ex.ask.map((a,j)=>`<div class="rowcard" style="margin:6px 0"><div>${a[0]}</div><div><input class="num" id="ci${j}" inputmode="decimal" placeholder="resultado" ${CRUN.checked?'disabled':''}> <span class="small">${a[2]}</span></div></div>`).join('')}
+  <div id="cfb"></div>
+  <div style="margin-top:10px">${CRUN.checked?'':'<button type="button" class="btn" data-a="cCheck">Corrigir</button><button type="button" class="btn sec" data-a="cShow">Ver resolução (perde a sequência)</button>'}<button type="button" class="btn sec" data-a="cNew">Novo exercício</button><button type="button" class="btn ghost" data-a="cQuit">Voltar</button></div>
+  <div class="reveal" id="csol" hidden><b>Resolução</b><br>${ex.sol}</div></div>`);
+}
+ACT.cCheck=()=>{const ex=CRUN.ex;let all=true;
+  ex.ask.forEach((a,j)=>{const i=$('#ci'+j),v=parseNum(i.value),tol=Math.max(Math.abs(a[1])*(ex.tol||0.002),0.051),ok=!isNaN(v)&&Math.abs(v-a[1])<=tol;i.style.borderColor=ok?'var(--ok)':'var(--bad)';i.style.background=ok?'var(--okb)':'var(--badb)';i.disabled=true;if(!ok)all=false});
+  const k=CRUN.k;S.streak[k]=all?(S.streak[k]||0)+1:0;if(S.streak[k]>(S.maxStreak[k]||0))S.maxStreak[k]=S.streak[k];save();CRUN.checked=true;
+  $('#cfb').innerHTML=`<div class="fb ${all?'ok':'bad'}">${all?`<b>Tudo certo.</b> Sequência: ${S.streak[k]}${S.streak[k]>=CALC_META?' — meta cumprida.':'.'} Confirma que no papel tens fórmula e unidade.`:'<b>Há valores errados</b> (a vermelho). A sequência voltou a 0. Vê a resolução e faz outro.'}</div>`;
+  $('#csol').hidden=false;$$('[data-a=cCheck],[data-a=cShow]').forEach(b=>b.remove());refreshProg()};
+ACT.cShow=()=>{S.streak[CRUN.k]=0;save();$('#csol').hidden=false;CRUN.checked=true;$$('[data-a=cCheck],[data-a=cShow]').forEach(b=>b.remove());$$('.num').forEach(i=>i.disabled=true)};
+
+/* ===================== CARTÕES ===================== */
+const DECKS=[
+ {id:'form',t:'Fórmulas',d:'Nome → fórmula (com o porquê). Diz a fórmula em voz alta ou escreve-a antes de virar.',make:()=>FORM.map(f=>({f:f[0],b:`<div class="formula" style="margin:0">${f[1]}</div><div class="small" style="margin-top:6px">${f[2]}</div>`}))},
+ {id:'t1',t:'Termos: termo → definição',d:'A terminologia conta nos critérios de correção.',make:()=>TERMS.map(x=>({f:x[0],b:x[1]}))},
+ {id:'t2',t:'Termos: definição → termo',d:'O sentido contrário: és capaz de dar o nome certo?',make:()=>TERMS.map(x=>({f:x[1],b:x[0]}))}];
+const deckStat=()=>[DECKS.filter(d=>(S.cards[d.id]||{}).done).length,DECKS.length];
+let FC=null;
+VIEWS.cartoes=function(){
+  if(FC)return fcShow();
+  setMain(`<div class="card"><h2>Cartões</h2><p>Vê a frente, responde de cabeça e vira. Se sabias, sai do baralho; se não, volta para o fim. O baralho fica feito quando já não sobra nenhum.</p></div>
+  ${DECKS.map(d=>{const s=S.cards[d.id]||{};return `<div class="card rowcard"><div><h2>${d.t} ${s.done?`<span class="pill done">feito · ${s.pct}% à primeira</span>`:''}</h2><p class="small">${d.d} · ${d.make().length} cartões</p></div><button type="button" class="btn" data-a="fcStart" data-id="${d.id}">${s.done?'Repetir':'Começar'}</button></div>`}).join('')}`);
+};
+ACT.fcStart=el=>{const d=DECKS.find(x=>x.id===el.dataset.id);const c=shuffle(d.make());FC={d:d,q:c,n:c.length,first:0,seen:{},flip:false};go('cartoes')};
+function fcShow(){
+  if(!FC.q.length){const pct=Math.round(FC.first/FC.n*100);S.cards[FC.d.id]={done:1,pct:pct,at:Date.now()};save();const t=FC.d.t;FC=null;
+    setMain(`<div class="card"><h2>${t}</h2><div class="score">Baralho feito</div><p>${pct}% sabias à primeira.</p><button type="button" class="btn" data-a="go" data-k="cartoes">Voltar aos baralhos</button></div>`);refreshProg();return}
+  const c=FC.q[0];
+  setMain(`<div class="card"><div class="rowcard small"><div>${FC.d.t}</div><div>faltam ${FC.q.length} de ${FC.n}</div></div><div class="bar"><div style="width:${(1-FC.q.length/FC.n)*100}%"></div></div>
+  <div class="fc"><div><div class="side">Frente</div><div>${c.f}</div>${FC.flip?`<div class="back">${c.b}</div>`:''}</div></div>
+  ${FC.flip?'<button type="button" class="btn" data-a="fcYes">Sabia</button><button type="button" class="btn sec" data-a="fcNo">Ainda não</button>':'<button type="button" class="btn" data-a="fcFlip">Virar</button>'}
+  <button type="button" class="btn ghost" data-a="fcQuit">Sair</button></div>`);
+}
+ACT.fcFlip=()=>{FC.flip=true;go('cartoes',true)};
+ACT.fcYes=()=>{const c=FC.q.shift();if(!FC.seen[c.f])FC.first++;FC.flip=false;go('cartoes',true)};
+ACT.fcNo=()=>{const c=FC.q.shift();FC.seen[c.f]=1;FC.q.push(c);FC.flip=false;go('cartoes',true)};
+ACT.fcQuit=()=>{FC=null;go('cartoes')};
+
+/* ===================== TREINO ===================== */
+const RLIST=[].concat(
+  Object.entries(ROUNDS).map(([k,v])=>({id:k,t:v.name,qs:v.qs,meta:90,d:'Escolha múltipla e V/F com correção imediata.'})),
+  Object.entries(MINI).map(([k,v])=>({id:k,t:v.name,qs:v.qs,meta:100,d:'Erros frequentes. Meta 100%.'})),
+  [{id:'formulas',t:'Fórmulas — relâmpago',meta:100,d:'Qual é a fórmula? Com 4 opções parecidas.',qs:FORM.map((f,i)=>({q:'Qual é a fórmula de: <b>'+f[0]+'</b>?',o:[f[1]].concat(FORM.filter((x,j)=>j!==i).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1])),a:0,e:f[2]}))}]);
+const roundStat=()=>[RLIST.filter(r=>(S.best[r.id]||0)>=r.meta).length,RLIST.length];
+let RUN=null;
+VIEWS.treino=function(){
+  if(RUN)return trShow();
+  setMain(`<div class="card"><h2>Treino</h2><p>Rondas curtas com correção imediata; as opções mudam de ordem em cada ronda. A meta é 90% nas rondas e 100% nas mini-fichas dos erros frequentes. No fim podes refazer só o que erraste (não conta para o melhor resultado).</p></div>
+  ${RLIST.map(r=>{const b=S.best[r.id];return `<div class="card rowcard"><div><h2>${r.t}${b!=null?` <span class="pill ${b>=r.meta?'done':''}">melhor: ${b}%</span>`:''}</h2><p class="small">${r.d} ${r.qs.length} perguntas · meta ${r.meta}%</p></div><button type="button" class="btn" data-a="trStart" data-id="${r.id}">Começar ronda</button></div>`}).join('')}`);
+};
+function startRound(r,only){const raw=only||shuffle(r.qs);RUN={r:r,raw:raw,list:raw.map(prepItem),pos:0,right:0,wrong:[],retry:!!only};go('treino')}
+ACT.trStart=el=>startRound(RLIST.find(x=>x.id===el.dataset.id));
+function trShow(){
+  if(RUN.pos>=RUN.list.length)return trEnd();
+  const p=RUN.list[RUN.pos],n=RUN.list.length;
+  setMain(`<div class="card" data-qbox="1"><div class="rowcard small"><div>${RUN.r.t}${RUN.retry?' (só os erros)':''} · pergunta ${RUN.pos+1} de ${n}</div><div>certas: ${RUN.right}</div></div>
+  <div class="bar"><div style="width:${RUN.pos/n*100}%"></div></div>${itemHTML(p,'t')}
+  <div id="trNext" hidden><button type="button" class="btn" data-a="trNext" style="margin-top:12px">${RUN.pos+1<n?'Seguinte →':'Ver resultado'}</button></div>
+  <div style="margin-top:6px"><button type="button" class="btn ghost mini" data-a="trQuit">Sair da ronda</button></div></div>`);
+  QCTX.items.t=p;
+  QCTX.on=(k,ok)=>{if(ok)RUN.right++;else RUN.wrong.push(RUN.raw[RUN.pos]);$('#trNext').hidden=false};
+}
+ACT.trNext=()=>{RUN.pos++;go('treino')};
+ACT.trQuit=()=>{RUN=null;go('treino')};
+function trEnd(){
+  const n=RUN.list.length,r=RUN.right,pc=Math.round(r/n*100),rd=RUN.r,wrong=RUN.wrong,retry=RUN.retry;
+  if(!retry){S.best[rd.id]=Math.max(S.best[rd.id]||0,pc);save()}
+  RUN=null;window.__wrong=wrong;
+  setMain(`<div class="card"><h2>${rd.t}</h2><div class="score">${r}/${n} (${pc}%)</div>
+  <p>${retry?'Ronda só com os erros: não conta para o melhor resultado.':pc>=rd.meta?'Meta cumprida ('+rd.meta+'%).':'Abaixo da meta ('+rd.meta+'%). Refaz os erros e depois faz outra ronda completa.'}</p>
+  ${wrong.length?`<button type="button" class="btn" data-a="trRetry" data-id="${rd.id}">Refazer só os erros (${wrong.length})</button>`:''}
+  <button type="button" class="btn sec" data-a="trStart" data-id="${rd.id}">Nova ronda</button><button type="button" class="btn sec" data-a="go" data-k="treino">Voltar às rondas</button></div>`);
+  refreshProg();
+}
+ACT.trRetry=el=>{const w=window.__wrong||[];if(w.length)startRound(RLIST.find(x=>x.id===el.dataset.id),w)};
+
+/* ===================== FICHAS (modo passo a passo) ===================== */
+const FX=[];
+const FMETA={rev2:['Ficha de revisões do 2.º teste','Itens 1–9 das páginas que fotografaste (faltam as páginas 4–11).',25],tar2:['Tarefa 2 — Conceitos da CN','Setores, residência, território, ramos. Extra.',25],tar3:['Tarefa 3 — Ótica da produção, agregados e preços','Extra, se sobrar tempo.',40],tar4:['Tarefa 4 — Ótica da despesa','Tabelas para completar.',25],tar5:['Tarefa 5 — Ótica do rendimento','Inclui questões de exame.',25],tema3:['Ficha de revisões do Tema 3 — Produção','Itens de cálculo e construção. Extra.',30]};
+['rev2','tar2','tar3','tar4','tar5','tema3'].forEach((id,gi)=>{const g=FICHAS[gi];
+  FX.push({id:id,t:FMETA[id][0],d:FMETA[id][1],min:FMETA[id][2],intro:'Resolve cada item no papel e só depois abre a resolução. Nos itens de cálculo, marca só os passos que tens certos no papel, com fórmula e unidade.',
+   ex:g.items.map((it,ii)=>{const src='Item '+it.n;
+    if(it.o)return {id:id+'_'+ii,src:src,q:it.q,parts:[{mc:{o:it.o,ok:it.a},pts:10,steps:[it.sol]}]};
+    const st=it.sol.split('<br>').map(s=>s.trim()).filter(Boolean);const per=Math.max(1,Math.round(10/st.length));
+    return {id:id+'_'+ii,src:src,q:it.q,parts:[{steps:st.map(s=>[s,per])}]};})});});
+FX.push({id:'escr',t:'Escrita — respostas de construção',d:'4 respostas no papel, corrigidas com grelha.',min:40,intro:'Escreve a resposta no papel, como no teste, respondendo a todos os pontos pedidos pela ordem do enunciado. Depois abre o modelo e a grelha e marca só o que a tua resposta tem.',
+  ex:[0,1,3,6].map(i=>{const e=ESCRITA[i];return {id:'escr_'+i,src:'Escrita',q:e.q,parts:[{model:e.model,steps:e.grid.map(g=>[g[0],g[1]])}]}})});
+FX.push({id:'escr2',t:'Escrita extra',d:'Mais 3 respostas: residência, preços correntes vs constantes, recursos e empregos. Extra.',min:30,intro:'Igual à ficha de escrita: escreve no papel, depois abre o modelo e a grelha.',
+  ex:[2,4,5].map(i=>{const e=ESCRITA[i];return {id:'escr_'+i,src:'Escrita',q:e.q,parts:[{model:e.model,steps:e.grid.map(g=>[g[0],g[1]])}]}})});
+const partPts=p=>p.mc?p.pts:p.steps.reduce((a,s)=>a+s[1],0);
+const exPts=e=>e.parts.reduce((a,p)=>a+partPts(p),0);
+const pkey=(e,i)=>e.id+'_'+i;
+function partGot(e,i){const p=e.parts[i],st=S.ex[pkey(e,i)];if(!st)return 0;if(p.mc)return st.ok?p.pts:0;return (st.c||[]).reduce((a,j)=>a+(p.steps[j]?p.steps[j][1]:0),0)}
+function partDone(e,i){const p=e.parts[i],st=S.ex[pkey(e,i)];if(!st)return false;return p.mc?st.a!=null:(st.r||0)>=p.steps.length}
+const fichaTot=f=>f.ex.reduce((a,e)=>a+exPts(e),0);
+const fichaGot=f=>f.ex.reduce((a,e)=>a+e.parts.reduce((b,_,i)=>b+partGot(e,i),0),0);
+const fichaPct=f=>Math.round(100*fichaGot(f)/fichaTot(f));
+const fichaDoneParts=f=>f.ex.reduce((a,e)=>a+e.parts.filter((_,i)=>partDone(e,i)).length,0);
+const fichaParts=f=>f.ex.reduce((a,e)=>a+e.parts.length,0);
+function findEx(id){for(const f of FX)for(const e of f.ex)if(e.id===id)return {f:f,e:e};return null}
+function partHTML(e,i){
+  const p=e.parts[i],k=pkey(e,i),st=S.ex[k]||{},tot=partPts(p);
+  let h=`<div class="part" id="p_${k}">`;
+  if(p.mc){h+=`<div>`+p.mc.o.map((x,j)=>`<button type="button" class="opt ${st.a!=null?(j===p.mc.ok?'ok':(j===st.a?'bad':'')):''}" data-a="fmc" data-e="${e.id}" data-i="${i}" data-j="${j}" ${st.a!=null?'disabled':''}><b>(${L4[j]})</b> ${x}</button>`).join('')+'</div>';
+    if(st.a!=null)h+=`<div class="fb ${st.ok?'ok':'bad'}"><b>${st.ok?'Certo.':'Errado.'}</b> Resposta: (${L4[p.mc.ok]}).</div><div class="steps">${p.steps.map(s=>`<div class="step"><div>${s}</div></div>`).join('')}</div>`;
+  }else{
+    const r=st.r||0,c=st.c||[];
+    if(p.model&&r)h+=`<div class="model"><span class="ans">Resposta-modelo:</span> ${p.model}</div><p class="small">Marca o que a TUA resposta tem:</p>`;
+    h+=`<div class="steps">${p.steps.slice(0,r).map((s,j)=>`<label class="step"><input type="checkbox" data-c="fchk" data-e="${e.id}" data-i="${i}" data-j="${j}" ${c.indexOf(j)>=0?'checked':''}><div>${s[0]}</div><span class="pt">${s[1]} pts</span></label>`).join('')}</div>`;
+    if(r<p.steps.length)h+=p.model?`<button type="button" class="btn mini" data-a="fall" data-e="${e.id}" data-i="${i}">Já escrevi: ver o modelo e a grelha</button>`:`<button type="button" class="btn mini" data-a="fstep" data-e="${e.id}" data-i="${i}">${r?'Ver o passo seguinte':'Já resolvi: ver o 1.º passo'} (${r}/${p.steps.length})</button><button type="button" class="btn mini sec" data-a="fall" data-e="${e.id}" data-i="${i}">Ver a resolução toda</button>`;
+    else h+=`<div class="exsum">${p.model?'Marca só o que a tua resposta tem.':'Marca só os passos que fizeste bem no papel.'} Pontos: <b>${partGot(e,i)}/${tot}</b></div>`;
+  }
+  return h+'</div>';
+}
+function exHTML(e,n){
+  return `<div class="ex" id="ex_${e.id}"><div class="ex-h"><span class="ex-n">${n}.</span><span class="pill">${e.src}</span><span class="pill">${exPts(e)} pts</span><button type="button" class="btn mini ghost" data-a="fredo" data-e="${e.id}" style="margin-left:auto">Refazer</button></div>
+  <div class="q">${e.q}</div>${e.parts.map((_,i)=>partHTML(e,i)).join('')}</div>`;
+}
+function redrawPart(e,i){const el=document.getElementById('p_'+pkey(e,i));if(!el)return;el.outerHTML=partHTML(e,i);fichaBar()}
+function fichaBar(){const f=FX.find(x=>x.id===S.misc.fichaOpen),el=$('#fbar');if(!f||!el)return;const g=fichaGot(f),t=fichaTot(f),pc=Math.round(100*g/t);
+  el.innerHTML=`<b>${f.t}</b><span>${g}/${t} pontos (${pc}%)</span><span class="small">${fichaDoneParts(f)}/${fichaParts(f)} itens vistos</span><span class="bar" style="flex:1;min-width:90px;margin:0"><div style="width:${pc}%"></div></span><button type="button" class="btn mini sec" data-a="fopen" data-id="">Todas as fichas</button>`;refreshProg()}
+ACT.fmc=el=>{const r=findEx(el.dataset.e);if(!r)return;const i=+el.dataset.i,j=+el.dataset.j,p=r.e.parts[i];S.ex[pkey(r.e,i)]={a:j,ok:j===p.mc.ok};save();redrawPart(r.e,i)};
+ACT.fstep=el=>{const r=findEx(el.dataset.e),i=+el.dataset.i,k=pkey(r.e,i),st=S.ex[k]||{r:0,c:[]};st.r=Math.min((st.r||0)+1,r.e.parts[i].steps.length);S.ex[k]=st;save();redrawPart(r.e,i)};
+ACT.fall=el=>{const r=findEx(el.dataset.e),i=+el.dataset.i,k=pkey(r.e,i),st=S.ex[k]||{r:0,c:[]};st.r=r.e.parts[i].steps.length;S.ex[k]=st;save();redrawPart(r.e,i)};
+CHG.fchk=el=>{const r=findEx(el.dataset.e),i=+el.dataset.i,j=+el.dataset.j,k=pkey(r.e,i),st=S.ex[k]||{r:0,c:[]};st.c=(st.c||[]).filter(x=>x!==j);if(el.checked)st.c.push(j);S.ex[k]=st;save();
+  const sum=$('#p_'+k+' .exsum b');if(sum)sum.textContent=partGot(r.e,i)+'/'+partPts(r.e.parts[i]);fichaBar()};
+ACT.fredo=el=>{const r=findEx(el.dataset.e);r.e.parts.forEach((_,i)=>{delete S.ex[pkey(r.e,i)]});save();const n=r.f.ex.indexOf(r.e)+1;document.getElementById('ex_'+r.e.id).outerHTML=exHTML(r.e,n);fichaBar()};
+ACT.fopen=el=>{S.misc.fichaOpen=el.dataset.id||'';save();go('fichas')};
+VIEWS.fichas=function(){
+  const f=FX.find(x=>x.id===S.misc.fichaOpen);
+  if(!f){setMain(`<div class="card"><h2>Fichas: modo ficha</h2><p>As fichas e tarefas do professor, resolvidas. Faz cada item <b>no papel</b>, como no teste. Depois abre a resolução passo a passo e marca só os passos que fizeste bem: cada passo tem a sua cotação. Se encalhares, abre só o 1.º passo e tenta continuar sozinho. Meta de cada ficha: 80% dos pontos.</p></div>
+    ${FX.map(x=>{const pc=fichaPct(x),d=fichaDoneParts(x),n=fichaParts(x);return `<div class="card rowcard"><div><h2>${x.t} ${d?`<span class="pill ${pc>=80?'done':''}">${pc}%</span>`:''}</h2><p class="small">${x.d} · ${x.ex.length} itens · ${fichaTot(x)} pontos${d?' · '+d+'/'+n+' vistos':''}</p></div><button type="button" class="btn" data-a="fopen" data-id="${x.id}">${d?'Continuar':'Abrir'}</button></div>`}).join('')}`);return}
+  setMain(`<div class="sticky" id="fbar"></div><div class="card"><h2>${f.t}</h2><p>${f.intro}</p></div><div class="card">${f.ex.map((e,n)=>exHTML(e,n+1)).join('')}</div>
+  <div class="card rowcard"><div>Quando acabares, refaz no papel os itens onde falhaste passos (botão «Refazer») antes de passares à ficha seguinte.</div><button type="button" class="btn sec" data-a="fopen" data-id="">Todas as fichas</button></div>`);
+  fichaBar();
+};
+
+/* ===================== SIMULADO ===================== */
+const SIMT=105*60;
+let SIMIV=null;
+function simSt(){if(!S.sim.ph)S.sim={ph:'intro'};return S.sim}
+VIEWS.simulado=function(){
+  const st=simSt();if(SIMIV){clearInterval(SIMIV);SIMIV=null}
+  if(st.ph==='intro'){setMain(`<div class="card"><h2>Simulado final</h2><p>Mesmo formato do 1.º teste: <b>14 itens de seleção</b> (10 pontos cada) e <b>6 de construção</b> (10 pontos cada), <b>105 minutos</b>. Escolha múltipla aqui; construção no papel. Itens no estilo dos exames nacionais.</p><p><b>18 valores ou mais = pronto.</b></p><button type="button" class="btn" data-a="simGo">Começar (o cronómetro arranca)</button>${S.best.sim!=null?`<p class="small">Melhor resultado: ${(S.best.sim/10).toFixed(1).replace('.',',')} valores.</p>`:''}</div>`);return}
+  const ord=st.ord,run=st.ph==='run';
+  const mc=SIM_MC.map((q,i)=>{const o=ord[i];const pick=st.picks[i];return `<div class="ex"><div class="ex-h"><span class="ex-n">${i+1}.</span><span class="pill">10 pts</span></div><div class="q">${q.q}</div>${o.map((oi,j)=>{let cls='';if(run){if(pick===j)cls='sel'}else{if(q.a===oi)cls='ok';else if(pick===j)cls='bad'}return `<button type="button" class="opt ${cls}" data-a="simPick" data-i="${i}" data-j="${j}" ${run?'':'disabled'}><b>(${L4[j]})</b> ${q.o[oi]}</button>`}).join('')}${run?'':`<div class="fb ${q.a===o[pick]?'ok':'bad'}">${q.a===o[pick]?'<b>Certo.</b>':'<b>Errado.</b>'} ${q.e}</div>`}</div>`}).join('');
+  const con=SIM_CON.map((c,i)=>`<div class="ex"><div class="ex-h"><span class="ex-n">${15+i}.</span><span class="pill">10 pts</span><span class="pill">no papel</span></div><div class="q">${c.q}</div>${run?'':`<div class="model"><span class="ans">Modelo:</span> ${c.model}</div><div class="steps">${c.grid.map((g,j)=>`<label class="step"><input type="checkbox" data-c="simchk" data-i="${i}" data-j="${j}" ${(st.g[i]||[]).indexOf(j)>=0?'checked':''}><div>${g[0]}</div><span class="pt">${g[1]} pts</span></label>`).join('')}</div>`}</div>`).join('');
+  setMain(`<div class="sticky">${run?`<span class="clock" id="simclock"></span><button type="button" class="btn" data-a="simEnd">Terminar e corrigir</button>`:`<span id="simres"></span><button type="button" class="btn sec" data-a="simReset">Fazer de novo</button>`}</div>
+  <div class="card"><h2>Grupo I · Seleção</h2>${mc}</div><div class="card"><h2>Grupo II · Construção</h2><p class="small">${run?'Responde no papel, com fórmulas, cálculos e unidades.':'Marca, em cada grelha, só o que a tua resposta no papel tem. A nota atualiza-se.'}</p>${con}</div>
+  ${run?'<div class="card"><button type="button" class="btn" data-a="simEnd">Terminar e corrigir</button></div>':''}`);
+  if(run){const tick=()=>{const left=SIMT-(Date.now()-st.t0)/1000,el=$('#simclock');if(!el){clearInterval(SIMIV);return}const l=Math.max(0,Math.round(left));el.textContent='⏱ '+String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');el.classList.toggle('over',left<=0)};tick();SIMIV=setInterval(tick,1000)}
+  else simScore();
+};
+ACT.simGo=()=>{S.sim={ph:'run',t0:Date.now(),ord:SIM_MC.map(q=>shuffle(q.o.map((_,i)=>i))),picks:{},g:{}};save();go('simulado')};
+ACT.simPick=el=>{const st=simSt();if(st.ph!=='run')return;st.picks[+el.dataset.i]=+el.dataset.j;save();$$(`[data-a=simPick][data-i="${el.dataset.i}"]`).forEach(b=>b.classList.toggle('sel',b===el))};
+ACT.simEnd=()=>{const st=simSt();st.ph='done';S.misc.simAt=Date.now();save();go('simulado')};
+ACT.simReset=()=>{S.sim={ph:'intro'};save();go('simulado')};
+CHG.simchk=el=>{const st=simSt(),i=+el.dataset.i,j=+el.dataset.j;st.g[i]=(st.g[i]||[]).filter(x=>x!==j);if(el.checked)st.g[i].push(j);save();simScore()};
+function simScore(){const st=simSt();let mc=0;SIM_MC.forEach((q,i)=>{if(st.picks[i]!=null&&q.a===st.ord[i][st.picks[i]])mc++});
+  const con=SIM_CON.reduce((a,c,i)=>a+(st.g[i]||[]).reduce((b,j)=>b+c.grid[j][1],0),0),tot=mc*10+con;
+  if(S.best.sim==null||tot>S.best.sim)S.best.sim=tot;save();
+  const el=$('#simres');if(el)el.innerHTML=`Seleção <b>${mc}/14</b> · Construção <b>${con}/60</b> · <span class="clock">${tot}/200 = ${(tot/10).toFixed(1).replace('.',',')}</span> ${tot>=180?'<span class="pill done">pronto</span>':'<span class="pill warn">abaixo de 18: refaz os erros</span>'}`;refreshProg()}
+
+/* ===================== CHECKLIST ===================== */
+const lesIn=ids=>[ids.filter(i=>S.les[i]).length,ids.length];
+const calcIn=ks=>[ks.filter(k=>(S.maxStreak[k]||0)>=CALC_META).length,ks.length];
+const fichaIn=ids=>[ids.filter(i=>{const f=FX.find(x=>x.id===i);return fichaPct(f)>=80}).length,ids.length];
+function allTasks(){return [
+ {id:'a1',t:'<b>Perceber</b>: as 2 lições do circuito económico (revisão do 1.º teste).',st:()=>lesIn(['r1','r2']),go:'perceber'},
+ {id:'a2',t:'<b>Perceber</b>: as lições 3 a 9 da Contabilidade Nacional (setores → ótica da despesa).',st:()=>lesIn(['c1','c2','c3','c4','c5','c6','c7']),go:'perceber'},
+ {id:'a3',t:'<b>Cálculos</b>: Ótica da produção, VAB → PIBpb → PIBpm, PIB ↔ PNB ↔ PIL ↔ PNL, Despesa e Despesa ao contrário, com 3 certos seguidos em cada.',st:()=>calcIn(['prod','pbpm','agr','desp','desp2']),go:'calc'},
+ {id:'b1',t:'<b>Perceber</b>: as lições 10 e 11 (ótica do rendimento; preços e deflator).',st:()=>lesIn(['c8','c9']),go:'perceber'},
+ {id:'b2',t:'<b>Cálculos</b>: Rendimento e RNB, Multiplicador, Deflator, com 3 certos seguidos em cada.',st:()=>calcIn(['rend','mult','defl']),go:'calc'},
+ {id:'b3',t:'<b>Fichas</b>: Tarefa 4 e Tarefa 5 com pelo menos 80% dos pontos.',st:()=>fichaIn(['tar4','tar5']),go:'fichas'},
+ {id:'b4',t:'<b>Cartões</b>: os 3 baralhos (fórmulas e termos nos dois sentidos) até ao fim.',st:()=>deckStat(),go:'cartoes'},
+ {id:'c1',t:'<b>Perceber</b>: as 4 lições do Tema 3 (Produção).',st:()=>lesIn(['p1','p2','p3','p4']),go:'perceber'},
+ {id:'c2',t:'<b>Cálculos</b>: Atividade e desemprego, Produtividade, Custos e escala, com 3 certos seguidos em cada.',st:()=>calcIn(['desemp','prodv','custos']),go:'calc'},
+ {id:'c3',t:'<b>Treino</b>: 90% em cada ronda e 100% nas mini-fichas dos erros frequentes.',st:()=>roundStat(),go:'treino'},
+ {id:'c4',t:'<b>Fichas</b>: Ficha de revisões do 2.º teste com pelo menos 80%.',st:()=>fichaIn(['rev2']),go:'fichas'},
+ {id:'d1',t:'<b>Fichas</b>: Escrita (4 respostas no papel) com pelo menos 80%.',st:()=>fichaIn(['escr']),go:'fichas'},
+ {id:'d2',t:'<b>Simulado final</b> cronometrado (105 min) e correção com a grelha. 18 valores ou mais: estás pronto.',st:()=>[(S.best.sim||0)>=180?1:0,1],go:'simulado'},
+ {id:'e1',t:'<b>Revisão final</b>: o baralho de fórmulas outra vez, depois do simulado. Nada de matéria nova.',st:()=>[(S.misc.simAt&&(S.cards.form||{}).at>S.misc.simAt)?1:0,1],go:'cartoes'}];}
+function taskDone(t){const s=t.st();return s[1]>0&&s[0]>=s[1]}
+function refreshProg(){const T=allTasks(),d=T.filter(taskDone).length,pc=Math.round(d/T.length*100);const el=$('#prog');if(el)el.innerHTML=`<span>Checklist: <b>${d}/${T.length}</b></span><div class="bar"><div style="width:${pc}%"></div></div>`}
+
+/* ===================== INÍCIO ===================== */
+VIEWS.inicio=function(){
+  const T=allTasks();
+  const row=(t,i)=>{const done=taskDone(t),s=t.st();return `<div class="chk"><span class="auto ${done?'done':''}" title="Marca-se sozinha">${done?'✓':''}</span><div style="flex:1"><b>${i+1}.</b> ${t.t}${s[1]>1?` <span class="pill ${done?'done':''}">${s[0]}/${s[1]}</span>`:''}</div><button type="button" class="btn mini ${done?'sec':''}" data-a="go" data-k="${t.go}">${done?'Rever':'Ir'}</button></div>`};
+  const nl=Object.keys(S.les).length;
+  setMain(`<div class="card"><h2>Checklist: se fizeres isto, estás pronto</h2>
+<p class="small">Lista fechada. Cada tarefa marca-se sozinha quando cumpres o critério: não há caixas para marcar à mão. Toda feita = pronto para 18 a 20.</p>
+${T.map(row).join('')}</div>
+
+<div class="card"><h2>Erros frequentes</h2>
+<div class="tw"><table><tr><th>Onde</th><th>O que corrigir</th></tr>
+<tr><td>Fluxo de compensação</td><td>A direção troca-se muito. Com M &gt; X, o dinheiro <b>entra</b> do RM nas instituições financeiras; com X &gt; M, <b>sai</b>.</td></tr>
+<tr><td>Figura do circuito</td><td>Método: recursos = empregos para cada agente.</td></tr>
+<tr><td>Residência</td><td>Não é onde se trabalha nem a nacionalidade: é onde está o centro de interesse económico (onde se vive).</td></tr>
+<tr><td>«Explique a complementaridade»</td><td>Descrever os agentes não chega: é preciso explicar como um depende do outro, nos dois sentidos.</td></tr>
+<tr><td>Taxas de variação</td><td>De 50 para 150 é +200%, não +300%. Escrever sempre a fórmula e a unidade certa (euros, não «u.m.», quando o enunciado dá euros).</td></tr></table></div>
+<div class="trap"><b>Regra fixa:</b> fórmula, cálculo, unidade de medida correta. Responde só ao que é pedido.</div></div>
+
+<div class="card"><h2>Como está organizado</h2>
+<div class="tw"><table><tr><th>Separador</th><th>Para que serve</th></tr>
+<tr><td><b>Perceber</b></td><td>15 lições curtas por ordem: o porquê, exemplos das fichas, perguntas rápidas e um bloco para escreveres à mão. Começa aqui.</td></tr>
+<tr><td><b>Cálculos</b></td><td>11 tipos de exercício com números sempre novos e resolução passo a passo.</td></tr>
+<tr><td><b>Cartões</b></td><td>Fórmulas e termos, até saírem sem pensar.</td></tr>
+<tr><td><b>Treino</b></td><td>Rondas de escolha múltipla e V/F, e mini-fichas dos erros frequentes.</td></tr>
+<tr><td><b>Fichas</b></td><td>As fichas e tarefas do professor, resolvidas passo a passo com pontos, e a ficha de escrita.</td></tr>
+<tr><td><b>Simulado</b></td><td>Teste final de 105 minutos e 200 pontos, com a estrutura do 1.º teste.</td></tr></table></div></div>
+
+<div class="card"><h2>O que sai neste teste</h2>
+<div class="tw"><table><tr><th>Tema</th><th>Origem</th><th>Peso</th><th>Fonte</th></tr>
+<tr><td>Tema 9 — Contabilidade Nacional completa</td><td>novo</td><td>~55%</td><td>Ficha de revisões do 2.º teste; Tarefas 2–5; slides</td></tr>
+<tr><td>Tema 8 — Agentes e circuito económico + conceitos da CN</td><td>1.º teste</td><td>~25%</td><td>Nota do professor na ficha de revisões do 2.º teste</td></tr>
+<tr><td>Tema 3 do 10.º ano — Produção de bens e serviços</td><td>10.º ano</td><td>~20%</td><td>Nota do professor: «serão também objeto de avaliação»</td></tr></table></div>
+<p class="small">Os temas vêm da nota do professor; os pesos são uma estimativa. Os itens dos testes vêm quase todos de exames nacionais de Economia A (prova 712, IAVE), por vezes adaptados: confirmei isso nos itens 4 e 14 do 1.º teste e no item 8 da ficha de revisões. O simulado e os cálculos seguem esse estilo.</p></div>
+
+<div class="card"><h2>Resultados</h2><div class="tiles">
+<div class="tile"><div class="n">${nl}/${LESSONS.length}</div><div class="l">lições concluídas</div></div>
+<div class="tile"><div class="n">${calcIn(Object.keys(GEN)).join('/')}</div><div class="l">cálculos com ${CALC_META} seguidos</div></div>
+<div class="tile"><div class="n">${deckStat().join('/')}</div><div class="l">baralhos feitos</div></div>
+<div class="tile"><div class="n">${roundStat().join('/')}</div><div class="l">rondas na meta</div></div>
+<div class="tile"><div class="n">${S.best.sim!=null?(S.best.sim/10).toFixed(1).replace('.',','):'—'}</div><div class="l">simulado (em 20)</div></div></div>
+<p class="small">O progresso fica guardado neste browser. Noutro dispositivo começa do zero.</p></div>
+
+<div class="card"><h2>Sobre as fontes</h2><ul class="list">
+<li>Tarefa 2, q. 7 (base das Lajes): segui o critério do Teste 1 (a base de Al Udeid não conta como território do Catar). Confirma com o professor.</li>
+<li>Tarefa 5, q. 2a («rendimento interno»): calculei o PIBpm pela ótica do rendimento (14 310). Se o professor usar a definição a custo de fatores, é 14 120.</li></ul></div>`);
+};
+
+/* ===================== ARRANQUE ===================== */
+let h0='';try{h0=location.hash.slice(1)}catch(e){}
+go(VIEWS[h0]?h0:'inicio',true);
+</script></body></html>
