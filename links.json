@@ -13,7 +13,13 @@
     },
     {
       "nome": "PORTUGUES",
-      "links": []
+      "links": [
+        {
+          "nome": "Português — Gramática: coesão, funções sintáticas, orações, «que» e modalidade",
+          "url": "https://claude.ai/artifact/VUVZ2FtB5mpsojge2AxgSE#inicio",
+          "atalho": ""
+        }
+      ]
     },
     {
       "nome": "GEOGRAFIA",
