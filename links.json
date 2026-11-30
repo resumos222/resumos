@@ -2,25 +2,25 @@
   "titulo": "Resumos",
   "categorias": [
     {
-      "nome": "MATEMATICA",
+      "nome": "MATEMÁTICA",
       "links": [
         {
-          "nome": "Matemática — Trigonometria: funções, reduções e equações",
+          "nome": "Trigonometria: funções, reduções e equações",
           "url": "https://resumos.eu/matematica-trigonometria/#inicio",
           "atalho": ""
         }
       ]
     },
     {
-      "nome": "PORTUGUES",
+      "nome": "PORTUGUÊS",
       "links": [
         {
-          "nome": "Português — Gramática: coesão, funções sintáticas, orações, «que» e modalidade",
+          "nome": "Gramática: coesão, funções sintáticas, orações, «que» e modalidade",
           "url": "https://resumos.eu/portugues-gramatica/#inicio",
           "atalho": ""
         },
         {
-          "nome": "Português — Crónica de D. João I e Sermão de Santo António",
+          "nome": "Crónica de D. João I e Sermão de Santo António",
           "url": "https://resumos.eu/portugues-cronica-sermao/#inicio",
           "atalho": ""
         }
@@ -30,7 +30,7 @@
       "nome": "GEOGRAFIA",
       "links": [
         {
-          "nome": "Problemas Estruturais PAC e Recursos Subsolo",
+          "nome": "Agricultura, PAC, espaço rural e recursos do subsolo",
           "url": "https://resumos.eu/geografia-pac-subsolo/",
           "atalho": ""
         }
@@ -40,27 +40,27 @@
       "nome": "ECONOMIA",
       "links": [
         {
-          "nome": "3 Oticas do PIB",
+          "nome": "As 3 óticas do PIB",
           "url": "https://resumos.eu/economia-pib/",
           "atalho": ""
         },
         {
-          "nome": "Treino Formulas Contabilidade",
+          "nome": "Fórmulas da Contabilidade Nacional",
           "url": "https://resumos.eu/economia-formulas/",
           "atalho": ""
         },
         {
-          "nome": "Teste Modelo Contabilidade Nacional",
+          "nome": "Teste-modelo: Contabilidade Nacional",
           "url": "https://resumos.eu/economia-teste-modelo/",
           "atalho": ""
         },
         {
-          "nome": "Economia — Contabilidade Nacional, circuito e produção",
+          "nome": "Contabilidade Nacional, circuito e produção",
           "url": "https://resumos.eu/economia-contabilidade/#inicio",
           "atalho": ""
         },
         {
-          "nome": "Economia A — Múltiplas de exame (2020–2026)",
+          "nome": "Múltiplas de exame (2020–2026)",
           "url": "https://resumos.eu/economia-multiplas/",
           "atalho": ""
         }
