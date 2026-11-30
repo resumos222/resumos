@@ -201,6 +201,13 @@
   @media (hover:hover) { .plogout:hover { color:var(--text); } }
   .pbox { border-color:rgba(250,45,72,.7) !important; }
   .pcols { margin-bottom:44px; }
+  #lockBtn { position:fixed; left:18px; bottom:calc(18px + env(safe-area-inset-bottom)); width:44px; height:44px; border-radius:50%; border:none; padding:0;
+             display:grid; place-items:center; background:var(--surface-2); color:var(--text-3); cursor:pointer; z-index:5;
+             -webkit-tap-highlight-color:transparent; transition:color .2s, transform .2s var(--ease); }
+  #lockBtn.open { color:var(--text-2); }
+  @media (hover:hover) { #lockBtn:hover { color:var(--text); } }
+  #lockBtn:active { transform:scale(.94); }
+  .editing #lockBtn { display:none; }
   .punlock { display:flex; align-items:center; gap:8px; margin:0 auto 40px; min-height:44px; padding:0 18px; border-radius:999px; border:none;
              background:var(--surface-2); color:var(--text); font-weight:600; font-size:14px; cursor:pointer; }
   .punlock svg { color:var(--accent); }
@@ -291,6 +298,7 @@
   </filter>
 </svg>
 <main id="app"></main>
+<button id="lockBtn" aria-label="Cadeado"></button>
 <button id="adminBtn">🔒 Admin</button>
 <div id="modal" class="hidden"></div>
 <div id="toast" class="hidden"></div>
@@ -385,6 +393,7 @@ function contHTML() {
     <span class="lbl">Continuar</span><span class="nm">${esc(l.nome)}</span><span class="x" title="Esconder" onclick="event.preventDefault();event.stopPropagation();try{localStorage.removeItem('go-last')}catch(e){};this.closest('#cont').remove()">✕</span></a></div>`;
 }
 
+const ICON_GEAR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const ICON_LOCK = '<svg width="13" height="15" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="6.6" width="9.8" height="7" rx="2"/><path d="M3.8 6.6V4.6a2.7 2.7 0 0 1 5.4 0v2"/></svg>';
 const ICON_EDIT = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 2.2l2.6 2.6L5 11.6l-3.2.6.6-3.2z"/></svg>';
 
@@ -396,7 +405,7 @@ function renderView() {
   document.body.classList.remove("editing");
   document.title = data.titulo || "Links";
   $("adminBtn").classList.remove("hidden");
-  $("adminBtn").innerHTML = token ? ICON_EDIT + "Editar" : ICON_LOCK + "Admin";
+  $("adminBtn").innerHTML = token ? ICON_EDIT + "Editar" : ICON_GEAR + "Admin";
   setTimeout(renderPrivate, 0);
   $("app").innerHTML = `
     <h1 class="title">${esc(data.titulo)}</h1>
@@ -925,7 +934,7 @@ function askPassword(title, text) {
 }
 async function ensureMK() {
   if (await mkFromStorage()) return MK;
-  const pw = PW || await askPassword("🔒 Password", "Para cifrar os teus resumos privados.");
+  const pw = PW || await askPassword("Password");
   if (await unlockMK(pw)) return MK;
   // primeira vez: cria a chave privada e guarda-a cifrada com a tua password
   const raw = crypto.getRandomValues(new Uint8Array(32)), b64 = b64e(raw);
@@ -945,17 +954,29 @@ async function savePrivList(list) {
   await commitFile("privado/lista.json", JSON.stringify(await encMK(JSON.stringify(list))) + "\n", "Atualizar área privada");
   privList = list;
 }
+const ICON_PAD_CLOSED = '<svg width="15" height="17" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="6.6" width="9.8" height="7" rx="2"/><path d="M3.8 6.6V4.6a2.7 2.7 0 0 1 5.4 0v2"/></svg>';
+const ICON_PAD_OPEN = '<svg width="15" height="17" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="6.6" width="9.8" height="7" rx="2"/><path d="M3.8 6.6V4.6a2.7 2.7 0 0 1 5.3-.6"/></svg>';
+function updateLock() {
+  const b = $("lockBtn"); if (!b) return;
+  const open = !!(MK || authGet("go-mk"));
+  b.classList.toggle("open", open);
+  b.innerHTML = open ? ICON_PAD_OPEN : ICON_PAD_CLOSED;
+  b.setAttribute("aria-label", open ? "Bloquear" : "Desbloquear");
+}
+$("lockBtn").addEventListener("click", async () => {
+  if (MK || authGet("go-mk")) { clearAuth(); token = null; renderView(); toast("Bloqueado"); return; }
+  try {
+    const pw = await askPassword("Password");
+    try { await unlockMK(pw); } catch {}
+    renderView();
+  } catch {}
+});
 const ICON_LOCK_S = '<svg width="12" height="14" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="6.6" width="9.8" height="7" rx="2"/><path d="M3.8 6.6V4.6a2.7 2.7 0 0 1 5.4 0v2"/></svg>';
 async function renderPrivate() {
   const w = $("privWrap"); if (!w || draft) return;
+  updateLock();
   if (!token && !authGet("go-mk")) { w.innerHTML = ""; return; }
-  if (!await mkFromStorage()) {
-    w.innerHTML = `<button class="punlock" id="punlock">${ICON_LOCK_S} Desbloquear os meus resumos</button>`;
-    $("punlock").onclick = async () => {
-      try { const pw = await askPassword("🔒 Os meus resumos"); if (!await unlockMK(pw)) { toast("Ainda não tens resumos privados — carrega-os no admin"); return; } renderPrivate(); } catch {}
-    };
-    return;
-  }
+  if (!await mkFromStorage()) { w.innerHTML = ""; return; }
   await loadPrivate();
   if (!$("privWrap")) return;
   const list = privList || [];
@@ -967,7 +988,7 @@ async function renderPrivate() {
       <div class="col"><div class="box pbox">${esc(cat)}</div><div class="links">
         ${its.map(([p, i]) => `<a href="/privado/?r=${esc(p.id)}" data-id="p-${i}"><span class="t">${esc(p.nome)}${isNew(p) ? '<em class="new">Novo</em>' : ""}</span><svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
       </div></div>`).join("")}</div>`;
-  $("plogout").onclick = () => { clearAuth(); token = null; renderView(); toast("Sessão terminada neste aparelho"); };
+  $("plogout").onclick = () => { clearAuth(); token = null; renderView(); toast("Bloqueado"); };
   // "Continuar" pode ser um resumo privado
   if (!$("cont")) { const html = contHTML(); if (html) $("goWrap").insertAdjacentHTML("afterend", html); }
   const q = $("q"); if (q && q.value) q.dispatchEvent(new Event("input"));
@@ -1047,7 +1068,7 @@ function showLogin(cfg) {
     localStorage.setItem("go-remember", $("rem").checked ? "1" : "0");
     storeAuth("go-token", token); PW = pw;
     try { await unlockMK(pw); } catch {}
-    closeModal(); renderView(); toast("Sessão iniciada" + (authGet("go-mk") ? " · os teus resumos privados estão visíveis" : ""));
+    closeModal(); renderView(); toast("Sessão iniciada");
   };
 }
 
@@ -1143,7 +1164,7 @@ function showPublishing(slug, nome, hash) {
   let q = params.get("q");
   const notFound = params.has("nf");
   if (!q && location.hash.length > 1 && !notFound) q = decodeURIComponent(location.hash.slice(1));
-  if (q) $("adminBtn").classList.add("hidden");
+  if (q) { $("adminBtn").classList.add("hidden"); $("lockBtn").classList.add("hidden"); }
   data = await loadData();
   if (q && notFound) {
     // veio de um endereço que (ainda) não existe
