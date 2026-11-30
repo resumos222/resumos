@@ -17,14 +17,17 @@
 
   /* colunas */
   .cols > div { margin-bottom:12px; }
-  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px; align-items:start; }
+  .cols { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; align-items:flex-start; }
+  .cols > div { flex:1 1 180px; max-width:240px; }
+  @media (max-width:520px) { .cols > div { max-width:none; } }
   .box { border:2px solid var(--line); border-radius:12px; padding:12px 10px; text-align:center;
          font-size:22px; font-weight:500; margin-bottom:22px; overflow-wrap:anywhere; }
   .links { display:flex; flex-direction:column; align-items:center; gap:14px; }
   .links a { color:var(--txt); text-decoration:none; text-align:center; font-size:16px; padding:2px 4px;
              border-bottom:1px solid transparent; transition:border-color .15s, opacity .15s; overflow-wrap:anywhere; }
   .links a:hover { border-color:var(--txt); }
-  .links a.dim { opacity:.2; }
+  .links a.first { border-color:var(--txt); }
+  #noRes { flex-basis:100%; max-width:none !important; text-align:center; }
   .links a small { color:var(--dim); font-size:11px; margin-left:6px; font-family:ui-monospace,Menlo,monospace; }
   .empty { color:var(--dim); font-size:13px; }
 
@@ -114,25 +117,36 @@ async function loadData() {
   return norm(remote || clone(DEFAULT));
 }
 
-// atalhos: o "atalho" e também o nome do link (ex: "instagram")
-function keyMap() {
-  const m = {};
-  for (const c of data.categorias) for (const l of c.links) {
-    const n = (l.nome || "").toLowerCase().replace(/\s+/g, "");
-    if (n && !m[n]) m[n] = l;
-  }
-  for (const c of data.categorias) for (const l of c.links) if (l.atalho) m[l.atalho.toLowerCase()] = l;
-  return m;
+// ---------- pesquisa ----------
+// ignora acentos e maiúsculas: "Português" = "portugues"
+const fold = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+// todos os links, pela ordem em que aparecem, com o texto onde se pesquisa (título + atalho + disciplina)
+function allItems() {
+  const out = [];
+  data.categorias.forEach((c, ci) => c.links.forEach((l, li) =>
+    out.push({ l, id: ci + "-" + li, hay: fold([l.nome, l.atalho, c.nome].join(" ")) })));
+  return out;
+}
+
+// cada palavra escrita tem de aparecer algures (em qualquer ordem)
+function search(input) {
+  const words = fold(input).split(/\s+/).filter(Boolean);
+  if (!words.length) return null;
+  return allItems().filter(it => words.every(w => it.hay.includes(w)));
 }
 
 function resolve(input) {
   const q = (input || "").trim();
   if (!q) return null;
-  const [first, ...rest] = q.split(/\s+/);
-  const key = first.toLowerCase(), extra = rest.join(" "), map = keyMap();
-  let l = map[key];
-  if (!l) { const hits = [...new Set(Object.keys(map).filter(k => k.startsWith(key)).map(k => map[k]))]; if (hits.length === 1) l = hits[0]; }
-  if (l) return extra && l.search ? l.search.replace("%s", encodeURIComponent(extra)) : l.url;
+  // 1) atalho exato (ex: "yt" ou "yt gatos" se o link tiver pesquisa)
+  const [first, ...rest] = q.split(/\s+/), extra = rest.join(" ");
+  const byKey = allItems().find(it => it.l.atalho && fold(it.l.atalho) === fold(first));
+  if (byKey) return extra && byKey.l.search ? byKey.l.search.replace("%s", encodeURIComponent(extra)) : byKey.l.url;
+  // 2) primeiro resultado da pesquisa por palavras
+  const hits = search(q);
+  if (hits && hits.length) return hits[0].l.url;
+  // 3) parece um site / pesquisa no Google
   if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q)) return "https://" + q;
   return CONFIG.fallback.replace("%s", encodeURIComponent(q));
 }
@@ -145,23 +159,33 @@ function renderView() {
   $("adminBtn").textContent = token ? "✏️ Editar" : "🔒 Admin";
   $("app").innerHTML = `
     <h1 class="title">${esc(data.titulo)}</h1>
-    <div id="goWrap"><input id="q" autocomplete="off" spellcheck="false" placeholder="escreve para ir…"><div id="dest"></div></div>
+    <div id="goWrap"><input id="q" autocomplete="off" spellcheck="false" placeholder="pesquisar…"><div id="dest"></div></div>
     <div class="cols">
-      ${data.categorias.map(c => `
-        <div>
+      ${data.categorias.map((c, ci) => `
+        <div class="col">
           <div class="box">${esc(c.nome)}</div>
           <div class="links">
-            ${c.links.length ? c.links.map(l => `<a href="${esc(l.url)}" data-k="${esc([(l.atalho || ""), (l.nome || "").replace(/\s+/g, "")].join(" ").toLowerCase())}">${esc(l.nome || host(l.url))}${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}</a>`).join("")
+            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(l.url)}" data-id="${ci}-${li}">${esc(l.nome || host(l.url))}${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}</a>`).join("")
               : `<span class="empty">—</span>`}
           </div>
         </div>`).join("")}
+      <div id="noRes" class="empty hidden">Nada encontrado — Enter pesquisa no Google</div>
     </div>`;
   const q = $("q");
   if (matchMedia("(hover:hover)").matches) q.focus();
   q.addEventListener("input", () => {
-    const v = q.value.trim(), url = resolve(v), key = v.split(/\s+/)[0].toLowerCase();
-    $("dest").textContent = url ? "→ " + url : "";
-    document.querySelectorAll(".links a").forEach(a => a.classList.toggle("dim", !!key && !a.dataset.k.split(" ").some(k => k && k.startsWith(key))));
+    const hits = search(q.value);
+    const ids = hits ? new Set(hits.map(h => h.id)) : null;
+    const firstId = hits && hits.length ? hits[0].id : null;
+    document.querySelectorAll(".links a").forEach(a => {
+      a.classList.toggle("hidden", !!ids && !ids.has(a.dataset.id));
+      a.classList.toggle("first", !!ids && a.dataset.id === firstId && hits.length > 1);
+    });
+    document.querySelectorAll(".col").forEach(col =>
+      col.classList.toggle("hidden", !!ids && !col.querySelector(".links a:not(.hidden)")));
+    $("noRes").classList.toggle("hidden", !(hits && hits.length === 0));
+    const url = resolve(q.value);
+    $("dest").textContent = !url ? "" : hits && hits.length ? `${hits.length} resultado${hits.length > 1 ? "s" : ""} · Enter abre o primeiro` : "Enter → " + url;
   });
   q.addEventListener("keydown", e => {
     if (e.key === "Enter") { const url = resolve(q.value); if (url) location.href = url; }
