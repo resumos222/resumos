@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Resumos</title>
 <meta name="description" content="Resumos e treinos interativos para o secundário — Matemática, Português, Geografia, Economia e Filosofia.">
 <meta name="theme-color" content="#000000">
@@ -31,7 +31,10 @@
 <style>
   :root { --bg:#000; --txt:#fff; --dim:#8a8a8a; --line:#ffffff; --soft:#2a2a2a; --red:#ff6b6b; --green:#4ade80; }
   * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; background:var(--bg); color:var(--txt);
+  body { background:transparent !important; }
+  html { background:#121212; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  a, button, input { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  body { margin:0; min-height:100vh; min-height:100dvh; background:var(--bg); color:var(--txt);
          font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   body { padding-top:env(safe-area-inset-top); }
   main { max-width:1200px; margin:0 auto; padding:80px 28px 110px; }
@@ -63,7 +66,7 @@
       radial-gradient(36% 55% at 24% 36%, rgba(255,255,255,.16), transparent 70%),
       radial-gradient(34% 50% at 78% 30%, rgba(255,255,255,.11), transparent 70%),
       radial-gradient(26% 38% at 55% 52%, rgba(250,45,72,.16), transparent 70%);
-    filter:blur(40px); animation:drift 22s ease-in-out infinite alternate; }
+    animation:drift 22s ease-in-out infinite alternate; }
   .bg-grid { position:absolute; inset:0 0 auto 0; height:640px;
     background:
       repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 7px),
@@ -81,7 +84,7 @@
           -webkit-mask-size:100% 100%; mask-size:100% 100%; }
   .lens .bg { position:absolute; z-index:auto; inset:auto; will-change:transform; }
   .nolg .bg-glow { animation:none; }
-  .nolg .glass { -webkit-backdrop-filter:blur(3px) saturate(165%) brightness(1.06); backdrop-filter:blur(3px) saturate(165%) brightness(1.06); }
+  .nolg .glass { -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(255,255,255,.07); }
 
   /* barra de pesquisa — Liquid Glass */
   #goWrap { max-width:480px; margin:0 auto 50px; }
@@ -107,11 +110,29 @@
        font-size:18px; font-weight:400; letter-spacing:-.01em; padding:0; }
   #q::placeholder { color:rgba(255,255,255,.55); }
   .sbar:focus-within { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 1px 0 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.18), 0 10px 34px rgba(0,0,0,.5); }
-  .xbtn { width:62px; height:62px; flex-shrink:0; display:grid; place-items:center; cursor:pointer; border:none; color:#fff; padding:0;
-          transition:opacity .2s, transform .2s, width .2s, margin .2s; }
-  .xbtn.off { opacity:0; transform:scale(.8); pointer-events:none; width:0; margin-left:-10px; }
-  @media (max-width:520px) { .sbar { height:54px; padding:0 18px; } .xbtn { width:54px; height:54px; } #q { font-size:17px; } }
-  .xbtn:hover { background:rgba(255,255,255,.07); }
+  /* botão limpar dentro da barra (como no iOS) — área de toque 44px, sem mexer na largura */
+  .xbtn { width:44px; height:44px; margin-right:-12px; flex-shrink:0; display:grid; place-items:center; cursor:pointer;
+          border:none; background:none; padding:0; transition:opacity .22s var(--ease), transform .32s var(--spring); }
+  .xbtn span { width:22px; height:22px; border-radius:50%; background:rgba(245,245,247,.75); display:grid; place-items:center; transition:background .15s; }
+  .xbtn.off { opacity:0; transform:scale(.6); pointer-events:none; }
+  @media (hover:hover) { .xbtn:hover span { background:#fff; } }
+  .xbtn:active span { background:#fff; transform:scale(.9); }
+  @media (max-width:520px) { .sbar { height:54px; padding:0 18px; } #q { font-size:17px; } }
+  /* tira o estilo nativo do campo de pesquisa (lupa/✕ do Safari) */
+  #q { -webkit-appearance:none; appearance:none; border-radius:0; }
+  #q::-webkit-search-decoration, #q::-webkit-search-cancel-button, #q::-webkit-search-results-button { -webkit-appearance:none; display:none; }
+  /* animações suaves (curvas parecidas com as do iOS) */
+  :root { --ease:cubic-bezier(.32,.72,0,1); --spring:cubic-bezier(.34,1.4,.64,1); }
+  .sbar { transition:transform .45s var(--spring), box-shadow .3s var(--ease), background .3s var(--ease); }
+  .sbar:focus-within { transform:scale(1.015); background:rgba(255,255,255,.06); }
+  #dest { transition:opacity .25s var(--ease); }
+  #dest:empty { opacity:0; }
+  #cont { transition:opacity .25s var(--ease), transform .3s var(--ease); }
+  #cont.away { opacity:0; transform:translateY(-6px); pointer-events:none; }
+  .links a.show { animation:rowIn .28s var(--ease) both; }
+  .col.show { animation:rowIn .3s var(--ease) both; }
+  @keyframes rowIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .sbar, .xbtn, #dest, #cont { transition:none; } .links a.show, .col.show, .col { animation:none; } .sbar:focus-within { transform:none; } }
   /* continuar onde paraste */
   #cont { display:flex; justify-content:center; margin:-30px 0 40px; }
   #cont a { display:inline-flex; align-items:center; gap:10px; max-width:100%; padding:9px 16px 9px 12px; border-radius:999px;
@@ -122,7 +143,7 @@
   #cont .lbl { color:var(--text-2); white-space:nowrap; }
   #cont .nm { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #cont .play { width:22px; height:22px; border-radius:50%; background:#fff; display:grid; place-items:center; flex-shrink:0; }
-  #cont .x { color:var(--text-3); margin-left:2px; padding:0 2px; cursor:pointer; }
+  #cont .x { color:var(--text-3); margin:-12px -14px -12px -4px; padding:12px 14px 12px 6px; cursor:pointer; }
   #cont .x:hover { color:#fff; }
   #dest { text-align:center; font-size:12px; color:var(--text-2); min-height:18px; margin-top:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
@@ -133,7 +154,7 @@
   button.mini { padding:3px 8px; font-size:12px; color:var(--dim); }
   button.mini:hover { color:var(--txt); }
   button.del:hover { color:var(--red); border-color:var(--red); }
-  #adminBtn { position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:7px; height:40px; font-size:13px; font-weight:600; color:var(--text-2); background:var(--surface-2); border:none; border-radius:999px; padding:0 16px 0 14px; }
+  #adminBtn { position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:7px; height:44px; font-size:13px; font-weight:600; color:var(--text-2); background:var(--surface-2); border:none; border-radius:999px; padding:0 16px 0 14px; }
   #adminBtn:hover { color:var(--text); background:#3a3a3c; }
   @keyframes up { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
   .col { animation:up .35s ease both; }
@@ -159,8 +180,9 @@
   .links a:last-child, .links a.lastv { border-bottom:none; }
   .links a .t { flex:1; min-width:0; }
   .links a .chev { flex-shrink:0; color:var(--text-3); transition:transform .15s, color .15s; }
-  .links a:hover { background:var(--surface); color:var(--text); border-radius:8px; }
-  .links a:hover .chev { color:var(--text-2); transform:translateX(2px); }
+  @media (hover:hover) { .links a:hover { background:var(--surface); color:var(--text); border-radius:8px; } }
+  .links a:active { background:var(--surface); border-radius:8px; }
+  @media (hover:hover) { .links a:hover .chev { color:var(--text-2); transform:translateX(2px); } }
   .links a.first { background:rgba(250,45,72,.14); box-shadow:none; color:var(--text); border-radius:8px; }
   .links a.first .chev { color:var(--accent); }
   .links a small { margin-left:0; }
@@ -189,6 +211,7 @@
   .add { border:1px dashed #555; background:transparent; color:var(--dim); width:100%; }
   .newcat { border:2px dashed #444; border-radius:12px; padding:14px; color:var(--dim); background:transparent; font-size:18px; width:100%; }
 
+  @media (pointer:coarse) { input.e, input.e.key, input.e.url, .item input.e, #modal input { font-size:16px !important; } }
   /* janela */
   #modal { position:fixed; inset:0; background:#000c; display:flex; align-items:center; justify-content:center; padding:20px; z-index:10; }
   #modal .boxm { width:100%; max-width:400px; background:#0d0d0d; border:1px solid var(--soft); border-radius:14px; padding:22px; }
@@ -322,9 +345,9 @@ function renderView() {
       <div class="glassRow">
         <div class="glass sbar">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="8.6" r="6.1"/><path d="m13.2 13.2 4.6 4.6"/></svg>
-          <input id="q" autocomplete="off" spellcheck="false" placeholder="Pesquisar">
+          <input id="q" type="search" inputmode="search" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Pesquisar" aria-label="Pesquisar resumos">
+          <button class="xbtn off" id="qx" type="button" aria-label="Limpar pesquisa" tabindex="-1"><span><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="#1c1c1e" stroke-width="2.4" stroke-linecap="round"><path d="M2 2l7 7M9 2 2 9"/></svg></span></button>
         </div>
-        <button class="glass xbtn off" id="qx" aria-label="Limpar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
       </div>
       <div id="dest"></div>
     </div>
@@ -343,29 +366,42 @@ function renderView() {
     </div>`;
   const q = $("q");
   if (matchMedia("(hover:hover)").matches) q.focus();
-  $("qx").onclick = () => { q.value = ""; q.dispatchEvent(new Event("input")); q.focus(); };
+  $("qx").onclick = () => { q.value = ""; update(); q.focus(); };
+  $("qx").addEventListener("mousedown", e => e.preventDefault());   // não tira o foco (teclado fica aberto)
   setupGlass();
-  q.addEventListener("input", () => {
+  let pending = 0, lastIds = null;
+  const update = () => {
+    pending = 0;
+    const v = q.value.trim();
     $("qx").classList.toggle("off", !q.value);
-    if ($("cont")) $("cont").style.display = q.value.trim() ? "none" : "";
-    const sec = document.querySelector(".sec"); if (sec) sec.textContent = q.value.trim() ? "Resultados" : "Disciplinas";
-    document.querySelectorAll(".links").forEach(box => { box.querySelectorAll("a").forEach(x => x.classList.remove("lastv")); const v = box.querySelectorAll("a:not(.hidden)"); if (v.length) v[v.length - 1].classList.add("lastv"); });
+    const cont = $("cont"); if (cont) cont.classList.toggle("away", !!v);
+    const sec = document.querySelector(".sec"); if (sec) sec.textContent = v ? "Resultados" : "Disciplinas";
     const hits = search(q.value);
     const ids = hits ? new Set(hits.map(h => h.id)) : null;
     const firstId = hits && hits.length ? hits[0].id : null;
     document.querySelectorAll(".links a").forEach(a => {
-      a.classList.toggle("hidden", !!ids && !ids.has(a.dataset.id));
+      const hide = !!ids && !ids.has(a.dataset.id);
+      const was = a.classList.contains("hidden");
+      a.classList.toggle("hidden", hide);
+      if (was && !hide) { a.classList.remove("show"); void a.offsetWidth; a.classList.add("show"); }   // aparece suave
       a.classList.toggle("first", !!ids && a.dataset.id === firstId && hits.length > 1);
     });
-    document.querySelectorAll(".col").forEach(col =>
-      col.classList.toggle("hidden", !!ids && !col.querySelector(".links a:not(.hidden)")));
+    document.querySelectorAll(".col").forEach(col => {
+      const hide = !!ids && !col.querySelector(".links a:not(.hidden)");
+      const was = col.classList.contains("hidden");
+      col.classList.toggle("hidden", hide);
+      if (was && !hide) { col.classList.remove("show"); void col.offsetWidth; col.classList.add("show"); }
+    });
+    document.querySelectorAll(".links").forEach(box => { box.querySelectorAll("a").forEach(x => x.classList.remove("lastv")); const vis = box.querySelectorAll("a:not(.hidden)"); if (vis.length) vis[vis.length - 1].classList.add("lastv"); });
     $("noRes").classList.toggle("hidden", !(hits && hits.length === 0));
     const url = resolve(q.value);
-    $("dest").textContent = !url ? "" : hits && hits.length ? `${hits.length} resultado${hits.length > 1 ? "s" : ""} · Enter abre o primeiro` : "Enter → " + url;
-  });
+    $("dest").textContent = !url ? "" : hits && hits.length ? `${hits.length} resultado${hits.length > 1 ? "s" : ""} · Enter abre o primeiro` : "Enter → pesquisar no Google";
+  };
+  // o campo responde logo; o resto atualiza no frame seguinte (não bloqueia o teclado, ex.: apagar com o botão)
+  q.addEventListener("input", () => { if (!pending) pending = requestAnimationFrame(update); });
   q.addEventListener("keydown", e => {
-    if (e.key === "Enter") { const url = resolve(q.value); if (url) location.href = url; }
-    if (e.key === "Escape") { q.value = ""; q.dispatchEvent(new Event("input")); }
+    if (e.key === "Enter") { e.preventDefault(); const url = resolve(q.value); if (url) { q.blur(); location.href = url; } }
+    if (e.key === "Escape") { q.value = ""; update(); }
   });
 }
 
@@ -691,6 +727,8 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
     if (reg.active) reg.active.postMessage({ type: "cache-resumos" });
   }).catch(() => {});
 }
+
+addEventListener("pageshow", e => { if (e.persisted && data && !document.body.classList.contains("editing")) renderView(); });
 
 // ---------- arranque ----------
 (async () => {

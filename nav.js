@@ -31,8 +31,9 @@
     "font:600 14px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',system-ui,sans-serif;letter-spacing:-.01em;" +
     "color:#f5f5f7;background:rgba(44,44,46,.72);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);" +
     "box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 6px 20px rgba(0,0,0,.28);" +
-    "transition:transform .15s,background .15s,opacity .2s}" +
-    "#rz-back:hover{background:rgba(58,58,60,.85);transform:translateY(-1px)}" +
+    "-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.32,.72,0,1),background .15s,opacity .2s}" +
+    "@media (hover:hover){#rz-back:hover{background:rgba(58,58,60,.85);transform:translateY(-1px)}}" +
+    "#rz-back:active{transform:scale(.96)}" +
     "#rz-back svg{flex-shrink:0}" +
     "#rz-back.rz-hide{opacity:0;pointer-events:none}" +
     "@media print{#rz-back{display:none}}";
