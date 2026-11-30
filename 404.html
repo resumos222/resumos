@@ -1,9 +1,7 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Links</title>
+<html><head><meta charset="utf-8"><title>Resumos</title>
 <script>
-  // Transforma joaosantos222.github.io/resumos/yt/gatos em .../resumos/?q=yt/gatos
-  const BASE = "/resumos/";
-  const rest = location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : "";
-  location.replace(BASE + "?q=" + encodeURIComponent(decodeURIComponent(rest)));
+  // Transforma resumos.eu/yt/gatos em resumos.eu/?q=yt/gatos
+  location.replace("/?q=" + encodeURIComponent(decodeURIComponent(location.pathname.slice(1))));
 </script>
 </head><body></body></html>
