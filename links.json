@@ -3,7 +3,13 @@
   "categorias": [
     {
       "nome": "MATEMATICA",
-      "links": []
+      "links": [
+        {
+          "nome": "Matemática — Trigonometria: funções, reduções e equações",
+          "url": "https://claude.ai/artifact/BDrDZp7pzdszWcNq8JusFv#inicio",
+          "atalho": ""
+        }
+      ]
     },
     {
       "nome": "PORTUGUES",
