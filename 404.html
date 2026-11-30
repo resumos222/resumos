@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Links</title>
+<script>
+  // Transforma joaosantos222.github.io/resumos/yt/gatos em .../resumos/?q=yt/gatos
+  const BASE = "/resumos/";
+  const rest = location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : "";
+  location.replace(BASE + "?q=" + encodeURIComponent(decodeURIComponent(rest)));
+</script>
+</head><body></body></html>

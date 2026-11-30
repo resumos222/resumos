@@ -1,0 +1,42 @@
+{
+  "titulo": "LINKS",
+  "categorias": [
+    {
+      "nome": "Escola",
+      "links": [
+        { "nome": "Classroom", "url": "https://classroom.google.com", "atalho": "cr" },
+        { "nome": "Drive", "url": "https://drive.google.com", "atalho": "dr" },
+        { "nome": "Tradutor", "url": "https://translate.google.com", "atalho": "trad", "search": "https://translate.google.com/?sl=auto&tl=pt&text=%s" }
+      ]
+    },
+    {
+      "nome": "Social",
+      "links": [
+        { "nome": "Instagram", "url": "https://www.instagram.com", "atalho": "ig" },
+        { "nome": "WhatsApp", "url": "https://web.whatsapp.com", "atalho": "wa" }
+      ]
+    },
+    {
+      "nome": "Vídeo",
+      "links": [
+        { "nome": "YouTube", "url": "https://www.youtube.com", "atalho": "yt", "search": "https://www.youtube.com/results?search_query=%s" },
+        { "nome": "Netflix", "url": "https://www.netflix.com", "atalho": "nf" }
+      ]
+    },
+    {
+      "nome": "Ferramentas",
+      "links": [
+        { "nome": "Gmail", "url": "https://mail.google.com", "atalho": "gm" },
+        { "nome": "Claude", "url": "https://claude.ai", "atalho": "cl" },
+        { "nome": "Maps", "url": "https://maps.google.com", "atalho": "maps", "search": "https://www.google.com/maps/search/%s" }
+      ]
+    },
+    {
+      "nome": "Finanças",
+      "links": [
+        { "nome": "TradingView", "url": "https://www.tradingview.com", "atalho": "tv" },
+        { "nome": "Yahoo Finance", "url": "https://finance.yahoo.com", "atalho": "yf" }
+      ]
+    }
+  ]
+}

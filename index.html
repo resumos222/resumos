@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Links</title>
+<style>
+  :root { --bg:#000; --txt:#fff; --dim:#8a8a8a; --line:#ffffff; --soft:#2a2a2a; --red:#ff6b6b; --green:#4ade80; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--txt);
+         font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1200px; margin:0 auto; padding:70px 28px 110px; }
+  .hidden { display:none !important; }
+
+  /* título */
+  .title { text-align:center; font-size:clamp(40px,7vw,76px); font-weight:500; letter-spacing:.02em; margin:0 0 44px; line-height:1.1; }
+
+  /* colunas */
+  .cols > div { margin-bottom:12px; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px; align-items:start; }
+  .box { border:2px solid var(--line); border-radius:12px; padding:12px 10px; text-align:center;
+         font-size:22px; font-weight:500; margin-bottom:22px; overflow-wrap:anywhere; }
+  .links { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .links a { color:var(--txt); text-decoration:none; text-align:center; font-size:16px; padding:2px 4px;
+             border-bottom:1px solid transparent; transition:border-color .15s, opacity .15s; overflow-wrap:anywhere; }
+  .links a:hover { border-color:var(--txt); }
+  .links a.dim { opacity:.2; }
+  .links a small { color:var(--dim); font-size:11px; margin-left:6px; font-family:ui-monospace,Menlo,monospace; }
+  .empty { color:var(--dim); font-size:13px; }
+
+  /* escrever para ir */
+  #goWrap { max-width:520px; margin:-24px auto 36px; }
+  #q { width:100%; background:transparent; border:none; border-bottom:1px solid var(--soft); color:var(--txt);
+       font:inherit; font-size:18px; text-align:center; padding:8px; outline:none; }
+  #q:focus { border-color:var(--txt); }
+  #dest { text-align:center; font-size:12px; color:var(--dim); min-height:18px; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* botões */
+  button { font:inherit; font-size:14px; cursor:pointer; border-radius:8px; border:1px solid var(--soft); background:#111; color:var(--txt); padding:8px 14px; }
+  button:hover { border-color:var(--txt); }
+  button.primary { background:var(--txt); color:#000; border-color:var(--txt); font-weight:600; }
+  button.mini { padding:3px 8px; font-size:12px; color:var(--dim); }
+  button.mini:hover { color:var(--txt); }
+  button.del:hover { color:var(--red); border-color:var(--red); }
+  #adminBtn { position:fixed; right:18px; bottom:18px; font-size:13px; color:var(--dim); background:transparent; }
+
+  /* edição */
+  .bar { position:fixed; top:0; left:0; right:0; z-index:5; display:flex; gap:8px; align-items:center; padding:12px 20px; background:#000e; border-bottom:1px solid var(--soft); backdrop-filter:blur(6px); }
+  .bar .grow { flex:1; color:var(--dim); font-size:13px; }
+  .editing main { padding-top:100px; }
+  input.e { background:transparent; color:var(--txt); border:1px dashed #555; border-radius:8px; font:inherit; outline:none; width:100%; padding:6px 8px; }
+  input.e:focus { border:1px solid var(--txt); }
+  input.e.bad { border:1px solid var(--red); }
+  input.e.title { display:block; text-align:center; padding:4px 10px; font-size:clamp(40px,7vw,76px); font-weight:500; letter-spacing:.02em; margin:0; }
+  .box input.e { text-align:center; font-size:20px; font-weight:500; border-color:transparent; padding:2px; }
+  .box input.e:hover { border-color:#555; }
+  .ctrl { display:flex; justify-content:center; gap:4px; margin:-14px 0 14px; }
+  .links.edit { align-items:stretch; gap:10px; }
+  .item { border:1px solid var(--soft); border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:5px; }
+  .item input.e { font-size:14px; padding:5px 7px; }
+  .item input.url, .item input.key { font-size:12px; color:#bbb; }
+  .item .row { display:flex; gap:4px; }
+  .item .row input { flex:1; }
+  .add { border:1px dashed #555; background:transparent; color:var(--dim); width:100%; }
+  .newcat { border:2px dashed #444; border-radius:12px; padding:14px; color:var(--dim); background:transparent; font-size:18px; width:100%; }
+
+  /* janela */
+  #modal { position:fixed; inset:0; background:#000c; display:flex; align-items:center; justify-content:center; padding:20px; z-index:10; }
+  #modal .boxm { width:100%; max-width:400px; background:#0d0d0d; border:1px solid var(--soft); border-radius:14px; padding:22px; }
+  #modal h3 { margin:0 0 6px; font-size:17px; }
+  #modal p { margin:0 0 12px; color:var(--dim); font-size:13px; }
+  #modal label { display:block; font-size:12px; color:var(--dim); margin:10px 0 4px; }
+  #modal input { width:100%; padding:9px 10px; background:#000; color:var(--txt); border:1px solid var(--soft); border-radius:8px; font:inherit; outline:none; }
+  #modal input:focus { border-color:var(--txt); }
+  #modal .actions { display:flex; gap:8px; justify-content:flex-end; margin-top:18px; }
+  #msg { min-height:18px; font-size:13px; margin-top:10px; }
+  .err { color:var(--red); }
+  #toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#111; border:1px solid var(--soft); padding:10px 16px; border-radius:10px; font-size:14px; z-index:20; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<button id="adminBtn">🔒 Admin</button>
+<div id="modal" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<script>
+// ===================== CONFIGURAÇÃO (normalmente não precisas de mexer) =====================
+const CONFIG = {
+  owner:  location.hostname.split(".")[0],   // o teu username do GitHub
+  repo:   "resumos",                         // o nome do repositório
+  branch: "main",
+  fallback: "https://www.google.com/search?q=%s",
+};
+// ============================================================================================
+
+const DEFAULT = { titulo: "LINKS", categorias: [ { nome: "Geral", links: [ { nome: "YouTube", url: "https://www.youtube.com", atalho: "yt" } ] } ] };
+
+let data = null, draft = null, token = sessionStorage.getItem("go-token");
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+const norm = d => { d.titulo ??= "LINKS"; d.categorias ??= []; d.categorias.forEach(c => c.links ??= []); return d; };
+
+// ---------- carregar ----------
+async function loadData() {
+  let remote = null;
+  try { const r = await fetch("links.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) remote = await r.json(); } catch {}
+  try {
+    const loc = JSON.parse(localStorage.getItem("go-links") || "null");
+    if (loc && Date.now() - loc.savedAt < 10 * 60 * 1000) return norm(loc.data);
+  } catch {}
+  return norm(remote || clone(DEFAULT));
+}
+
+// atalhos: o "atalho" e também o nome do link (ex: "instagram")
+function keyMap() {
+  const m = {};
+  for (const c of data.categorias) for (const l of c.links) {
+    const n = (l.nome || "").toLowerCase().replace(/\s+/g, "");
+    if (n && !m[n]) m[n] = l;
+  }
+  for (const c of data.categorias) for (const l of c.links) if (l.atalho) m[l.atalho.toLowerCase()] = l;
+  return m;
+}
+
+function resolve(input) {
+  const q = (input || "").trim();
+  if (!q) return null;
+  const [first, ...rest] = q.split(/\s+/);
+  const key = first.toLowerCase(), extra = rest.join(" "), map = keyMap();
+  let l = map[key];
+  if (!l) { const hits = [...new Set(Object.keys(map).filter(k => k.startsWith(key)).map(k => map[k]))]; if (hits.length === 1) l = hits[0]; }
+  if (l) return extra && l.search ? l.search.replace("%s", encodeURIComponent(extra)) : l.url;
+  if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q)) return "https://" + q;
+  return CONFIG.fallback.replace("%s", encodeURIComponent(q));
+}
+
+// ---------- vista normal ----------
+function renderView() {
+  document.body.classList.remove("editing");
+  document.title = data.titulo || "Links";
+  $("adminBtn").classList.remove("hidden");
+  $("adminBtn").textContent = token ? "✏️ Editar" : "🔒 Admin";
+  $("app").innerHTML = `
+    <h1 class="title">${esc(data.titulo)}</h1>
+    <div id="goWrap"><input id="q" autocomplete="off" spellcheck="false" placeholder="escreve para ir…"><div id="dest"></div></div>
+    <div class="cols">
+      ${data.categorias.map(c => `
+        <div>
+          <div class="box">${esc(c.nome)}</div>
+          <div class="links">
+            ${c.links.length ? c.links.map(l => `<a href="${esc(l.url)}" data-k="${esc([(l.atalho || ""), (l.nome || "").replace(/\s+/g, "")].join(" ").toLowerCase())}">${esc(l.nome || host(l.url))}${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}</a>`).join("")
+              : `<span class="empty">—</span>`}
+          </div>
+        </div>`).join("")}
+    </div>`;
+  const q = $("q");
+  if (matchMedia("(hover:hover)").matches) q.focus();
+  q.addEventListener("input", () => {
+    const v = q.value.trim(), url = resolve(v), key = v.split(/\s+/)[0].toLowerCase();
+    $("dest").textContent = url ? "→ " + url : "";
+    document.querySelectorAll(".links a").forEach(a => a.classList.toggle("dim", !!key && !a.dataset.k.split(" ").some(k => k && k.startsWith(key))));
+  });
+  q.addEventListener("keydown", e => {
+    if (e.key === "Enter") { const url = resolve(q.value); if (url) location.href = url; }
+    if (e.key === "Escape") { q.value = ""; q.dispatchEvent(new Event("input")); }
+  });
+}
+
+// ---------- vista de edição ----------
+function renderEdit() {
+  document.body.classList.add("editing");
+  $("adminBtn").classList.add("hidden");
+  const cats = draft.categorias;
+  $("app").innerHTML = `
+    <div class="bar">
+      <button class="primary" data-act="save">Guardar</button>
+      <button data-act="cancel">Cancelar</button>
+      <span class="grow" id="editMsg">A editar — clica em qualquer texto para mudar</span>
+      <button class="mini" data-act="logout">Sair do admin</button>
+    </div>
+    <input class="e title" data-f="titulo" value="${esc(draft.titulo)}" placeholder="Título">
+    <div class="cols" style="margin-top:44px">
+      ${cats.map((c, ci) => `
+        <div>
+          <div class="box"><input class="e" data-c="${ci}" data-f="nome" value="${esc(c.nome)}" placeholder="Categoria"></div>
+          <div class="ctrl">
+            <button class="mini" data-act="cat-left" data-c="${ci}" title="Mover para a esquerda">←</button>
+            <button class="mini" data-act="cat-right" data-c="${ci}" title="Mover para a direita">→</button>
+            <button class="mini del" data-act="cat-del" data-c="${ci}" title="Apagar categoria">✕</button>
+          </div>
+          <div class="links edit">
+            ${c.links.map((l, li) => `
+              <div class="item">
+                <input class="e" data-c="${ci}" data-l="${li}" data-f="nome" value="${esc(l.nome)}" placeholder="Texto">
+                <input class="e url" data-c="${ci}" data-l="${li}" data-f="url" value="${esc(l.url)}" placeholder="https://…">
+                <div class="row">
+                  <input class="e key" data-c="${ci}" data-l="${li}" data-f="atalho" value="${esc(l.atalho)}" placeholder="atalho">
+                  <button class="mini" data-act="link-up" data-c="${ci}" data-l="${li}">↑</button>
+                  <button class="mini" data-act="link-down" data-c="${ci}" data-l="${li}">↓</button>
+                  <button class="mini del" data-act="link-del" data-c="${ci}" data-l="${li}">✕</button>
+                </div>
+              </div>`).join("")}
+            <button class="add" data-act="link-add" data-c="${ci}">+ link</button>
+          </div>
+        </div>`).join("")}
+      <div><button class="newcat" data-act="cat-add">+ categoria</button></div>
+    </div>`;
+}
+
+function swap(arr, i, j) { if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+
+$("app").addEventListener("input", e => {
+  const t = e.target; if (!t.dataset.f || !draft) return;
+  t.classList.remove("bad");
+  if (t.dataset.f === "titulo") { draft.titulo = t.value; return; }
+  const c = draft.categorias[+t.dataset.c];
+  if (t.dataset.l === undefined) c[t.dataset.f] = t.value;
+  else c.links[+t.dataset.l][t.dataset.f] = t.dataset.f === "atalho" ? t.value.trim() : t.value;
+});
+
+$("app").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const act = b.dataset.act, ci = +b.dataset.c, li = +b.dataset.l, cats = draft?.categorias;
+  switch (act) {
+    case "cat-add":   cats.push({ nome: "Categoria", links: [] }); break;
+    case "cat-left":  swap(cats, ci, ci - 1); break;
+    case "cat-right": swap(cats, ci, ci + 1); break;
+    case "cat-del":   if (!cats[ci].links.length || confirm(`Apagar "${cats[ci].nome}" e os ${cats[ci].links.length} links lá dentro?`)) cats.splice(ci, 1); break;
+    case "link-add":  cats[ci].links.push({ nome: "", url: "", atalho: "" }); break;
+    case "link-up":   swap(cats[ci].links, li, li - 1); break;
+    case "link-down": swap(cats[ci].links, li, li + 1); break;
+    case "link-del":  cats[ci].links.splice(li, 1); break;
+    case "cancel": draft = null; renderView(); return;
+    case "logout": token = null; sessionStorage.removeItem("go-token"); draft = null; renderView(); toast("Saíste do admin"); return;
+    case "save": save(); return;
+  }
+  renderEdit();
+  if (act === "link-add") { const ins = document.querySelectorAll(`input[data-c="${ci}"][data-f="nome"][data-l]`); ins[ins.length - 1]?.focus(); }
+  if (act === "cat-add") { const ins = document.querySelectorAll(`.box input`); ins[ins.length - 1]?.select(); }
+});
+
+function validate() {
+  const seen = {}, problems = [];
+  draft.categorias.forEach((c, ci) => c.links.forEach((l, li) => {
+    const sel = f => document.querySelector(`input[data-c="${ci}"][data-l="${li}"][data-f="${f}"]`);
+    l.url = (l.url || "").trim();
+    if (l.url && !/^https?:\/\//i.test(l.url)) l.url = "https://" + l.url;
+    if (!l.url) { problems.push(`"${l.nome || "um link"}" não tem link`); sel("url")?.classList.add("bad"); }
+    if (!l.nome?.trim()) l.nome = host(l.url);
+    const k = (l.atalho || "").toLowerCase();
+    if (k && /\s|\//.test(k)) { problems.push(`O atalho "${k}" não pode ter espaços nem /`); sel("atalho")?.classList.add("bad"); }
+    else if (k && seen[k]) { problems.push(`O atalho "${k}" está repetido`); sel("atalho")?.classList.add("bad"); }
+    if (k) seen[k] = true;
+  }));
+  return problems;
+}
+
+async function save() {
+  const problems = validate(), m = $("editMsg");
+  if (problems.length) { m.innerHTML = `<span class="err">${esc(problems[0])}</span>`; return; }
+  m.textContent = "A guardar…";
+  try {
+    await commitFile("links.json", JSON.stringify(draft, null, 2) + "\n", "Atualizar links");
+    data = clone(draft); draft = null;
+    localStorage.setItem("go-links", JSON.stringify({ savedAt: Date.now(), data }));
+    renderView();
+    toast("✅ Guardado · noutros aparelhos aparece em ~1 min");
+  } catch (err) { m.innerHTML = `<span class="err">${esc(err.message)}</span>`; }
+}
+
+// ---------- GitHub ----------
+const enc = new TextEncoder(), dec = new TextDecoder();
+function b64e(u8) { let s = ""; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const gh = path => `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/${path}`;
+const ghHeaders = tk => ({ Authorization: "Bearer " + tk, Accept: "application/vnd.github+json" });
+
+async function commitFile(path, text, message, tk = token) {
+  const url = gh("contents/" + path);
+  let sha;
+  const g = await fetch(url + "?ref=" + CONFIG.branch, { headers: ghHeaders(tk), cache: "no-store" });
+  if (g.ok) sha = (await g.json()).sha;
+  else if (g.status === 401) throw new Error("O token já não é válido (expirou?). Usa 'Esqueci a password' com um token novo.");
+  else if (g.status !== 404) throw new Error("Erro do GitHub (" + g.status + ")");
+  const p = await fetch(url, { method: "PUT", headers: ghHeaders(tk),
+    body: JSON.stringify({ message, content: b64e(enc.encode(text)), branch: CONFIG.branch, sha }) });
+  if (!p.ok) throw new Error(p.status === 403 || p.status === 404
+    ? "O token não tem permissão de escrita neste repositório."
+    : "Erro do GitHub ao guardar (" + p.status + ")");
+}
+
+// ---------- password (cifra o token com a tua password) ----------
+async function deriveKey(pw, salt) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 250000, hash: "SHA-256" }, base,
+    { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function encrypt(pw, text) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await deriveKey(pw, salt), enc.encode(text)));
+  return { v: 1, salt: b64e(salt), iv: b64e(iv), ct: b64e(ct) };
+}
+async function decrypt(pw, o) {
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, await deriveKey(pw, b64d(o.salt)), b64d(o.ct));
+  return dec.decode(pt);
+}
+
+// ---------- janelas ----------
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.remove("hidden"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.add("hidden"), 3500); }
+function closeModal() { $("modal").classList.add("hidden"); $("modal").innerHTML = ""; }
+function setMsg(t, cls = "err") { $("msg").innerHTML = `<span class="${cls}">${esc(t)}</span>`; }
+$("modal").addEventListener("mousedown", e => { if (e.target.id === "modal") closeModal(); });
+function startEdit() { closeModal(); draft = clone(data); renderEdit(); }
+
+$("adminBtn").addEventListener("click", async () => {
+  if (token) return startEdit();
+  let cfg = null;
+  try { const r = await fetch("admin.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) cfg = await r.json(); } catch {}
+  if (cfg && cfg.ct) showLogin(cfg); else showSetup(false);
+});
+
+function showLogin(cfg) {
+  $("modal").innerHTML = `<form class="boxm">
+    <h3>🔒 Admin</h3>
+    <label>Password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <div id="msg"></div>
+    <div class="actions">
+      <button type="button" id="forgot" class="mini" style="margin-right:auto">Esqueci a password</button>
+      <button type="button" id="x">Cancelar</button>
+      <button class="primary">Entrar</button>
+    </div></form>`;
+  $("modal").classList.remove("hidden"); $("pw").focus();
+  $("x").onclick = closeModal;
+  $("forgot").onclick = () => showSetup(true);
+  $("modal").querySelector("form").onsubmit = async e => {
+    e.preventDefault(); setMsg("A verificar…", "");
+    try { token = await decrypt($("pw").value, cfg); sessionStorage.setItem("go-token", token); startEdit(); }
+    catch { setMsg("Password errada."); $("pw").select(); }
+  };
+}
+
+function showSetup(reset) {
+  $("modal").innerHTML = `<form class="boxm">
+    <h3>${reset ? "Nova password" : "Configurar admin (só uma vez)"}</h3>
+    <p>Cola o token do GitHub e escolhe uma password. O token fica guardado cifrado com essa password; depois só precisas da password.</p>
+    <label>Token do GitHub</label>
+    <input id="tk" type="password" placeholder="github_pat_…" autocomplete="off">
+    <label>Password (mínimo 10 caracteres)</label>
+    <input id="pw1" type="password" autocomplete="new-password">
+    <label>Repetir password</label>
+    <input id="pw2" type="password" autocomplete="new-password">
+    <div id="msg"></div>
+    <div class="actions">
+      <button type="button" id="x">Cancelar</button>
+      <button class="primary">Guardar</button>
+    </div></form>`;
+  $("modal").classList.remove("hidden"); $("tk").focus();
+  $("x").onclick = closeModal;
+  $("modal").querySelector("form").onsubmit = async e => {
+    e.preventDefault();
+    const tk = $("tk").value.trim(), p1 = $("pw1").value, p2 = $("pw2").value;
+    if (!tk) return setMsg("Falta o token.");
+    if (p1.length < 10) return setMsg("A password tem de ter pelo menos 10 caracteres.");
+    if (p1 !== p2) return setMsg("As passwords não coincidem.");
+    setMsg("A verificar o token…", "");
+    try {
+      const r = await fetch(gh(""), { headers: ghHeaders(tk), cache: "no-store" });
+      if (r.status === 401) throw new Error("Token inválido.");
+      if (!r.ok) throw new Error(`Não encontrei o repositório ${CONFIG.owner}/${CONFIG.repo} com este token.`);
+      const repo = await r.json();
+      if (!repo.permissions?.push) throw new Error("O token não tem permissão de escrita (Contents: Read and write).");
+      setMsg("A guardar…", "");
+      await commitFile("admin.json", JSON.stringify(await encrypt(p1, tk)) + "\n", "Configurar admin", tk);
+      token = tk; sessionStorage.setItem("go-token", tk);
+      startEdit(); toast("✅ Admin configurado");
+    } catch (err) { setMsg(err.message); }
+  };
+}
+
+// ---------- arranque ----------
+(async () => {
+  let q = new URLSearchParams(location.search).get("q");
+  if (!q && location.hash.length > 1) q = decodeURIComponent(location.hash.slice(1));
+  if (q) $("adminBtn").classList.add("hidden");
+  data = await loadData();
+  if (q) { const url = resolve(q.replace(/\//g, " ")); if (url) return location.replace(url); }
+  renderView();
+})();
+</script>
+</body>
+</html>
