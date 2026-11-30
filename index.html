@@ -100,6 +100,18 @@
   .xbtn.off { opacity:0; transform:scale(.8); pointer-events:none; width:0; margin-left:-10px; }
   @media (max-width:520px) { .sbar { height:54px; padding:0 18px; } .xbtn { width:54px; height:54px; } #q { font-size:17px; } }
   .xbtn:hover { background:rgba(255,255,255,.07); }
+  /* continuar onde paraste */
+  #cont { display:flex; justify-content:center; margin:-30px 0 40px; }
+  #cont a { display:inline-flex; align-items:center; gap:10px; max-width:100%; padding:9px 16px 9px 12px; border-radius:999px;
+            color:#fff; text-decoration:none; font-size:14px; background:rgba(255,255,255,.06);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.10);
+            -webkit-backdrop-filter:blur(12px) saturate(160%); backdrop-filter:blur(12px) saturate(160%); transition:background .15s; }
+  #cont a:hover { background:rgba(255,255,255,.12); }
+  #cont .lbl { color:rgba(255,255,255,.55); white-space:nowrap; }
+  #cont .nm { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #cont .play { width:22px; height:22px; border-radius:50%; background:#fff; display:grid; place-items:center; flex-shrink:0; }
+  #cont .x { color:rgba(255,255,255,.4); margin-left:2px; padding:0 2px; cursor:pointer; }
+  #cont .x:hover { color:#fff; }
   #dest { text-align:center; font-size:12px; color:rgba(255,255,255,.5); min-height:18px; margin-top:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
   /* botões */
@@ -233,6 +245,25 @@ function resolve(input) {
   return CONFIG.fallback.replace("%s", encodeURIComponent(q));
 }
 
+// ---------- continuar onde paraste ----------
+function lastOpened() {
+  try {
+    const l = JSON.parse(localStorage.getItem("go-last") || "null");
+    if (!l || !l.path || Date.now() - l.t > 45 * 864e5) return null;      // só últimos 45 dias
+    // encontra o resumo na lista para usar o nome que lhe deste
+    for (const c of data.categorias) for (const x of c.links) {
+      let p; try { p = new URL(x.url, location.href); } catch { continue; }
+      if (p.origin === location.origin && p.pathname === l.path) return { url: l.path + (l.hash || ""), nome: x.nome, cat: c.nome };
+    }
+    return null;                                                          // já não está na lista
+  } catch { return null; }
+}
+function contHTML() {
+  const l = lastOpened(); if (!l) return "";
+  return `<div id="cont"><a href="${esc(l.url)}"><span class="play"><svg width="9" height="10" viewBox="0 0 9 10"><path d="M1 1l7 4-7 4z" fill="#000"/></svg></span>
+    <span class="lbl">Continuar</span><span class="nm">${esc(l.nome)}</span><span class="x" title="Esconder" onclick="event.preventDefault();event.stopPropagation();try{localStorage.removeItem('go-last')}catch(e){};this.closest('#cont').remove()">✕</span></a></div>`;
+}
+
 // ---------- vista normal ----------
 function renderView() {
   document.body.classList.remove("editing");
@@ -251,6 +282,7 @@ function renderView() {
       </div>
       <div id="dest"></div>
     </div>
+    ${contHTML()}
     <div class="cols">
       ${data.categorias.map((c, ci) => `
         <div class="col">
@@ -268,6 +300,7 @@ function renderView() {
   setupGlass();
   q.addEventListener("input", () => {
     $("qx").classList.toggle("off", !q.value);
+    if ($("cont")) $("cont").style.display = q.value.trim() ? "none" : "";
     const hits = search(q.value);
     const ids = hits ? new Set(hits.map(h => h.id)) : null;
     const firstId = hits && hits.length ? hits[0].id : null;

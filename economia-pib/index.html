@@ -380,4 +380,5 @@ ACT.go=el=>go(el.dataset.k);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(f)f(el,e)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='pin')ACT.pchk();if(e.target.id==='lin')ACT.lchk()});
 nav();go(TABS.some(t=>t[0]===S.tab)?S.tab:'inicio');
-</script></body></html>
+</script><script src="/nav.js" defer></script>
+</body></html>

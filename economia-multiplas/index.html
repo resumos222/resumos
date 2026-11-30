@@ -636,4 +636,5 @@ ACT.yy=el=>{const y=el.dataset.y;S.years[y]=yrOn(+y)?0:1;save();inicio()};
 ACT.reset=()=>{if(ACT._r){S.st={};save();prog();ACT._r=0;inicio()}else{ACT._r=1;$('[data-a="reset"]').textContent='Carrega outra vez para confirmar'}};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(f){e.preventDefault&&el.tagName==='BUTTON'&&e.preventDefault();f(el,e)}});
 prog();inicio();
-</script></body></html>
+</script><script src="/nav.js" defer></script>
+</body></html>

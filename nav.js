@@ -1,0 +1,48 @@
+// nav.js — incluído em cada resumo de resumos.eu
+// 1) botão flutuante "← Resumos" para voltar à página principal
+// 2) guarda o último resumo aberto (e o separador) para o "Continuar onde paraste"
+(function () {
+  // ---------- guardar onde estás ----------
+  function save() {
+    try {
+      var t = (document.title || "").split("·")[0].trim();
+      localStorage.setItem("go-last", JSON.stringify({
+        path: location.pathname,
+        hash: location.hash,
+        title: t,
+        t: Date.now()
+      }));
+    } catch (e) {}
+  }
+  save();
+  window.addEventListener("hashchange", save);
+
+  // ---------- botão "← Resumos" ----------
+  if (document.getElementById("rz-back")) return;
+  var css = document.createElement("style");
+  css.textContent =
+    "#rz-back{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:7px;" +
+    "height:42px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;" +
+    "font:600 14px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',system-ui,sans-serif;letter-spacing:-.01em;" +
+    "color:#fff;background:rgba(20,20,22,.62);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);" +
+    "box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 6px 20px rgba(0,0,0,.28);" +
+    "transition:transform .15s,background .15s,opacity .2s}" +
+    "#rz-back:hover{background:rgba(20,20,22,.78);transform:translateY(-1px)}" +
+    "#rz-back svg{flex-shrink:0}" +
+    "#rz-back.rz-hide{opacity:0;pointer-events:none}" +
+    "@media print{#rz-back{display:none}}";
+  document.head.appendChild(css);
+
+  var a = document.createElement("a");
+  a.id = "rz-back";
+  a.href = "/";
+  a.setAttribute("aria-label", "Voltar aos resumos");
+  a.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>Resumos';
+  document.body.appendChild(a);
+
+  // no telemóvel, esconde enquanto escreves (para não tapar o teclado/campos)
+  document.addEventListener("focusin", function (e) {
+    if (e.target.matches && e.target.matches("input,textarea,select,[contenteditable]") && innerWidth < 700) a.classList.add("rz-hide");
+  });
+  document.addEventListener("focusout", function () { a.classList.remove("rz-hide"); });
+})();

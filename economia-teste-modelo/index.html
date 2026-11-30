@@ -651,4 +651,5 @@ ACT.redo=el=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Carrega out
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(f)f(el,e)});
 document.addEventListener('input',e=>{if(e.target.dataset.c){S.txt[e.target.dataset.c]=e.target.value;save()}});
 if(S.done)correcao();else if(S.start)prova();else capa();
-</script></body></html>
+</script><script src="/nav.js" defer></script>
+</body></html>
