@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Os meus resumos · Resumos</title>
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  @font-face { font-family:"Inter"; font-weight:100 900; font-display:swap; src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2"); }
+  html { background:#121212; -webkit-text-size-adjust:100%; }
+  body { margin:0; color:#f5f5f7; font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:400px; margin:0 auto; padding:calc(18vh + env(safe-area-inset-top)) 24px 40px; text-align:center; }
+  .lock { width:56px; height:56px; border-radius:16px; margin:0 auto 18px; display:grid; place-items:center; background:#2c2c2e; color:#fa2d48; }
+  h1 { font-size:24px; letter-spacing:-.02em; margin:0 0 6px; }
+  p { color:#a1a1a6; font-size:15px; margin:0 0 20px; }
+  input[type=password] { width:100%; box-sizing:border-box; font:inherit; font-size:17px; color:#f5f5f7; background:#1c1c1e; border:1px solid #3a3a3c; border-radius:12px; padding:14px 16px; outline:none; }
+  input[type=password]:focus { border-color:#636366; }
+  .rem { display:flex; align-items:center; justify-content:center; gap:8px; margin:14px 0 4px; font-size:14px; color:#a1a1a6; }
+  button { width:100%; min-height:50px; margin-top:14px; border:none; border-radius:12px; background:#fa2d48; color:#fff; font:600 17px/1 inherit; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  button:disabled { opacity:.6; }
+  .err { color:#ff6b6b; font-size:14px; min-height:20px; margin-top:12px; }
+  a.back { display:inline-flex; align-items:center; min-height:44px; margin-top:18px; color:#a1a1a6; text-decoration:none; font-weight:600; font-size:15px; }
+  .spin { width:34px; height:34px; margin:0 auto 18px; border-radius:50%; border:3px solid rgba(255,255,255,.12); border-top-color:#fa2d48; animation:spin .9s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap" id="loading"><div class="spin"></div><p>A abrir…</p></div>
+
+<form class="wrap hidden" id="login">
+  <div class="lock"><svg width="22" height="26" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="6.6" width="9.8" height="7" rx="2"/><path d="M3.8 6.6V4.6a2.7 2.7 0 0 1 5.4 0v2"/></svg></div>
+  <h1>Resumo privado</h1>
+  <p>Escreve a tua password para o abrir.</p>
+  <input type="password" id="pw" autocomplete="current-password" placeholder="Password" aria-label="Password">
+  <label class="rem"><input type="checkbox" id="rem"> Lembrar neste aparelho</label>
+  <button id="go">Abrir</button>
+  <div class="err" id="err"></div>
+  <a class="back" href="/">← Resumos</a>
+</form>
+
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const get = k => sessionStorage.getItem(k) || localStorage.getItem(k);
+  const remember = () => localStorage.getItem("go-remember") === "1";
+  const id = new URLSearchParams(location.search).get("r");
+  if (!id || !/^[\w-]+$/.test(id)) return location.replace("/");
+
+  async function pwDecrypt(pw, o) {   // igual ao do site: PBKDF2 + AES-GCM
+    const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64d(o.salt), iterations: 250000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    return dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, key, b64d(o.ct)));
+  }
+  async function open(mkB64) {
+    const mk = await crypto.subtle.importKey("raw", b64d(mkB64), "AES-GCM", false, ["decrypt"]);
+    const r = await fetch("/privado/" + id + ".json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status === 404 ? "Este resumo ainda está a ser publicado (≈ 1 min) ou já não existe." : "Sem ligação e este resumo ainda não foi guardado neste aparelho.");
+    const o = await r.json();
+    const html = dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, mk, b64d(o.ct)));
+    // substitui esta página pelo resumo (mantém o endereço, o progresso guardado e o botão "← Resumos")
+    document.open(); document.write(html); document.close();
+  }
+  function showLogin(msg) {
+    $("loading").classList.add("hidden"); $("login").classList.remove("hidden");
+    $("rem").checked = remember(); $("err").textContent = msg || "";
+    setTimeout(() => $("pw").focus(), 50);
+  }
+  $("login").onsubmit = async e => {
+    e.preventDefault(); $("go").disabled = true; $("err").textContent = "";
+    try {
+      const r = await fetch("/privado/chave.json", { cache: "no-store" });
+      if (!r.ok) throw new Error("Ainda não há resumos privados.");
+      let mk;
+      try { mk = await pwDecrypt($("pw").value, await r.json()); } catch { throw new Error("Password errada."); }
+      localStorage.setItem("go-remember", $("rem").checked ? "1" : "0");
+      (remember() ? localStorage : sessionStorage).setItem("go-mk", mk);
+      await open(mk);
+    } catch (err) { $("go").disabled = false; $("err").textContent = err.message; $("pw").select(); }
+  };
+  const mk = get("go-mk");
+  if (!mk) return showLogin();
+  try { await open(mk); } catch (err) { showLogin(/ser publicado|Sem ligação/.test(err.message) ? err.message : "Escreve a password outra vez para abrir."); }
+})();
+</script>
+</body>
+</html>

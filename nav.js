@@ -8,6 +8,7 @@
       var t = (document.title || "").split("·")[0].trim();
       localStorage.setItem("go-last", JSON.stringify({
         path: location.pathname,
+        search: location.pathname === "/privado/" ? location.search : "",
         hash: location.hash,
         title: t,
         t: Date.now()

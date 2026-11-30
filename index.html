@@ -194,6 +194,35 @@
   .links a small { margin-left:0; }
   .new { display:inline-block; font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:#fff; background:var(--accent);
          border-radius:999px; padding:2px 7px; margin-left:7px; vertical-align:2px; }
+  .psec svg { color:var(--accent); }
+  .psec { gap:8px !important; }
+  .psec::after { display:none; }
+  .plogout { margin-left:auto; font-size:13px; font-weight:600; color:var(--text-3); background:none; border:none; min-height:44px; padding:0 4px; cursor:pointer; }
+  @media (hover:hover) { .plogout:hover { color:var(--text); } }
+  .pbox { border-color:rgba(250,45,72,.7) !important; }
+  .pcols { margin-bottom:44px; }
+  .punlock { display:flex; align-items:center; gap:8px; margin:0 auto 40px; min-height:44px; padding:0 18px; border-radius:999px; border:none;
+             background:var(--surface-2); color:var(--text); font-weight:600; font-size:14px; cursor:pointer; }
+  .punlock svg { color:var(--accent); }
+  #modal .rem { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:var(--text-2); cursor:pointer; }
+  #modal .rem input { width:auto; }
+  .seg { display:flex; gap:4px; padding:3px; background:#000; border:1px solid var(--soft); border-radius:10px; margin:4px 0 6px; }
+  .seg button { flex:1; border:none; background:none; color:var(--text-2); border-radius:7px; padding:8px; font-weight:600; }
+  .seg button.on { background:var(--surface-2); color:var(--text); }
+  .pedit { margin:40px 0 0; padding:16px; border:1px solid rgba(250,45,72,.45); border-radius:14px; }
+  .pedit h3 { display:flex; align-items:center; gap:8px; margin:0 0 12px; font-size:16px; }
+  .pedit h3 svg { color:var(--accent); } .pedit h3 span { font-size:12px; font-weight:500; color:var(--text-3); }
+  .prow { display:grid; grid-template-columns:1fr 180px auto; gap:6px; margin-bottom:6px; }
+  .prow select.e { background:transparent; color:var(--text); }
+  @media (max-width:600px) { .prow { grid-template-columns:1fr auto; } .prow select { grid-column:1; } }
+  .pub { max-width:440px; margin:18vh auto 0; text-align:center; }
+  .pub h2 { font-size:22px; letter-spacing:-.02em; margin:22px 0 8px; }
+  .pub p { color:var(--text-2); font-size:15px; line-height:1.5; margin:0 0 6px; }
+  .pub .sub { font-size:12px; color:var(--text-3); min-height:18px; }
+  .pubBack { display:inline-flex; align-items:center; min-height:44px; margin-top:18px; color:var(--text); text-decoration:none; font-weight:600; font-size:14px;
+             padding:0 18px; border-radius:999px; background:var(--surface-2); }
+  .spin { width:34px; height:34px; margin:0 auto; border-radius:50%; border:3px solid rgba(255,255,255,.12); border-top-color:var(--accent); animation:spin .9s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
   .foot { text-align:center; margin-top:60px; font-size:12px; }
   .foot a { color:var(--text-3); text-decoration:none; padding:12px; }
   @media (hover:hover) { .foot a:hover { color:var(--text-2); } }
@@ -278,7 +307,9 @@ const CONFIG = {
 
 const DEFAULT = { titulo: "LINKS", categorias: [ { nome: "Geral", links: [ { nome: "YouTube", url: "https://www.youtube.com", atalho: "yt" } ] } ] };
 
-let data = null, draft = null, token = sessionStorage.getItem("go-token");
+const authGet = k => sessionStorage.getItem(k) || localStorage.getItem(k);
+let data = null, draft = null, token = authGet("go-token");
+let MK = null, PW = null, privList = null, privDraft = null;   // chave privada, password desta sessão, lista privada
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -305,12 +336,13 @@ function allItems() {
   const out = [];
   data.categorias.forEach((c, ci) => c.links.forEach((l, li) =>
     out.push({ l, id: ci + "-" + li, hay: fold([l.nome, l.atalho, c.nome].join(" ")) })));
+  (privList || []).forEach((p, i) => out.push({ l: { nome: p.nome, url: "/privado/?r=" + p.id }, id: "p-" + i, hay: fold(p.nome + " " + p.cat + " pessoal privado meus") }));
   return out;
 }
 
 // cada palavra escrita tem de aparecer algures (em qualquer ordem)
 function search(input) {
-  const words = fold(input).split(/\s+/).filter(Boolean);
+  const words = fold(input).replace(/[-_/]+/g, " ").split(/\s+/).filter(Boolean);
   if (!words.length) return null;
   return allItems().filter(it => words.every(w => it.hay.includes(w)));
 }
@@ -340,6 +372,10 @@ function lastOpened() {
       let p; try { p = new URL(x.url, location.href); } catch { continue; }
       if (p.origin === location.origin && p.pathname === l.path) return { url: l.path + (l.hash || ""), nome: x.nome, cat: c.nome };
     }
+    if (l.path === "/privado/" && privList) {
+      const id = new URLSearchParams(l.search || "").get("r"), p = privList.find(x => x.id === id);
+      if (p) return { url: "/privado/?r=" + id + (l.hash || ""), nome: p.nome + " 🔒", cat: p.cat };
+    }
     return null;                                                          // já não está na lista
   } catch { return null; }
 }
@@ -361,6 +397,7 @@ function renderView() {
   document.title = data.titulo || "Links";
   $("adminBtn").classList.remove("hidden");
   $("adminBtn").innerHTML = token ? ICON_EDIT + "Editar" : ICON_LOCK + "Admin";
+  setTimeout(renderPrivate, 0);
   $("app").innerHTML = `
     <h1 class="title">${esc(data.titulo)}</h1>
     <div id="goWrap">
@@ -374,6 +411,7 @@ function renderView() {
       <div id="dest"></div>
     </div>
     ${contHTML()}
+    <div id="privWrap"></div>
     <h2 class="sec">Disciplinas</h2>
     <div class="cols">
       ${data.categorias.map((c, ci) => `
@@ -398,7 +436,8 @@ function renderView() {
     const v = q.value.trim();
     $("qx").classList.toggle("off", !q.value);
     const cont = $("cont"); if (cont) cont.classList.toggle("away", !!v);
-    const sec = document.querySelector(".sec"); if (sec) sec.textContent = v ? "Resultados" : "Disciplinas";
+    const sec = document.querySelector(".sec:not(.psec)"); if (sec) sec.textContent = v ? "Resultados" : "Disciplinas";
+    document.querySelectorAll(".psec, .punlock").forEach(x => x.classList.toggle("hidden", !!v));
     const hits = search(q.value);
     const ids = hits ? new Set(hits.map(h => h.id)) : null;
     const firstId = hits && hits.length ? hits[0].id : null;
@@ -571,13 +610,20 @@ function renderEdit() {
           </div>
         </div>`).join("")}
       <div><button class="newcat" data-act="cat-add">+ categoria</button></div>
-    </div>`;
+    </div>
+    ${privDraft && privDraft.length ? `<div class="pedit"><h3>${ICON_LOCK_S} Os meus resumos privados <span>só tu vês · cifrados</span></h3>
+      ${privDraft.map((p, i) => `<div class="prow">
+        <input class="e" data-p="${i}" data-pf="nome" value="${esc(p.nome)}" placeholder="Título">
+        <select class="e" data-p="${i}" data-pf="cat">${[...new Set([...draft.categorias.map(c => c.nome), p.cat, "OUTROS"])].map(c => `<option ${c === p.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+        <button class="mini del" data-act="p-del" data-p="${i}" title="Tirar da lista">✕</button></div>`).join("")}</div>` : ""}`;
 }
 
 function swap(arr, i, j) { if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
 
 $("app").addEventListener("input", e => {
-  const t = e.target; if (!t.dataset.f || !draft) return;
+  const t = e.target;
+  if (t.dataset.pf && privDraft) { privDraft[+t.dataset.p][t.dataset.pf] = t.value; return; }
+  if (!t.dataset.f || !draft) return;
   t.classList.remove("bad");
   if (t.dataset.f === "titulo") { draft.titulo = t.value; return; }
   const c = draft.categorias[+t.dataset.c];
@@ -598,9 +644,10 @@ $("app").addEventListener("click", e => {
     case "link-down": swap(cats[ci].links, li, li + 1); break;
     case "link-del":  cats[ci].links.splice(li, 1); break;
     case "cancel": draft = null; renderView(); return;
-    case "logout": token = null; sessionStorage.removeItem("go-token"); draft = null; renderView(); toast("Saíste do admin"); return;
+    case "logout": clearAuth(); token = null; draft = null; privDraft = null; renderView(); toast("Saíste do admin"); return;
     case "save": save(); return;
     case "upload": showUpload(); return;
+    case "p-del": if (confirm(`Tirar "${privDraft[+b.dataset.p].nome}" dos teus resumos privados?`)) { privDraft.splice(+b.dataset.p, 1); renderEdit(); } return;
     case "replace": showUpload({ ci, li }); return;
   }
   renderEdit();
@@ -630,7 +677,8 @@ async function save() {
   m.textContent = "A guardar…";
   try {
     await commitFile("links.json", JSON.stringify(draft, null, 2) + "\n", "Atualizar links");
-    data = clone(draft); draft = null;
+    if (privDraft && JSON.stringify(privDraft) !== JSON.stringify(privList) && await mkFromStorage()) await savePrivList(privDraft);
+    data = clone(draft); draft = null; privDraft = null;
     localStorage.setItem("go-links", JSON.stringify({ savedAt: Date.now(), data }));
     renderView();
     toast("✅ Guardado · noutros aparelhos aparece em ~1 min");
@@ -672,6 +720,44 @@ function titleFromHTML(html) {
   return t.split("·")[0].replace(/\s*\(cópia\)\s*/i, " ").trim();
 }
 
+// título e disciplina a partir do próprio ficheiro
+function guessMeta(html) {
+  let t = titleFromHTML(html).replace(/\s*Pessoal\s*$/i, "").trim();
+  const ft = fold(t);
+  const ci = data.categorias.findIndex(c => ft.includes(fold(c.nome)));
+  const cat = ci >= 0 ? data.categorias[ci].nome : "OUTROS";
+  if (ci >= 0) { const parts = t.split(/\s+[—–-]\s+/); if (parts.length > 1 && fold(parts[0]).includes(fold(cat))) t = parts.slice(1).join(" — "); }
+  return { nome: t ? t.charAt(0).toUpperCase() + t.slice(1) : "Resumo", cat };
+}
+async function uploadPrivate(files) {
+  if (!files.length) return setMsg("Escolhe pelo menos um ficheiro.");
+  $("upGo").disabled = true;
+  try {
+    setMsg("A preparar a chave…", "");
+    await ensureMK();
+    // askPassword pode ter substituído a janela: reabre o estado
+    if (!$("upGo")) { $("modal").innerHTML = `<div class="boxm"><h3>🔒 A guardar…</h3><div id="msg"></div></div>`; $("modal").classList.remove("hidden"); }
+    const list = clone((await loadPrivate()) || []);
+    let n = 0;
+    for (const f of files) {
+      n++; setMsg(`A cifrar e enviar ${n} de ${files.length}: ${f.name}`, "");
+      const raw = prepareHTML(await f.text());
+      const meta = guessMeta(raw);
+      const id = b64e(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g, c => ({ "+": "a", "/": "b", "=": "" }[c]));
+      await commitFile(`privado/${id}.json`, JSON.stringify(await encMK(raw)) + "\n", "Atualizar área privada");
+      list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: new Date().toISOString().slice(0, 10) });
+    }
+    setMsg("A atualizar a lista…", "");
+    await savePrivList(list);
+    closeModal();
+    if (draft) { privDraft = clone(list); renderEdit(); } else renderView();
+    toast(`🔒 ${files.length} resumo${files.length > 1 ? "s" : ""} privado${files.length > 1 ? "s" : ""} guardado${files.length > 1 ? "s" : ""}`);
+  } catch (err) {
+    if ($("upGo")) $("upGo").disabled = false;
+    if (err.message !== "cancelado") { if ($("msg")) setMsg(err.message); else toast(err.message); }
+  }
+}
+
 function showUpload(target) {
   const replacing = !!target;
   const link = replacing ? draft.categorias[target.ci].links[target.li] : null;
@@ -679,16 +765,17 @@ function showUpload(target) {
   $("modal").innerHTML = `<form class="boxm" style="max-width:460px">
     <h3>${replacing ? "↻ Substituir resumo" : "⬆ Carregar resumo"}</h3>
     <p>${replacing ? `Escolhe a versão nova de <b>${esc(link.nome)}</b>. O endereço e o progresso guardado ficam iguais.` : "Escolhe o ficheiro HTML do resumo. O resto é preenchido sozinho — confirma e publica."}</p>
-    <label>Ficheiro HTML</label>
+    ${replacing ? "" : `<div class="seg"><button type="button" class="on" id="segPub">🌍 Público</button><button type="button" id="segPriv">🔒 Só para mim</button></div>`}
+    <label id="upFileLbl">Ficheiro HTML</label>
     <input type="file" id="upFile" accept=".html,.htm,text/html">
-    ${replacing ? "" : `
+    ${replacing ? "" : `<div id="pubFields">
     <label>Título</label>
     <input id="upTitle" placeholder="Ex.: Inflação e taxas de juro">
     <label>Disciplina</label>
     <select id="upCat">${cats}<option value="new">+ Nova disciplina…</option></select>
     <input id="upNewCat" class="hidden" placeholder="Nome da nova disciplina" style="margin-top:6px">
     <label>Endereço</label>
-    <div class="slug"><span>${esc(location.host)}/</span><input id="upSlug" placeholder="economia-inflacao"></div>`}
+    <div class="slug"><span>${esc(location.host)}/</span><input id="upSlug" placeholder="economia-inflacao"></div></div>`}
     <div id="upNote" class="note"></div>
     <div id="msg"></div>
     <div class="actions">
@@ -697,7 +784,20 @@ function showUpload(target) {
     </div></form>`;
   $("modal").classList.remove("hidden");
   $("x").onclick = closeModal;
-  let html = "", slugTouched = false, keyFix = null;
+  let html = "", slugTouched = false, keyFix = null, priv = false;
+  if (!replacing) {
+    const setMode = p => {
+      priv = p;
+      $("segPub").classList.toggle("on", !p); $("segPriv").classList.toggle("on", p);
+      $("pubFields").classList.toggle("hidden", p);
+      $("upFile").multiple = p;
+      $("upFileLbl").textContent = p ? "Ficheiros HTML (podes escolher vários de uma vez)" : "Ficheiro HTML";
+      $("upNote").innerHTML = p ? "🔒 Ficam <b>cifrados com a tua password</b>: no GitHub só há texto ilegível e só aparecem a ti, depois de entrares. O título e a disciplina são lidos de cada ficheiro." : "";
+      $("upGo").textContent = p ? "Guardar privado" : "Publicar";
+    };
+    $("segPub").onclick = () => setMode(false);
+    $("segPriv").onclick = () => setMode(true);
+  }
   const taken = new Set(); draft.categorias.forEach(c => c.links.forEach(l => { const sl = ownPath(l.url); if (sl) taken.add(sl); }));
   if (!replacing) {
     $("upCat").onchange = () => $("upNewCat").classList.toggle("hidden", $("upCat").value !== "new");
@@ -706,6 +806,7 @@ function showUpload(target) {
     $("upCat").addEventListener("change", () => $("upTitle").oninput());
   }
   $("upFile").onchange = async () => {
+    if (priv) { const n = $("upFile").files.length; setMsg(n ? `${n} ficheiro${n > 1 ? "s" : ""} escolhido${n > 1 ? "s" : ""}.` : "", ""); return; }
     const f = $("upFile").files[0]; if (!f) return;
     html = await f.text();
     const notes = [];
@@ -742,6 +843,7 @@ function showUpload(target) {
   };
   $("modal").querySelector("form").onsubmit = async e => {
     e.preventDefault();
+    if (priv) return uploadPrivate([...$("upFile").files]);
     if (!html) return setMsg("Escolhe o ficheiro HTML.");
     let slug, ci;
     if (replacing) { slug = ownPath(link.url); }
@@ -769,6 +871,106 @@ function showUpload(target) {
       toast(replacing ? "✅ Resumo atualizado · fica disponível em ~1 min" : `✅ Publicado em ${location.host}/${slug} · fica disponível em ~1 min`);
     } catch (err) { $("upGo").disabled = false; setMsg(err.message); }
   };
+}
+
+// ---------- área privada (cifrada) ----------
+// privado/chave.json  = chave aleatória, cifrada com a tua password (PBKDF2 + AES-GCM)
+// privado/lista.json  = lista dos teus resumos privados, cifrada com essa chave
+// privado/<id>.json   = cada resumo privado, cifrado com essa chave
+// No GitHub só há texto ilegível; só abre no browser de quem sabe a password.
+const mkImport = b64 => crypto.subtle.importKey("raw", b64d(b64), "AES-GCM", false, ["encrypt", "decrypt"]);
+async function encMK(text) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, MK, enc.encode(text)));
+  return { v: 2, iv: b64e(iv), ct: b64e(ct) };
+}
+const decMK = async o => dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, MK, b64d(o.ct)));
+const remember = () => localStorage.getItem("go-remember") === "1";
+function storeAuth(k, v) { (remember() ? localStorage : sessionStorage).setItem(k, v); }
+function clearAuth() { for (const k of ["go-token", "go-mk"]) { sessionStorage.removeItem(k); localStorage.removeItem(k); } localStorage.removeItem("go-remember"); MK = null; PW = null; privList = null; }
+
+async function mkFromStorage() { if (MK) return MK; const s = authGet("go-mk"); if (s) MK = await mkImport(s); return MK; }
+// abre a chave com a password (devolve false se ainda não existe chave)
+async function unlockMK(pw) {
+  const r = await fetch("/privado/chave.json?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) return false;
+  const b64 = await decrypt(pw, await r.json());
+  MK = await mkImport(b64); storeAuth("go-mk", b64); return true;
+}
+// confirma a password contra o admin.json (para nunca criar a chave com uma password errada)
+async function checkPassword(pw) {
+  const r = await fetch("/admin.json?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("O admin ainda não está configurado.");
+  return await decrypt(pw, await r.json());   // lança erro se a password estiver errada
+}
+function askPassword(title, text) {
+  return new Promise((resolve, reject) => {
+    $("modal").innerHTML = `<form class="boxm"><h3>${title}</h3>${text ? `<p>${text}</p>` : ""}
+      <label>Password</label><input id="apw" type="password" autocomplete="current-password">
+      <label class="rem"><input type="checkbox" id="arem" ${remember() ? "checked" : ""}> Lembrar neste aparelho</label>
+      <div id="msg"></div><div class="actions"><button type="button" id="x">Cancelar</button><button class="primary">Desbloquear</button></div></form>`;
+    $("modal").classList.remove("hidden"); $("apw").focus();
+    $("x").onclick = () => { closeModal(); reject(new Error("cancelado")); };
+    $("modal").querySelector("form").onsubmit = async e => {
+      e.preventDefault(); setMsg("A verificar…", "");
+      const pw = $("apw").value;
+      try {
+        const tk = await checkPassword(pw);
+        localStorage.setItem("go-remember", $("arem").checked ? "1" : "0");
+        if (!token) { token = tk; storeAuth("go-token", tk); }
+        PW = pw; closeModal(); resolve(pw);
+      } catch (err) { setMsg(/admin/.test(err.message) ? err.message : "Password errada."); $("apw").select(); }
+    };
+  });
+}
+async function ensureMK() {
+  if (await mkFromStorage()) return MK;
+  const pw = PW || await askPassword("🔒 Password", "Para cifrar os teus resumos privados.");
+  if (await unlockMK(pw)) return MK;
+  // primeira vez: cria a chave privada e guarda-a cifrada com a tua password
+  const raw = crypto.getRandomValues(new Uint8Array(32)), b64 = b64e(raw);
+  await commitFile("privado/chave.json", JSON.stringify(await encrypt(pw, b64)) + "\n", "Chave da área privada");
+  MK = await mkImport(b64); storeAuth("go-mk", b64);
+  return MK;
+}
+async function loadPrivate() {
+  if (!await mkFromStorage()) return null;
+  try {
+    const r = await fetch("/privado/lista.json?t=" + Date.now(), { cache: "no-store" });
+    privList = r.ok ? JSON.parse(await decMK(await r.json())) : [];
+  } catch { privList = privList || []; }
+  return privList;
+}
+async function savePrivList(list) {
+  await commitFile("privado/lista.json", JSON.stringify(await encMK(JSON.stringify(list))) + "\n", "Atualizar área privada");
+  privList = list;
+}
+const ICON_LOCK_S = '<svg width="12" height="14" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="6.6" width="9.8" height="7" rx="2"/><path d="M3.8 6.6V4.6a2.7 2.7 0 0 1 5.4 0v2"/></svg>';
+async function renderPrivate() {
+  const w = $("privWrap"); if (!w || draft) return;
+  if (!token && !authGet("go-mk")) { w.innerHTML = ""; return; }
+  if (!await mkFromStorage()) {
+    w.innerHTML = `<button class="punlock" id="punlock">${ICON_LOCK_S} Desbloquear os meus resumos</button>`;
+    $("punlock").onclick = async () => {
+      try { const pw = await askPassword("🔒 Os meus resumos"); if (!await unlockMK(pw)) { toast("Ainda não tens resumos privados — carrega-os no admin"); return; } renderPrivate(); } catch {}
+    };
+    return;
+  }
+  await loadPrivate();
+  if (!$("privWrap")) return;
+  const list = privList || [];
+  if (!list.length) { w.innerHTML = ""; return; }
+  const groups = {};
+  list.forEach((p, i) => (groups[p.cat || "OUTROS"] ||= []).push([p, i]));
+  w.innerHTML = `<h2 class="sec psec">${ICON_LOCK_S}<span>Os meus resumos</span><button class="plogout" id="plogout" title="Terminar sessão neste aparelho">Sair</button></h2>
+    <div class="cols pcols">${Object.entries(groups).map(([cat, its]) => `
+      <div class="col"><div class="box pbox">${esc(cat)}</div><div class="links">
+        ${its.map(([p, i]) => `<a href="/privado/?r=${esc(p.id)}" data-id="p-${i}"><span class="t">${esc(p.nome)}${isNew(p) ? '<em class="new">Novo</em>' : ""}</span><svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
+      </div></div>`).join("")}</div>`;
+  $("plogout").onclick = () => { clearAuth(); token = null; renderView(); toast("Sessão terminada neste aparelho"); };
+  // "Continuar" pode ser um resumo privado
+  if (!$("cont")) { const html = contHTML(); if (html) $("goWrap").insertAdjacentHTML("afterend", html); }
+  const q = $("q"); if (q && q.value) q.dispatchEvent(new Event("input"));
 }
 
 // ---------- GitHub ----------
@@ -813,7 +1015,7 @@ function toast(t) { const el = $("toast"); el.textContent = t; el.classList.remo
 function closeModal() { $("modal").classList.add("hidden"); $("modal").innerHTML = ""; }
 function setMsg(t, cls = "err") { $("msg").innerHTML = `<span class="${cls}">${esc(t)}</span>`; }
 $("modal").addEventListener("mousedown", e => { if (e.target.id === "modal") closeModal(); });
-function startEdit() { closeModal(); draft = clone(data); renderEdit(); }
+function startEdit() { closeModal(); draft = clone(data); privDraft = privList ? clone(privList) : null; renderEdit(); }
 
 $("adminBtn").addEventListener("click", async () => {
   if (token) return startEdit();
@@ -827,6 +1029,7 @@ function showLogin(cfg) {
     <h3>🔒 Admin</h3>
     <label>Password</label>
     <input id="pw" type="password" autocomplete="current-password">
+    <label class="rem"><input type="checkbox" id="rem" ${remember() ? "checked" : ""}> Lembrar neste aparelho</label>
     <div id="msg"></div>
     <div class="actions">
       <button type="button" id="forgot" class="mini" style="margin-right:auto">Esqueci a password</button>
@@ -838,15 +1041,20 @@ function showLogin(cfg) {
   $("forgot").onclick = () => showSetup(true);
   $("modal").querySelector("form").onsubmit = async e => {
     e.preventDefault(); setMsg("A verificar…", "");
-    try { token = await decrypt($("pw").value, cfg); sessionStorage.setItem("go-token", token); startEdit(); }
-    catch { setMsg("Password errada."); $("pw").select(); }
+    const pw = $("pw").value;
+    try { token = await decrypt(pw, cfg); }
+    catch { setMsg("Password errada."); $("pw").select(); return; }
+    localStorage.setItem("go-remember", $("rem").checked ? "1" : "0");
+    storeAuth("go-token", token); PW = pw;
+    try { await unlockMK(pw); } catch {}
+    closeModal(); renderView(); toast("Sessão iniciada" + (authGet("go-mk") ? " · os teus resumos privados estão visíveis" : ""));
   };
 }
 
 function showSetup(reset) {
   $("modal").innerHTML = `<form class="boxm">
     <h3>${reset ? "Nova password" : "Configurar admin (só uma vez)"}</h3>
-    <p>Cola o token do GitHub e escolhe uma password. O token fica guardado cifrado com essa password; depois só precisas da password.</p>
+    <p>Cola o token do GitHub e escolhe uma password. O token fica guardado cifrado com essa password; depois só precisas da password.${reset ? " <b>Atenção:</b> se já tens resumos privados, só abrem com a password antiga." : ""}</p>
     <label>Token do GitHub</label>
     <input id="tk" type="password" placeholder="github_pat_…" autocomplete="off">
     <label>Password (mínimo 10 caracteres)</label>
@@ -875,7 +1083,8 @@ function showSetup(reset) {
       if (!repo.permissions?.push) throw new Error("O token não tem permissão de escrita (Contents: Read and write).");
       setMsg("A guardar…", "");
       await commitFile("admin.json", JSON.stringify(await encrypt(p1, tk)) + "\n", "Configurar admin", tk);
-      token = tk; sessionStorage.setItem("go-token", tk);
+      token = tk; storeAuth("go-token", tk); PW = p1;
+      try { await unlockMK(p1); } catch { if (reset) toast("Atenção: os resumos privados continuam presos à password antiga"); }
       startEdit(); toast("✅ Admin configurado");
     } catch (err) { setMsg(err instanceof TypeError ? "Não consegui ligar ao GitHub (rede ou bloqueador de anúncios)." : err.message); }
   };
@@ -905,12 +1114,53 @@ window.__cacheResumos = true;
 
 addEventListener("pageshow", e => { if (e.persisted && data && !document.body.classList.contains("editing")) renderView(); });
 
+// ---------- resumo acabado de publicar (o GitHub demora ~1 min) ----------
+function showPublishing(slug, nome, hash) {
+  $("adminBtn").classList.add("hidden");
+  document.title = "A publicar… · " + (data.titulo || "Resumos");
+  $("app").innerHTML = `
+    <div class="pub">
+      <div class="spin"></div>
+      <h2>A publicar “${esc(nome)}”</h2>
+      <p>O resumo acabou de ser enviado e fica disponível dentro de cerca de 1 minuto. Esta página abre-o sozinha quando estiver pronto.</p>
+      <p class="sub" id="pubTries"></p>
+      <a class="pubBack" href="/">Voltar aos resumos</a>
+    </div>`;
+  let n = 0;
+  const check = async () => {
+    n++;
+    try { const r = await fetch(`/${slug}/`, { cache: "no-store", method: "HEAD" }); if (r.ok) return location.replace(`/${slug}/` + (hash || "")); } catch {}
+    const el = $("pubTries"); if (el) el.textContent = `A verificar… (${n})`;
+    if (n < 60) setTimeout(check, 5000);
+    else if (el) el.textContent = "Está a demorar mais do que o normal. Confirma no GitHub (separador Actions) se a publicação terminou.";
+  };
+  check();
+}
+
 // ---------- arranque ----------
 (async () => {
-  let q = new URLSearchParams(location.search).get("q");
-  if (!q && location.hash.length > 1) q = decodeURIComponent(location.hash.slice(1));
+  const params = new URLSearchParams(location.search);
+  let q = params.get("q");
+  const notFound = params.has("nf");
+  if (!q && location.hash.length > 1 && !notFound) q = decodeURIComponent(location.hash.slice(1));
   if (q) $("adminBtn").classList.add("hidden");
   data = await loadData();
+  if (q && notFound) {
+    // veio de um endereço que (ainda) não existe
+    const slug = q.replace(/^\/+|\/+$/g, "").split("/")[0];
+    for (const c of data.categorias) for (const l of c.links) if (ownPath(l.url) === slug) return showPublishing(slug, l.nome, location.hash);
+    // atalho / pesquisa dentro do site — nunca manda um endereço partido para o Google
+    const hits = search(q);
+    const k = q.split("/")[0];
+    const byKey = allItems().find(it => it.l.atalho && fold(it.l.atalho) === fold(k));
+    if (byKey) return location.replace(resolve(q.replace(/\//g, " ")));
+    if (hits && hits.length === 1) return location.replace(hits[0].l.url);
+    history.replaceState(null, "", "/");
+    renderView();
+    if (hits && hits.length) { $("q").value = q.replace(/[-_/]+/g, " "); $("q").dispatchEvent(new Event("input")); }
+    else toast("Essa página não existe");
+    return;
+  }
   if (q) { const url = resolve(q.replace(/\//g, " ")); if (url) return location.replace(url); }
   renderView();
 })();
