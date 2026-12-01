@@ -6,6 +6,8 @@
 <title>Resumos</title>
 <meta name="description" content="Resumos e treinos interativos para o secundário — Matemática, Português, Geografia, Economia e Filosofia.">
 <meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<script>if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -317,6 +319,7 @@ const CONFIG = {
 
 const DEFAULT = { titulo: "LINKS", categorias: [ { nome: "Geral", links: [ { nome: "YouTube", url: "https://www.youtube.com", atalho: "yt" } ] } ] };
 
+try { localStorage.removeItem("go-token"); } catch {}     // versões antigas guardavam-no aqui
 const authGet = k => sessionStorage.getItem(k) || localStorage.getItem(k);
 let data = null, draft = null, token = authGet("go-token");
 let MK = null, PW = null, privList = null, privDraft = null;   // chave privada, password desta sessão, lista privada
@@ -393,7 +396,7 @@ function lastOpened() {
 }
 function contHTML() {
   const l = lastOpened(); if (!l) return "";
-  return `<div id="cont"><a href="${esc(l.url)}"><span class="play"><svg width="10" height="11" viewBox="0 0 10 11"><path d="M2 1.6v7.8c0 .6.6.9 1.1.6l6-3.9c.4-.3.4-.9 0-1.2l-6-3.9C2.6.7 2 1 2 1.6z" fill="#fff"/></svg></span>
+  return `<div id="cont"><a href="${esc(safeUrl(l.url))}"><span class="play"><svg width="10" height="11" viewBox="0 0 10 11"><path d="M2 1.6v7.8c0 .6.6.9 1.1.6l6-3.9c.4-.3.4-.9 0-1.2l-6-3.9C2.6.7 2 1 2 1.6z" fill="#fff"/></svg></span>
     <span class="lbl">Continuar</span><span class="nm">${esc(l.nome)}</span><span class="x" title="Esconder" onclick="event.preventDefault();event.stopPropagation();try{localStorage.removeItem('go-last')}catch(e){};this.closest('#cont').remove()">✕</span></a></div>`;
 }
 
@@ -446,7 +449,7 @@ function renderView() {
         <div class="col">
           <div class="box${c.links.some(l => isNew(l, l.url)) ? " hasnew" : ""}">${esc(c.nome)}</div>
           <div class="links">
-            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(l.url)}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
+            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(safeUrl(l.url))}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
               : `<span class="empty">—</span>`}
           </div>
         </div>`).join("")}
@@ -490,7 +493,7 @@ function renderView() {
   // o campo responde logo; o resto atualiza no frame seguinte (não bloqueia o teclado, ex.: apagar com o botão)
   q.addEventListener("input", () => { if (!pending) pending = requestAnimationFrame(update); });
   q.addEventListener("keydown", e => {
-    if (e.key === "Enter") { e.preventDefault(); const url = resolve(q.value); if (url) { q.blur(); markSeen(url); location.href = url; } }
+    if (e.key === "Enter") { e.preventDefault(); const url = resolve(q.value); if (url && safeUrl(url) !== "#") { q.blur(); markSeen(url); location.href = url; } }
     if (e.key === "Escape") { q.value = ""; update(); }
   });
 }
@@ -724,6 +727,8 @@ async function save(extra = [], message = "Atualizar resumos") {
 function ownPath(url) {
   try { const u = new URL(url, location.href); if (u.origin !== location.origin) return null; const p = u.pathname.replace(/^\/|\/$/g, ""); return p && !p.includes("/") && p !== "privacidade" ? p : null; } catch { return null; }
 }
+const RESERVED = new Set(["privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static"]);
+const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? u : "#"; } catch { return "#"; } };
 const slugify = t => fold(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "resumo";
 const NAV_TAG = '<script src="/nav.js" defer><\/script>';
 function prepareHTML(html) {
@@ -784,7 +789,7 @@ async function uploadPrivate(files) {
     }
     setMsg(`A enviar ${files.length} ficheiro${files.length > 1 ? "s" : ""}…`, "");
     out.push(await privListFile(list));
-    await commitFiles(out, "Atualizar área privada");
+    await commitFiles(out, "Atualizar");
     privListSaved(list);
     closeModal();
     if (draft) { privDraft = clone(list); renderEdit(); } else renderView();
@@ -892,7 +897,7 @@ function showUpload(target) {
         draft.categorias.push({ nome: n.toUpperCase(), links: [] }); ci = draft.categorias.length - 1;
       } else ci = +$("upCat").value;
       slug = slugify($("upSlug").value || title);
-      if (taken.has(slug) || ["fonts", "privacidade", "index", "links"].includes(slug)) return setMsg(`O endereço /${slug} já está a ser usado. Escolhe outro.`);
+      if (taken.has(slug) || RESERVED.has(slug)) return setMsg(`O endereço /${slug} já está a ser usado. Escolhe outro.`);
     }
     let out = prepareHTML(html);
     if (keyFix) for (const k of keyFix) out = out.split(`"${k}"`).join(`"${k}-${slug}"`).split(`'${k}'`).join(`'${k}-${slug}'`).split("`" + k + "`").join("`" + k + "-" + slug + "`");
@@ -922,7 +927,7 @@ async function encMK(text) {
 }
 const decMK = async o => dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, MK, b64d(o.ct)));
 const remember = () => localStorage.getItem("go-remember") === "1";
-function storeAuth(k, v) { (remember() ? localStorage : sessionStorage).setItem(k, v); }
+function storeAuth(k, v) { (remember() && k !== "go-token" ? localStorage : sessionStorage).setItem(k, v); }
 function clearAuth() { for (const k of ["go-token", "go-mk"]) { sessionStorage.removeItem(k); localStorage.removeItem(k); } localStorage.removeItem("go-remember"); MK = null; PW = null; privList = null; }
 
 async function mkFromStorage() { if (MK) return MK; const s = authGet("go-mk"); if (s) MK = await mkImport(s); return MK; }
@@ -954,7 +959,7 @@ function askPassword(title, text) {
         const tk = await checkPassword(pw);
         localStorage.setItem("go-remember", $("arem").checked ? "1" : "0");
         if (!token) { token = tk; storeAuth("go-token", tk); }
-        PW = pw; closeModal(); resolve(pw);
+        PW = pw; closeModal(); resolve(pw); upgradeCrypto(pw);
       } catch (err) { setMsg(/admin/.test(err.message) ? err.message : "Password errada."); $("apw").select(); }
     };
   });
@@ -965,7 +970,7 @@ async function ensureMK() {
   if (await unlockMK(pw)) return MK;
   // primeira vez: cria a chave privada e guarda-a cifrada com a tua password
   const raw = crypto.getRandomValues(new Uint8Array(32)), b64 = b64e(raw);
-  await commitFile("privado/chave.json", JSON.stringify(await encrypt(pw, b64)) + "\n", "Chave da área privada");
+  await commitFile("privado/chave.json", JSON.stringify(await encrypt(pw, b64)) + "\n", "Atualizar");
   MK = await mkImport(b64); storeAuth("go-mk", b64);
   return MK;
 }
@@ -1022,6 +1027,18 @@ async function renderPrivate() {
   // "Continuar" pode ser um resumo privado
   if (!$("cont")) { const html = contHTML(); if (html) $("goWrap").insertAdjacentHTML("afterend", html); }
   const q = $("q"); if (q && q.value) q.dispatchEvent(new Event("input"));
+}
+
+// ficheiros cifrados com a versão antiga (250 000 iterações) passam para a nova, numa só gravação
+async function upgradeCrypto(pw) {
+  try {
+    const files = [];
+    const adm = JSON.parse(await ghRead("admin.json") || "null");
+    if (adm && !adm.it) files.push({ path: "admin.json", content: JSON.stringify(await encrypt(pw, await decrypt(pw, adm))) + "\n" });
+    const key = JSON.parse(await ghRead("privado/chave.json") || "null");
+    if (key && !key.it) files.push({ path: "privado/chave.json", content: JSON.stringify(await encrypt(pw, await decrypt(pw, key))) + "\n" });
+    if (files.length) await commitFiles(files, "Atualizar");
+  } catch {}
 }
 
 // ---------- GitHub ----------
@@ -1082,18 +1099,19 @@ async function ghRead(path, tk = token) {
 }
 
 // ---------- password (cifra o token com a tua password) ----------
-async function deriveKey(pw, salt) {
+const PBKDF2_IT = 600000;      // recomendação atual da OWASP para PBKDF2-SHA256
+async function deriveKey(pw, salt, it = PBKDF2_IT) {
   const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 250000, hash: "SHA-256" }, base,
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: it, hash: "SHA-256" }, base,
     { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
 }
 async function encrypt(pw, text) {
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await deriveKey(pw, salt), enc.encode(text)));
-  return { v: 1, salt: b64e(salt), iv: b64e(iv), ct: b64e(ct) };
+  return { v: 1, it: PBKDF2_IT, salt: b64e(salt), iv: b64e(iv), ct: b64e(ct) };
 }
 async function decrypt(pw, o) {
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, await deriveKey(pw, b64d(o.salt)), b64d(o.ct));
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, await deriveKey(pw, b64d(o.salt), o.it || 250000), b64d(o.ct));
   return dec.decode(pt);
 }
 
@@ -1145,6 +1163,7 @@ function showLogin(cfg) {
     storeAuth("go-token", token); PW = pw;
     try { await unlockMK(pw); } catch {}
     closeModal(); renderView(); toast("Sessão iniciada");
+    upgradeCrypto(pw);
   };
 }
 
@@ -1235,30 +1254,39 @@ function showPublishing(slug, nome, hash) {
 }
 
 // ---------- arranque ----------
+// Vindo do endereço (?q=, #, ou página que não existe) só se salta para resumos/atalhos DESTE site.
+// Nunca para um site externo escrito no endereço (evita links do tipo resumos.eu/?q=site-falso.com).
+function internalTarget(q) {
+  const k = q.replace(/^\/+|\/+$/g, "").split(/[\/\s]+/)[0];
+  const byKey = allItems().find(it => it.l.atalho && fold(it.l.atalho) === fold(k));
+  if (byKey) return resolve(q.replace(/\//g, " "));          // atalho definido por ti no admin
+  const hits = search(q);
+  if (hits && hits.length === 1) return hits[0].l.url;
+  return null;
+}
 (async () => {
   const params = new URLSearchParams(location.search);
   let q = params.get("q");
   const notFound = params.has("nf");
-  if (!q && location.hash.length > 1 && !notFound) q = decodeURIComponent(location.hash.slice(1));
+  if (!q && location.hash.length > 1 && !notFound) { try { q = decodeURIComponent(location.hash.slice(1)); } catch { q = location.hash.slice(1); } }
   if (q) { $("adminBtn").classList.add("hidden"); $("lockBtn").classList.add("hidden"); }
   data = await loadData();
   if (q && notFound) {
-    // veio de um endereço que (ainda) não existe
     const slug = q.replace(/^\/+|\/+$/g, "").split("/")[0];
     for (const c of data.categorias) for (const l of c.links) if (ownPath(l.url) === slug) return showPublishing(slug, l.nome, location.hash);
-    // atalho / pesquisa dentro do site — nunca manda um endereço partido para o Google
-    const hits = search(q);
-    const k = q.split("/")[0];
-    const byKey = allItems().find(it => it.l.atalho && fold(it.l.atalho) === fold(k));
-    if (byKey) return location.replace(resolve(q.replace(/\//g, " ")));
-    if (hits && hits.length === 1) return location.replace(hits[0].l.url);
+  }
+  if (q) {
+    const url = internalTarget(q);
+    if (url) return location.replace(url);
     history.replaceState(null, "", "/");
+    $("adminBtn").classList.remove("hidden"); $("lockBtn").classList.remove("hidden");
     renderView();
+    const hits = search(q);
     if (hits && hits.length) { $("q").value = q.replace(/[-_/]+/g, " "); $("q").dispatchEvent(new Event("input")); }
-    else toast("Essa página não existe");
+    else if (notFound) toast("Essa página não existe");
+    else { $("q").value = q; $("q").dispatchEvent(new Event("input")); }     // fica na pesquisa; só sai do site se carregares Enter
     return;
   }
-  if (q) { const url = resolve(q.replace(/\//g, " ")); if (url) return location.replace(url); }
   renderView();
 })();
 </script>

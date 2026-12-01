@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Resumos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{background:#121212}</style>
 <script>
-  // Transforma resumos.eu/yt/gatos em resumos.eu/?q=yt/gatos
-  location.replace("/?q=" + encodeURIComponent(decodeURIComponent(location.pathname.slice(1))));
+  // Página que não existe: volta à página principal e diz qual era o endereço (nf = "não encontrado")
+  // ex.: resumos.eu/yt/gatos → resumos.eu/?q=yt/gatos&nf=1
+  var path = location.pathname.slice(1);
+  try { path = decodeURIComponent(path); } catch (e) {}          // endereço com caracteres partidos: usa como está
+  location.replace("/?q=" + encodeURIComponent(path) + "&nf=1");
 </script>
 </head><body></body></html>

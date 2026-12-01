@@ -46,6 +46,15 @@
     }).catch(function () {});
   })();
 
+  // resumo privado: depois de bloquear, o botão "voltar" do browser não o volta a mostrar
+  if (location.pathname === "/privado/") {
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted && !(sessionStorage.getItem("go-mk") || localStorage.getItem("go-mk"))) location.reload();
+    });
+  }
+  // não deixa meter os resumos dentro de um iframe noutro site
+  if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) {} }
+
   // ---------- botão "← Resumos" ----------
   if (document.getElementById("rz-back")) return;
   var css = document.createElement("style");
