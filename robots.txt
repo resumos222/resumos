@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /privado/
+Disallow: /admin.json
+
+Sitemap: https://resumos.eu/sitemap.xml

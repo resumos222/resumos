@@ -169,7 +169,7 @@ kbd{font-family:inherit;background:var(--soft);border:1px solid var(--line);bord
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><h1>Geografia — Agricultura portuguesa, PAC, espaço rural e recursos do subsolo</h1><p>Matéria nova do 11.º (problemas estruturais, PAC, multifuncionalidade), recursos do subsolo (10.º) e revisão do 1.º teste.</p><div class="prog" id="prog"></div><nav id="nav" aria-label="Separadores"></nav></div></header>
+<header class="top"><div class="top-in"><h1>Geografia — Agricultura portuguesa, PAC, espaço rural e recursos do subsolo</h1><p>Matéria nova do 11.º (problemas estruturais, PAC, multifuncionalidade), recursos do subsolo (10.º) e revisão da matéria anterior.</p><div class="prog" id="prog"></div><nav id="nav" aria-label="Separadores"></nav></div></header>
 <main id="main"></main>
 <script>
 // ===================== LIÇÕES =====================
@@ -180,8 +180,8 @@ const CH=(...xs)=>`<div class="chain">${xs.map((x,i)=>(i?'<i>→</i>':'')+`<span
 
 const LESSONS=[
 // ---------------- PROBLEMAS ESTRUTURAIS ----------------
-{id:'L1',grp:'2.º teste · Problemas estruturais',t:'A SAU: composição e distribuição',min:18,
- src:'Slides «5. problemas estruturais parte I» (diap. 2–14); Ficha informativa «Problemas estruturais», ponto 1; teste 1, item 27.',
+{id:'L1',grp:'Problemas estruturais',t:'A SAU: composição e distribuição',min:18,
+ src:'Slides «5. problemas estruturais parte I» (diap. 2–14); Ficha informativa «Problemas estruturais», ponto 1',
  blank:'Escreve: o que é a SAU e de que partes é feita? Onde está a maior parte?',
  recall:['As 4 partes da SAU, cada uma com um exemplo','As 3 tendências 2009–2019','Porque é que o Alentejo tem mais de metade da SAU (3 razões)'],
  html:`
@@ -195,7 +195,7 @@ const LESSONS=[
 <tr><td><b>Pastagens permanentes</b></td><td>Herbáceas (semeadas ou espontâneas) para o gado, fora de rotação, ocupam o solo <b>mais de 5 anos</b></td><td>prado natural para vacas</td></tr>
 <tr><td><b>Horta familiar</b></td><td>Pequena área (menos de 0,2 ha) para autoconsumo</td><td>alfaces, tomates, cenouras</td></tr></table></div>
 ${VS('Terras aráveis','Mobilizadas (lavradas) todos os anos. A planta morre no fim do ciclo. Ex.: cereais.','Culturas permanentes','A planta fica no solo anos seguidos e dá colheitas repetidas. Ex.: vinha.','«A vinha está nas terras aráveis.» Falso: vinha e olival são <b>permanentes</b>; cereais (culturas arvenses) são <b>terras aráveis</b>.','pergunta sempre «a planta é replantada todos os anos?» Sim → arável. Não → permanente.')}
-<div class="trap">Erro frequente (teste 1, item 27): escolher que a SAU «inclui apenas as terras aráveis». A SAU tem <b>quatro</b> partes.</div>
+<div class="trap">Erro frequente: escolher que a SAU «inclui apenas as terras aráveis». A SAU tem <b>quatro</b> partes.</div>
 <h3>Tendências 2009–2019 (e o porquê)</h3>
 <ol class="list">
 <li><b>Aumento da SAU</b> (em todas as regiões exceto Açores e Madeira).</li>
@@ -218,8 +218,8 @@ ${CH('SAU concentrada no Sul (solos pouco férteis)','resto do país: SAU partid
  mc('O Alentejo detém mais de metade da SAU nacional devido',['ao relevo aplanado, à fraca densidade populacional e ao povoamento concentrado','à elevada fertilidade dos solos e à precipitação abundante','ao predomínio do minifúndio e da policultura','à forte densidade populacional e ao povoamento disperso'],0,['Certo: as três razões dos slides.','Os solos do Alentejo são pouco férteis e o clima é seco.','No Alentejo predomina o latifúndio e a monocultura.','É o contrário: fraca densidade e povoamento concentrado.']),
  mc('Entre 2009 e 2019 verificou-se',['o aumento das terras aráveis e a diminuição das pastagens permanentes','o aumento da SAU e das culturas permanentes, com diminuição das terras aráveis','a diminuição da SAU em todas as regiões','o aumento da área de cereais, com o país a tornar-se autossuficiente'],1,['É o contrário.','Certo: as três tendências.','A SAU aumentou (só Açores e Madeira desceram).','Os cereais diminuíram; o país é muito deficitário.'])]},
 
-{id:'L2',grp:'2.º teste · Problemas estruturais',t:'Formas de exploração e natureza jurídica',min:15,
- src:'Slides parte I (diap. 15–16); Ficha informativa ponto 2; Ficha de revisões do 2.º teste, p. 1.',
+{id:'L2',grp:'Problemas estruturais',t:'Formas de exploração e natureza jurídica',min:15,
+ src:'Slides parte I (diap. 15–16); Ficha informativa ponto 2; Ficha de revisões, p. 1.',
  blank:'Escreve: o que é a conta própria e o arrendamento? Qual é o mais comum?',
  recall:['Definição de conta própria e de arrendamento','1 potencialidade e 1 fragilidade de cada','Produtor singular vs sociedade agrícola (3 diferenças)'],
  html:`
@@ -240,7 +240,7 @@ ${CH('predomínio da conta própria','proprietários idosos e pouco qualificados
  mc('Uma fragilidade do arrendamento é',['o risco de abandono das terras por proprietários envelhecidos','o risco de esgotamento dos solos, por práticas intensivas sem ligação à terra','a diminuição dos custos do abandono das terras','o aumento da dimensão das explorações'],1,['Essa é a fragilidade da conta própria.','Certo.','Isso é uma potencialidade do arrendamento.','Também é uma vantagem, não fragilidade.']),
  mc('Comparativamente com os produtores singulares, as sociedades agrícolas',['recorrem sobretudo a mão de obra familiar','têm baixa capacidade de gestão e comercialização','recorrem a mão de obra assalariada e obtêm ganhos de escala','predominam em Trás-os-Montes e na Madeira'],2,['Isso é dos singulares.','Isso é dos singulares.','Certo.','Mais de metade está no Ribatejo e Oeste e Alentejo.'])]},
 
-{id:'L3',grp:'2.º teste · Problemas estruturais',t:'Estrutura fundiária e dimensão económica',min:20,
+{id:'L3',grp:'Problemas estruturais',t:'Estrutura fundiária e dimensão económica',min:20,
  src:'Slides parte I (diap. 17–22); Ficha informativa pontos 3 e 4; Ficha de revisões, p. 2.',
  blank:'Escreve: o que é um minifúndio? Onde há mais? Porque é um problema?',
  recall:['Os 3 números-chave (dimensão média, % com menos de 5 ha, 6% → 68%)','A cadeia minifúndio → competitividade','As 4 medidas de ajustamento','O que é a dimensão económica e o VPPT'],
@@ -253,7 +253,7 @@ ${CH('predomínio da conta própria','proprietários idosos e pouco qualificados
 <li>Contrastes: <b>Alentejo 68,9 ha</b> (latifúndio) vs <b>Beira Litoral 2,9 ha</b> e <b>Madeira 0,3 ha</b> (microfúndio); Entre Douro e Minho 4,8 ha.</li></ul>
 <div class="gold">Fórmula: dimensão média = SAU ÷ número de explorações (em ha por exploração). Treina no separador Cálculos.</div>
 ${CH('minifúndio + fragmentação (parcelas dispersas)','obstáculo à maquinaria e à modernização','baixo rendimento e produtividade','fraca competitividade')}
-<p>A fragmentação é maior em <b>Entre Douro e Minho</b> e na <b>Beira Litoral</b>. Esta cadeia foi pedida no teste 1 (item 22): «dificulta a utilização de máquinas e a mecanização, aumentando a necessidade de mão de obra».</p>
+<p>A fragmentação é maior em <b>Entre Douro e Minho</b> e na <b>Beira Litoral</b>. Esta cadeia sai muito: «dificulta a utilização de máquinas e a mecanização, aumentando a necessidade de mão de obra».</p>
 <h3>Medidas para corrigir (sabe as 4)</h3>
 <div class="tw"><table><tr><th>Medida</th><th>O que faz</th></tr>
 <tr><td><b>Emparcelamento rural</b></td><td>Junta parcelas: corrige dispersão, fragmentação, forma e dimensão; melhora caminhos e drenagem. É a medida mais importante para a estrutura fundiária.</td></tr>
@@ -272,8 +272,8 @@ ${VS('Dimensão física','Hectares de SAU por exploração. Ex.: Alentejo 68,9 h
  mc('A medida que junta parcelas dispersas para aumentar a dimensão das explorações é',['a valorização fundiária','o emparcelamento rural','a Bolsa Nacional de Terras','o set-aside'],1,['Valorização = obras (rega, eletrificação).','Certo.','A BNT disponibiliza terras, não junta parcelas.','O set-aside é uma medida da PAC para retirar terras da produção.']),
  mc('O predomínio de explorações de muito pequena dimensão económica reflete',['o fraco investimento de sociedades agrícolas','a agricultura familiar fortemente orientada para o mercado','o predomínio das sociedades agrícolas','a baixa dimensão empresarial do setor, dominado por produtores singulares'],3,['O setor é dominado por singulares, não sociedades.','A agricultura familiar é pouco orientada para o mercado.','As sociedades são minoria.','Certo.'])]},
 
-{id:'L4',grp:'2.º teste · Problemas estruturais',t:'Irrigação e mecanização',min:12,
- src:'Slides parte I (diap. 23–28); Ficha informativa ponto 5; teste 1, item 22.',
+{id:'L4',grp:'Problemas estruturais',t:'Irrigação e mecanização',min:12,
+ src:'Slides parte I (diap. 23–28); Ficha informativa ponto 5',
  blank:'Escreve: para que serve o regadio? Que % da SAU é regada?',
  recall:['5 vantagens do regadio','14% e a Madeira','Problema dos tratores (e as 3 consequências)'],
  html:`
@@ -291,7 +291,7 @@ ${CH('Alqueva dá água garantida','sequeiro passa a regadio','novas culturas (o
  mc('A única região agrária com mais de metade da SAU regada é',['o Alentejo','o Ribatejo e Oeste','a Madeira','os Açores'],2,['O Alentejo duplicou a área regada, mas não passa de metade da SAU.','Tem muito regadio, mas não é a única acima de metade.','Certo (levadas).','Nos Açores chove muito; predominam pastagens.']),
  mc('O principal problema da mecanização em Portugal é',['a ausência de tratores nas explorações','o elevado envelhecimento do parque de máquinas e tratores','o excesso de máquinas novas no Alentejo','a proibição da PAC de comprar tratores'],1,['81% das explorações usam tratores.','Certo: compromete segurança, ambiente e rendimento.','Não.','Pelo contrário, a PAC financiou a mecanização.'])]},
 
-{id:'L5',grp:'2.º teste · Problemas estruturais',t:'A mão de obra agrícola',min:18,
+{id:'L5',grp:'Problemas estruturais',t:'A mão de obra agrícola',min:18,
  src:'Slides «6. problemas estruturais parte II»; Ficha informativa ponto 6; Ficha de revisões, p. 3.',
  blank:'Escreve: como é o agricultor-tipo português (idade, estudos, tempo na exploração)?',
  recall:['3 tendências da mão de obra','4 causas do decréscimo da mão de obra familiar','Produtor singular vs dirigente (idade, estudos, formação)','Pluriatividade vs plurirrendimento + 2 vantagens'],
@@ -322,7 +322,7 @@ ${VS('Pluriatividade','Exercer <b>várias atividades</b> (agrícolas e não agr�
  mc('Uma deficiência estrutural da agricultura portuguesa prende-se com',['a baixa qualificação profissional e a idade avançada dos produtores','a feminização do setor e a baixa % de mão de obra não familiar','a formação dos dirigentes assente em saberes passados de geração em geração','a baixa representatividade da mão de obra familiar'],0,['Certo.','Os produtores são maioritariamente homens.','Isso descreve os produtores singulares, não os dirigentes.','A familiar é a maioria (68%).']),
  mc('A pluriatividade consiste',['na obtenção de rendimentos de várias fontes','no exercício de várias atividades, agrícolas e não agrícolas, pelo mesmo indivíduo ou família','na contratação de mão de obra sazonal','no cultivo de várias espécies na mesma parcela'],1,['Isso é o plurirrendimento.','Certo.','Não.','Isso é policultura.'])]},
 
-{id:'L6',grp:'2.º teste · Problemas estruturais',t:'Gestão do solo arável e dependência externa',min:20,
+{id:'L6',grp:'Problemas estruturais',t:'Gestão do solo arável e dependência externa',min:20,
  src:'Slides «7. gestão e utilização do solo arável. dependência externa»; Ficha informativa «Espaço rural e agricultura — informações complementares»; Ficha de revisões, p. 4–5.',
  blank:'Escreve: porque se diz que os solos portugueses são «esqueléticos e pobres»? Em que produtos somos autossuficientes?',
  recall:['3 características dos solos','Os 4 problemas de gestão do solo (+ exemplo)','Fórmula do grau de autoaprovisionamento e 2 produtos acima de 100%','Problemas na produção, na transformação e na comercialização'],
@@ -352,7 +352,7 @@ ${VS('Pluriatividade','Exercer <b>várias atividades</b> (agrícolas e não agr�
  mc('A forte dependência externa do setor agroalimentar explica-se, entre outros, pela',['forte concentração da oferta agrícola','fraca concentração da oferta, que reduz a capacidade negocial dos produtores','elevada aptidão agrícola dos solos','reduzida globalização do comércio'],1,['Erro clássico: a oferta está pouco concentrada.','Certo.','Os solos têm baixa aptidão.','É a globalização e liberalização que aumentam a concorrência.'])]},
 
 // ---------------- PAC ----------------
-{id:'L7',grp:'2.º teste · PAC',t:'PAC: génese, princípios e 1.ª fase',min:15,
+{id:'L7',grp:'PAC',t:'PAC: génese, princípios e 1.ª fase',min:15,
  src:'Slides «8. PAC» (diap. 2–4); Ficha informativa «PAC»; questões sobre a PAC (1–6).',
  blank:'Escreve: quando e porquê nasceu a PAC? Quais os 3 princípios?',
  recall:['Contexto + 1957 + 1962','3 princípios (e o que é cada um)','5 objetivos','Impactes positivos e negativos da 1.ª fase','Quotas (1984, leite) e set-aside'],
@@ -383,7 +383,7 @@ ${CH('apoios ligados à quantidade produzida','produzir sempre mais (agroquímic
  mc('O fundo comunitário criado para suportar as despesas da PAC foi o',['FEDER','FEOGA','FEADER','FEAGA'],1,['O FEDER é para o desenvolvimento regional.','Certo (princípio da solidariedade financeira).','O FEADER só aparece em 2007.','O FEAGA só aparece em 2007.']),
  mc('Uma consequência negativa da 1.ª fase da PAC foi',['a escassez alimentar na Europa','a criação de excedentes agrícolas e custos de armazenamento','a redução da produtividade','a diminuição do peso da PAC no orçamento'],1,['Foi o contrário: acabou com a escassez.','Certo.','A produtividade aumentou.','O peso aumentou muito.'])]},
 
-{id:'L8',grp:'2.º teste · PAC',t:'Reformas (1992, 2003) e PAC 2023-2027',min:18,
+{id:'L8',grp:'PAC',t:'Reformas (1992, 2003) e PAC 2023-2027',min:18,
  src:'Ficha informativa «PAC»; slides «8. PAC» (diap. 9–11); Ficha de revisões, p. 6–7.',
  blank:'Escreve: o que mudou em 1992? E em 2003?',
  recall:['3 medidas de 1992','5 medidas de 2003 (pagamento único, condicionalidade…)','O que aconteceu em 2007','3 novidades da PAC 2023-2027'],
@@ -415,7 +415,7 @@ ${VS('Apoios ligados à produção (até 2003)','Recebe mais quem produz mais �
  mc('O regime de condicionalidade determina que',['os apoios dependem da quantidade produzida','os agricultores só recebem apoios se cumprirem normas ambientais, de segurança alimentar e de bem-estar animal','os grandes produtores recebem mais apoios','os agricultores devem retirar terras da produção'],1,['Foi exatamente isso que deixou de acontecer.','Certo.','A modulação até reduz os apoios aos grandes.','Isso é o set-aside.']),
  mc('Duas das medidas da nova PAC são',['baixar os preços dos produtos biológicos e reconverter pastagens em terras agrícolas','reduzir as práticas extensivas e mitigar as alterações climáticas','diversificar as técnicas intensivas e apoiar a agricultura familiar','aplicar a condicionalidade social e atribuir pagamentos ecológicos a quem opta por práticas sustentáveis'],3,['Não.','Reduzir o extensivo não é objetivo.','Intensificar não é objetivo ambiental.','Certo.'])]},
 
-{id:'L9',grp:'2.º teste · PAC',t:'Portugal e a PAC + estratégias para o setor',min:16,
+{id:'L9',grp:'PAC',t:'Portugal e a PAC + estratégias para o setor',min:16,
  src:'Ficha informativa «Portugal e a PAC»; slides «8. PAC» (diap. 6–7, 12–19); Ficha de revisões, p. 6, 8–9.',
  blank:'Escreve: quando entrou Portugal e como estava a agricultura? O que ganhou e o que perdeu?',
  recall:['1986, PEDAP e 3 investimentos','4 progressos','4 obstáculos (incluindo set-aside nos cereais)','As 5 estratégias para modernizar o setor'],
@@ -440,7 +440,7 @@ ${VS('Agricultura biológica (MPB)','Sem químicos de síntese, respeita os cicl
  mc('Em Portugal, o elevado preço dos produtos biológicos resulta',['da maior produtividade do MPB','dos custos com fitofármacos','da menor produtividade do MPB e da oferta reduzida','da baixa formação dos produtores'],2,['A produtividade é menor.','O MPB não usa fitofármacos de síntese.','Certo.','Não é a causa do preço.'])]},
 
 // ---------------- MULTIFUNCIONALIDADE ----------------
-{id:'L10',grp:'2.º teste · Multifuncionalidade',t:'Desenvolvimento rural e turismo em espaço rural',min:15,
+{id:'L10',grp:'Multifuncionalidade',t:'Desenvolvimento rural e turismo em espaço rural',min:15,
  src:'Slides «9. multifuncionalidade do espaço rural» (diap. 1–6); questões da multifuncionalidade; Ficha de revisões, p. 10–11.',
  blank:'Escreve: que problemas tem o interior rural? Que modalidades de TER conheces?',
  recall:['6 problemas das áreas rurais','3 objetivos do desenvolvimento rural','As 4 modalidades do TER (e como as distinguir)','4 vantagens do TER'],
@@ -467,7 +467,7 @@ ${VS('Agricultura biológica (MPB)','Sem químicos de síntese, respeita os cicl
  mc('A multifuncionalidade dos espaços rurais visa',['recuperar o património e promover o turismo sazonal','diversificar a economia rural, recorrendo à pluriatividade e ao plurirrendimento','valorizar os sistemas intensivos e superintensivos','atrair mão de obra agrícola especializada'],1,['O objetivo é combater a sazonalidade, não promovê-la.','Certo.','Não.','Não é o objetivo central.']),
  mc('O desenvolvimento do TER contribui, por exemplo, para',['a requalificação do património natural e edificado','o plurirrendimento graças à indústria agroalimentar','o investimento agrícola por jovens agricultores','o aumento da mecanização'],0,['Certo.','O plurirrendimento vem do turismo, não da indústria.','Não é efeito direto do TER.','Não.'])]},
 
-{id:'L11',grp:'2.º teste · Multifuncionalidade',t:'Silvicultura, indústria, serviços e energias renováveis',min:18,
+{id:'L11',grp:'Multifuncionalidade',t:'Silvicultura, indústria, serviços e energias renováveis',min:18,
  src:'Slides «9. multifuncionalidade» (diap. 7–19); Ficha informativa silvicultura; Ficha de revisões, p. 11–13.',
  blank:'Escreve: que espécies dominam a floresta portuguesa? Quais as ameaças?',
  recall:['Espécies: o que domina, o que cresce, o que diminui','4 ameaças à floresta + solução para cada','Montante vs jusante na indústria','2 contributos dos serviços e 3 benefícios da biomassa'],
@@ -497,7 +497,7 @@ ${VS('Efeitos a montante','Para trás na cadeia: novas atividades que <b>produze
  mc('Dois efeitos multiplicadores da indústria a montante são',['criação de atividades geradoras de matérias-primas e ocupação de terrenos devolutos','crescimento do setor imobiliário e fixação de população','fixação de população e criação de emprego','ampliação da rede de serviços e crescimento imobiliário'],0,['Certo.','Não são efeitos a montante.','São efeitos gerais.','A rede de serviços é a jusante.']),
  mc('A fonte de energia renovável com maior peso no consumo final de energia em 2020 era',['a eólica','o gás natural','o petróleo','a biomassa'],3,['18% das renováveis.','Não é renovável.','Não é renovável.','Certo (41% das renováveis).'])]},
 
-{id:'L12',grp:'2.º teste · Multifuncionalidade',t:'Produtos regionais de qualidade (DOP, IGP, ETG)',min:10,
+{id:'L12',grp:'Multifuncionalidade',t:'Produtos regionais de qualidade (DOP, IGP, ETG)',min:10,
  src:'Slides «9. multifuncionalidade» (diap. 20–22); questões da multifuncionalidade (q. 6); Ficha de revisões, p. 13.',
  blank:'Escreve: qual a diferença entre DOP e IGP?',
  recall:['DOP vs IGP vs ETG com 1 exemplo cada','4 contributos dos produtos certificados','Porque valem o dobro'],
@@ -592,9 +592,9 @@ ${CH('subsolo pobre em fósseis','importar petróleo, gás, carvão','balança e
  mc('O gás natural consumido em Portugal provém',['da Argélia, por gasoduto, e da Nigéria, liquefeito por via marítima até Sines','de jazidas nas Orlas Sedimentares','dos Açores, pela geotermia','da Noruega, por gasoduto até Leixões'],0,['Certo.','Portugal não produz gás natural.','A geotermia produz eletricidade, não gás.','Não.']),
  mc('Segundo a ficha de revisões, dar outro uso, diferente do original, a uma antiga pedreira designa-se',['restauração','reconversão','reabilitação','prospeção'],2,['Restauração = voltar ao estado próximo do original.','Na ficha, reconversão = ecossistema alternativo.','Certo (ex.: estádio do SC Braga).','Prospeção = procurar jazidas.'])]},
 
-// ---------------- REVISÃO DOS TESTES ANTERIORES ----------------
-{id:'R1',grp:'Revisão do 1.º teste',t:'Módulo inicial: território, NUTS, UE e escalas',min:15,
- src:'Fichas informativas «Módulo inicial 1 e 3» e «posição geoestratégica»; teste 1, itens 1–5.',
+// ---------------- REVISÃO DA MATÉRIA ANTERIOR ----------------
+{id:'R1',grp:'Revisão da matéria anterior',t:'Módulo inicial: território, NUTS, UE e escalas',min:15,
+ src:'Fichas informativas «Módulo inicial 1 e 3» e «posição geoestratégica».',
  blank:'Escreve: as ilhas dos Açores por grupo. Os 6 fundadores da CEE e o ano.',
  recall:['9 ilhas dos Açores por grupo','Madeira: ilhas habitadas e ilhéus','NUTS: quem criou, para quê, quantas NUTS II em 2024','Datas UE: 1957, 1986, 1992, 2013, 2020','Escala 1:5 000 000 → 1 cm = ? km'],
  html:`
@@ -622,8 +622,8 @@ ${CH('subsolo pobre em fósseis','importar petróleo, gás, carvão','balança e
  mc('Os países fundadores da CEE (1957) foram',['França, Alemanha, Itália, Espanha, Portugal e Bélgica','França, Alemanha, Itália, Bélgica, Países Baixos e Luxemburgo','França, Reino Unido, Itália, Bélgica, Países Baixos e Luxemburgo','Alemanha, Áustria, Itália, Bélgica, Países Baixos e Luxemburgo'],1,['Portugal e Espanha só aderem em 1986.','Certo.','O Reino Unido aderiu em 1973.','A Áustria aderiu em 1995.']),
  mc('Num mapa à escala 1:5 000 000, 6 cm correspondem a',['30 km','300 km','3000 km','50 km'],1,['Falta um zero: 1 cm = 50 km.','Certo: 6 × 50 km.','Um zero a mais.','Isso é 1 cm.'])]},
 
-{id:'R2',grp:'Revisão do 1.º teste',t:'População: dinâmica, estrutura e desafios',min:20,
- src:'Fichas informativas «População 1–5»; teste 1, itens 6–13.',
+{id:'R2',grp:'Revisão da matéria anterior',t:'População: dinâmica, estrutura e desafios',min:20,
+ src:'Fichas informativas «População 1–5».',
  blank:'Escreve: causas da baixa natalidade e o que é o duplo envelhecimento.',
  recall:['Fórmulas: saldo natural, saldo migratório, crescimento efetivo, TN','6 causas da baixa natalidade','Duplo envelhecimento','ISF de substituição','3 medidas de incentivo à natalidade (concretas)'],
  html:`
@@ -636,7 +636,7 @@ ${CH('subsolo pobre em fósseis','importar petróleo, gás, carvão','balança e
 <tr><td>Taxa de crescimento natural</td><td>TN − TM (‰)</td></tr>
 <tr><td>Taxa de fecundidade</td><td>Nados-vivos ÷ mulheres 15–49 anos × 1000</td></tr>
 <tr><td>Índice sintético de fecundidade (ISF)</td><td>N.º médio de filhos por mulher; <b>2,1</b> = substituição das gerações</td></tr></table></div>
-<div class="trap">Teste 1, item 12: com ISF de Portugal ≈ 1,35 em 2021, faltavam cerca de <b>0,8 filhos por mulher</b> para chegar a 2,1. Erro frequente: escolher 0,3. Faz sempre a conta 2,1 − valor do gráfico.</div>
+<div class="trap">Atenção: com ISF de Portugal ≈ 1,35 em 2021, faltavam cerca de <b>0,8 filhos por mulher</b> para chegar a 2,1. Erro frequente: escolher 0,3. Faz sempre a conta 2,1 − valor do gráfico.</div>
 <p><b>Causas da baixa natalidade:</b> planeamento familiar e contraceção; custos com os filhos (educação, saúde); menos casamentos e mais divórcios; casamento e 1.º filho mais tarde (estudos, carreira, precariedade); mais mulheres a trabalhar.</p>
 <h3>Estrutura etária</h3>
 <p><b>Duplo envelhecimento</b>: pela <b>base</b> (menos jovens, por baixa natalidade) e pelo <b>topo</b> (mais idosos, por menor mortalidade e maior esperança de vida). Índice de dependência de idosos > de jovens; índice de sustentabilidade potencial a descer.</p>
@@ -653,12 +653,12 @@ ${CH('subsolo pobre em fósseis','importar petróleo, gás, carvão','balança e
  mc('O envelhecimento pela base deve-se',['ao aumento da esperança de vida','à diminuição da natalidade','à imigração de jovens','à diminuição da mortalidade'],1,['Isso explica o envelhecimento pelo topo.','Certo.','A imigração de jovens atenua o envelhecimento.','Topo.']),
  mc('Para garantir a substituição das gerações, o ISF deve ser de, pelo menos,',['1,3','1,8','2,1','3,0'],2,['É o valor atual aproximado de Portugal.','Insuficiente.','Certo.','Família numerosa, não limiar de substituição.'])]},
 
-{id:'R3',grp:'Revisão do 1.º teste',t:'Paisagens agrárias e regiões agrárias',min:20,
- src:'«Regiões agrárias: perceber primeiro, decorar depois»; Ficha informativa «características das paisagens agrárias» e «fatores condicionantes»; teste 1, itens 15–30; correção do teste (itens 22, 23, 25).',
+{id:'R3',grp:'Revisão da matéria anterior',t:'Paisagens agrárias e regiões agrárias',min:20,
+ src:'«Regiões agrárias: perceber primeiro, decorar depois»; Ficha informativa «características das paisagens agrárias» e «fatores condicionantes».',
  blank:'Escreve: espaço rural, agrário e agrícola — qual contém qual?',
  recall:['Espaço rural ⊃ agrário ⊃ agrícola ⊃ SAU','Fatores físicos e humanos (3 + 3)','Os 4 critérios do sistema de culturas','As 4 regras das regiões agrárias','Alqueva: antes, depois, culturas, 2 vantagens e 2 riscos da mudança'],
  html:`
-<h3>Os espaços (itens 15 e 17 do teste 1)</h3>
+<h3>Os espaços</h3>
 ${CH('Espaço rural: tudo (agricultura + indústria, serviços, turismo, habitações)','Espaço agrário: produção agrícola, florestal e animal + habitações e infraestruturas agrícolas','Espaço agrícola: culturas e criação de animais','SAU')}
 <p>Ex. do teste: igreja → espaço rural; cooperativa de olivicultores → espaço agrário; olival → SAU.</p>
 <p><b>Condições edafoclimáticas</b> = condições <b>naturais</b> de relevo, solos, geologia e clima a que as plantas estão adaptadas. Não são humanas («antrópicas»).</p>
@@ -675,7 +675,7 @@ ${VS('Intensivo / extensivo','<b>Aproveitamento do solo</b>: intensivo = solo to
 <tr><td>Seco + plano + pouca gente</td><td>Alentejo</td><td>Latifúndio regular aberto; monocultura, sequeiro, extensivo (exceto Alqueva: regadio superintensivo)</td></tr>
 <tr><td>Plano + aluviões + Tejo + mercado de Lisboa</td><td>Ribatejo e Oeste</td><td>Médias/grandes, abertas; monocultura especializada intensiva, regadio, mecanizada, para o mercado</td></tr></table></div>
 <p>Algarve: litoral intensivo (citrinos, regadio) vs serra/interior extensivo.</p>
-<div class="good"><b>Alqueva (item 23 do teste 1):</b> a barragem e o Sistema Global de Alqueva levaram água de rega ao Alentejo. Antes: sistema extensivo, de sequeiro, com baixa produtividade e cereais. Hoje: regadio <b>superintensivo</b>, mecanizado e produtivo, com destaque para o <b>olival e o amendoal</b>. Vantagens da mudança: mais produtividade e rendimento; emprego e dinamização da economia regional. Riscos: maior consumo de água e degradação dos solos (fertilizantes e pesticidas); perda de biodiversidade e degradação de ecossistemas.</div>
+<div class="good"><b>Alqueva:</b> a barragem e o Sistema Global de Alqueva levaram água de rega ao Alentejo. Antes: sistema extensivo, de sequeiro, com baixa produtividade e cereais. Hoje: regadio <b>superintensivo</b>, mecanizado e produtivo, com destaque para o <b>olival e o amendoal</b>. Vantagens da mudança: mais produtividade e rendimento; emprego e dinamização da economia regional. Riscos: maior consumo de água e degradação dos solos (fertilizantes e pesticidas); perda de biodiversidade e degradação de ecossistemas.</div>
 <div class="trap">Erro frequente: dar desvantagens <b>da barragem</b> quando se pedem as da <b>mudança do sistema de cultivo</b>. Sublinha sempre o objeto exato.</div>
 <p><b>Beira Litoral (item 25):</b> minifúndio; sistema intensivo (ocupação total e contínua do solo), policultura, regadio; muito ligada ao autoconsumo, com mercado (arroz no Baixo Mondego, milho, aves).</p>`,
  quiz:[
@@ -684,7 +684,7 @@ ${VS('Intensivo / extensivo','<b>Aproveitamento do solo</b>: intensivo = solo to
  mc('No Alentejo, o Sistema Global de Alqueva permitiu',['manter o sequeiro extensivo de cereais','a passagem para um regadio superintensivo, com destaque para o olival e o amendoal','o aumento do minifúndio','o fim da mecanização'],1,['Foi o que existia antes.','Certo.','Não.','Pelo contrário.'])]}
 ];
 // ===================== BANCO DE PERGUNTAS =====================
-// temas: est (problemas estruturais), pac, multi, sub (recursos do subsolo), ant (1.º teste)
+// temas: est (problemas estruturais), pac, multi, sub (recursos do subsolo), ant (matéria anterior)
 const BANK=[];
 function B(t,q,o,a,ex,p){BANK.push({id:t+(BANK.length+1),tema:t,q:q,o:o,a:a,ex:ex,p:p||''});}
 function VF(t,q,v,why,p){BANK.push({id:t+(BANK.length+1),tema:t,vf:true,q:'Verdadeiro ou falso? «'+q+'»',o:['Verdadeiro','Falso'],a:v?0:1,ex:v?[why,'É verdadeira. '+why]:['É falsa. '+why,why],p:p||''});}
@@ -786,27 +786,27 @@ VF('sub','Portugal possui as maiores reservas de cobre da União Europeia.',true
 VF('sub','As minas de urânio portuguesas continuam em plena atividade.',false,'Encerraram em 2001.');
 VF('sub','A balança comercial da indústria extrativa é negativa por causa das rochas ornamentais.',false,'É positiva; as rochas ornamentais e os minérios metálicos lideram as exportações.');
 
-// ---------- 1.º TESTE (antiga) ----------
-B('ant','As NUTS foram criadas pelo Eurostat com o objetivo de',['uniformizar critérios de recolha de estatísticas dos Estados-membros, para análises comparativas','definir as fronteiras dos distritos','organizar as eleições autárquicas','delimitar a ZEE'],0,['Certo (correção da ficha de revisões do 1.º teste).','Não.','Não.','Não.'],'Estatística comum na UE.');
+// ---------- MATÉRIA ANTERIOR ----------
+B('ant','As NUTS foram criadas pelo Eurostat com o objetivo de',['uniformizar critérios de recolha de estatísticas dos Estados-membros, para análises comparativas','definir as fronteiras dos distritos','organizar as eleições autárquicas','delimitar a ZEE'],0,['Certo (correção da ficha de revisões anterior).','Não.','Não.','Não.'],'Estatística comum na UE.');
 B('ant','Com as NUTS 2024, Portugal passou a ter',['7 NUTS II','9 NUTS II','26 NUTS II','5 NUTS II'],1,['Era assim nas NUTS 2013.','Certo.','26 é o n.º de NUTS III.','Não.'],'Nasceram Oeste e Vale do Tejo, Grande Lisboa e Península de Setúbal.');
 B('ant','A NUTS III «Alto Tâmega» passou a designar-se',['Alto Minho','Alto Tâmega e Barroso','Terras de Trás-os-Montes','Douro'],1,['Não.','Certo.','Não.','Não.'],'Barroso.');
 B('ant','As ilhas do grupo oriental dos Açores são',['Flores e Corvo','São Miguel e Santa Maria','Terceira e Graciosa','Pico e Faial'],1,['Ocidental.','Certo.','Central.','Central.'],'As mais próximas do continente.');
-B('ant','O Tratado de Maastricht (1992)',['criou a CEE','instituiu a União Europeia, uma nova estrutura política e económica','criou a CECA','marcou a adesão de Portugal'],1,['1957.','Certo.','1951.','1986.'],'Saiu no teste 1 (item 4).');
+B('ant','O Tratado de Maastricht (1992)',['criou a CEE','instituiu a União Europeia, uma nova estrutura política e económica','criou a CECA','marcou a adesão de Portugal'],1,['1957.','Certo.','1951.','1986.'],'Sai muito.');
 B('ant','O saldo natural negativo verifica-se quando',['os óbitos superam os nados-vivos','os emigrantes superam os imigrantes','a natalidade supera a mortalidade','a população aumenta'],0,['Certo.','Isso é saldo migratório negativo.','Saldo positivo.','Não necessariamente.'],'N − M < 0.');
-B('ant','O saldo migratório positivo dos últimos anos em Portugal',['tem atenuado o decréscimo da população, numa altura em que o saldo natural é negativo','acelerou o envelhecimento','resulta da emigração de jovens','não tem efeito na população'],0,['Certo (correção da ficha do 1.º teste).','Os imigrantes são sobretudo jovens.','Não.','Não.'],'Imigração compensa…');
+B('ant','O saldo migratório positivo dos últimos anos em Portugal',['tem atenuado o decréscimo da população, numa altura em que o saldo natural é negativo','acelerou o envelhecimento','resulta da emigração de jovens','não tem efeito na população'],0,['Certo (correção da ficha anterior).','Os imigrantes são sobretudo jovens.','Não.','Não.'],'Imigração compensa…');
 B('ant','O envelhecimento pelo topo resulta',['da diminuição da natalidade','do aumento da esperança média de vida e da diminuição da mortalidade','da emigração','da imigração'],1,['Isso é pela base.','Certo.','Não diretamente.','Não.'],'Mais idosos.');
 B('ant','A emigração de jovens qualificados tem como consequência para Portugal',['a saída de população em idade ativa e a perda de mão de obra qualificada','o aumento da natalidade','a diminuição do envelhecimento','o aumento da população ativa'],0,['Certo.','Não.','É o contrário.','É o contrário.'],'Quem sai?');
 B('ant','Uma medida concreta de incentivo à constituição de famílias numerosas é',['reforçar a rede de creches gratuitas e acessíveis','construir mais autoestradas','aumentar o IRS das famílias com filhos','reduzir as licenças parentais'],0,['Certo.','Não.','É o contrário.','É o contrário.'],'«Reforçar», porque já existe.');
 B('ant','A litoralização corresponde',['à concentração de população e atividades na faixa litoral','ao despovoamento do litoral','à concentração em Lisboa e Porto','à migração para o interior'],0,['Certo.','Não.','Isso é bipolarização.','Não.'],'Litoral.');
 B('ant','O espaço agrário inclui',['apenas as culturas','as áreas de produção agrícola, florestal e animal, pastagens, habitações e infraestruturas da atividade agrícola','todas as atividades do espaço rural, incluindo indústria e turismo','só a SAU'],1,['Isso é mais restrito.','Certo.','Isso é o espaço rural.','Não.'],'Agrário = tudo o que serve a agricultura.');
-B('ant','O rendimento agrícola consiste',['na quantidade produzida por unidade de superfície','na quantidade produzida por trabalhador','no lucro do agricultor','na quantidade produzida por estação'],0,['Certo (item 30 do teste 1).','Isso é produtividade.','Não.','Não.'],'Por hectare.');
-B('ant','A produção agrícola em Entre Douro e Minho destina-se principalmente',['ao autoconsumo, com mão de obra familiar e técnicas tradicionais','a abastecer mercados com mão de obra qualificada','ao mercado externo com rega gota a gota','à agroindústria superintensiva'],0,['Certo (item 29 do teste 1).','Isso é Ribatejo e Oeste.','Não.','Não.'],'Minifúndio, policultura.');
+B('ant','O rendimento agrícola consiste',['na quantidade produzida por unidade de superfície','na quantidade produzida por trabalhador','no lucro do agricultor','na quantidade produzida por estação'],0,['Certo.','Isso é produtividade.','Não.','Não.'],'Por hectare.');
+B('ant','A produção agrícola em Entre Douro e Minho destina-se principalmente',['ao autoconsumo, com mão de obra familiar e técnicas tradicionais','a abastecer mercados com mão de obra qualificada','ao mercado externo com rega gota a gota','à agroindústria superintensiva'],0,['Certo.','Isso é Ribatejo e Oeste.','Não.','Não.'],'Minifúndio, policultura.');
 B('ant','A paisagem de Trás-os-Montes caracteriza-se por',['monocultura extensiva de sequeiro, com pousio','policultura intensiva de regadio','monocultura intensiva para o mercado','microfúndio com levadas'],0,['Certo.','EDM.','Ribatejo e Oeste.','Madeira.'],'Seco + interior + solos pobres.');
 B('ant','O arroz cultiva-se sobretudo',['nos vales aluviais do Tejo, Sado e Baixo Mondego','no Algarve interior','em Trás-os-Montes','na Madeira'],0,['Certo.','Não.','Não.','Não.'],'Precisa de muita água e solo plano.');
 B('ant','Na Madeira, a agricultura caracteriza-se por',['microfúndios em socalcos regados pelas levadas, com banana e flores','latifúndios de cereais','pastagens extensivas','montado de sobro'],0,['Certo.','Não.','Isso é mais Açores.','Alentejo.'],'Relevo muito acidentado.');
 B('ant','A agricultura de precisão',['baseia-se na experiência tradicional','aplica água, adubos e pesticidas de forma uniforme','utiliza GPS, drones e sensores para otimizar a produção e reduzir desperdícios','só se aplica a minifúndios'],2,['Não.','Uniforme não; localizada.','Certo (item 26).','Não.'],'Tecnologia.');
 B('ant','O passado histórico explica o minifúndio do Noroeste porque',['a Reconquista foi pouco organizada, com forte parcelamento das terras, e as heranças eram divididas por todos os filhos','houve grandes doações à nobreza','a PAC dividiu as terras','o clima seco obrigou a dividir'],0,['Certo.','Isso explica o latifúndio do Sul.','Não.','O Noroeste é chuvoso.'],'Heranças.');
-VF('ant','No sistema extensivo verifica-se uma ocupação descontínua do solo, com pousio, e menor rendimento por hectare.',true,'É a resposta da correção da ficha do 1.º teste (item 2.5).');
+VF('ant','No sistema extensivo verifica-se uma ocupação descontínua do solo, com pousio, e menor rendimento por hectare.',true,'É a resposta da correção da ficha anterior (item 2.5).');
 VF('ant','No Ribatejo e Oeste predomina a policultura de autoconsumo em minifúndio.',false,'Predomina a monocultura especializada intensiva, de regadio, mecanizada e orientada para o mercado.');
 VF('ant','Para a renovação de gerações, o índice sintético de fecundidade deve ser de pelo menos 2,1.',true,'Abaixo disso a população não se substitui.');
 // ===================== TERMOS =====================
@@ -927,7 +927,7 @@ const ESCRITA=[
  plano:'Intro: 85%, cereais deficitários. M1: associativismo/cooperativas → concentrar oferta, poder negocial. M2: valorizar produção local e circuitos curtos (ou aumentar cereais). Conclusão: menos importações, balança mais equilibrada.',
  model:'Portugal tem um grau de autoaprovisionamento de cerca de 85% e um saldo negativo da balança comercial agroalimentar, importando, por exemplo, grande parte dos cereais.\nUma primeira medida é incentivar o associativismo, através de cooperativas e organizações de produtores. Ao concentrarem a oferta, os pequenos produtores ganham escala, reduzem custos e aumentam a capacidade negocial, tornando os produtos nacionais mais competitivos face aos importados.\nUma segunda medida é valorizar a produção local e os circuitos curtos de comercialização, como mercados de proximidade e a compra de produtos nacionais pelas grandes cadeias. Assim, aumenta o consumo de produtos portugueses e o rendimento dos agricultores, estimulando a produção.\nEm conclusão, estas medidas aumentam a produção e o consumo nacional, reduzindo as importações e equilibrando a balança agroalimentar.',
  g:[['Introdução com dado concreto (85%, cereais)',1],['Medida 1',1.5],['Explicação 1',1.5],['Medida 2',1.5],['Explicação 2',1.5],['Conclusão',1],['Comunicação',2]]},
-{id:'E9',pts:10,tema:'ant',q:'(Reescrita do item 23 do teste 1) Explica de que forma a construção da barragem e do Sistema Global de Alqueva contribuiu para a mudança da agricultura no Alentejo, referindo: o sistema agrícola do passado e da atualidade; duas das principais culturas atuais; duas vantagens e dois riscos dessa mudança.',
+{id:'E9',pts:10,tema:'ant',q:'Explica de que forma a construção da barragem e do Sistema Global de Alqueva contribuiu para a mudança da agricultura no Alentejo, referindo: o sistema agrícola do passado e da atualidade; duas das principais culturas atuais; duas vantagens e dois riscos dessa mudança.',
  verbo:'Explica … referindo',obj:'a MUDANÇA do sistema de cultivo (não a barragem em si)',top:['Antes vs agora (sistema)','2 culturas atuais concretas','2 vantagens DA MUDANÇA','2 riscos DA MUDANÇA'],
  plano:'§1 antes: extensivo, sequeiro, cereais → agora: regadio superintensivo. §2 culturas: olival e amendoal. §3 vantagens: produtividade/rendimento; emprego/economia regional. §4 riscos: consumo de água/solos; biodiversidade.',
  model:'A construção da barragem de Alqueva e do Sistema Global de Alqueva levou água de rega a grande parte do Alentejo. No passado predominava um sistema extensivo, de sequeiro, dependente da chuva, com baixa produtividade e associado aos cereais. Atualmente, o regadio permite uma agricultura superintensiva, mecanizada e produtiva.\nAs principais culturas atuais são o olival e o amendoal superintensivos.\nEsta mudança trouxe vantagens: o aumento da produtividade e do rendimento dos agricultores, graças à água disponível, e a criação de emprego e dinamização da economia regional.\nContudo, também traz riscos: o aumento do consumo de água e a degradação dos solos pelo uso de fertilizantes e pesticidas, e a perda de biodiversidade e degradação dos ecossistemas.',
@@ -969,7 +969,7 @@ const APANHA=[
 // ===================== FICHAS RESOLVIDAS =====================
 // tipo 'mc' (corrige na página) ou 'esc' (papel → modelo + grelha)
 const FICHAS=[
-{id:'F2',t:'Ficha de revisões para o 2.º teste (13 páginas)',items:[
+{id:'F2',t:'Ficha de revisões (13 páginas)',items:[
  {n:'p.1 · 1.1',tipo:'mc',q:'Gráfico: A (fatia enorme) e B (fatia pequena) das formas de exploração da SAU, 2019. A letra A corresponde a ___ e B a ___.',o:['arrendamento … conta própria','conta própria … arrendamento'],a:1,ex:['Trocado.','Certo: conta própria ≈ 87%.']},
  {n:'p.1 · 1.2',tipo:'esc',q:'Apresenta duas potencialidades do arrendamento.',pts:6,model:'O arrendamento é uma alternativa ao abandono das terras quando os proprietários deixam de as explorar. Além disso, diminui os custos sociais, ambientais e económicos do abandono, como o desemprego, os incêndios, a degradação da paisagem e a perda de biodiversidade.',g:[['Alternativa ao abandono',3],['Reduz custos do abandono (com exemplos)',3]]},
  {n:'p.1 · 1.3',tipo:'esc',q:'Explica, com dois argumentos, de que forma o predomínio da conta própria pode ser um problema.',pts:6,model:'(ver Escrita, E1) Proprietários envelhecidos, com baixa instrução e formação e pouco conhecimento de tecnologias → pouca modernização; risco de abandono das terras → ameaça à valorização económica e ambiental da SAU.',g:[['Perfil dos proprietários → pouca modernização',3],['Risco de abandono',3]]},
@@ -1075,8 +1075,8 @@ const SIM={min:105,items:[
 {n:24,pts:6,tipo:'esc',q:'Apresenta dois benefícios da exploração da biomassa para as áreas rurais.',model:'Incentiva a limpeza e gestão da floresta, reduzindo o risco de incêndio.\nDiversifica o rendimento dos agricultores e cria emprego, aproveitando os resíduos agropecuários e florestais (que deixam de poluir água e solos).',g:[['Benefício 1',3],['Benefício 2',3]]},
 {n:25,pts:6,tipo:'mc',q:'A espécie florestal em maior expansão, que mais área ocupa e que é criticada pelos impactes nos recursos hídricos, é',o:['o sobreiro','o pinheiro-bravo','o eucalipto','o carvalho'],a:2,ex:['Montado: protegido, grande área mas não em expansão.','Em declínio.','Certo.','Autóctone, pouca área.']},
 {n:26,pts:10,tipo:'esc',q:'(Desenvolvimento) Numa freguesia do interior, envelhecida e despovoada, a autarquia quer diversificar a economia. Propõe duas atividades, para além da agricultura, e explica de que modo cada uma contribui para o desenvolvimento rural.',model:'Esta freguesia sofre de envelhecimento, despovoamento e falta de emprego, problemas típicos das áreas rurais do interior, que exigem uma economia mais diversificada.\nUma primeira atividade é o turismo em espaço rural, por exemplo através de casas de campo ou de agroturismo. Cria emprego e plurirrendimento para os agricultores, recupera o património edificado e atrai visitantes, dinamizando o comércio e a restauração.\nUma segunda atividade é a certificação e valorização de produtos regionais (DOP/IGP), associada a uma pequena agroindústria local. Os produtos certificados valem em média o dobro, aumentando o rendimento dos produtores, e geram emprego na transformação.\nEm conclusão, estas atividades, ao promoverem a pluriatividade e o plurirrendimento, ajudam a fixar população e a tornar a freguesia mais dinâmica.',g:[['Introdução (problemas da freguesia)',1],['Atividade 1',1.5],['Explicação 1 (emprego, rendimento, fixação)',1.5],['Atividade 2',1.5],['Explicação 2',1.5],['Conclusão (pluriatividade/fixação)',1],['Comunicação',2]]},
-// Grupo V — Matéria do 1.º teste
-{grp:'Grupo V — Matéria do 1.º teste',n:27,pts:8,tipo:'mc',q:'Pertencem ao grupo central do arquipélago dos Açores as ilhas',o:['Flores, Faial e Pico','Graciosa, São Jorge e Terceira','Santa Maria, Terceira e Pico','Corvo, Graciosa e Faial'],a:1,ex:['Flores é do ocidental.','Certo.','Santa Maria é do oriental.','Corvo é do ocidental.']},
+// Grupo V — Matéria anterior
+{grp:'Grupo V — Matéria anterior',n:27,pts:8,tipo:'mc',q:'Pertencem ao grupo central do arquipélago dos Açores as ilhas',o:['Flores, Faial e Pico','Graciosa, São Jorge e Terceira','Santa Maria, Terceira e Pico','Corvo, Graciosa e Faial'],a:1,ex:['Flores é do ocidental.','Certo.','Santa Maria é do oriental.','Corvo é do ocidental.']},
 {n:28,pts:8,tipo:'mc',q:'Numa população com ISF de 1,4, para garantir a substituição das gerações seria necessário, em média, mais',o:['0,3 filhos por mulher','0,7 filhos por mulher','2,1 filhos por mulher','0,7 filhos por cada 100 mulheres'],a:1,ex:['Faz a conta: 2,1 − 1,4.','Certo.','Esse é o limiar total, não o que falta.','O ISF é por mulher.']},
 {n:29,pts:8,tipo:'mc',q:'Uma cooperativa de olivicultores, numa aldeia, integra-se',o:['na SAU','no espaço agrícola','no espaço agrário','apenas no espaço urbano'],a:2,ex:['A SAU é a terra cultivada.','Espaço agrícola = culturas e animais.','Certo: infraestrutura da atividade agrícola.','Não.']},
 {n:30,pts:8,tipo:'esc',q:'Caracteriza o sistema de culturas predominante na região agrária do Ribatejo e Oeste, relacionando-o com dois fatores.',model:'No Ribatejo e Oeste predomina um sistema intensivo, de monocultura especializada (hortícolas, tomate, pera-rocha, vinha), de regadio, mecanizado e orientado para o mercado.\nEste sistema explica-se pelos solos aluvionares férteis e pela água do Tejo, num relevo plano, e pela proximidade do grande mercado consumidor de Lisboa.',g:[['Caracterização (intensivo, monocultura especializada, regadio, mercado)',4],['Fator 1 (solos aluvionares/água/relevo)',2],['Fator 2 (mercado de Lisboa)',2]]}
@@ -1128,7 +1128,7 @@ sub83:[['pela pobreza do subsolo em recursos energéticos fósseis, que obriga a
 sub84:[['aos custos de exploração','aos novos produtos que substituem recursos minerais','à dimensão das empresas','à falta de indústria a jusante'],['Custos = baixo teor e profundidade.','Certo.','Dimensão = empresas pequenas e familiares.','Isso é exportar em bruto.']],
 sub85:[['à exportação de produtos em bruto, de baixo valor comercial','ao aumento do valor acrescentado','à diminuição da dependência externa','ao aumento do emprego qualificado'],['Certo.','É o contrário.','Não tem esse efeito.','É o contrário.']],
 sub86:[['restauração','reconversão','reabilitação','valorização fundiária'],['Restauração = voltar a um estado próximo do original.','Certo: ecossistema alternativo.','Na ficha, reabilitação = outro uso (estádio de Braga).','Isso é da agricultura.']],
-ant90:[['uniformizar critérios de recolha de estatísticas dos Estados-membros, para análises comparativas','definir os limites dos distritos','substituir os concelhos','delimitar as regiões autónomas'],['Certo (correção da ficha do 1.º teste).','Distritos são divisão administrativa, não estatística.','Os concelhos mantêm-se.','As RA existem desde 1976.']],
+ant90:[['uniformizar critérios de recolha de estatísticas dos Estados-membros, para análises comparativas','definir os limites dos distritos','substituir os concelhos','delimitar as regiões autónomas'],['Certo (correção da ficha anterior).','Distritos são divisão administrativa, não estatística.','Os concelhos mantêm-se.','As RA existem desde 1976.']],
 ant91:[['7 NUTS II','9 NUTS II','26 NUTS II','25 NUTS II'],['Era assim nas NUTS 2013.','Certo.','26 é o n.º de NUTS III (2024).','25 eram as NUTS III de 2013.']],
 ant92:[['Alto Minho','Alto Tâmega e Barroso','Terras de Trás-os-Montes','Tâmega e Sousa'],['É outra NUTS III.','Certo.','É outra NUTS III.','É outra NUTS III (vizinha, confunde-se).']],
 ant96:[['tem atenuado o decréscimo da população, numa altura em que o saldo natural é negativo','resulta da emigração de jovens qualificados','acelerou o envelhecimento','compensou totalmente o saldo natural em todas as regiões'],['Certo.','A emigração reduz o saldo migratório.','Os imigrantes são sobretudo jovens.','Há grandes contrastes: o interior continua a perder.']],
@@ -1203,7 +1203,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const nl2p=s=>s.split('\n').map(x=>`<p>${esc(x)}</p>`).join('');
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const $=id=>document.getElementById(id);
-const TEMAS={est:'Problemas estruturais',pac:'PAC',multi:'Multifuncionalidade',sub:'Recursos do subsolo',ant:'1.º teste (revisão)'};
+const TEMAS={est:'Problemas estruturais',pac:'PAC',multi:'Multifuncionalidade',sub:'Recursos do subsolo',ant:'Matéria anterior (revisão)'};
 
 // ===================== ITENS: espaçamento =====================
 function ist(id){return S.it[id]||(S.it[id]={s1:0,days:[],first:null,due:null,cert:false,wrong:false});}
@@ -1226,12 +1226,12 @@ const TASKS=[
 {id:'T6',t:'Ronda «Multifuncionalidade»',crit:'≥ 90% à primeira.',go:['tr','multi'],ok:()=>(S.best.multi||0)>=90},
 {id:'T7',t:'Perceber: lições 13–14 (recursos do subsolo, 10.º)',crit:'Mini-testes todos certos.',go:['les','L13'],ok:()=>lessonsDone(['L13','L14'])},
 {id:'T8',t:'Ronda «Recursos do subsolo»',crit:'≥ 90% à primeira.',go:['tr','sub'],ok:()=>(S.best.sub||0)>=90},
-{id:'T9',t:'Revisão do 1.º teste: R1–R3 (módulo inicial, população, paisagens)',crit:'Mini-testes todos certos.',go:['les','R1'],ok:()=>lessonsDone(['R1','R2','R3'])},
-{id:'T10',t:'Ronda «1.º teste»',crit:'≥ 90% à primeira.',go:['tr','ant'],ok:()=>(S.best.ant||0)>=90},
+{id:'T9',t:'Revisão da matéria anterior: R1–R3 (módulo inicial, população, paisagens)',crit:'Mini-testes todos certos.',go:['les','R1'],ok:()=>lessonsDone(['R1','R2','R3'])},
+{id:'T10',t:'Ronda «matéria anterior»',crit:'≥ 90% à primeira.',go:['tr','ant'],ok:()=>(S.best.ant||0)>=90},
 {id:'T11',t:'Termos: escrever de memória e dar como sabidos',crit:'Todos os termos com 2 «sabia» seguidos.',go:['ter'],ok:()=>TERMS.every((x,i)=>(S.terms[i]||0)>=2)},
 {id:'T12',t:'Cálculos (escala, autoaprovisionamento, dimensão média, taxas)',crit:'3 certos seguidos em cada tipo.',go:['cal'],ok:()=>CALC.every(c=>S.calc[c.id+'_done'])},
 {id:'T13',t:'«O que pede esta pergunta?» + «Apanha o erro»',crit:'Todos feitos e certos.',go:['tr','oqp'],ok:()=>OQP.every((x,i)=>S.oqp[i])&&APANHA.every((x,i)=>S.ap[i])},
-{id:'T14',t:'Ficha de revisões do 2.º teste',crit:'Escolhas múltiplas todas certas e todas as escritas corrigidas com a grelha.',go:['fi','F2'],ok:()=>fichaDone('F2',0)},
+{id:'T14',t:'Ficha de revisões',crit:'Escolhas múltiplas todas certas e todas as escritas corrigidas com a grelha.',go:['fi','F2'],ok:()=>fichaDone('F2',0)},
 {id:'T15',t:'Ficha dos recursos do subsolo («Se eu souber…»)',crit:'Todas as escritas corrigidas, média ≥ 70%.',go:['fi','FS'],ok:()=>fichaDone('FS',70)},
 {id:'T16',t:'Escrita: respostas de desenvolvimento (10 pontos)',crit:'3 das 4 respostas de 10 pontos com grelha ≥ 8/10.',go:['esc'],ok:()=>ESCRITA.filter(e=>e.pts===10&&(S.esc[e.id]||0)>=8).length>=3},
 {id:'T17',t:'Revisão espaçada 1 — «para rever»',crit:'Acerta 1 vez cada item da fila de revisão.',go:['tr','rev'],lock:()=>null,ok:()=>!!S.sp.r1},
@@ -1273,12 +1273,12 @@ function vIni(m){
 
 <div class="card"><h2>O que sai no teste (mapa)</h2>
 <div class="tw"><table><tr><th>Tema</th><th>Origem</th><th>Peso aprox.</th><th>Fonte</th></tr>
-<tr><td>Problemas estruturais (SAU, formas de exploração, estrutura fundiária, dimensão económica, rega e mecanização, mão de obra) + solo arável + dependência externa</td><td>2.º teste</td><td>~30%</td><td>slides 5–7, ficha informativa, ficha de revisões</td></tr>
-<tr><td>PAC (fases, reformas 1992/2003, Portugal na PAC, PAC 2023-27, estratégias)</td><td>2.º teste</td><td>~15%</td><td>slides 8, fichas «PAC» e «Portugal e a PAC»</td></tr>
-<tr><td>Multifuncionalidade (TER, silvicultura, indústria, serviços, renováveis, DOP/IGP)</td><td>2.º teste</td><td>~15%</td><td>slides 9, questões</td></tr>
+<tr><td>Problemas estruturais (SAU, formas de exploração, estrutura fundiária, dimensão económica, rega e mecanização, mão de obra) + solo arável + dependência externa</td><td>matéria nova</td><td>~30%</td><td>slides 5–7, ficha informativa, ficha de revisões</td></tr>
+<tr><td>PAC (fases, reformas 1992/2003, Portugal na PAC, PAC 2023-27, estratégias)</td><td>matéria nova</td><td>~15%</td><td>slides 8, fichas «PAC» e «Portugal e a PAC»</td></tr>
+<tr><td>Multifuncionalidade (TER, silvicultura, indústria, serviços, renováveis, DOP/IGP)</td><td>matéria nova</td><td>~15%</td><td>slides 9, questões</td></tr>
 <tr><td>Recursos do subsolo (10.º)</td><td>10.º ano</td><td>~20%</td><td>ficha «Se eu souber isto tudo…»</td></tr>
-<tr><td>Módulo inicial, população, paisagens agrárias</td><td>1.º teste</td><td>~20%</td><td>teste 1 e fichas</td></tr></table></div>
-<p class="small">Os pesos são uma estimativa. Formato esperado igual ao do 1.º teste (~30 itens, 200 pontos, 105 min); a ficha do subsolo cobre a matéria do 10.º.</p></div>
+<tr><td>Módulo inicial, população, paisagens agrárias</td><td>matéria anterior</td><td>~20%</td><td>fichas</td></tr></table></div>
+<p class="small">Os pesos são uma estimativa. Formato esperado habitual (~30 itens, 200 pontos, 105 min); a ficha do subsolo cobre a matéria do 10.º.</p></div>
 
 <div class="card"><h2>Como usar</h2><ul class="list">
 <li><b>Perceber</b>: cada lição começa com «folha em branco» e acaba com recuperação de memória e mini-teste. Não copies o texto: escreve de cabeça e só depois compara.</li>
@@ -1295,7 +1295,7 @@ function drawChk(){const el=$('chk');if(!el)return;
 let LQ={};// estado do mini-teste
 function vLes(m){let id=SUB&&LESSONS.find(l=>l.id===SUB)?SUB:null;
  let nav='<div class="lnav">';let g='';LESSONS.forEach((l,i)=>{if(l.grp!==g){g=l.grp;nav+=`<span class="sep">${esc(g)}</span>`;}nav+=`<button class="${l.id===id?'on':''} ${S.les[l.id]?'done':''}" onclick="go('les','${l.id}')">${l.id.startsWith('R')?l.id:i+1}. ${esc(l.t)}${S.les[l.id]?' ✓':''}</button>`;});nav+='</div>';
- if(!id){m.innerHTML=`<div class="card"><h2>Roteiro de lições</h2><p>${LESSONS.length} lições. Primeiro a matéria nova (maior peso), depois o subsolo, depois a revisão do 1.º teste. Cada lição fica concluída quando o mini-teste está todo certo.</p>${nav}</div>`;return;}
+ if(!id){m.innerHTML=`<div class="card"><h2>Roteiro de lições</h2><p>${LESSONS.length} lições. Primeiro a matéria nova (maior peso), depois o subsolo, depois a revisão da matéria anterior. Cada lição fica concluída quando o mini-teste está todo certo.</p>${nav}</div>`;return;}
  const idx=LESSONS.findIndex(l=>l.id===id),L=LESSONS[idx];
  if(!LQ[id])LQ[id]={ans:{},order:L.quiz.map(q=>shuffle(q.o.map((_,k)=>k)))};
  const st=LQ[id];
@@ -1464,7 +1464,7 @@ function calcGive(id){CV[id].res='bad';S.calc[id]=0;save();render();}
 let SM=null,SMT=null;
 function vSim(m){if(SM&&SM.on){drawSim(m);return;}
  if(SM&&SM.fin){drawSimRes(m);return;}
- m.innerHTML=`<div class="card"><h2>Simulado final</h2><p>Mesmo formato do 1.º teste: 30 itens, 200 pontos, <b>105 minutos</b>. Matéria toda, com o peso do mapa. Escolhas múltiplas na página (sem correção até ao fim); respostas escritas no papel, numeradas.</p>
+ m.innerHTML=`<div class="card"><h2>Simulado final</h2><p>Formato habitual: 30 itens, 200 pontos, <b>105 minutos</b>. Matéria toda, com o peso do mapa. Escolhas múltiplas na página (sem correção até ao fim); respostas escritas no papel, numeradas.</p>
 <p>Faz numa sessão sem interrupções. 18 ou mais = pronto.</p>${S.sim.score!=null?`<div class="fb ${S.sim.score>=18?'ok':'neu'}">Último resultado: <b>${S.sim.score} valores</b> (${S.sim.pts}/200).</div>`:''}
 <button class="btn" onclick="simStart()">Começar (cronómetro de 105 min)</button></div>`;}
 function simStart(){SM={on:true,t0:Date.now(),ans:{},order:{}};SIM.items.forEach(it=>{if(it.tipo==='mc')SM.order[it.n]=shuffle(it.o.map((_,k)=>k));});clearInterval(SMT);SMT=setInterval(tick,1000);render();}

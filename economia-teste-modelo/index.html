@@ -535,7 +535,7 @@ const EX=[
  o:['horas de trabalho e bens e serviços.','horas de trabalho e mercadorias.','bens e serviços e mercadorias.','bens e serviços e horas de trabalho.'],
  a:3,e:'Consumo ↔ bens e serviços. Salários ↔ trabalho. Cada fluxo monetário tem o real em sentido contrário.'}
 ];
-/* ===== Teste-modelo 2 ===== */
+/* ===== Teste-modelo ===== */
 const MC_IDS=['2026-1-1','2022-2-7','2022-2-9','2020-1-10','2023-1-8.1','2025-1-9.1','2021-1-10.2','2026-1-11.1','2020-1-8','2026-2-19','2024-1-8.2','2020-2-6.1','2025-1-15','2024-1-2'];
 const NIV=[[10,'Nível 3 — todos os tópicos, com terminologia correta'],[7,'Nível 2 — falta um tópico ou há imprecisões de terminologia'],[4,'Nível 1 — só um tópico, ou ideias vagas'],[0,'Nível 0 — em branco ou errado']];
 const CON=[
@@ -587,7 +587,7 @@ const mcTotal=()=>MC.reduce((s,x,i)=>s+mcPts(x,i),0);
 const conTotal=()=>CON.reduce((s,c)=>s+(S.lv[c.n]||0),0);
 
 /* ---------- capa ---------- */
-function capa(){setMain(`<div class="card capa"><div class="small">Externato Ribadouro · Economia A · 11.º ano</div><h2>Teste-modelo 2 — Agentes e circuito económico, Contabilidade Nacional, Produção</h2>
+function capa(){setMain(`<div class="card capa"><div class="small">Economia A · 11.º ano</div><h2>Teste-modelo — Agentes e circuito económico, Contabilidade Nacional, Produção</h2>
  <p><b>Duração:</b> 80 minutos (o relógio começa quando carregares em «Começar»).</p>
  <table class="tb"><thead><tr><th>Itens</th><th class="n">Cotação</th></tr></thead><tbody><tr><td>Seleção: 1 a 14 (14 × 10)</td><td class="n">140</td></tr><tr><td>Construção: 15 a 20 (6 × 10)</td><td class="n">60</td></tr><tr><td><b>Total</b></td><td class="n"><b>200</b></td></tr></tbody></table>
  <ul class="list"><li>As escolhas múltiplas (1–14) são todas de <b>Exames Nacionais 712 (2020–2026)</b>. Respondes aqui, a clicar, e só vês a correção no fim.</li>

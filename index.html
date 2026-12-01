@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Resumos</title>
+<title>Resumos · resumos e fichas de estudo para o secundário</title>
+<link rel="canonical" href="https://resumos.eu/">
 <meta name="description" content="Resumos e treinos interativos para o secundário — Matemática, Português, Geografia, Economia e Filosofia.">
 <meta name="theme-color" content="#000000">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://api.github.com https://*.goatcounter.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -440,7 +441,7 @@ function isNew(item, url) {
 // ---------- vista normal ----------
 function renderView() {
   document.body.classList.remove("editing");
-  document.title = data.titulo || "Links";
+  document.title = (data.titulo || "Resumos") + " · resumos e fichas de estudo para o secundário";
   $("adminBtn").classList.remove("hidden");
   $("adminBtn").innerHTML = token ? ICON_EDIT + "Editar" : ICON_GEAR + "Admin";
   setTimeout(renderPrivate, 0);
@@ -743,7 +744,7 @@ async function save(extra = [], message = "Atualizar resumos") {
   const today = new Date().toISOString().slice(0, 10);
   draft.categorias.forEach(c => c.links.forEach(l => { if (!l.adicionado && !before.has(linkKey(l.url))) l.adicionado = today; }));
   try {
-    const files = [...extra, { path: "links.json", content: JSON.stringify(draft, null, 2) + "\n" }];
+    const files = [...extra, { path: "links.json", content: JSON.stringify(draft, null, 2) + "\n" }, { path: "sitemap.xml", content: buildSitemap(draft) }];
     // resumos/PDFs que tiraste da lista: apaga também o ficheiro (senão continuava acessível pelo endereço)
     const keep = new Set(); draft.categorias.forEach(c => c.links.forEach(l => { const f = fileOf(l.url); if (f) keep.add(f); }));
     const gone = []; data.categorias.forEach(c => c.links.forEach(l => { const f = fileOf(l.url); if (f && !keep.has(f) && !gone.some(g => g.f === f)) gone.push({ f, nome: l.nome }); }));
@@ -774,13 +775,25 @@ function ownPath(url) {
 function ownPdf(url) {
   try { const u = new URL(url, location.href); return u.origin === location.origin && u.pathname === "/pdf/" ? u.searchParams.get("f") : null; } catch { return null; }
 }
+// lista das páginas públicas para o Google (atualizada sozinha sempre que guardas)
+function buildSitemap(d) {
+  const base = "https://resumos.eu", seen = new Set(), rows = [];
+  const add = (loc, mod) => { if (seen.has(loc)) return; seen.add(loc); rows.push(`  <url><loc>${loc}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ""}</url>`); };
+  add(base + "/"); add(base + "/privacidade/");
+  d.categorias.forEach(c => c.links.forEach(l => {
+    const mod = /^\d{4}-\d{2}-\d{2}$/.test(l.atualizado || l.adicionado || "") ? (l.atualizado || l.adicionado) : "";
+    const pdf = ownPdf(l.url), p = ownPath(l.url);
+    if (pdf) add(`${base}/pdfs/${pdf}.pdf`, mod); else if (p) add(`${base}/${p}/`, mod);
+  }));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join("\n")}\n</urlset>\n`;
+}
 function fileOf(url) {
   const pdf = ownPdf(url); if (pdf) return `pdfs/${pdf}.pdf`;
   const p = ownPath(url); return p ? `${p}/index.html` : null;
 }
 const isPdfFile = f => /\.pdf$/i.test(f.name) || f.type === "application/pdf";
 const MAX_MB = 40;
-const RESERVED = new Set(["pdf", "pdfs", "privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static"]);
+const RESERVED = new Set(["pdf", "pdfs", "privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static", "robots", "sitemap", "contador", "gc"]);
 const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? u : "#"; } catch { return "#"; } };
 const slugify = t => fold(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "resumo";
 const NAV_TAG = '<script src="/nav.js" defer><\/script>';

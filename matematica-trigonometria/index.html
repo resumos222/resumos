@@ -211,7 +211,7 @@ svg .w3{stroke-width:3.2} svg .w4{stroke-width:4.5}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><h1>Matemática — Trigonometria: funções, reduções e equações</h1><p>Trigonometria: reduções, funções seno, cosseno e tangente, translações, equações e a matéria do 1.º teste. Primeiro perceber, depois resolver.</p><div class="prog" id="prog"></div><nav id="nav" aria-label="Separadores"></nav></div></header>
+<header class="top"><div class="top-in"><h1>Matemática — Trigonometria: funções, reduções e equações</h1><p>Trigonometria: reduções, funções seno, cosseno e tangente, translações, equações e a matéria anterior. Primeiro perceber, depois resolver.</p><div class="prog" id="prog"></div><nav id="nav" aria-label="Separadores"></nav></div></header>
 <main id="main"></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -588,7 +588,7 @@ function rangeOf(fn,d1,d2,c1,c2){ // graus; c1,c2: extremos fechados?
 function rangeTex(r){if(r.min===r.max)return R`\left\{${VALTEX[r.min]}\right\}`;return (r.cmin?'[':']')+VALTEX[r.min]+R`\,,\,`+VALTEX[r.max]+(r.cmax?']':'[')}
 WIDGETS.range=function(el,o){
   const st={fn:'sen',d1:-180,d2:30,c1:false,c2:true};
-  const pres=[['Teste 1, pergunta 10',{fn:'sen',d1:-180,d2:30,c1:false,c2:true}],['Manual 31',{fn:'cos',d1:-30,d2:60,c1:false,c2:true}],['Manual 35',{fn:'cos',d1:180,d2:270,c1:true,c2:false}],['Teste do manual, 4',{fn:'sen',d1:90,d2:180,c1:false,c2:false}]];
+  const pres=[['Pergunta clássica',{fn:'sen',d1:-180,d2:30,c1:false,c2:true}],['Manual 31',{fn:'cos',d1:-30,d2:60,c1:false,c2:true}],['Manual 35',{fn:'cos',d1:180,d2:270,c1:true,c2:false}],['Teste do manual, 4',{fn:'sen',d1:90,d2:180,c1:false,c2:false}]];
   const lab=d=>`${String(d).replace('-','−')}° (${piTxt(d/15,12)})`;
   el.innerHTML=`<div class="w-title">O intervalo do ângulo corta o círculo</div>
   <div class="w-ctrl">${segHTML('fn',[['sen','seno'],['cos','cosseno']],st.fn)} <span class="small">Exemplos:</span> ${pres.map((p,i)=>`<button type="button" class="btn mini ghost" data-pre="${i}">${p[0]}</button>`).join('')}</div>
@@ -748,7 +748,7 @@ m:R`Pontos: $(1,0)$ em $0$; $(0,1)$ em $\frac{\pi}{2}$; $(-1,0)$ em $\pi$; $(0,-
 });
 
 LESSONS.push({id:'reduc',g:'new',t:'Reduções: o mesmo triângulo ao espelho',min:15,
-src:'Manual, exercícios 2 e 17 e item 7 do teste final; 1.º teste, pergunta 7.',
+src:'Manual, exercícios 2 e 17 e item 7 do teste final.',
 html:R`
 <p class="lead">Reduzir ao 1.º quadrante é responder a uma pergunta: <b>que ângulo pequeno tem as mesmas coordenadas, tirando o sinal?</b> O ponto de $x$ e os pontos de $\pi-x$, $\pi+x$, $-x$… formam sempre o mesmo triângulo, espelhado ou rodado.</p>
 <div class="widget" data-w="mirror"></div>
@@ -984,7 +984,7 @@ m:R`$-1\le\sen(\ldots)\le1\iff4\ge-4\sen(\ldots)\ge-4\iff5\ge h(x)\ge-3$, logo $
 });
 
 /* ==== lessons_b.js ==== */
-/* ===================== PERCEBER: lições (matéria nova, parte B) e revisão do 1.º teste ===================== */
+/* ===================== PERCEBER: lições (matéria nova, parte B) e revisão da matéria anterior ===================== */
 LESSONS.push({id:'eq',g:'new',t:'Equações: que ângulos têm esta altura?',min:18,
 src:'Manual, exercícios 21 b), 33 a) e 43.',
 html:R`
@@ -1050,10 +1050,10 @@ write:{p:R`Determina por escrito o domínio de $f(x)=\dfrac{\tg x}{2\sen x-1}$ e
 m:R`Tangente: $x\ne\frac{\pi}{2}$ e $x\ne\frac{3\pi}{2}$. Denominador: $\sen x=\frac12\iff x=\frac{\pi}{6}$ ou $x=\frac{5\pi}{6}$. $D=[0,2\pi]\setminus\left\{\frac{\pi}{6},\frac{\pi}{2},\frac{5\pi}{6},\frac{3\pi}{2}\right\}$.`}
 });
 
-LESSONS.push({id:'interv',g:'new',t:'Condição num intervalo: o erro de 18 pontos',min:12,
-src:'1.º teste, pergunta 10; manual, exercícios 31 e 35 e item 4 do teste final.',
+LESSONS.push({id:'interv',g:'new',t:'Condição num intervalo: o erro mais caro',min:12,
+src:'manual, exercícios 31 e 35 e item 4 do teste final.',
 html:R`
-<p class="lead">Pergunta 10 do 1.º teste: $\sen\alpha=\dfrac{3p-1}{2}\ \wedge\ \alpha\in\,]-180^\circ,30^\circ]$. Erro frequente: escrever $-1<\sen\alpha\le1$. O intervalo do ângulo <b>corta o círculo</b>: só interessam as alturas por onde o ponto pode mesmo passar.</p>
+<p class="lead">Pergunta clássica: $\sen\alpha=\dfrac{3p-1}{2}\ \wedge\ \alpha\in\,]-180^\circ,30^\circ]$. Erro frequente: escrever $-1<\sen\alpha\le1$. O intervalo do ângulo <b>corta o círculo</b>: só interessam as alturas por onde o ponto pode mesmo passar.</p>
 <div class="widget" data-w="range"></div>
 <h3>Método</h3>
 <ol class="list"><li>Desenha o arco onde o ângulo pode andar.</li><li>Percorre-o do princípio ao fim e regista a altura (seno) ou a abcissa (cosseno) mais pequena e a maior.</li><li>Para cada um desses dois valores: <b>é atingido?</b> É, se o ponto passar mesmo por lá (num extremo fechado ou a meio do arco).</li><li>Escreve a dupla desigualdade e resolve. Multiplicar ou dividir por um número negativo troca os sinais.</li></ol>
@@ -1108,9 +1108,9 @@ m:R`(1) $\sen^2\alpha\cdot\frac{1}{\cos^2\alpha}=\tg^2\alpha$. &nbsp; (2) Mesmo 
 });
 
 LESSONS.push({id:'geo',g:'new',t:'Geometria no círculo: «mostra que a área é…»',min:12,
-src:'1.º teste, pergunta 9; manual, exercícios 3, 15, 18, 19, 36 e 37.',
+src:'manual, exercícios 3, 15, 18, 19, 36 e 37.',
 html:R`
-<p class="lead">Na pergunta 9 do 1.º teste os pontos estavam no 1.º quadrante. Agora os pontos andam por outros quadrantes, e aí as coordenadas são negativas. O método é o mesmo; só tens de vigiar os sinais.</p>
+<p class="lead">No caso mais simples, os pontos estavam no 1.º quadrante. Agora os pontos andam por outros quadrantes, e aí as coordenadas são negativas. O método é o mesmo; só tens de vigiar os sinais.</p>
 <ol class="list">
 <li><b>Coordenadas.</b> Ponto do círculo trigonométrico: $(\cos\alpha,\sen\alpha)$. Círculo de raio $r$: $(r\cos\alpha,r\sen\alpha)$. Ponto da reta $x=1$: $(1,\tg\alpha)$.</li>
 <li><b>Comprimentos.</b> Um comprimento é «o maior menos o menor», nunca é negativo. No 2.º quadrante, a distância de P ao eixo Oy é $-\cos\alpha$.</li>
@@ -1195,11 +1195,11 @@ write:{p:R`Copia para uma folha as 9 regras, cada uma com um exemplo teu. É a f
 m:R`Confere com a tabela. Se só tiveres tempo para três, fica com a 1 (sinal pelo quadrante), a 2 (mostrar as voltas) e a 6 (ler as opções).`}
 });
 
-/* ---------- revisão do 1.º teste ---------- */
+/* ---------- revisão da matéria anterior ---------- */
 LESSONS.push({id:'r_tri',g:'old',t:'Triângulo retângulo e valores exatos',min:8,
-src:'1.º teste, perguntas 2, 3, 5 e 12; manual, item 1 do teste final.',
+src:'manual, item 1 do teste final.',
 html:R`
-<p class="lead">Matéria do 1.º teste que volta a sair em pouca quantidade. É para rever, não para reaprender.</p>
+<p class="lead">Matéria anterior que volta a sair em pouca quantidade. É para rever, não para reaprender.</p>
 <div class="formula">$$\sen\alpha=\frac{\text{cateto oposto}}{\text{hipotenusa}}\qquad\cos\alpha=\frac{\text{cateto adjacente}}{\text{hipotenusa}}\qquad\tg\alpha=\frac{\text{cateto oposto}}{\text{cateto adjacente}}$$</div>
 <p>Na prática, usa-as ao contrário: <b>cateto oposto $=$ hipotenusa $\times\sen\alpha$</b> e <b>cateto adjacente $=$ hipotenusa $\times\cos\alpha$</b>.</p>
 {{fig:tri}}
@@ -1225,7 +1225,7 @@ m:R`Quadrado: catetos 1 e 1, hipotenusa $\sqrt2$, ângulos de 45°. Equilátero:
 });
 
 LESSONS.push({id:'r_arco',g:'old',t:'Radianos, arco e setor',min:6,
-src:'1.º teste, pergunta 8, e formulário; manual, exercícios 9 e 13 e item 2 do teste final.',
+src:'manual, exercícios 9 e 13 e item 2 do teste final.',
 html:R`
 <div class="formula">$$180^\circ=\pi\ \text{rad}\qquad\text{arco}=\alpha\,r\qquad\text{área do setor}=\frac{\alpha\,r^2}{2}\qquad(\alpha\text{ em radianos})$$</div>
 <p>As duas últimas vêm no formulário do teste. Para converter: graus $\to$ radianos multiplica por $\frac{\pi}{180}$; radianos $\to$ graus multiplica por $\frac{180}{\pi}$. Por exemplo, $120^\circ=\frac{120\pi}{180}=\frac{2\pi}{3}$.</p>
@@ -1244,12 +1244,12 @@ m:R`$r=\frac{6}{1{,}2}=5$ cm. Área $=\frac{1{,}2\times25}{2}=15$ cm².`}
 });
 
 LESSONS.push({id:'r_ff',g:'old',t:'Fórmula fundamental e pontos no referencial',min:8,
-src:'1.º teste, pergunta 11; manual, exercícios 15, 16 e 17.',
+src:'manual, exercícios 15, 16 e 17.',
 html:R`
 <div class="formula">$$\sen^2\alpha+\cos^2\alpha=1\qquad\qquad1+\tg^2\alpha=\frac{1}{\cos^2\alpha}$$</div>
 <p>Servem para passar de uma razão para as outras <b>sem ir à máquina procurar o ângulo</b>. O protocolo a seguir:</p>
 <ol class="list"><li><b>Fórmula:</b> obtém o quadrado da razão que falta.</li><li><b>Justificação:</b> diz o quadrante e o sinal.</li><li><b>Resultado.</b></li></ol>
-<div class="box"><h4>Pergunta 11 do 1.º teste, resolvida</h4>
+<div class="box"><h4>Exemplo resolvido</h4>
 <p>$P(-1,\sqrt5)$ está no lado extremidade de $\alpha$. Para qualquer ponto $(x,y)$ do lado extremidade, $\tg\alpha=\frac{y}{x}$: $\tg\alpha=\frac{\sqrt5}{-1}=-\sqrt5$.</p>
 <p>$Q$ está na circunferência trigonométrica, no 3.º quadrante, e tem ordenada $-\frac14$: $\sen\beta=-\frac14$.</p>
 $$\cos^2\beta=1-\left(-\frac14\right)^2=1-\frac{1}{16}=\frac{15}{16}\iff\cos\beta=\pm\frac{\sqrt{15}}{4}$$
@@ -1267,7 +1267,7 @@ mini:[
 {q:R`O ponto $B\left(1,\frac65\right)$ está no lado extremidade do ângulo $\beta$. Então:`,o:[R`$\tg\beta=\frac65$`,R`$\sen\beta=\frac65$`,R`$\cos\beta=1$`,R`$\tg\beta=\frac56$`],ok:0,e:R`$\tg\beta=\frac{y}{x}=\frac{6/5}{1}$. E um seno nunca podia ser $\frac65>1$.`},
 {q:R`$\tg\alpha=2$ e $\alpha$ está no 3.º quadrante. Então $\cos\alpha=$`,o:[R`$-\frac{\sqrt5}{5}$`,R`$\frac{\sqrt5}{5}$`,R`$-\frac15$`,R`$-\frac{2\sqrt5}{5}$`],ok:0,e:R`$1+4=\frac{1}{\cos^2\alpha}\iff\cos^2\alpha=\frac15$; no 3.º Q é negativo: $-\frac{1}{\sqrt5}=-\frac{\sqrt5}{5}$.`}
 ],
-write:{p:R`Resolve por escrito a pergunta 11 do 1.º teste, com os três passos (fórmula, justificação, resultado).`,
+write:{p:R`Resolve por escrito este exemplo, com os três passos (fórmula, justificação, resultado).`,
 m:R`$\tg\alpha=-\sqrt5$; $\cos^2\beta=\frac{15}{16}$; como $\beta\in3.º$ Q, $\cos\beta=-\frac{\sqrt{15}}{4}$; total $-\sqrt5-\frac{\sqrt{15}}{4}$.`}
 });
 
@@ -1298,7 +1298,7 @@ function allTasks(){
   const T=[
    {id:'t1',t:'Lê este separador até ao fim: os erros frequentes e como o treino está organizado.',man:1},
    {id:'t2',t:'<b>Perceber</b>: as 14 lições da matéria nova, por ordem, com todas as perguntas «Confirma que percebeste» certas.',st:()=>[lesDone('new'),lessonsOf('new').length],go:'perceber'},
-   {id:'t3',t:'<b>Perceber</b>: as 3 lições de revisão do 1.º teste, até estarem todas certas.',st:()=>[lesDone('old'),lessonsOf('old').length],go:'perceber'},
+   {id:'t3',t:'<b>Perceber</b>: as 3 lições de revisão, até estarem todas certas.',st:()=>[lesDone('old'),lessonsOf('old').length],go:'perceber'},
    {id:'t4',t:'<b>Reescrita</b>: os blocos «Escreve à mão» das 17 lições, numa folha. Fica a ser a tua folha de fórmulas.',man:1},
    {id:'t5',t:'<b>Cartões</b>: todos os baralhos a 100% «Sabia».',st:()=>typeof deckStat==='function'?deckStat():[0,1],go:'cartoes'},
    {id:'t6',t:'<b>Treino</b>: pelo menos 90% numa ronda de cada tipo; depois refaz só os erros.',st:()=>typeof roundStat==='function'?roundStat():[0,1],go:'treino'},
@@ -1341,7 +1341,7 @@ ${T.map(row).join('')}</div>
 <tr><td><b>Cartões</b></td><td>Valores exatos, reduções e propriedades, nos dois sentidos, até saírem sem pensar.</td></tr>
 <tr><td><b>Treino</b></td><td>Rondas de escolha múltipla e verdadeiro/falso com correção imediata, e uma mini-ficha com os erros frequentes.</td></tr>
 <tr><td><b>Fichas</b></td><td>Modo ficha: resolves no papel e abres a resolução passo a passo, com os pontos de cada passo. Estão lá exercícios do manual e exercícios novos de translações e equações.</td></tr>
-<tr><td><b>Simulado</b></td><td>Teste final de 90 minutos e 200 pontos, com a estrutura do 1.º teste.</td></tr></table></div></div>
+<tr><td><b>Simulado</b></td><td>Teste final de 90 minutos e 200 pontos, com a estrutura habitual.</td></tr></table></div></div>
 
 <div class="card"><h2>O que sai neste teste</h2>
 <div class="tw"><table><tr><th>Tema</th><th>Origem</th><th>Peso</th><th>Fonte</th></tr>
@@ -1351,10 +1351,10 @@ ${T.map(row).join('')}</div>
 <tr><td>Equações trigonométricas</td><td>novo</td><td>médio</td><td>manual</td></tr>
 <tr><td>Domínios, identidades («prova que»)</td><td>novo</td><td>médio</td><td>manual</td></tr>
 <tr><td>Calculadora gráfica e problemas de modelação</td><td>novo</td><td>médio</td><td>manual</td></tr>
-<tr><td>Áreas e perímetros em função de um ângulo</td><td>1.º teste, continua</td><td>médio</td><td>1.º teste (9 e 13); manual</td></tr>
-<tr><td>Condição com seno ou cosseno num intervalo; fórmula fundamental</td><td>1.º teste</td><td>baixo a médio</td><td>1.º teste (10 e 11)</td></tr>
-<tr><td>Triângulo retângulo, valores exatos, radianos, arco e setor</td><td>1.º teste</td><td>baixo</td><td>1.º teste (2, 3, 5, 8, 12)</td></tr></table></div>
-<p class="small">A avaliação de Matemática é contínua: o que saiu no 1.º teste volta, em menor quantidade. A divisão de pesos é uma estimativa a partir do 1.º teste e do que foi dado desde então.</p></div>
+<tr><td>Áreas e perímetros em função de um ângulo</td><td>matéria anterior, continua</td><td>médio</td><td>fichas e manual</td></tr>
+<tr><td>Condição com seno ou cosseno num intervalo; fórmula fundamental</td><td>matéria anterior</td><td>baixo a médio</td><td>fichas</td></tr>
+<tr><td>Triângulo retângulo, valores exatos, radianos, arco e setor</td><td>matéria anterior</td><td>baixo</td><td>fichas</td></tr></table></div>
+<p class="small">A avaliação de Matemática é contínua: a matéria anterior volta, em menor quantidade. A divisão de pesos é uma estimativa a partir do que foi dado.</p></div>
 
 <div class="card"><h2>Resultados</h2>
 <div class="tiles">
@@ -1376,7 +1376,7 @@ VIEWS.perceber=function(){
   if(!cur)return roteiro();
   const i=LESSONS.indexOf(cur),prev=LESSONS[i-1],next=LESSONS[i+1];
   const navb=`<div class="rowcard"><div>${prev?`<button type="button" class="btn sec" data-a="les" data-id="${prev.id}">← Anterior</button>`:''}<button type="button" class="btn ghost" data-a="les" data-id="">Roteiro</button></div><div>${next?`<button type="button" class="btn" data-a="les" data-id="${next.id}">Seguinte: ${next.t} →</button>`:`<button type="button" class="btn" data-a="go" data-k="cartoes">Seguinte: Cartões →</button>`}</div></div>`;
-  setMain(`<div class="card lesson"><div class="small">${cur.g==='old'?'Revisão do 1.º teste':'Matéria nova'} · lição ${lesNum(cur)} <span id="lesPill">${S.les[cur.id]?'<span class="pill done">concluída</span>':''}</span></div>
+  setMain(`<div class="card lesson"><div class="small">${cur.g==='old'?'Revisão da matéria anterior':'Matéria nova'} · lição ${lesNum(cur)} <span id="lesPill">${S.les[cur.id]?'<span class="pill done">concluída</span>':''}</span></div>
   <h2>${cur.t}</h2>${cur.html}<div class="src"><b>Fontes:</b> ${cur.src}</div></div>
   <div class="card mini"><h2>Confirma que percebeste <span class="pill" id="miniPill"></span></h2><p class="small">Responde sem voltar atrás no texto. Se errares, lê a explicação e tenta outra vez: a lição só fica concluída com todas certas.</p><div id="miniBox"></div></div>
   <div class="card"><h2>Escreve à mão</h2><div class="write">${cur.write.p}</div><button type="button" class="btn sec" data-a="reveal">Já escrevi: ver o modelo</button><div class="reveal" hidden>${cur.write.m}</div></div>
@@ -1403,7 +1403,7 @@ function roteiro(){
   <p>Em todos os desenhos as cores querem dizer o mesmo: <b class="sen">vermelho é o seno</b> (altura), <b class="cos">azul é o cosseno</b> (posição horizontal) e <b class="tg">roxo é a tangente</b> (declive). Faz as lições por ordem. Em cada uma: mexe no desenho, lê o porquê, responde às perguntas e escreve o bloco final à mão.</p>
   ${first?`<button type="button" class="btn" data-a="les" data-id="${first.id}">${lesDone('new')+lesDone('old')?'Continuar':'Começar'}: ${first.t} →</button>`:'<div class="good">Lições todas concluídas. Passa aos Cartões e ao Treino.</div>'}</div>
   <div class="card"><h2>Matéria nova <span class="pill ${lesDone('new')===lessonsOf('new').length?'done':''}">${lesDone('new')}/${lessonsOf('new').length}</span></h2>${lessonsOf('new').map(row).join('')}</div>
-  <div class="card"><h2>Revisão do 1.º teste <span class="pill ${lesDone('old')===lessonsOf('old').length?'done':''}">${lesDone('old')}/${lessonsOf('old').length}</span></h2><p class="small">Avaliação contínua: esta matéria volta a sair, em menor quantidade.</p>${lessonsOf('old').map(row).join('')}</div>`);
+  <div class="card"><h2>Revisão da matéria anterior <span class="pill ${lesDone('old')===lessonsOf('old').length?'done':''}">${lesDone('old')}/${lessonsOf('old').length}</span></h2><p class="small">Avaliação contínua: esta matéria volta a sair, em menor quantidade.</p>${lessonsOf('old').map(row).join('')}</div>`);
 }
 function stubView(nome){return function(){setMain(`<div class="card"><h2>${nome}</h2><p>Esta parte está a ser acabada e entra na próxima versão desta página. Para já, começa pelo separador <b>Perceber</b>.</p><button type="button" class="btn" data-a="go" data-k="perceber">Ir para Perceber</button></div>`)}}
 
@@ -1732,7 +1732,7 @@ BANK.ped=PED.map(p=>Q('O que tens de fazer quando o enunciado diz:<br><i>'+p[0]+
 BANK.erros=[
 Q(R`Um círculo tem área $36\pi$ cm². Um arco desse círculo mede 9 cm. A amplitude do ângulo ao centro correspondente é:`,[R`$1{,}5\pi$ rad`,'1,5 rad',R`$0{,}5\pi$ rad`,'0,25 rad'],R`$r=6$ e $6\alpha=9$, logo $\alpha=1{,}5$ rad. Lê as opções letra a letra.`,1,true),
 Q(R`Um setor circular de raio 4 tem área 12. A sua amplitude é:`,['1,5 rad',R`$1{,}5\pi$ rad`,'3 rad',R`$0{,}75\pi$ rad`],R`$\frac{\alpha\times16}{2}=12\iff\alpha=1{,}5$.`),
-Q(R`Se $\alpha\in\left]-\pi,\frac{\pi}{6}\right]$, os valores possíveis de $\sen\alpha$ são:`,[R`$\left[-1,\frac12\right]$`,R`$\left]-1,\frac12\right]$`,R`$\left]0,\frac12\right]$`,R`$[-1,1]$`],R`O arco passa por $-\frac{\pi}{2}$, onde o seno é −1, e acaba em $\frac{\pi}{6}$ (incluído). É a pergunta 10 do 1.º teste em radianos.`),
+Q(R`Se $\alpha\in\left]-\pi,\frac{\pi}{6}\right]$, os valores possíveis de $\sen\alpha$ são:`,[R`$\left[-1,\frac12\right]$`,R`$\left]-1,\frac12\right]$`,R`$\left]0,\frac12\right]$`,R`$[-1,1]$`],R`O arco passa por $-\frac{\pi}{2}$, onde o seno é −1, e acaba em $\frac{\pi}{6}$ (incluído). É a pergunta clássica, em radianos.`),
 Q(R`$\cos\alpha=\dfrac{2k+1}{3}$ com $\alpha\in\left[\frac{\pi}{3},\pi\right[$. Os valores de $k$ são:`,[R`$\left]-2,\frac14\right]$`,R`$\left[-2,\frac14\right]$`,R`$]-2,1]$`,R`$[-2,1]$`],R`No arco, o cosseno vai de $\frac12$ (atingido em $\frac{\pi}{3}$) até −1 (não atingido): $-1<\frac{2k+1}{3}\le\frac12\iff-2&lt;k\le\frac14$.`),
 Q(R`$\sen\alpha=\dfrac{3p-1}{2}$ com $\alpha\in\,]0,\pi[$. Os valores de $p$ são:`,[R`$\left]\frac13,1\right]$`,R`$\left[\frac13,1\right]$`,R`$\left]\frac13,1\right[$`,R`$\left]-\frac13,1\right]$`],R`Em $]0,\pi[$ o seno está em $]0,1]$: o 1 é atingido em $\frac{\pi}{2}$, o 0 não. $0<\frac{3p-1}{2}\le1\iff\frac13<p\le1$.`),
 Q(R`$Q$ pertence à circunferência trigonométrica, está no 3.º quadrante e tem ordenada $-\frac13$. A abcissa de $Q$ é:`,[R`$-\frac{2\sqrt2}{3}$`,R`$\frac{2\sqrt2}{3}$`,R`$-\frac89$`,R`$-\frac23$`],R`$x^2=1-\frac19=\frac89$, $x=\pm\frac{2\sqrt2}{3}$; no 3.º quadrante é negativa.`),
@@ -1914,7 +1914,7 @@ ex:[
 ]});
 
 FICHAS.push({id:'f2',t:'Ficha 2 · Condições num intervalo e fórmula fundamental',d:'Os dois erros de matéria mais frequentes',min:45,
-intro:'São os tipos das perguntas 10 e 11 do 1.º teste. Em cada condição, desenha o arco. Em cada raiz, escreve «±», o quadrante e só depois o sinal. Lições 10 e R3 do Perceber.',
+intro:'São os tipos de pergunta mais frequentes. Em cada condição, desenha o arco. Em cada raiz, escreve «±», o quadrante e só depois o sinal. Lições 10 e R3 do Perceber.',
 ex:[
 {id:'f2a',src:'Manual · AF 31',parts:[Mc('',R`De um ângulo sabe-se que $\alpha\in\,]-30^\circ,60^\circ]$. O conjunto dos valores de $k$ para os quais $\sen(90^\circ-\alpha)=\dfrac{1-\sqrt3\,k}{2}$ é:`,[R`$\left]-\frac{\sqrt3}{3},0\right]$`,R`$\left[\frac{\sqrt3}{3}-1,0\right[$`,R`$\left]\frac{\sqrt3}{3}-1,0\right]$`,R`$\left[-\frac{\sqrt3}{3},0\right]$`],3,12,[
  R`$\sen(90^\circ-\alpha)=\cos\alpha$.`,
@@ -2150,7 +2150,7 @@ ex:[
  R`A tangente tem de existir: $x\ne\frac{\pi}{2}+k\pi$.`,R`E não pode ser zero: $\tg x\ne0\iff x\ne k\pi$.`,R`As duas juntas: $x\ne\frac{k\pi}{2}$. Simplificar para $\frac{\cos x}{\sen x}$ antes de ver o domínio faz perder a primeira condição.`])]}
 ]});
 
-FICHAS.push({id:'f7',t:'Ficha 7 · Geometria com triângulos, arcos e setores',d:'Matéria do 1.º teste que volta a sair',min:55,
+FICHAS.push({id:'f7',t:'Ficha 7 · Geometria com triângulos, arcos e setores',d:'Matéria anterior que volta a sair',min:55,
 intro:'Em cada figura, procura o triângulo retângulo e escreve a razão que liga o que tens ao que queres. Com valores aproximados usa «≈», nunca «=». Lições R1 e R2 do Perceber.',
 ex:[
 {id:'f7a',src:'Manual · teste final, 1',fig:'t1',parts:[Pt('',R`No triângulo $[ABC]$: $C\hat{A}B=30^\circ$, $A\hat{B}C=45^\circ$ e $\overline{BC}=2$. Determina o valor exato de $\overline{AB}$.`,[
@@ -2400,9 +2400,9 @@ VIEWS.simulado=function(){
     <div class="card"><button type="button" class="btn" data-a="simSave">Guardar a nota</button><div id="simres">${simResHTML()}</div></div>`);
     simScore();return}
   setMain(`<div class="card"><h2>Simulado final</h2>
-  <p>Um teste completo com a estrutura do 1.º teste: <b>90 minutos, 200 pontos</b>, 5 itens de escolha múltipla (10 pontos cada) e 7 itens de resposta aberta (150 pontos), com matéria nova e matéria do 1.º teste. Um dos itens é para a calculadora gráfica.</p>
+  <p>Um teste completo com a estrutura habitual: <b>90 minutos, 200 pontos</b>, 5 itens de escolha múltipla (10 pontos cada) e 7 itens de resposta aberta (150 pontos), com matéria nova e matéria anterior. Um dos itens é para a calculadora gráfica.</p>
   <ul><li>Faz este simulado <b>só depois das fichas</b>: é a penúltima tarefa da lista.</li><li>Folha de teste, caneta e calculadora gráfica em radianos. Sem apontamentos, sem telemóvel.</li><li>O relógio começa quando carregares no botão e não pára.</li><li>No fim, corriges passo a passo com as cotações. <b>18 valores ou mais: estás pronto.</b></li></ul>
-  <p class="small">Perguntas feitas à imagem do 1.º teste e do manual. A estrutura e as cotações são uma estimativa.</p>
+  <p class="small">Perguntas feitas à imagem dos testes e do manual. A estrutura e as cotações são uma estimativa.</p>
   ${S.best.sim!=null?`<p>Melhor nota guardada: <b>${nota(S.best.sim)}</b> valores.</p>`:''}
   <button type="button" class="btn" data-a="simStart">Começar: 90:00</button></div>`);
 };
