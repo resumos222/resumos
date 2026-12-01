@@ -8,6 +8,27 @@
           "nome": "Trigonometria: funções, reduções e equações",
           "url": "https://resumos.eu/matematica-trigonometria/#inicio",
           "atalho": ""
+        },
+        {
+          "nome": "Ficha A: reduções ao 1.º quadrante e radianos",
+          "url": "https://resumos.eu/pdf/?f=matematica-reducoes-radianos",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
+        },
+        {
+          "nome": "Ficha B: funções seno e cosseno",
+          "url": "https://resumos.eu/pdf/?f=matematica-seno-cosseno",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
+        },
+        {
+          "nome": "Ficha C: geometria, áreas e identidades trigonométricas",
+          "url": "https://resumos.eu/pdf/?f=matematica-geometria-identidades",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
         }
       ]
     },
@@ -23,6 +44,13 @@
           "nome": "Crónica de D. João I e Sermão de Santo António",
           "url": "https://resumos.eu/portugues-cronica-sermao/#inicio",
           "atalho": ""
+        },
+        {
+          "nome": "Gramática: 30 itens estilo Grupo II",
+          "url": "https://resumos.eu/pdf/?f=portugues-gramatica-grupo-ii",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
         }
       ]
     },
@@ -33,6 +61,27 @@
           "nome": "Agricultura, PAC, espaço rural e recursos do subsolo",
           "url": "https://resumos.eu/geografia-pac-subsolo/",
           "atalho": ""
+        },
+        {
+          "nome": "Áreas rurais e população: esquema + banco de perguntas",
+          "url": "https://resumos.eu/pdf/?f=geografia-areas-rurais-populacao",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
+        },
+        {
+          "nome": "Regiões agrárias de Portugal",
+          "url": "https://resumos.eu/pdf/?f=geografia-regioes-agrarias",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
+        },
+        {
+          "nome": "Teste de simulação: posição de Portugal, população e áreas rurais",
+          "url": "https://resumos.eu/pdf/?f=geografia-simulacao-posicao-populacao",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
         }
       ]
     },
@@ -63,6 +112,20 @@
           "nome": "Múltiplas de exame (2020–2026)",
           "url": "https://resumos.eu/economia-multiplas/",
           "atalho": ""
+        },
+        {
+          "nome": "Atividade económica, consumo e Contabilidade Nacional",
+          "url": "https://resumos.eu/pdf/?f=economia-atividade-consumo-cn",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
+        },
+        {
+          "nome": "100 escolhas múltiplas (Temas 1, 2, 8 e 9)",
+          "url": "https://resumos.eu/pdf/?f=economia-100-multiplas",
+          "atalho": "",
+          "tipo": "pdf",
+          "adicionado": "2026-12-01"
         }
       ]
     },
