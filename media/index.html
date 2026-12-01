@@ -40,13 +40,13 @@ main{max-width:1000px;margin:0 auto;padding:72px 22px 110px}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 1.5px 0 0 rgba(255,70,70,.16),inset -1.5px 0 0 rgba(60,150,255,.18),inset 0 1.5px 0 rgba(255,220,120,.08)}
 
 /* barra 100% */
-.splitWrap{max-width:640px;margin:0 auto 46px;padding-top:34px;position:relative}
+.splitWrap{max-width:640px;margin:0 auto 50px;padding-top:34px;position:relative}
 .pin{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:left .12s var(--ease)}
 .pin b{font-size:15px;font-weight:700;letter-spacing:-.01em}
 .pin i{width:2px;height:10px;background:var(--txt);margin-top:3px;border-radius:2px}
 .split{height:58px;border-radius:999px;display:flex;overflow:hidden;user-select:none;-webkit-user-select:none}
 .seg{display:flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:flex-basis .12s var(--ease)}
-.seg span{font-size:20px;letter-spacing:-.02em;font-weight:700;text-transform:none}
+.seg>*{flex-shrink:0}.seg em{font-style:normal}.seg.short em{display:none}.seg span{font-size:20px;letter-spacing:-.02em;font-weight:700;text-transform:none}
 .seg.a{background:rgba(255,255,255,.14);justify-content:flex-start}
 .seg.b{justify-content:flex-end;color:#d6d6d6}
 .knob{position:absolute;top:50%;width:6px;height:34px;margin:-17px 0 0 -3px;border-radius:3px;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12),0 2px 10px rgba(0,0,0,.5);pointer-events:none;transition:left .12s var(--ease)}
@@ -153,12 +153,11 @@ details.how p{margin:10px 0}
 <section class="splitWrap" aria-label="Peso de cada parte">
   <div class="pin" id="pin"><b>100%</b><i></i></div>
   <div class="split glass" id="split">
-    <div class="seg a" id="sa">Testes <span id="pa">60%</span></div>
-    <div class="seg b" id="sb"><span id="pb">40%</span> Transversais</div>
+    <div class="seg a" id="sa"><em>Testes</em><span id="pa">60%</span></div>
+    <div class="seg b" id="sb"><span id="pb">40%</span><em>Transversais</em></div>
     <div class="knob" id="knob"></div>
     <input type="range" id="rng" min="0" max="100" step="1" value="60" aria-label="Percentagem dos testes">
   </div>
-  <div class="fine"><button type="button" class="chip round glass" id="minus" aria-label="Menos 1% nos testes">−</button><button type="button" class="chip round glass" id="plus" aria-label="Mais 1% nos testes">+</button></div>
 </section>
 
 <div class="board">
@@ -173,7 +172,7 @@ details.how p{margin:10px 0}
 
 <div class="bottom">
   <span class="note">Fica guardado só neste aparelho.</span>
-  <span style="display:flex;gap:10px"><button class="chip glass" type="button" onclick="print()">Imprimir</button><button class="chip glass" type="button" id="clear">Limpar notas</button></span>
+  <span style="display:flex;gap:10px"><button class="chip glass" type="button" id="clear">Limpar notas</button></span>
 </div>
 
 <details class="how">
@@ -268,12 +267,12 @@ details.how p{margin:10px 0}
     $("sa").style.flexBasis=p+"%";$("sb").style.flexBasis=(100-p)+"%";
     $("pa").textContent=p+"%";$("pb").textContent=(100-p)+"%";
     $("sa").style.opacity=p<14?0:1;$("sb").style.opacity=p>86?0:1;
+    ["sa","sb"].forEach(function(id){var e=$(id),w=$("split").clientWidth*(id==="sa"?p:100-p)/100-40;e.classList.remove("short");var need=0;[].forEach.call(e.children,function(c){need+=c.offsetWidth+8});if(need>w)e.classList.add("short")});
     $("knob").style.left=p+"%";$("pin").style.left=p+"%";
     $("hA").textContent=p+"%";$("hB").textContent=(100-p)+"%";
     save();outputs();
   }
   rng.addEventListener("input",function(){setPct(+rng.value)});
-  $("minus").onclick=function(){setPct(S.pct-1)};$("plus").onclick=function(){setPct(S.pct+1)};
   $("clear").onclick=function(){if(!confirm("Apagar todas as notas? As disciplinas e a percentagem ficam."))return;S.rows.forEach(function(r){r.t=r.t.map(function(){return""});r.x=""});save();render()};
   function render(){head();body();setPct(S.pct)}
   render();
