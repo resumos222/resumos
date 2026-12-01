@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matemática — Ficha B: funções seno e cosseno · Exercícios resolvidos</title>
+<meta name="description" content="Ficha de Matemática A (11.º ano) sobre funções seno e cosseno: contradomínio, período, zeros, extremos, parâmetros, identidades e modelação com calculadora, com soluções resolvidas passo a passo.">
+<meta name="theme-color" content="#f6f7f7">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--g:#0f766e;--g2:#e3f2f0;--txt:#1b1d1c;--dim:#5b625e;--line:#d9dfdd;--bg:#fff;--page:#f6f7f7;--trap:#a4361a;--trapbg:#fdf0ea;--star:#7a5c00;--starbg:#fbf5e2;--note:#eef1f3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--page);color:var(--txt);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 120px}
+header.cover{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--g);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.kicker{font-size:13px;color:var(--dim)}
+h1{font-size:clamp(26px,5.5vw,36px);line-height:1.15;margin:6px 0 6px;letter-spacing:-.02em}
+.sub{font-size:16px;color:var(--dim);margin:0}
+h2{font-size:clamp(21px,4vw,25px);color:var(--g);border-bottom:2px solid var(--g);padding-bottom:6px;margin:40px 0 14px}
+h3{font-size:17.5px;color:var(--g);margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+.small{font-size:14px;color:var(--dim)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(246,247,247,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -18px;padding:8px 18px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav.toc a{font-size:13.5px;text-decoration:none;color:var(--g);background:var(--g2);padding:6px 11px;border-radius:999px;font-weight:600}
+.formula{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14.5px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:12px 0}
+@media (max-width:620px){.formula{grid-template-columns:1fr}}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0;overflow-x:auto}
+.q>.n{font-weight:700;color:var(--g);margin-right:4px}
+.calc{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--dim);margin-left:6px;white-space:nowrap}
+.al{margin:6px 0 6px 4px}
+.al>b:first-child{display:inline-block;min-width:22px}
+.opts{display:grid;grid-template-columns:repeat(4,auto);gap:4px 18px;justify-content:start;margin:6px 0}
+.opts.two{grid-template-columns:repeat(2,auto)}
+@media (max-width:560px){.opts{grid-template-columns:repeat(2,auto)}.opts.one{grid-template-columns:1fr}}
+.fig{float:right;max-width:44%;margin:2px 0 8px 14px}
+.fig img,.figc img{max-width:100%;height:auto;display:block}
+.figc{text-align:center;margin:8px 0}
+.figc img{margin:0 auto}
+@media (max-width:620px){.fig{float:none;max-width:100%;margin:8px auto}}
+.clr{clear:both}
+details.sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+details.sol summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14.5px}
+.sb{margin-top:8px;font-size:15.5px}
+.sb .pts{color:var(--dim);font-size:13px}
+.box{border-left:4px solid;padding:10px 14px;margin:12px 0;border-radius:2px;font-size:15px}
+.trap{border-color:var(--trap);background:var(--trapbg)}
+.trap>b:first-child{color:var(--trap)}
+.star{border-color:var(--star);background:var(--starbg)}
+.star>b:first-child{color:var(--star)}
+.note{border-color:#8a959c;background:var(--note)}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;background:var(--bg);font-size:14.5px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g2)}
+.tech{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tech h3{margin-top:4px}
+.katex{font-size:1.06em}
+.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.m{border-left:3px solid #9aa5a1;padding:2px 0 2px 12px;margin:8px 0}
+.m>b:first-child{display:block}
+.ans{display:inline-block;background:#fdf6dc;border:1px solid #e6cf7a;border-radius:4px;padding:3px 10px;margin:6px 0;font-weight:600}
+.pts{color:#0f766e;font-weight:700;font-size:13px}
+.tip{font-style:italic;color:var(--dim)}
+.graph{max-width:480px;margin:8px 0}
+.graph img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+h4.sub{margin:12px 0 4px;font-size:15.5px}
+@media print{nav.toc{display:none}details.sol{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <div class="kicker">Ficha de preparação · 11.º ano</div>
+  <h1>Matemática A — Ficha B · Funções seno e cosseno</h1>
+  <p class="sub">Contradomínio, período, zeros, extremos, parâmetros, identidades e modelação com calculadora</p>
+</header>
+<nav class="toc"><a href="#enunciado">Enunciado</a><a href="#respostas">Respostas rápidas</a><a href="#tecnicas">Técnicas</a><a href="#resolucoes">Resoluções</a></nav>
+<p class="small">Duração indicativa: 120–135 minutos · 200 pontos. Nos itens de escolha múltipla escolhe só uma opção. Nos de resposta aberta apresenta todos os cálculos e justificações; quando não é pedida aproximação, apresenta o valor exato. Os itens com <span class="calc">🖩 calculadora</span> usam a calculadora gráfica. Em cada item podes abrir «Ver solução» depois de resolveres.</p>
+<div class="formula">
+<div><b>Comprimento de um arco de circunferência:</b> $\alpha r$ ($\alpha$ – amplitude, em radianos, do ângulo ao centro; $r$ – raio)</div>
+<div><b>Trigonometria:</b> $\sen^2\alpha+\cos^2\alpha=1$ · $\tg\alpha=\dfrac{\sen\alpha}{\cos\alpha}$ · $1+\tg^2\alpha=\dfrac{1}{\cos^2\alpha}$</div>
+<div><b>Área de um setor circular:</b> $\dfrac{\alpha r^2}{2}$ ($\alpha$ – amplitude, em radianos, do ângulo ao centro; $r$ – raio)</div>
+<div><b>Volume de uma pirâmide / cone:</b> $\frac13\times$ Área da base $\times$ Altura</div>
+<div><b>Área de um polígono regular:</b> Semiperímetro $\times$ Apótema</div>
+<div><b>Área de uma superfície esférica:</b> $4\pi r^2$ · <b>Volume da esfera:</b> $\frac43\pi r^3$</div>
+</div>
+<section id="enunciado">
+<h2>Enunciado</h2>
+
+<div class="q" id="q1"><span class="n">1.</span> Considera a função $f$ definida por $f(x)=5+4\cos(3x+2)$.
+<div class="al"><b>a)</b> Determina o domínio e o contradomínio de $f$.</div>
+<div class="al"><b>b)</b> Mostra que $f$ não tem zeros.</div>
+<div class="al"><b>c)</b> Mostra que $f$ é uma função periódica de período $\frac{2\pi}{3}$.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+O cosseno está definido para todos os reais, logo $D_f=\mathbb{R}$.<br>$-1\le\cos(3x+2)\le1\Rightarrow-4\le4\cos(3x+2)\le4\Rightarrow1\le f(x)\le9$, logo $D'_f=[1,9]$.
+<h4 class="sub">b)</h4>
+<div class="m"><b>Método 1 — pelo contradomínio</b>Um zero é um $x$ com $f(x)=0$. Como $0\notin[1,9]$, nenhuma imagem é $0$, logo $f$ não tem zeros.</div>
+<div class="m"><b>Método 2 — resolver a equação</b>$5+4\cos(3x+2)=0\iff\cos(3x+2)=-\frac54$, o que é <b>impossível</b> porque $-\frac54&lt;-1$.</div>
+<h4 class="sub">c)</h4>
+<b>Técnica T2:</b> para mostrar que $P$ é período, mostra-se que $f(x+P)=f(x)$ para todo o $x$ do domínio.<br>$f\left(x+\frac{2\pi}{3}\right)=5+4\cos\left(3\left(x+\frac{2\pi}{3}\right)+2\right)=5+4\cos(3x+2+2\pi)=5+4\cos(3x+2)=f(x)$.<br>Como $D_f=\mathbb{R}$, $x+\frac{2\pi}{3}$ também pertence ao domínio. Logo $\frac{2\pi}{3}$ é período de $f$. ∎
+<div class="box trap"><b>⚠️ Mini-erro:</b> esquecer os parênteses: $3\left(x+\frac{2\pi}{3}\right)=3x+2\pi$ e <b>não</b> $3x+\frac{2\pi}{3}$.</div></div></details></div>
+
+<div class="q" id="q2"><div class="fig"><img src="f-q2.jpg" alt="Gráfico periódico com pontos A, B, C, D; abcissas −π/4, π/4, 3π/4, 5π/4; ordenadas 2 e −2" width="281" height="152" loading="lazy"></div><span class="n">2.</span> Na figura está representada parte do gráfico de uma função periódica.<br>Qual dos valores seguintes é o período positivo mínimo desta função?
+<div class="opts"><span><b>(A)</b> $\frac{\pi}{4}$</span><span><b>(B)</b> $\frac{\pi}{2}$</span><span><b>(C)</b> $\pi$</span><span><b>(D)</b> $2\pi$</span></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb">O período é a distância entre <b>dois máximos consecutivos</b> (ou dois mínimos consecutivos).<br>Máximos $A$ e $C$: em $x=-\frac{\pi}{4}$ e $x=\frac{3\pi}{4}$, logo $P=\frac{3\pi}{4}-\left(-\frac{\pi}{4}\right)=\pi$.<br><b>Confirmação com os mínimos:</b> $B$ em $\frac{\pi}{4}$ e $D$ em $\frac{5\pi}{4}$ estão à distância $\pi$ ✓.
+<div class="box trap"><b>⚠️ Erro típico:</b> medir de um máximo até ao mínimo seguinte. Isso dá só <b>meio</b> período, $\frac{\pi}{2}$, que é a opção-armadilha (B).</div>
+<span class="ans">Resposta: (C)</span></div></details></div>
+
+<div class="q" id="q3"><div class="fig" style="max-width:24%"><img src="f-q3.jpg" alt="Mola suspensa com uma esfera" width="149" height="222" loading="lazy"></div><span class="n">3.</span> Uma mola está suspensa por uma extremidade no tampo de uma mesa, tendo na outra extremidade uma esfera, como sugere a figura. Após ter sido alongada na vertical, a mola inicia um movimento oscilatório no instante $t=0$.<br>Admite que a distância, $h$, em centímetros, do centro dessa esfera ao tampo dessa mesa é dada em cada instante $t$, em segundos, por $h(t)=3+2\cos(\pi t+\pi)$, com $t\in[0,4]$.<br>O argumento da função cosseno está expresso em radianos.<br>Determina, de acordo com o modelo apresentado, o valor máximo e o valor mínimo da distância do centro dessa esfera ao tampo dessa mesa. Apresenta o resultado em centímetros.
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><b>1)</b> $-1\le\cos(\pi t+\pi)\le1$. Multiplicando por 2: $-2\le2\cos(\pi t+\pi)\le2$. Somando 3: $1\le h(t)\le5$. <span class="pts">[3 pts]</span><br><b>2) Confirmar que os extremos são atingidos em $[0,4]$:</b> quando $t$ vai de 0 a 4, o argumento $\pi t+\pi$ vai de $\pi$ a $5\pi$, que são duas voltas completas. Logo o cosseno passa por $1$ e por $-1$. Por exemplo, $h(0)=3+2\cos\pi=1$ e $h(1)=3+2\cos2\pi=5$. <span class="pts">[1 pt]</span><br>Distância máxima: <b>5 cm</b>; distância mínima: <b>1 cm</b>. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> num problema com domínio restrito (aqui $[0,4]$), confirma sempre que o cosseno chega mesmo a $1$ e a $-1$ dentro do domínio. Se o intervalo fosse pequeno, o contradomínio podia ser menor.</div></div></details></div>
+
+<div class="q" id="q4"><span class="n">4.</span> O período positivo mínimo da função $f(x)=6\cos(2x)-3$ é:
+<div class="opts"><span><b>(A)</b> $\pi$</span><span><b>(B)</b> $2\pi$</span><span><b>(C)</b> $3\pi$</span><span><b>(D)</b> $6\pi$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Pela Técnica T2: $P=\dfrac{2\pi}{|c|}=\dfrac{2\pi}{2}=\pi$. Os números $6$ e $-3$ <b>não</b> afetam o período: só mexem na altura e na posição vertical do gráfico.<br><span class="ans">Resposta: (A)</span></div></details></div>
+
+<div class="q" id="q5"><span class="n">5.</span> Uma rolha de cortiça é deixada num lago. Essa rolha move-se para cima e para baixo.<br>Seja $d(t)=\cos(\pi t)+5$ a distância do centro da rolha ao fundo do lago no instante $t\ge 0$, com $d(t)$ expresso em metros e $t$ em segundos.<br>O intervalo de variação da distância do centro da rolha ao fundo do lago é:
+<div class="opts"><span><b>(A)</b> $[4,6]$</span><span><b>(B)</b> $[1,5]$</span><span><b>(C)</b> $[0,5]$</span><span><b>(D)</b> $[0,6]$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Pela Técnica T1: $-1\le\cos(\pi t)\le1$; somando 5 a todos os membros, $4\le d(t)\le6$.<br><b>Método rápido:</b> numa função $a+b\cos(\dots)$ o contradomínio é $[a-|b|,\ a+|b|]=[5-1,5+1]=[4,6]$.<br><span class="ans">Resposta: (A)</span></div></details></div>
+
+<div class="q" id="q6"><span class="n">6.</span> Considera a função real de variável real $f$ definida por $f(x)=(1-\sen x)^2-(\sen x+1)(\sen x-1)$.
+<div class="al"><b>a)</b> Prova que $f(x)=2-2\sen x$.</div>
+<div class="al"><b>b)</b> Determina o domínio e o contradomínio de $f$.</div>
+<div class="al"><b>c)</b> Determina, analiticamente, uma expressão geral dos zeros de $f$.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+<div class="m"><b>Método 1 — desenvolver os casos notáveis</b>$(1-\sen x)^2=1-2\sen x+\sen^2x$ e $(\sen x+1)(\sen x-1)=\sen^2x-1$ (diferença de quadrados).<br>$f(x)=1-2\sen x+\sen^2x-\sen^2x+1=2-2\sen x$. ∎</div>
+<div class="m"><b>Método 2 — pôr em evidência</b>$-(\sen x+1)(\sen x-1)=(1+\sen x)(1-\sen x)$, logo $f(x)=(1-\sen x)\big[(1-\sen x)+(1+\sen x)\big]=(1-\sen x)\cdot2$. ∎</div>
+<h4 class="sub">b)</h4>
+$D_f=\mathbb{R}$. $-1\le\sen x\le1$; multiplicando por $-2$ (<b>troca o sentido</b>): $2\ge-2\sen x\ge-2$; somando 2: $4\ge f(x)\ge0$. Logo $D'_f=[0,4]$.
+<h4 class="sub">c)</h4>
+$2-2\sen x=0\iff\sen x=1\iff x=\frac{\pi}{2}+2k\pi,\ k\in\mathbb{Z}$.<br><span class="tip">Nota: $\sen x=1$ só acontece no "topo" do círculo, por isso há só uma família de soluções. Não há uma segunda família do tipo $\pi-\alpha$, porque $\pi-\frac{\pi}{2}=\frac{\pi}{2}$ é o mesmo ângulo.</span></div></details></div>
+
+<div class="q" id="q7"><span class="n">7.</span> No intervalo $\left[0,\frac{3\pi}{2}\right[$ a equação $\tg^2 x=1$ tem:
+<div class="opts"><span><b>(A)</b> uma solução.</span><span><b>(B)</b> duas soluções.</span><span><b>(C)</b> três soluções.</span><span><b>(D)</b> quatro soluções.</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">$\tg^2x=1\iff\tg x=1\ \vee\ \tg x=-1$.
+<div class="m"><b>Método 1 — soluções gerais (Técnica T3)</b>$\tg x=1\iff x=\frac{\pi}{4}+k\pi$, que dá $\frac{\pi}{4}$ e $\frac{5\pi}{4}$ no intervalo ($\frac{9\pi}{4}$ já passa de $\frac{3\pi}{2}$).<br>$\tg x=-1\iff x=-\frac{\pi}{4}+k\pi$, que dá só $\frac{3\pi}{4}$ ($\frac{7\pi}{4}$ fica de fora).<br>Total: <b>3 soluções</b>.</div>
+<div class="m"><b>Método 2 — círculo trigonométrico</b>As retas $y=x$ e $y=-x$ cortam o círculo em $\frac{\pi}{4},\frac{3\pi}{4},\frac{5\pi}{4},\frac{7\pi}{4}$. Até $\frac{3\pi}{2}$ (exclusive) só ficam as três primeiras.</div>
+<span class="ans">Resposta: (C)</span></div></details></div>
+
+<div class="q" id="q8"><span class="n">8.</span> <span class="calc">🖩 calculadora</span><br>A Alice prendeu uma bola a um fio que se move na direção vertical. A distância da bola ao chão, $t$ segundos depois de se iniciar o movimento, é dada (em cm) por $d(t)=40-10\cos\left(\frac{\pi t}{2}\right)$.
+<div class="al"><b>a)</b> Determina o número de oscilações que a bola faz em cada minuto.</div>
+<div class="al"><b>b)</b> Recorrendo à calculadora gráfica, determina o primeiro instante em que a bola atingiu os $0{,}45$ m de distância ao solo. Apresenta o resultado arredondado às centésimas do segundo.<br>Na tua resposta: apresenta uma equação que te permita resolver o problema; reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver a equação, e apresenta as coordenadas do(s) ponto(s) relevante(s) arredondadas às centésimas.</div>
+<div class="al"><b>c)</b> A Anabela resolveu fazer uma experiência idêntica, mas com outro tipo de bola e de fio. Neste caso, a distância da bola ao chão, $t$ segundos depois de se iniciar o movimento, é dada (em cm) pela expressão $m(t)=40-15\cos\left(\frac{\pi t}{8}\right)$.<br>Numa pequena composição, indica as principais diferenças no comportamento da bola durante o primeiro minuto depois de iniciar o seu movimento, nomeadamente qual era a bola que estava mais perto do solo no momento inicial, em qual das experiências a bola atingiu uma maior distância ao solo e qual foi a bola que mais oscilações realizou.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+Período: $P=\dfrac{2\pi}{\pi/2}=4$ s (Técnica T2). Num minuto: $\dfrac{60}{4}=15$ oscilações.
+<h4 class="sub">b)</h4>
+<b>Atenção às unidades:</b> $0{,}45$ m $=45$ cm. <b>Equação:</b> $d(t)=45$, com $t&gt;0$. <span class="pts">[1 pt]</span><br>Na calculadora: $y_1=40-10\cos\left(\frac{\pi x}{2}\right)$ e $y_2=45$, janela $[0,8]\times[25,55]$. A primeira interseção é $(1{,}33\,;\,45)$. <span class="pts">[3 pts: gráficos + ponto]</span>
+<div class="graph"><img src="g-08.png" alt="Gráficos de y1 = d(t) e y2 = 45, com interseções (1,33 ; 45) e (2,67 ; 45)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Resposta: $t\approx1{,}33$ s. <span class="pts">[1 pt]</span><br><b>Método 2 (analítico, para confirmar):</b> $40-10\cos\frac{\pi t}{2}=45\iff\cos\frac{\pi t}{2}=-\frac12$. A primeira solução positiva é $\frac{\pi t}{2}=\frac{2\pi}{3}$, logo $t=\frac43\approx1{,}33$ ✓.
+<h4 class="sub">c)</h4>
+Tópicos que a composição deve ter (1 ponto cada):<ul>
+<li><b>Início:</b> $d(0)=40-10=30$ cm e $m(0)=40-15=25$ cm. A bola da <b>Anabela</b> estava mais perto do solo.</li>
+<li><b>Distância máxima:</b> a da Alice vai até $40+10=50$ cm e a da Anabela até $40+15=55$ cm. A da <b>Anabela</b> chegou mais longe do solo. No primeiro minuto atinge mesmo o máximo, porque o período dela é 16 s, metade do período é 8 s e $8&lt;60$.</li>
+<li><b>Oscilações:</b> o período da Anabela é $\frac{2\pi}{\pi/8}=16$ s, o que dá $\frac{60}{16}=3{,}75$ oscilações por minuto, contra 15 da Alice. A bola da <b>Alice</b> oscilou muito mais (mais depressa).</li></ul></div></details></div>
+
+<div class="q" id="q9"><span class="n">9.</span> <span class="calc">🖩 calculadora</span><br>O Joaquim e os amigos foram passar férias a uma localidade, onde a temperatura registada ao longo de um dia do mês de agosto é habitualmente dada, em graus, pela expressão $A(t)=30+8\cos\left(\dfrac{\pi t+10\pi}{12}\right)$, onde $t$ designa o tempo, em horas, decorrido desde as zero horas desse dia.<br>Logo no final do primeiro dia de férias, o Joaquim afirmava que estava tanto calor que, durante toda a tarde, a temperatura tinha sido superior a 30 °C.<br>Utiliza a calculadora gráfica para, numa pequena composição, indicares como variou a temperatura ao longo do dia, fazendo referência à temperatura máxima e mínima atingidas. Indica se o Joaquim tinha, ou não, razão.<br>Deves reproduzir e identificar o(s) gráfico(s) que tiveres necessidade de visualizar na calculadora, incluindo o referencial, e deves assinalar, no(s) gráfico(s), o(s) ponto(s) relevante(s) para a resolução desta questão.
+<details class="sol"><summary>Ver solução</summary><div class="sb">Na calculadora: $y_1=30+8\cos\left(\frac{\pi x+10\pi}{12}\right)$ e $y_2=30$, janela $[0,24]\times[18,42]$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-09.png" alt="Gráfico de A(t) com mínimo (2 ; 22), máximo (14 ; 38) e interseções com y = 30 em (8 ; 30) e (20 ; 30)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+<b>Composição (tópicos):</b> <span class="pts">[4 pts]</span><ul>
+<li>Entre as 0 h e as 2 h a temperatura desce até ao <b>mínimo de 22 °C, às 2 h</b>.</li>
+<li>Entre as 2 h e as 14 h sobe até ao <b>máximo de 38 °C, às 14 h</b>; depois volta a descer até às 24 h.</li>
+<li>A temperatura está <b>acima de 30 °C entre as 8 h e as 20 h</b>, que são os pontos de interseção $(8\,;\,30)$ e $(20\,;\,30)$.</li></ul>
+<b>Conclusão:</b> a tarde (das 12 h às 20 h) está dentro desse intervalo, por isso o Joaquim <b>tinha razão</b>. <span class="pts">[1 pt]</span>
+<div class="m"><b>Método 2 — confirmar analiticamente</b>Máximo quando $\frac{\pi t+10\pi}{12}=2\pi$, ou seja, $t=14$. Mínimo quando $\frac{\pi t+10\pi}{12}=\pi$, ou seja, $t=2$.<br>$A(t)&gt;30\iff\cos(\dots)&gt;0$. Isso acontece quando o argumento está em $\left]\frac{3\pi}{2},\frac{5\pi}{2}\right[$, o que dá $t\in\,]8,20[$ ✓.</div></div></details></div>
+
+<div class="q" id="q10"><span class="n">10.</span> Considera a função $f$, de domínio $\mathbb{R}$, definida por $f(x)=4-3\sen\left(3x+\frac{\pi}{5}\right)$.
+<div class="al"><b>a)</b> Justifica que $\frac{2\pi}{3}$ é período da função $f$.</div>
+<div class="al"><b>b)</b> Qualquer que seja o valor real de $x$, a expressão $f\left(x-\frac{\pi}{2}\right)+f\left(x+\frac{\pi}{2}\right)$ é igual a:
+<div class="opts two"><span><b>(A)</b> $4-3\cos\left(3x+\frac{\pi}{5}\right)$</span><span><b>(B)</b> $8-6\cos\left(3x+\frac{\pi}{5}\right)$</span><span><b>(C)</b> $4$</span><span><b>(D)</b> $8$</span></div></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+$f\left(x+\frac{2\pi}{3}\right)=4-3\sen\left(3x+2\pi+\frac{\pi}{5}\right)=4-3\sen\left(3x+\frac{\pi}{5}\right)=f(x)$, para todo o $x\in\mathbb{R}$. ∎ (Mesma técnica do exercício 1c.)
+<h4 class="sub">b)</h4>
+Seja $\theta=3x+\frac{\pi}{5}$. Então:<br>$f\left(x-\frac{\pi}{2}\right)=4-3\sen\left(\theta-\frac{3\pi}{2}\right)=4-3\cos\theta$, porque $\sen\left(\theta-\frac{3\pi}{2}\right)=\sen\left(\theta+\frac{\pi}{2}\right)=\cos\theta$.<br>$f\left(x+\frac{\pi}{2}\right)=4-3\sen\left(\theta+\frac{3\pi}{2}\right)=4-3(-\cos\theta)=4+3\cos\theta$.<br>Soma: $8$.<br><b>Método 2 — testar $x=0$:</b> $f\left(-\frac{\pi}{2}\right)+f\left(\frac{\pi}{2}\right)=8-3\left[\sen\left(-\frac{3\pi}{2}+\frac{\pi}{5}\right)+\sen\left(\frac{3\pi}{2}+\frac{\pi}{5}\right)\right]=8-3\left[\cos\frac{\pi}{5}-\cos\frac{\pi}{5}\right]=8$. Com $x=0$, a opção (A) daria $4-3\cos\frac{\pi}{5}\approx1{,}6$ e a (B) cerca de $3{,}1$. Só (D) serve.<br><span class="ans">Resposta b): (D)</span></div></details></div>
+
+<div class="q" id="q11"><span class="n">11.</span> <span class="calc">🖩 calculadora</span><br>Um cubo encontra-se em movimento oscilatório provocado pela força elástica exercida por uma mola. A figura esquematiza a situação, em que os pontos $O$ e $A$ são pontos fixos. O ponto $P$ representa o centro do cubo e desloca-se sobre a semirreta $\dot{O}A$.
+<div class="figc"><img src="f-q11.jpg" alt="Mola entre O e A presa a um cubo de centro P" width="463" height="117" loading="lazy"></div>
+Admite que não existe qualquer resistência ao movimento. Sabe-se que a distância, em metros, do ponto $P$ ao ponto $O$ é dada por $d(t)=1+\frac13\sen\left(\pi t+\frac{\pi}{6}\right)$.<br>A variável $t$ designa o tempo, medido em segundos, que decorre desde o instante em que foi iniciada a contagem do tempo ($t\in[0,+\infty[$).<br>No instante em que se iniciou a contagem do tempo, o ponto $P$ coincidia com o ponto $A$. Durante os primeiros três segundos do movimento, o ponto $P$ passou pelo ponto $A$ mais do que uma vez.<br>Determina, recorrendo à calculadora gráfica, os instantes, diferentes do inicial, em que tal aconteceu. Apresenta os valores em segundos e, quando necessário, arredondados às centésimas.<br>Na tua resposta: apresenta uma equação que te permita resolver o problema; reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver a equação, e assinala o(s) ponto(s) relevante(s) que permitem resolver a equação.
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>1) Distância $\overline{OA}$:</b> como $P=A$ em $t=0$, $\overline{OA}=d(0)=1+\frac13\sen\frac{\pi}{6}=1+\frac16=\frac76$ m. <span class="pts">[1 pt]</span><br><b>2) Equação:</b> $d(t)=\frac76$, com $t\in\,]0,3]$. <span class="pts">[1 pt]</span><br><b>3) Calculadora:</b> $y_1=1+\frac13\sen\left(\pi x+\frac{\pi}{6}\right)$ e $y_2=\frac76$, janela $[0,3]\times[0{,}5\,;\,1{,}5]$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-11.png" alt="Gráfico de d(t) e y = 7/6 com interseções (0,67 ; 1,17), (2 ; 1,17) e (2,67 ; 1,17)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Instantes: $t\approx0{,}67$ s, $t=2$ s e $t\approx2{,}67$ s. <span class="pts">[1 pt]</span>
+<div class="m"><b>Método 2 — analítico (para confirmar)</b>$\sen\left(\pi t+\frac{\pi}{6}\right)=\frac12\iff\pi t+\frac{\pi}{6}=\frac{\pi}{6}+2k\pi\ \vee\ \pi t+\frac{\pi}{6}=\frac{5\pi}{6}+2k\pi$, logo $t=2k\ \vee\ t=\frac23+2k$. Em $]0,3]$ ficam $\frac23$, $2$ e $\frac83$ ✓.</div>
+<div class="box trap"><b>⚠️ Mini-erro:</b> a calculadora tem de estar em <b>radianos</b>. Em graus, o gráfico sai praticamente uma reta e não encontras nada.</div></div></details></div>
+
+<div class="q" id="q12"><span class="n">12.</span> Considera a função $f$ definida por $f(x)=\dfrac{\tg x}{\cos^2 x-1}$.<br>Considera as seguintes afirmações.<br><b>I.</b> $D_f=\mathbb{R}\setminus\left\{x: x=\frac{\pi}{2}+k\pi,\ k\in\mathbb{Z}\right\}$ &nbsp;&nbsp; <b>II.</b> $\pi$ é período da função $f$.<br>Em relação às afirmações anteriores, podemos afirmar que:
+<div class="opts two"><span><b>(A)</b> são ambas verdadeiras.</span><span><b>(B)</b> são ambas falsas.</span><span><b>(C)</b> apenas I é verdadeira.</span><span><b>(D)</b> apenas II é verdadeira.</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>I (Técnica T5):</b> é preciso $\tg x$ existir ($x\ne\frac{\pi}{2}+k\pi$) <b>e</b> o denominador não ser zero: $\cos^2x-1\ne0\iff\cos^2x\ne1\iff x\ne k\pi$. Juntando as duas condições, $D_f=\mathbb{R}\setminus\left\{\frac{k\pi}{2}\right\}$. A afirmação I esquece os $k\pi$, por isso é <b>falsa</b>.<br><b>II:</b> o domínio "repete-se" de $\pi$ em $\pi$ e $f(x+\pi)=\dfrac{\tg(x+\pi)}{\cos^2(x+\pi)-1}=\dfrac{\tg x}{(-\cos x)^2-1}=f(x)$. É <b>verdadeira</b>.<br><span class="ans">Resposta: (D)</span></div></details></div>
+
+<div class="q" id="q13"><div class="fig" style="max-width:34%"><img src="f-q13.jpg" alt="Cata-vento e esquema da circunferência descrita pela pá, ângulo α e altura h" width="206" height="199" loading="lazy"></div><span class="n">13.</span> <span class="calc">🖩 calculadora</span><br>Uma criança construiu um cata-vento para colocar no seu jardim. O cata-vento é composto por pás levemente torcidas, como uma hélice, dispostas sobre um suporte que, neste caso, era um espeto de madeira com 40 cm de comprimento.<br>Durante o movimento circular do cata-vento, a distância $h$, em centímetros, da extremidade de uma pá ao solo, em função da amplitude $\alpha$, em radianos, do ângulo que essa pá faz com a horizontal, durante uma volta, é dada por $h(\alpha)=40+11\sen\alpha$, $\alpha\in[0,2\pi]$.
+<div class="clr"></div>
+<div class="al"><b>a)</b> Qual é o diâmetro, em cm, da circunferência descrita pela extremidade de uma pá numa volta?
+<div class="opts"><span><b>(A)</b> 11</span><span><b>(B)</b> 20</span><span><b>(C)</b> 22</span><span><b>(D)</b> 40</span></div></div>
+<div class="al"><b>b)</b> Considera, para um certo valor de $\alpha$, pertencente ao intervalo $[0,\pi]$, a altura da extremidade de uma pá relativamente ao solo. Sabe-se que, quando esse valor de $\alpha$ aumenta meio radiano, a altura da extremidade de uma pá relativamente ao solo aumenta 2 centímetros.<br>Determina, recorrendo às capacidades gráficas da calculadora, o valor de $\alpha$, sabendo que, no intervalo considerado, esse valor existe e é único. Apresenta o resultado arredondado às centésimas.<br>Na tua resposta: apresenta uma equação que te permita resolver o problema; reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver a equação, e apresenta as coordenadas do(s) ponto(s) relevante(s) arredondadas às centésimas.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+A altura máxima é $40+11=51$ e a mínima é $40-11=29$. O diâmetro é a diferença, $51-29=22$ cm. Também podes ver assim: o raio é a amplitude, 11, e o diâmetro é o dobro.
+<h4 class="sub">b)</h4>
+<b>Equação:</b> $h(\alpha+0{,}5)=h(\alpha)+2$, isto é, $40+11\sen(\alpha+0{,}5)=42+11\sen\alpha$, com $\alpha\in[0,\pi]$. <span class="pts">[2 pts]</span><br>Calculadora: $y_1=40+11\sen(x+0{,}5)$ e $y_2=42+11\sen x$, janela $[0,\pi]\times[25,56]$. Interseção: $(0{,}94\,;\,50{,}90)$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-13.png" alt="Gráficos de h(x + 0,5) e h(x) + 2 com interseção (0,94 ; 50,90)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Resposta: $\alpha\approx0{,}94$ rad. <span class="pts">[1 pt]</span>
+<div class="box note"><b>Alternativa:</b> também podes pôr $y_1=h(x+0{,}5)-h(x)$ e $y_2=2$. A abcissa da interseção é a mesma, mas o ponto a apresentar passa a ser $(0{,}94\,;\,2)$.</div></div></details></div>
+
+<div class="q" id="q14"><span class="n">14.</span> Considera a expressão $\dfrac{1+\sen\alpha}{\cos\alpha}+\dfrac{\cos\alpha}{1+\sen\alpha}$.
+<div class="al"><b>a)</b> Os valores de $\alpha$ para os quais a expressão tem significado são os valores do conjunto:
+<div class="opts two"><span><b>(A)</b> $\mathbb{R}\setminus\left\{\frac{\pi}{2}+2k\pi,k\in\mathbb{Z}\right\}$</span><span><b>(B)</b> $\mathbb{R}\setminus\left\{\frac{3\pi}{2}+2k\pi,k\in\mathbb{Z}\right\}$</span><span><b>(C)</b> $\mathbb{R}\setminus\left\{\frac{\pi}{2}+\frac{k\pi}{2},k\in\mathbb{Z}\right\}$</span><span><b>(D)</b> $\mathbb{R}\setminus\left\{-\frac{\pi}{2}+k\pi,k\in\mathbb{Z}\right\}$</span></div></div>
+<div class="al"><b>b)</b> Uma expressão equivalente à dada é:
+<div class="opts"><span><b>(A)</b> $\dfrac{2}{\cos\alpha}$</span><span><b>(B)</b> $\dfrac{2}{\cos\alpha(1+\sen\alpha)}$</span><span><b>(C)</b> $\dfrac{1}{\cos\alpha+\cos\alpha\times\sen\alpha}$</span><span><b>(D)</b> $\dfrac{1}{\cos\alpha}$</span></div></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+Os denominadores não se podem anular (Técnica T5):<ul>
+<li>$\cos\alpha\ne0\iff\alpha\ne\frac{\pi}{2}+k\pi$ (o "topo" e o "fundo" do círculo);</li>
+<li>$1+\sen\alpha\ne0\iff\sen\alpha\ne-1\iff\alpha\ne\frac{3\pi}{2}+2k\pi$, que já está incluído na condição anterior.</li></ul>
+Domínio: $\mathbb{R}\setminus\left\{\frac{\pi}{2}+k\pi\right\}$, que é o <b>mesmo conjunto</b> que $\mathbb{R}\setminus\left\{-\frac{\pi}{2}+k\pi\right\}$, porque os dois descrevem os pontos $\pm\frac{\pi}{2},\pm\frac{3\pi}{2},\dots$ Logo (D).
+<div class="box trap"><b>⚠️ Armadilha:</b> a resposta certa vem escrita de forma diferente da tua. Antes de dizer "não está nas opções", escreve alguns valores de cada conjunto ($k=0,1,-1$).</div>
+<h4 class="sub">b)</h4>
+Denominador comum: $\dfrac{(1+\sen\alpha)^2+\cos^2\alpha}{\cos\alpha(1+\sen\alpha)}=\dfrac{1+2\sen\alpha+\sen^2\alpha+\cos^2\alpha}{\cos\alpha(1+\sen\alpha)}=\dfrac{2+2\sen\alpha}{\cos\alpha(1+\sen\alpha)}=\dfrac{2(1+\sen\alpha)}{\cos\alpha(1+\sen\alpha)}=\dfrac{2}{\cos\alpha}$.<br><b>Método 2 (testar):</b> com $\alpha=0$ a expressão dá $1+1=2$ e só $\frac{2}{\cos0}=2$ coincide (a (B) também dá 2; desempata com $\alpha=\frac{\pi}{6}$: a expressão dá $\frac{4}{\sqrt3}$, que é igual a (A)).<br><span class="ans">Respostas: a) (D); b) (A)</span></div></details></div>
+
+<div class="q" id="q15"><span class="n">15.</span> <span class="calc">🖩 calculadora</span><br>Considera a função $f$ definida, em $[0,\pi]$, por $f(x)=\cos x+\cos(2x)$.<br>Recorrendo à calculadora gráfica, determina o valor da área do polígono cujos vértices são os pontos de interseção do gráfico de $f$ com os eixos coordenados. Apresenta o resultado com uma casa decimal.<br>Na tua resposta: reproduz o(s) gráfico(s) visualizado(s) na calculadora, incluindo o referencial; apresenta as coordenadas do(s) ponto(s) relevante(s), arredondadas às centésimas; desenha o polígono referido, assinalando os pontos que representam os seus vértices.
+<details class="sol"><summary>Ver solução</summary><div class="sb">Calculadora: $y_1=\cos x+\cos(2x)$ em $[0,\pi]$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-15.png" alt="Gráfico de f(x) com pontos (0 ; 2), (1,05 ; 0) e (3,14 ; 0)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+<b>Pontos de interseção com os eixos:</b> com $Oy$, $(0\,;\,2)$, porque $f(0)=1+1=2$; com $Ox$ (zeros), $(1{,}05\,;\,0)$ e $(3{,}14\,;\,0)$. <span class="pts">[2 pts]</span><br>O polígono é o triângulo de vértices $(0;2)$, $(1{,}05;0)$ e $(3{,}14;0)$: base sobre o eixo $Ox$ igual a $3{,}14-1{,}05=2{,}09$ e altura 2.<br>Área $=\frac{2{,}09\times2}{2}\approx2{,}1$. <span class="pts">[2 pts]</span><br><span class="tip">Confirmação exata: os zeros são $\frac{\pi}{3}$ e $\pi$, logo a área é $\frac{(\pi-\pi/3)\cdot2}{2}=\frac{2\pi}{3}\approx2{,}09$ ✓.</span></div></details></div>
+
+<div class="q" id="q16"><span class="n">16.</span> Considera a função real de variável real $g$ definida por $g(x)=\sen^2 x+(1+\cos x)^2$.
+<div class="al"><b>a)</b> Mostra que $g(x)=2(\cos x+1)$.</div>
+<div class="al"><b>b)</b> Determina o domínio, o contradomínio e os zeros de $g$.</div>
+<div class="al"><b>c)</b> Sabendo que $\tg\alpha=-\frac13$ e que $\alpha\in\left]\frac{3\pi}{2},2\pi\right[$, calcula o valor exato de $g(\alpha)$.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+$g(x)=\sen^2x+1+2\cos x+\cos^2x=(\sen^2x+\cos^2x)+1+2\cos x=1+1+2\cos x=2\cos x+2=2(\cos x+1)$. ∎
+<h4 class="sub">b)</h4>
+$D_g=\mathbb{R}$. $-1\le\cos x\le1\Rightarrow0\le\cos x+1\le2\Rightarrow0\le g(x)\le4$, logo $D'_g=[0,4]$.<br>Zeros: $2(\cos x+1)=0\iff\cos x=-1\iff x=\pi+2k\pi,\ k\in\mathbb{Z}$.
+<h4 class="sub">c)</h4>
+Precisamos de $\cos\alpha$. $\alpha$ está no <b>4.º Q</b>, onde $\cos\alpha&gt;0$ (Técnica T4 da Ficha A).<br>$1+\tg^2\alpha=\frac{1}{\cos^2\alpha}\iff1+\frac19=\frac{1}{\cos^2\alpha}\iff\cos^2\alpha=\frac{9}{10}$, logo $\cos\alpha=\frac{3}{\sqrt{10}}=\frac{3\sqrt{10}}{10}$.<br>$g(\alpha)=2\left(\frac{3\sqrt{10}}{10}+1\right)=2+\frac{3\sqrt{10}}{5}$.
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> não escolher o sinal pelo quadrante. Aqui é o 4.º Q, logo o cosseno é <b>positivo</b>.</div></div></details></div>
+
+<div class="q" id="q17"><div class="fig"><img src="f-q17.jpg" alt="Gráfico de g com máximo 5, mínimo −3, abcissas 3π/8 e 7π/8" width="265" height="129" loading="lazy"></div><span class="n">17.</span> Considera a família de funções definidas por $g(x)=a^2\sen\left(2x-\frac{\pi}{4}\right)+\frac{k}{3}$, com $k\in\mathbb{R}$ e $a\in\mathbb{R}^+$.<br>Na figura está parte do gráfico de $g$, para um determinado valor de $a$ e um determinado valor de $k$. Sabe-se que:
+<ul><li>$\frac{3\pi}{8}$ é um maximizante da função $g$;</li><li>$\frac{7\pi}{8}$ é um minimizante da função $g$;</li><li>$D'_g=[-3,5]$.</li></ul>Determina os valores de $a$ e de $k$.
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb">Numa função $A\sen(\dots)+B$ com $A&gt;0$, o contradomínio é $[B-A,\ B+A]$ (Técnica T1).<br>Aqui $A=a^2&gt;0$ e $B=\frac{k}{3}$, logo $\frac{k}{3}-a^2=-3$ e $\frac{k}{3}+a^2=5$. <span class="pts">[2 pts]</span><br>Somando as duas equações: $\frac{2k}{3}=2$, logo $k=3$. Subtraindo: $2a^2=8$, logo $a^2=4$ e $a=2$ (porque $a&gt;0$). <span class="pts">[2 pts]</span><br><span class="tip">Método 2: o centro do gráfico é a média $\frac{5+(-3)}{2}=1=\frac{k}{3}$ e a amplitude é metade da diferença, $\frac{5-(-3)}{2}=4=a^2$.</span><br><b>Verificação com os dados:</b> $g\left(\frac{3\pi}{8}\right)=4\sen\left(\frac{3\pi}{4}-\frac{\pi}{4}\right)+1=4\sen\frac{\pi}{2}+1=5$ ✓ e $g\left(\frac{7\pi}{8}\right)=4\sen\frac{3\pi}{2}+1=-3$ ✓. <span class="pts">[1 pt]</span></div></details></div>
+
+<div class="q" id="q18"><div class="fig"><img src="f-q18.jpg" alt="Gráfico de f em [−π, π] com máximo 4 e mínimo −2; abcissas −7π/12, π/12, 5π/12" width="281" height="140" loading="lazy"></div><span class="n">18.</span> Considera a família de funções definidas por $f(x)=1+a\sen\left(bx-\frac{\pi}{3}\right)$, com $a\in\mathbb{R}\setminus\{0\}$ e $b\in\mathbb{R}^+$.<br>Na figura está uma representação gráfica de $f$, no intervalo $[-\pi,\pi]$, para um determinado valor de $a$ e um determinado valor de $b$.<br>Qual das seguintes proposições é verdadeira?
+<div class="opts"><span><b>(A)</b> $a=-1\wedge b=1$</span><span><b>(B)</b> $a=-2\wedge b=4$</span><span><b>(C)</b> $a=2\wedge b=3$</span><span><b>(D)</b> $a=3\wedge b=2$</span></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><b>Técnica T4 (ler os parâmetros do gráfico):</b><ul>
+<li>Máximo 4 e mínimo $-2$, logo a amplitude é $|a|=\frac{4-(-2)}{2}=3$. Só a opção (D) tem $|a|=3$.</li>
+<li>Confirmação com o período: máximos consecutivos em $-\frac{7\pi}{12}$ e $\frac{5\pi}{12}$, à distância $\pi$. Então $\frac{2\pi}{b}=\pi$, logo $b=2$ ✓.</li>
+<li>Confirmação do sinal: $f\left(\frac{5\pi}{12}\right)=1+3\sen\left(\frac{5\pi}{6}-\frac{\pi}{3}\right)=1+3\sen\frac{\pi}{2}=4$ ✓ (é mesmo um máximo).</li></ul>
+<span class="ans">Resposta: (D)</span></div></details></div>
+
+<div class="q" id="q19"><span class="n">19.</span> Quantos maximizantes e quantos minimizantes tem a função $f$ definida por $f(x)=\cos(2x)$, no intervalo $]0,50\pi[$?
+<div class="opts"><span><b>(A)</b> 49</span><span><b>(B)</b> 99</span><span><b>(C)</b> 100</span><span><b>(D)</b> 200</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>Maximizantes:</b> $\cos(2x)=1\iff2x=2k\pi\iff x=k\pi$. Em $]0,50\pi[$ (extremos excluídos) fica $k=1,2,\dots,49$, ou seja, <b>49</b>.<br><b>Minimizantes:</b> $\cos(2x)=-1\iff2x=\pi+2k\pi\iff x=\frac{\pi}{2}+k\pi$. Para ficar em $]0,50\pi[$, $k$ vai de 0 a 49, ou seja, <b>50</b>.<br>Total: $49+50=99$.<br><b>Método 2 (pelo período):</b> o período é $\pi$. Divide $[0,50\pi[$ em 50 blocos $[k\pi,(k+1)\pi[$. Cada bloco tem um máximo, no início ($x=k\pi$), e um mínimo, no meio. Isso daria $50+50=100$. Mas o máximo do primeiro bloco é $x=0$, que está excluído porque o intervalo é aberto. Fica $100-1=99$.
+<div class="box trap"><b>⚠️ Mini-erro:</b> num intervalo <b>aberto</b>, verifica sempre se os extremos do intervalo são maximizantes ou minimizantes.</div>
+<span class="ans">Resposta: (B)</span></div></details></div>
+
+<div class="q" id="q20"><span class="n">20.</span> Considera uma função $f$, de domínio $\mathbb{R}$, definida por $f(x)=a-3+b\sen\left(2x-\frac{\pi}{6}\right)$, $a,b\in\mathbb{R}^+$.<br>Sabe-se que $D'_f=[-4,2]$.<br>Recorrendo a processos exclusivamente analíticos, determina os valores de $a$ e de $b$.
+<details class="sol"><summary>Ver solução</summary><div class="sb">$-1\le\sen\left(2x-\frac{\pi}{6}\right)\le1$; multiplicando por $b&gt;0$ e somando $a-3$: $a-3-b\le f(x)\le a-3+b$. <span class="pts">[2 pts]</span><br>Logo $\begin{cases}a-3-b=-4\\a-3+b=2\end{cases}$. Somando: $2a-6=-2$, logo $a=2$. Substituindo: $-1+b=2$, logo $b=3$. <span class="pts">[3 pts]</span><br><span class="tip">Igual ao exercício 17.</span></div></details></div>
+
+<div class="q" id="q21"><span class="n">21.</span> Seja $g$ a função, de domínio $D$, definida por $g(x)=\dfrac{(1+\tg x)^2}{1+\tg^2 x}$.
+<div class="al"><b>a)</b> Qual dos seguintes conjuntos pode representar o conjunto $D$?
+<div class="opts two"><span><b>(A)</b> $\mathbb{R}\setminus\left\{x: x=\frac{\pi}{4}+k\pi\right\}$</span><span><b>(B)</b> $\mathbb{R}\setminus\left\{x: x=\frac{\pi}{4}+\frac{k\pi}{2}\right\}$</span><span><b>(C)</b> $\mathbb{R}\setminus\left\{x: x=\frac{\pi}{2}+k\pi\right\}$</span><span><b>(D)</b> $\mathbb{R}\setminus\left\{x: x=\frac{\pi}{2}+2k\pi\right\}$</span></div></div>
+<div class="al"><b>b)</b> Prova que, para todo o $x$ onde a igualdade tem significado, se tem $g(x)=(\sen x+\cos x)^2$.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+A tangente existe para $x\ne\frac{\pi}{2}+k\pi$. O denominador $1+\tg^2x\ge1$ nunca é zero. Logo (C).
+<h4 class="sub">b)</h4>
+<div class="m"><b>Método 1 — usar $1+\tg^2x=\frac{1}{\cos^2x}$</b>$g(x)=(1+\tg x)^2\cdot\cos^2x=\big[\cos x(1+\tg x)\big]^2=\left[\cos x+\cos x\cdot\frac{\sen x}{\cos x}\right]^2=(\cos x+\sen x)^2$. ∎</div>
+<div class="m"><b>Método 2 — passar tudo a senos e cossenos</b>$1+\tg x=\frac{\cos x+\sen x}{\cos x}$ e $1+\tg^2x=\frac{\cos^2x+\sen^2x}{\cos^2x}=\frac{1}{\cos^2x}$. Então $g(x)=\dfrac{(\cos x+\sen x)^2/\cos^2x}{1/\cos^2x}=(\cos x+\sen x)^2$. ∎</div></div></details></div>
+
+<div class="q" id="q22"><span class="n">22.</span> <span class="calc">🖩 calculadora</span><br>Em 2023, Portugal foi afetado pela tempestade Aline. Nos dias 18 e 19 de outubro, desse ano, registou-se precipitação intensa e vento forte.<br>Seja $h$ a função que identifica a altura da maré, em metros, no porto de Leixões, durante estes dois dias. Admite que $h$ pode ser definida por $h(t)=8+5\sen(0{,}2t+1)$, $0\le t\le 48$, em que $t$ é o tempo, em horas, decorridas desde as 0 horas do dia 18 de outubro. O argumento da função seno está em radianos.<br>Considera a altura da maré, no porto de Leixões, às 0 horas do dia 18 de outubro de 2023.<br>Recorrendo às capacidades gráficas da calculadora, determina quanto tempo decorreu até ao primeiro instante em que se voltou a registar a mesma altura da maré, nesse porto, de acordo com o modelo apresentado. Apresenta o resultado em horas e minutos (os minutos arredondados às unidades).<br>Na tua resposta: reproduz o(s) gráfico(s) visualizado(s) na calculadora, devidamente identificado(s), incluindo o referencial; apresenta as coordenadas do(s) ponto(s) relevante(s), arredondadas às centésimas. Se, nos cálculos intermédios, procederes a arredondamentos, conserva, no mínimo, duas casas decimais.
+<details class="sol"><summary>Ver solução</summary><div class="sb">$h(0)=8+5\sen1\approx12{,}21$ m. <b>Equação:</b> $h(t)=h(0)$, com $t&gt;0$. <span class="pts">[1 pt]</span><br>Calculadora: $y_1=8+5\sen(0{,}2x+1)$ e $y_2=8+5\sen(1)$, janela $[0,48]\times[0,16]$. A primeira interseção depois de $t=0$ é $(5{,}71\,;\,12{,}21)$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-22.png" alt="Gráfico de h(t) e y = h(0) ≈ 12,21 com pontos (0 ; 12,21) e (5,71 ; 12,21)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Conversão: $0{,}71$ h. Usando mais casas ($5{,}708$ h), $0{,}708\times60\approx42{,}5$, logo <b>42 min</b>. Resposta: <b>5 h 42 min</b>. <span class="pts">[2 pts]</span>
+<div class="box trap"><b>⚠️ Mini-erro clássico:</b> 5,71 h <b>não</b> é 5 h 71 min! Multiplica a parte decimal por 60. E conserva pelo menos duas casas decimais nos cálculos intermédios: com $0{,}71\times60=42{,}6$ arredondarias para 43 min e perdias pontos.</div>
+<div class="m"><b>Método 2 — analítico</b>$\sen(0{,}2t+1)=\sen1\iff0{,}2t+1=1+2k\pi\ \vee\ 0{,}2t+1=\pi-1+2k\pi$. A primeira solução com $t&gt;0$ vem da segunda família com $k=0$: $0{,}2t=\pi-2$, logo $t=5(\pi-2)\approx5{,}708$ h ✓.</div></div></details></div>
+
+<div class="q" id="q23"><div class="fig" style="max-width:38%"><img src="f-q23.jpg" alt="Gráficos de f e g em [−π, π]" width="206" height="128" loading="lazy"></div><span class="n">23.</span> <span class="calc">🖩 calculadora</span><br>Considera as funções $f$ e $g$, ambas de domínio $[-\pi,\pi]$, representadas graficamente na figura e definidas por $f(x)=2\cos\left(-x+\frac{\pi}{3}\right)+1$ e $g(x)=-2\cos(2x)+1$.
+<div class="al"><b>a)</b> Para qualquer $x\in[-\pi,\pi]$, $g\left(x+\frac{\pi}{2}\right)-f\left(x-\frac{\pi}{6}\right)$ é igual a:
+<div class="opts two"><span><b>(A)</b> $2\cos(2x)-2\sen x$</span><span><b>(B)</b> $2\sen(2x)-2\cos x$</span><span><b>(C)</b> $2\cos(2x)+2\sen x$</span><span><b>(D)</b> $2\sen(2x)+2\cos x$</span></div></div>
+<div class="clr"></div>
+<div class="al"><b>b)</b> Recorrendo às capacidades gráficas da calculadora, determina as abcissas, arredondadas às centésimas, dos pontos de interseção dos gráficos das funções $f$ e $g$, no respetivo domínio.<br>Na tua resposta: apresenta uma equação que te permita resolver o problema; reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver a equação, e apresenta as coordenadas do(s) ponto(s) relevante(s) arredondadas às centésimas.</div>
+<div class="al"><b>c)</b> Existem dois pontos $P$ e $Q$ pertencentes, respetivamente, aos gráficos de $f$ e de $g$, dos quais se sabe que: têm a mesma abcissa e esta é positiva; a ordenada de $P$ é maior 2 unidades do que a ordenada de $Q$. Recorrendo às capacidades gráficas da calculadora, determina o valor, arredondado às décimas, das abcissas de $P$ e $Q$.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+$g\left(x+\frac{\pi}{2}\right)=-2\cos(2x+\pi)+1=2\cos(2x)+1$.<br>$f\left(x-\frac{\pi}{6}\right)=2\cos\left(-x+\frac{\pi}{6}+\frac{\pi}{3}\right)+1=2\cos\left(\frac{\pi}{2}-x\right)+1=2\sen x+1$.<br>Diferença: $2\cos(2x)+1-2\sen x-1=2\cos(2x)-2\sen x$, opção (A).
+<h4 class="sub">b)</h4>
+<b>Equação:</b> $f(x)=g(x)$, com $x\in[-\pi,\pi]$. Calculadora: $y_1=2\cos\left(-x+\frac{\pi}{3}\right)+1$, $y_2=-2\cos(2x)+1$, janela $[-\pi,\pi]\times[-1{,}5\,;\,3{,}5]$.
+<div class="graph"><img src="g-23b.png" alt="Gráficos de f e g com interseções em −2,79; −0,70; 1,40; 2,09" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Abcissas: $-2{,}79;\ -0{,}70;\ 1{,}40;\ 2{,}09$.
+<div class="m"><b>Método 2 (analítico, para confirmar)</b>$2\cos\left(\frac{\pi}{3}-x\right)+1=-2\cos2x+1\iff\cos\left(\frac{\pi}{3}-x\right)=\cos(\pi-2x)$, usando $-\cos\theta=\cos(\pi-\theta)$. Então $\frac{\pi}{3}-x=\pm(\pi-2x)+2k\pi$, o que dá $x=\frac{2\pi}{3}$ ou $x=\frac{4\pi}{9}-\frac{2k\pi}{3}$. No domínio: $\frac{2\pi}{3}\approx2{,}09$, $\frac{4\pi}{9}\approx1{,}40$, $-\frac{2\pi}{9}\approx-0{,}70$ e $-\frac{8\pi}{9}\approx-2{,}79$ ✓.</div>
+<h4 class="sub">c)</h4>
+<b>Equação:</b> $f(x)-g(x)=2$, com $x\in\,]0,\pi]$. Calculadora: $y_1=f(x)-g(x)$, $y_2=2$. Interseção: $(0{,}77\,;\,2)$.
+<div class="graph"><img src="g-23c.png" alt="Gráfico de f(x) − g(x) e y = 2 com interseção (0,77 ; 2)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Abcissa de $P$ e de $Q$: $x\approx0{,}8$ (às décimas, como pedido).
+<div class="box trap"><b>⚠️ Mini-erro:</b> apresentar $0{,}77$ quando pedem <b>décimas</b>. Lê sempre o arredondamento pedido no fim do enunciado.</div></div></details></div>
+
+<div class="q" id="q24"><span class="n">24.</span> De uma função $f$, de domínio $\mathbb{R}$, sabe-se que:
+<ul><li>é definida por uma expressão do tipo $f(x)=a+b\sen(cx+d)$;</li><li>$3$ é máximo absoluto de $f$;</li><li>$-1$ é mínimo absoluto de $f$;</li><li>$\pi$ é período positivo mínimo da função;</li><li>$f\left(\frac{\pi}{2}\right)=1+\sqrt3$.</li></ul>Determina valores possíveis para $a$, $b$, $c$ e $d$.
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>$a$ e $b$ (Técnica T4):</b> $a=\frac{3+(-1)}{2}=1$ (a linha do meio) e $|b|=\frac{3-(-1)}{2}=2$. Escolhemos $b=2$. <span class="pts">[2 pts]</span><br><b>$c$:</b> $\frac{2\pi}{|c|}=\pi$, logo $|c|=2$. Escolhemos $c=2$. <span class="pts">[1 pt]</span><br><b>$d$:</b> $f\left(\frac{\pi}{2}\right)=1+2\sen(\pi+d)=1-2\sen d$. Igualando a $1+\sqrt3$: $\sen d=-\frac{\sqrt3}{2}$, por exemplo $d=-\frac{\pi}{3}$. <span class="pts">[2 pts]</span><br><b>Resposta:</b> $a=1$, $b=2$, $c=2$, $d=-\frac{\pi}{3}$, ou seja, $f(x)=1+2\sen\left(2x-\frac{\pi}{3}\right)$. <span class="pts">[1 pt]</span><br><b>Verificação:</b> $f\left(\frac{\pi}{2}\right)=1+2\sen\left(\pi-\frac{\pi}{3}\right)=1+2\cdot\frac{\sqrt3}{2}=1+\sqrt3$ ✓.<br><span class="tip">Há outras respostas certas, por isso o enunciado diz "valores possíveis". Por exemplo, $d=-\frac{2\pi}{3}$, ou então $b=-2$ com $d=\frac{\pi}{3}$. Basta apresentar uma e verificá-la.</span></div></details></div>
+
+<div class="q" id="q25"><span class="n">25.</span> <span class="calc">🖩 calculadora</span><br>Seja $f$ a função, de domínio $\left]-\frac{\pi}{2},+\infty\right[$, definida por $f(x)=\begin{cases}\tg x\,\sen x & \text{se } -\frac{\pi}{2}&lt;x\le 0\\ 2\sen x+1 & \text{se } x>0\end{cases}$. O argumento da função está expresso em radianos.
+<div class="al"><b>a)</b> Em qual das opções se encontra o número de zeros da função $f$ no intervalo $\left]-\frac{\pi}{2},2\pi\right]$?
+<div class="opts"><span><b>(A)</b> 4</span><span><b>(B)</b> 3</span><span><b>(C)</b> 2</span><span><b>(D)</b> 1</span></div></div>
+<div class="al"><b>b)</b> Considera a representação gráfica da função $f$ no intervalo $\left]-\frac{\pi}{2},2\pi\right]$. Sabe-se que: no primeiro quadrante, o gráfico da função $f$ interseta a bissetriz dos quadrantes ímpares num único ponto — seja $A$ esse ponto; no segundo quadrante, o gráfico da função $f$ interseta a bissetriz dos quadrantes pares num único ponto — seja $B$ esse ponto.<br>Qual é a distância entre os pontos $A$ e $B$? Resolve esta questão recorrendo às capacidades gráficas da tua calculadora. Na tua resposta, deves: reproduzir, num referencial, o gráfico da função ou os gráficos das funções que tiveres necessidade de visualizar na calculadora, devidamente identificado(s); indicar as coordenadas dos pontos $A$ e $B$, arredondadas às centésimas; apresentar o valor pedido, arredondado às décimas.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+<b>1.º ramo:</b> $\tg x\sen x=\frac{\sen^2x}{\cos x}=0\iff\sen x=0$, e em $\left]-\frac{\pi}{2},0\right]$ isso só acontece em $x=0$.<br><b>2.º ramo:</b> $2\sen x+1=0\iff\sen x=-\frac12$, que em $]0,2\pi]$ dá $x=\frac{7\pi}{6}$ e $x=\frac{11\pi}{6}$.<br>Total: <b>3 zeros</b>, opção (B).
+<h4 class="sub">b)</h4>
+Bissetriz dos quadrantes ímpares: $y=x$. Bissetriz dos quadrantes pares: $y=-x$. <span class="pts">[1 pt]</span><br>Calculadora: $y_1=f(x)$ (os dois ramos), $y_2=x$ e $y_3=-x$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-25.png" alt="Gráfico de f com as bissetrizes y = x e y = −x; pontos A(2,38 ; 2,38) e B(−0,85 ; 0,85)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+$A(2{,}38\,;\,2{,}38)$ e $B(-0{,}85\,;\,0{,}85)$.<br>$\overline{AB}=\sqrt{(2{,}38-(-0{,}85))^2+(2{,}38-0{,}85)^2}=\sqrt{3{,}23^2+1{,}53^2}\approx3{,}6$. <span class="pts">[2 pts]</span><br><span class="tip">Para não acumular erros, usa os valores com mais casas guardados na máquina ($2{,}380$ e $-0{,}846$): dá $3{,}57\approx3{,}6$.</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> "primeiro quadrante" refere-se aos quadrantes do <b>plano</b> ($x&gt;0$, $y&gt;0$), não ao círculo trigonométrico. O ponto $A$ tem $x\approx2{,}38$, que em radianos já está no 2.º quadrante do círculo, e mesmo assim é o ponto pedido.</div></div></details></div>
+
+<div class="q" id="q26"><span class="n">26.</span> <span class="calc">🖩 calculadora</span><br>Seja $f$ a função, de domínio $\mathbb{R}$, definida por $f(x)=(1-\cos x\sen x)\left(\cos\left(-\frac{\pi}{2}+x\right)+\sen\left(\frac{\pi}{2}+x\right)\right)$.
+<div class="al"><b>a)</b> Prova que $f(x)=\cos^3x+\sen^3x$.</div>
+<div class="al"><b>b)</b> Determina, recorrendo a processos exclusivamente analíticos, os valores de $x$ que satisfazem a condição $f(x)=2\cos^3x$.</div>
+<div class="al"><b>c)</b> No intervalo $[0,\pi]$, o gráfico da função $f$ tem um ponto $A$ cuja distância à origem é igual a $2$. Recorrendo às capacidades gráficas da calculadora, determina as coordenadas do ponto $A$, apresentando os valores arredondados às centésimas.<br>Na tua resposta, deves: equacionar o problema; reproduzir num referencial o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver o problema, devidamente identificado(s), incluindo o referencial; indicar as coordenadas do ponto $A$, com a aproximação pedida. Se, nos cálculos intermédios, procederes a arredondamentos, conserva, no mínimo, duas casas decimais.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+Reduções: $\cos\left(x-\frac{\pi}{2}\right)=\sen x$ e $\sen\left(\frac{\pi}{2}+x\right)=\cos x$, logo $f(x)=(1-\sen x\cos x)(\sen x+\cos x)$. <span class="pts">[1 pt]</span>
+<div class="m"><b>Método 1 — desenvolver e usar $1-\cos^2x=\sen^2x$</b>$f(x)=\sen x+\cos x-\sen^2x\cos x-\sen x\cos^2x=\sen x(1-\cos^2x)+\cos x(1-\sen^2x)=\sen x\cdot\sen^2x+\cos x\cdot\cos^2x=\sen^3x+\cos^3x$. ∎ <span class="pts">[2 pts]</span></div>
+<div class="m"><b>Método 2 — soma de cubos (do lado direito para o esquerdo)</b>$a^3+b^3=(a+b)(a^2-ab+b^2)$, logo $\cos^3x+\sen^3x=(\cos x+\sen x)(\cos^2x+\sen^2x-\sen x\cos x)=(\cos x+\sen x)(1-\sen x\cos x)$ ✓.</div>
+<h4 class="sub">b)</h4>
+$\cos^3x+\sen^3x=2\cos^3x\iff\sen^3x=\cos^3x\iff\sen x=\cos x$ (dois números com o mesmo cubo são iguais). <span class="pts">[2 pts]</span><br>Se fosse $\cos x=0$, teríamos também $\sen x=0$, o que é impossível. Então podemos dividir por $\cos x$: $\tg x=1\iff x=\frac{\pi}{4}+k\pi,\ k\in\mathbb{Z}$. <span class="pts">[2 pts]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> escrever só $x=\frac{\pi}{4}+2k\pi$. A tangente repete-se de $\pi$ em $\pi$, por isso $\frac{5\pi}{4}$ também é solução: aí $\sen=\cos=-\frac{\sqrt2}{2}$.</div>
+<h4 class="sub">c)</h4>
+$A(x,f(x))$ está à distância 2 da origem: $\sqrt{x^2+f(x)^2}=2$, com $x\in[0,\pi]$. <span class="pts">[2 pts]</span><br>Calculadora: $y_1=\sqrt{x^2+(\cos^3x+\sen^3x)^2}$ e $y_2=2$. Interseção em $x\approx1{,}77$. Depois calcula $f(1{,}77)\approx0{,}94$, usando mais casas decimais no $x$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-26c1.png" alt="Gráfico de raiz de x² + f(x)² e y = 2 com interseção (1,77 ; 2)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+<div class="graph"><img src="g-26c2.png" alt="Gráfico de f com o ponto A(1,77 ; 0,94)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+$A(1{,}77\,;\,0{,}94)$. <span class="pts">[1 pt]</span><br><span class="tip">Método alternativo de equacionar: $x^2+f(x)^2=4$, com $y_1=x^2+(\cos^3x+\sen^3x)^2$ e $y_2=4$. Dá a mesma abcissa.</span></div></details></div>
+
+<div class="q" id="q27"><span class="n">27.</span> <span class="calc">🖩 calculadora</span><br>Sejam $f$ e $g$ as funções definidas por $f(x)=3\cos(2x)$ e $g(x)=\sen\left(-\frac{\pi}{2}+x\right)+a\cos x$, onde $a$ é um número real superior a 1.
+<div class="al"><b>a)</b> A função $f$ é uma função periódica de período:
+<div class="opts"><span><b>(A)</b> $\frac{\pi}{3}$</span><span><b>(B)</b> $\frac{\pi}{2}$</span><span><b>(C)</b> $\frac{2\pi}{3}$</span><span><b>(D)</b> $\pi$</span></div></div>
+<div class="al"><b>b)</b> Qual é o contradomínio da função $g$, para qualquer valor de $a$ superior a 1?
+<div class="opts"><span><b>(A)</b> $[a-1,a+1]$</span><span><b>(B)</b> $[1-a,a-1]$</span><span><b>(C)</b> $[-a,a]$</span><span><b>(D)</b> $\left[-\frac{a}{2},\frac{a}{2}\right]$</span></div></div>
+<div class="al"><b>c)</b> Considerando $a=4$, e recorrendo à calculadora gráfica, determina as abcissas, arredondadas às centésimas, dos pontos de interseção dos gráficos das funções $f$ e $g$ pertencentes ao intervalo $]0,2\pi[$.<br>Na tua resposta: apresenta uma equação que te permita resolver o problema; reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver a equação, e apresenta as coordenadas do(s) ponto(s) relevante(s) arredondadas às centésimas.</div>
+<div class="al"><b>d)</b> Considera, num referencial o.n. $Oxy$, o gráfico da função $f$, representado no intervalo $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$, e um triângulo $[OAP]$. Sabe-se que: $A$ e $P$ são pontos do gráfico de $f$; $A$ tem abcissa positiva e esta é o zero da função $f$ no intervalo considerado; $P$ é um ponto do gráfico da função $f$ que pertence ao segundo ou ao terceiro quadrantes.<br>Determina, recorrendo à calculadora gráfica, a(s) abcissa(s) do ponto $P$, de modo que a área do triângulo $[OAP]$ seja igual a $\frac12$. Na tua resposta deves: equacionar o problema; reproduzir, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permita(m) resolver a equação, devidamente identificado(s), incluindo o referencial; indicar a(s) abcissa(s) do ponto $P$, com arredondamento às milésimas.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+$P=\frac{2\pi}{2}=\pi$, opção (D).
+<h4 class="sub">b)</h4>
+$\sen\left(x-\frac{\pi}{2}\right)=-\cos x$, logo $g(x)=-\cos x+a\cos x=(a-1)\cos x$. Como $a-1&gt;0$, $D'_g=[-(a-1),\ a-1]=[1-a,\ a-1]$, opção (B).
+<h4 class="sub">c)</h4>
+Com $a=4$: $g(x)=3\cos x$. <b>Equação:</b> $3\cos(2x)=3\cos x$, com $x\in\,]0,2\pi[$.
+<div class="graph"><img src="g-27c.png" alt="Gráficos de f e g (a = 4) com interseções (2,09 ; −1,5) e (4,19 ; −1,5)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Abcissas: $2{,}09$ e $4{,}19$.
+<div class="m"><b>Método 2 (analítico)</b>$\cos(2x)=\cos x\iff2x=x+2k\pi\ \vee\ 2x=-x+2k\pi\iff x=2k\pi\ \vee\ x=\frac{2k\pi}{3}$. Em $]0,2\pi[$: $\frac{2\pi}{3}\approx2{,}09$ e $\frac{4\pi}{3}\approx4{,}19$ ✓.</div>
+<h4 class="sub">d)</h4>
+<b>Ponto $A$:</b> $3\cos(2x)=0$ com $x\in\left]0,\frac{\pi}{2}\right]$ dá $2x=\frac{\pi}{2}$, logo $x=\frac{\pi}{4}$ e $A\left(\frac{\pi}{4},0\right)$. <span class="pts">[1 pt]</span><br><b>Área:</b> a base $[OA]$ está sobre o eixo $Ox$, com comprimento $\frac{\pi}{4}$. A altura é a distância de $P$ ao eixo, $|f(x)|$. <span class="pts">[2 pts]</span><br>$\dfrac{\frac{\pi}{4}\cdot|3\cos(2x)|}{2}=\frac12$, com $x\in\left[-\frac{\pi}{2},0\right[$ (2.º ou 3.º quadrante, logo $x&lt;0$).<br>Calculadora: $y_1=\frac{\pi}{8}|3\cos(2x)|$ e $y_2=0{,}5$ em $\left[-\frac{\pi}{2},0\right]$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-27d.png" alt="Gráfico de (π/8)|3cos(2x)| e y = 0,5 com interseções (−1,005 ; 0,5) e (−0,566 ; 0,5)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+$x\approx-1{,}005$ (com $f&lt;0$, logo $P$ no 3.º quadrante) <b>ou</b> $x\approx-0{,}566$ ($f&gt;0$, logo $P$ no 2.º quadrante). As duas servem. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> esquecer o <b>módulo</b> na altura (uma altura nunca é negativa). Sem o módulo perdes a solução do 3.º quadrante.</div></div></details></div>
+<p style="text-align:center;font-weight:700;margin-top:24px">FIM DA FICHA</p>
+</section>
+
+<section id="respostas">
+<h2>Respostas rápidas</h2>
+<p class="small">Primeiro corrige com esta tabela. Depois lê a resolução completa (em cada item, «Ver solução», ou na secção <a href="#resolucoes">Resoluções</a>) só dos itens que erraste ou em que hesitaste. Os valores <b style="color:var(--g)">[x pts]</b> indicam como os pontos se distribuem pelos passos, como nos critérios de correção.</p>
+<div class="tw"><table>
+<tr><th>Item</th><th>Resposta</th><th>Pontos</th></tr>
+<tr><td><a href="#q1">1</a></td><td>a) $D_f=\mathbb{R}$, $D'_f=[1,9]$; b) $0\notin[1,9]$; c) $f\left(x+\frac{2\pi}{3}\right)=f(x)$</td><td>8</td></tr>
+<tr><td><a href="#q2">2</a></td><td>(C) $\pi$</td><td>4</td></tr>
+<tr><td><a href="#q3">3</a></td><td>Máximo: 5 cm; mínimo: 1 cm</td><td>5</td></tr>
+<tr><td><a href="#q4">4</a></td><td>(A) $\pi$</td><td>4</td></tr>
+<tr><td><a href="#q5">5</a></td><td>(A) $[4,6]$</td><td>4</td></tr>
+<tr><td><a href="#q6">6</a></td><td>a) —; b) $D=\mathbb{R}$, $D'=[0,4]$; c) $x=\frac{\pi}{2}+2k\pi,\ k\in\mathbb{Z}$</td><td>8</td></tr>
+<tr><td><a href="#q7">7</a></td><td>(C) três soluções</td><td>4</td></tr>
+<tr><td><a href="#q8">8</a></td><td>a) 15 oscilações; b) $t\approx1{,}33$ s; c) início: Anabela mais perto (25 cm vs 30 cm); maior distância: Anabela (55 cm vs 50 cm); mais oscilações: Alice (15 vs 3,75 por minuto)</td><td>11</td></tr>
+<tr><td><a href="#q9">9</a></td><td>Mín. 22 °C às 2 h; máx. 38 °C às 14 h; acima de 30 °C entre as 8 h e as 20 h, logo o Joaquim tinha razão</td><td>7</td></tr>
+<tr><td><a href="#q10">10</a></td><td>a) $f\left(x+\frac{2\pi}{3}\right)=f(x)$; b) (D) 8</td><td>7</td></tr>
+<tr><td><a href="#q11">11</a></td><td>$t\approx0{,}67$ s, $t=2$ s e $t\approx2{,}67$ s</td><td>6</td></tr>
+<tr><td><a href="#q12">12</a></td><td>(D) apenas II é verdadeira</td><td>4</td></tr>
+<tr><td><a href="#q13">13</a></td><td>a) (C) 22; b) $\alpha\approx0{,}94$</td><td>10</td></tr>
+<tr><td><a href="#q14">14</a></td><td>a) (D); b) (A) $\frac{2}{\cos\alpha}$</td><td>8</td></tr>
+<tr><td><a href="#q15">15</a></td><td>Área $\approx2{,}1$ (exato: $\frac{2\pi}{3}$)</td><td>6</td></tr>
+<tr><td><a href="#q16">16</a></td><td>a) —; b) $D=\mathbb{R}$, $D'=[0,4]$, zeros $x=\pi+2k\pi$; c) $g(\alpha)=2+\frac{3\sqrt{10}}{5}$</td><td>10</td></tr>
+<tr><td><a href="#q17">17</a></td><td>$a=2$, $k=3$</td><td>5</td></tr>
+<tr><td><a href="#q18">18</a></td><td>(D) $a=3$, $b=2$</td><td>4</td></tr>
+<tr><td><a href="#q19">19</a></td><td>(B) 99 (49 maximizantes + 50 minimizantes)</td><td>4</td></tr>
+<tr><td><a href="#q20">20</a></td><td>$a=2$, $b=3$</td><td>5</td></tr>
+<tr><td><a href="#q21">21</a></td><td>a) (C); b) —</td><td>8</td></tr>
+<tr><td><a href="#q22">22</a></td><td>5 h 42 min</td><td>6</td></tr>
+<tr><td><a href="#q23">23</a></td><td>a) (A); b) $x\approx-2{,}79;\ -0{,}70;\ 1{,}40;\ 2{,}09$; c) $x\approx0{,}8$</td><td>14</td></tr>
+<tr><td><a href="#q24">24</a></td><td>Por exemplo, $a=1$, $b=2$, $c=2$, $d=-\frac{\pi}{3}$</td><td>6</td></tr>
+<tr><td><a href="#q25">25</a></td><td>a) (B) 3; b) $A(2{,}38\,;\,2{,}38)$, $B(-0{,}85\,;\,0{,}85)$, $\overline{AB}\approx3{,}6$</td><td>10</td></tr>
+<tr><td><a href="#q26">26</a></td><td>a) —; b) $x=\frac{\pi}{4}+k\pi,\ k\in\mathbb{Z}$; c) $A(1{,}77\,;\,0{,}94)$</td><td>13</td></tr>
+<tr><td><a href="#q27">27</a></td><td>a) (D) $\pi$; b) (B); c) $2{,}09$ e $4{,}19$; d) $x\approx-1{,}005$ ou $x\approx-0{,}566$</td><td>19</td></tr>
+</table></div>
+</section>
+
+<section id="tecnicas">
+<h2>Técnicas (explicadas uma vez, usadas em vários exercícios)</h2>
+<div class="tech"><h3>T1 — Contradomínio de $f(x)=a+b\sen(cx+d)$ ou $a+b\cos(cx+d)$</h3>
+<p><b>Método das desigualdades (é o que se escreve no teste):</b> parte de $-1\le\sen(\dots)\le1$, multiplica por $b$ e soma $a$ a todos os membros.</p>
+<p>⚠️ Se $b&lt;0$, ao multiplicar <b>troca-se o sentido</b> das desigualdades.</p>
+<p><b>Atalho para confirmar:</b> $D'=[a-|b|,\ a+|b|]$. O $a$ é a "linha do meio" e o $|b|$ é a "amplitude". Os números $c$ e $d$ <b>não</b> mexem no contradomínio, desde que o domínio seja $\mathbb{R}$ ou pelo menos um período inteiro.</p>
+<p><b>Zeros?</b> Se $0\notin D'$, a função não tem zeros. Uma imagem $y_0$ é atingida se e só se $y_0\in D'$.</p></div>
+<div class="tech"><h3>T2 — Período</h3>
+<p>$\sen(cx+d)$ e $\cos(cx+d)$ têm período $\dfrac{2\pi}{|c|}$; $\tg(cx+d)$ tem período $\dfrac{\pi}{|c|}$. O $a$, o $b$ e o $d$ não mudam o período.</p>
+<p><b>Mostrar que $P$ é período:</b> provar que $f(x+P)=f(x)$ para todo o $x$ do domínio. Põe parênteses: $c(x+P)+d=cx+d+cP$, e vê que $cP$ é uma volta completa ($2\pi$).</p>
+<p><b>Num gráfico:</b> o período é a distância entre dois máximos consecutivos (e não entre um máximo e um mínimo, que é meio período).</p>
+<p><b>Em problemas:</b> oscilações por minuto $=\dfrac{60}{\text{período em segundos}}$.</p></div>
+<div class="tech"><h3>T3 — Equações trigonométricas e soluções num intervalo</h3>
+<div class="tw"><table><tr><th>Equação</th><th>Solução geral ($k\in\mathbb{Z}$)</th></tr>
+<tr><td>$\sen x=\sen\alpha$</td><td>$x=\alpha+2k\pi\ \vee\ x=\pi-\alpha+2k\pi$</td></tr>
+<tr><td>$\cos x=\cos\alpha$</td><td>$x=\alpha+2k\pi\ \vee\ x=-\alpha+2k\pi$</td></tr>
+<tr><td>$\tg x=\tg\alpha$</td><td>$x=\alpha+k\pi$</td></tr>
+<tr><td>$\sen x=1,\ -1,\ 0$</td><td>$\frac{\pi}{2}+2k\pi;\ -\frac{\pi}{2}+2k\pi;\ k\pi$</td></tr>
+<tr><td>$\cos x=1,\ -1,\ 0$</td><td>$2k\pi;\ \pi+2k\pi;\ \frac{\pi}{2}+k\pi$</td></tr></table></div>
+<p><b>Contar soluções num intervalo:</b> escreve a solução geral, substitui $k=0,1,2,\dots$ e $k=-1,-2,\dots$ e fica só com as que estão dentro do intervalo. Cuidado com os extremos abertos ou fechados.</p></div>
+<div class="tech"><h3>T4 — Ler os parâmetros num gráfico</h3>
+<p>Linha do meio: $a=\dfrac{\text{máx}+\text{mín}}{2}$. Amplitude: $|b|=\dfrac{\text{máx}-\text{mín}}{2}$. Período $\to|c|$ (Técnica T2).</p>
+<p>Por fim, usa um ponto conhecido (máximo, zero ou valor dado) para decidir o sinal de $b$ ou o valor de $d$. <b>Verifica sempre</b>, substituindo esse ponto no fim.</p></div>
+<div class="tech"><h3>T5 — Domínios com tangente e frações</h3>
+<p>$\tg x$ existe se e só se $\cos x\ne0\iff x\ne\frac{\pi}{2}+k\pi$. Numa fração, o <b>denominador</b> tem de ser diferente de $0$. Junta todas as condições.</p>
+<p>O mesmo conjunto pode ser escrito de formas diferentes. Por exemplo, $\left\{\frac{\pi}{2}+k\pi\right\}=\left\{-\frac{\pi}{2}+k\pi\right\}$. Testa com $k=0,1,-1$.</p></div>
+<div class="tech"><h3>T6 — Provar identidades ("Prova que…", "Mostra que…")</h3>
+<p>(1) Começa pelo lado <b>mais complicado</b> e chega ao outro; nunca "passes termos" de um lado para o outro. (2) Ferramentas: $\sen^2+\cos^2=1$, $\tg=\frac{\sen}{\cos}$, $1+\tg^2=\frac{1}{\cos^2}$, casos notáveis, denominador comum, pôr em evidência. (3) Termina com "∎" ou "como queríamos demonstrar".</p></div>
+<div class="tech"><h3>T7 — Itens de calculadora: como se responde para ter a cotação toda</h3>
+<p><b>1. Equação</b> (vale pontos sozinha): escreve-a com as funções e o intervalo.<br><b>2. Gráficos:</b> desenha o referencial com a janela usada, os gráficos com nome ($y_1=\dots$, $y_2=\dots$) e a forma aproximada.<br><b>3. Pontos relevantes:</b> marca-os no gráfico com as coordenadas arredondadas como pedido (normalmente às centésimas).<br><b>4. Resposta</b> com o arredondamento pedido e as unidades.</p>
+<p>⚠️ Calculadora em <b>radianos</b>. ⚠️ Nos cálculos intermédios conserva pelo menos 2 casas decimais (ou mais, se pedirem). ⚠️ Em problemas de horas: $0{,}71\text{ h}=0{,}71\times60$ min.</p>
+<p><b>Truque:</b> sempre que dê para resolver analiticamente (como nos exercícios 11, 22 ou 27c), faz as contas também para <b>confirmar</b> o valor da máquina.</p></div>
+</section>
+
+<section id="resolucoes">
+<h2>Resoluções completas</h2>
+<div class="q" id="r1"><span class="n"><a href="#q1" style="color:inherit;text-decoration:none">Exercício 1</a></span><div class="sb"><h4 class="sub">a)</h4>
+O cosseno está definido para todos os reais, logo $D_f=\mathbb{R}$.<br>$-1\le\cos(3x+2)\le1\Rightarrow-4\le4\cos(3x+2)\le4\Rightarrow1\le f(x)\le9$, logo $D'_f=[1,9]$.
+<h4 class="sub">b)</h4>
+<div class="m"><b>Método 1 — pelo contradomínio</b>Um zero é um $x$ com $f(x)=0$. Como $0\notin[1,9]$, nenhuma imagem é $0$, logo $f$ não tem zeros.</div>
+<div class="m"><b>Método 2 — resolver a equação</b>$5+4\cos(3x+2)=0\iff\cos(3x+2)=-\frac54$, o que é <b>impossível</b> porque $-\frac54&lt;-1$.</div>
+<h4 class="sub">c)</h4>
+<b>Técnica T2:</b> para mostrar que $P$ é período, mostra-se que $f(x+P)=f(x)$ para todo o $x$ do domínio.<br>$f\left(x+\frac{2\pi}{3}\right)=5+4\cos\left(3\left(x+\frac{2\pi}{3}\right)+2\right)=5+4\cos(3x+2+2\pi)=5+4\cos(3x+2)=f(x)$.<br>Como $D_f=\mathbb{R}$, $x+\frac{2\pi}{3}$ também pertence ao domínio. Logo $\frac{2\pi}{3}$ é período de $f$. ∎
+<div class="box trap"><b>⚠️ Mini-erro:</b> esquecer os parênteses: $3\left(x+\frac{2\pi}{3}\right)=3x+2\pi$ e <b>não</b> $3x+\frac{2\pi}{3}$.</div></div></div>
+<div class="q" id="r2"><span class="n"><a href="#q2" style="color:inherit;text-decoration:none">Exercício 2</a></span><div class="sb">O período é a distância entre <b>dois máximos consecutivos</b> (ou dois mínimos consecutivos).<br>Máximos $A$ e $C$: em $x=-\frac{\pi}{4}$ e $x=\frac{3\pi}{4}$, logo $P=\frac{3\pi}{4}-\left(-\frac{\pi}{4}\right)=\pi$.<br><b>Confirmação com os mínimos:</b> $B$ em $\frac{\pi}{4}$ e $D$ em $\frac{5\pi}{4}$ estão à distância $\pi$ ✓.
+<div class="box trap"><b>⚠️ Erro típico:</b> medir de um máximo até ao mínimo seguinte. Isso dá só <b>meio</b> período, $\frac{\pi}{2}$, que é a opção-armadilha (B).</div>
+<span class="ans">Resposta: (C)</span></div></div>
+<div class="q" id="r3"><span class="n"><a href="#q3" style="color:inherit;text-decoration:none">Exercício 3</a></span><div class="sb"><b>1)</b> $-1\le\cos(\pi t+\pi)\le1$. Multiplicando por 2: $-2\le2\cos(\pi t+\pi)\le2$. Somando 3: $1\le h(t)\le5$. <span class="pts">[3 pts]</span><br><b>2) Confirmar que os extremos são atingidos em $[0,4]$:</b> quando $t$ vai de 0 a 4, o argumento $\pi t+\pi$ vai de $\pi$ a $5\pi$, que são duas voltas completas. Logo o cosseno passa por $1$ e por $-1$. Por exemplo, $h(0)=3+2\cos\pi=1$ e $h(1)=3+2\cos2\pi=5$. <span class="pts">[1 pt]</span><br>Distância máxima: <b>5 cm</b>; distância mínima: <b>1 cm</b>. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> num problema com domínio restrito (aqui $[0,4]$), confirma sempre que o cosseno chega mesmo a $1$ e a $-1$ dentro do domínio. Se o intervalo fosse pequeno, o contradomínio podia ser menor.</div></div></div>
+<div class="q" id="r4"><span class="n"><a href="#q4" style="color:inherit;text-decoration:none">Exercício 4</a></span><div class="sb">Pela Técnica T2: $P=\dfrac{2\pi}{|c|}=\dfrac{2\pi}{2}=\pi$. Os números $6$ e $-3$ <b>não</b> afetam o período: só mexem na altura e na posição vertical do gráfico.<br><span class="ans">Resposta: (A)</span></div></div>
+<div class="q" id="r5"><span class="n"><a href="#q5" style="color:inherit;text-decoration:none">Exercício 5</a></span><div class="sb">Pela Técnica T1: $-1\le\cos(\pi t)\le1$; somando 5 a todos os membros, $4\le d(t)\le6$.<br><b>Método rápido:</b> numa função $a+b\cos(\dots)$ o contradomínio é $[a-|b|,\ a+|b|]=[5-1,5+1]=[4,6]$.<br><span class="ans">Resposta: (A)</span></div></div>
+<div class="q" id="r6"><span class="n"><a href="#q6" style="color:inherit;text-decoration:none">Exercício 6</a></span><div class="sb"><h4 class="sub">a)</h4>
+<div class="m"><b>Método 1 — desenvolver os casos notáveis</b>$(1-\sen x)^2=1-2\sen x+\sen^2x$ e $(\sen x+1)(\sen x-1)=\sen^2x-1$ (diferença de quadrados).<br>$f(x)=1-2\sen x+\sen^2x-\sen^2x+1=2-2\sen x$. ∎</div>
+<div class="m"><b>Método 2 — pôr em evidência</b>$-(\sen x+1)(\sen x-1)=(1+\sen x)(1-\sen x)$, logo $f(x)=(1-\sen x)\big[(1-\sen x)+(1+\sen x)\big]=(1-\sen x)\cdot2$. ∎</div>
+<h4 class="sub">b)</h4>
+$D_f=\mathbb{R}$. $-1\le\sen x\le1$; multiplicando por $-2$ (<b>troca o sentido</b>): $2\ge-2\sen x\ge-2$; somando 2: $4\ge f(x)\ge0$. Logo $D'_f=[0,4]$.
+<h4 class="sub">c)</h4>
+$2-2\sen x=0\iff\sen x=1\iff x=\frac{\pi}{2}+2k\pi,\ k\in\mathbb{Z}$.<br><span class="tip">Nota: $\sen x=1$ só acontece no "topo" do círculo, por isso há só uma família de soluções. Não há uma segunda família do tipo $\pi-\alpha$, porque $\pi-\frac{\pi}{2}=\frac{\pi}{2}$ é o mesmo ângulo.</span></div></div>
+<div class="q" id="r7"><span class="n"><a href="#q7" style="color:inherit;text-decoration:none">Exercício 7</a></span><div class="sb">$\tg^2x=1\iff\tg x=1\ \vee\ \tg x=-1$.
+<div class="m"><b>Método 1 — soluções gerais (Técnica T3)</b>$\tg x=1\iff x=\frac{\pi}{4}+k\pi$, que dá $\frac{\pi}{4}$ e $\frac{5\pi}{4}$ no intervalo ($\frac{9\pi}{4}$ já passa de $\frac{3\pi}{2}$).<br>$\tg x=-1\iff x=-\frac{\pi}{4}+k\pi$, que dá só $\frac{3\pi}{4}$ ($\frac{7\pi}{4}$ fica de fora).<br>Total: <b>3 soluções</b>.</div>
+<div class="m"><b>Método 2 — círculo trigonométrico</b>As retas $y=x$ e $y=-x$ cortam o círculo em $\frac{\pi}{4},\frac{3\pi}{4},\frac{5\pi}{4},\frac{7\pi}{4}$. Até $\frac{3\pi}{2}$ (exclusive) só ficam as três primeiras.</div>
+<span class="ans">Resposta: (C)</span></div></div>
+<div class="q" id="r8"><span class="n"><a href="#q8" style="color:inherit;text-decoration:none">Exercício 8</a></span><div class="sb"><h4 class="sub">a)</h4>
+Período: $P=\dfrac{2\pi}{\pi/2}=4$ s (Técnica T2). Num minuto: $\dfrac{60}{4}=15$ oscilações.
+<h4 class="sub">b)</h4>
+<b>Atenção às unidades:</b> $0{,}45$ m $=45$ cm. <b>Equação:</b> $d(t)=45$, com $t&gt;0$. <span class="pts">[1 pt]</span><br>Na calculadora: $y_1=40-10\cos\left(\frac{\pi x}{2}\right)$ e $y_2=45$, janela $[0,8]\times[25,55]$. A primeira interseção é $(1{,}33\,;\,45)$. <span class="pts">[3 pts: gráficos + ponto]</span>
+<div class="graph"><img src="g-08.png" alt="Gráficos de y1 = d(t) e y2 = 45, com interseções (1,33 ; 45) e (2,67 ; 45)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Resposta: $t\approx1{,}33$ s. <span class="pts">[1 pt]</span><br><b>Método 2 (analítico, para confirmar):</b> $40-10\cos\frac{\pi t}{2}=45\iff\cos\frac{\pi t}{2}=-\frac12$. A primeira solução positiva é $\frac{\pi t}{2}=\frac{2\pi}{3}$, logo $t=\frac43\approx1{,}33$ ✓.
+<h4 class="sub">c)</h4>
+Tópicos que a composição deve ter (1 ponto cada):<ul>
+<li><b>Início:</b> $d(0)=40-10=30$ cm e $m(0)=40-15=25$ cm. A bola da <b>Anabela</b> estava mais perto do solo.</li>
+<li><b>Distância máxima:</b> a da Alice vai até $40+10=50$ cm e a da Anabela até $40+15=55$ cm. A da <b>Anabela</b> chegou mais longe do solo. No primeiro minuto atinge mesmo o máximo, porque o período dela é 16 s, metade do período é 8 s e $8&lt;60$.</li>
+<li><b>Oscilações:</b> o período da Anabela é $\frac{2\pi}{\pi/8}=16$ s, o que dá $\frac{60}{16}=3{,}75$ oscilações por minuto, contra 15 da Alice. A bola da <b>Alice</b> oscilou muito mais (mais depressa).</li></ul></div></div>
+<div class="q" id="r9"><span class="n"><a href="#q9" style="color:inherit;text-decoration:none">Exercício 9</a></span><div class="sb">Na calculadora: $y_1=30+8\cos\left(\frac{\pi x+10\pi}{12}\right)$ e $y_2=30$, janela $[0,24]\times[18,42]$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-09.png" alt="Gráfico de A(t) com mínimo (2 ; 22), máximo (14 ; 38) e interseções com y = 30 em (8 ; 30) e (20 ; 30)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+<b>Composição (tópicos):</b> <span class="pts">[4 pts]</span><ul>
+<li>Entre as 0 h e as 2 h a temperatura desce até ao <b>mínimo de 22 °C, às 2 h</b>.</li>
+<li>Entre as 2 h e as 14 h sobe até ao <b>máximo de 38 °C, às 14 h</b>; depois volta a descer até às 24 h.</li>
+<li>A temperatura está <b>acima de 30 °C entre as 8 h e as 20 h</b>, que são os pontos de interseção $(8\,;\,30)$ e $(20\,;\,30)$.</li></ul>
+<b>Conclusão:</b> a tarde (das 12 h às 20 h) está dentro desse intervalo, por isso o Joaquim <b>tinha razão</b>. <span class="pts">[1 pt]</span>
+<div class="m"><b>Método 2 — confirmar analiticamente</b>Máximo quando $\frac{\pi t+10\pi}{12}=2\pi$, ou seja, $t=14$. Mínimo quando $\frac{\pi t+10\pi}{12}=\pi$, ou seja, $t=2$.<br>$A(t)&gt;30\iff\cos(\dots)&gt;0$. Isso acontece quando o argumento está em $\left]\frac{3\pi}{2},\frac{5\pi}{2}\right[$, o que dá $t\in\,]8,20[$ ✓.</div></div></div>
+<div class="q" id="r10"><span class="n"><a href="#q10" style="color:inherit;text-decoration:none">Exercício 10</a></span><div class="sb"><h4 class="sub">a)</h4>
+$f\left(x+\frac{2\pi}{3}\right)=4-3\sen\left(3x+2\pi+\frac{\pi}{5}\right)=4-3\sen\left(3x+\frac{\pi}{5}\right)=f(x)$, para todo o $x\in\mathbb{R}$. ∎ (Mesma técnica do exercício 1c.)
+<h4 class="sub">b)</h4>
+Seja $\theta=3x+\frac{\pi}{5}$. Então:<br>$f\left(x-\frac{\pi}{2}\right)=4-3\sen\left(\theta-\frac{3\pi}{2}\right)=4-3\cos\theta$, porque $\sen\left(\theta-\frac{3\pi}{2}\right)=\sen\left(\theta+\frac{\pi}{2}\right)=\cos\theta$.<br>$f\left(x+\frac{\pi}{2}\right)=4-3\sen\left(\theta+\frac{3\pi}{2}\right)=4-3(-\cos\theta)=4+3\cos\theta$.<br>Soma: $8$.<br><b>Método 2 — testar $x=0$:</b> $f\left(-\frac{\pi}{2}\right)+f\left(\frac{\pi}{2}\right)=8-3\left[\sen\left(-\frac{3\pi}{2}+\frac{\pi}{5}\right)+\sen\left(\frac{3\pi}{2}+\frac{\pi}{5}\right)\right]=8-3\left[\cos\frac{\pi}{5}-\cos\frac{\pi}{5}\right]=8$. Com $x=0$, a opção (A) daria $4-3\cos\frac{\pi}{5}\approx1{,}6$ e a (B) cerca de $3{,}1$. Só (D) serve.<br><span class="ans">Resposta b): (D)</span></div></div>
+<div class="q" id="r11"><span class="n"><a href="#q11" style="color:inherit;text-decoration:none">Exercício 11</a></span><div class="sb"><b>1) Distância $\overline{OA}$:</b> como $P=A$ em $t=0$, $\overline{OA}=d(0)=1+\frac13\sen\frac{\pi}{6}=1+\frac16=\frac76$ m. <span class="pts">[1 pt]</span><br><b>2) Equação:</b> $d(t)=\frac76$, com $t\in\,]0,3]$. <span class="pts">[1 pt]</span><br><b>3) Calculadora:</b> $y_1=1+\frac13\sen\left(\pi x+\frac{\pi}{6}\right)$ e $y_2=\frac76$, janela $[0,3]\times[0{,}5\,;\,1{,}5]$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-11.png" alt="Gráfico de d(t) e y = 7/6 com interseções (0,67 ; 1,17), (2 ; 1,17) e (2,67 ; 1,17)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Instantes: $t\approx0{,}67$ s, $t=2$ s e $t\approx2{,}67$ s. <span class="pts">[1 pt]</span>
+<div class="m"><b>Método 2 — analítico (para confirmar)</b>$\sen\left(\pi t+\frac{\pi}{6}\right)=\frac12\iff\pi t+\frac{\pi}{6}=\frac{\pi}{6}+2k\pi\ \vee\ \pi t+\frac{\pi}{6}=\frac{5\pi}{6}+2k\pi$, logo $t=2k\ \vee\ t=\frac23+2k$. Em $]0,3]$ ficam $\frac23$, $2$ e $\frac83$ ✓.</div>
+<div class="box trap"><b>⚠️ Mini-erro:</b> a calculadora tem de estar em <b>radianos</b>. Em graus, o gráfico sai praticamente uma reta e não encontras nada.</div></div></div>
+<div class="q" id="r12"><span class="n"><a href="#q12" style="color:inherit;text-decoration:none">Exercício 12</a></span><div class="sb"><b>I (Técnica T5):</b> é preciso $\tg x$ existir ($x\ne\frac{\pi}{2}+k\pi$) <b>e</b> o denominador não ser zero: $\cos^2x-1\ne0\iff\cos^2x\ne1\iff x\ne k\pi$. Juntando as duas condições, $D_f=\mathbb{R}\setminus\left\{\frac{k\pi}{2}\right\}$. A afirmação I esquece os $k\pi$, por isso é <b>falsa</b>.<br><b>II:</b> o domínio "repete-se" de $\pi$ em $\pi$ e $f(x+\pi)=\dfrac{\tg(x+\pi)}{\cos^2(x+\pi)-1}=\dfrac{\tg x}{(-\cos x)^2-1}=f(x)$. É <b>verdadeira</b>.<br><span class="ans">Resposta: (D)</span></div></div>
+<div class="q" id="r13"><span class="n"><a href="#q13" style="color:inherit;text-decoration:none">Exercício 13</a></span><div class="sb"><h4 class="sub">a)</h4>
+A altura máxima é $40+11=51$ e a mínima é $40-11=29$. O diâmetro é a diferença, $51-29=22$ cm. Também podes ver assim: o raio é a amplitude, 11, e o diâmetro é o dobro.
+<h4 class="sub">b)</h4>
+<b>Equação:</b> $h(\alpha+0{,}5)=h(\alpha)+2$, isto é, $40+11\sen(\alpha+0{,}5)=42+11\sen\alpha$, com $\alpha\in[0,\pi]$. <span class="pts">[2 pts]</span><br>Calculadora: $y_1=40+11\sen(x+0{,}5)$ e $y_2=42+11\sen x$, janela $[0,\pi]\times[25,56]$. Interseção: $(0{,}94\,;\,50{,}90)$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-13.png" alt="Gráficos de h(x + 0,5) e h(x) + 2 com interseção (0,94 ; 50,90)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Resposta: $\alpha\approx0{,}94$ rad. <span class="pts">[1 pt]</span>
+<div class="box note"><b>Alternativa:</b> também podes pôr $y_1=h(x+0{,}5)-h(x)$ e $y_2=2$. A abcissa da interseção é a mesma, mas o ponto a apresentar passa a ser $(0{,}94\,;\,2)$.</div></div></div>
+<div class="q" id="r14"><span class="n"><a href="#q14" style="color:inherit;text-decoration:none">Exercício 14</a></span><div class="sb"><h4 class="sub">a)</h4>
+Os denominadores não se podem anular (Técnica T5):<ul>
+<li>$\cos\alpha\ne0\iff\alpha\ne\frac{\pi}{2}+k\pi$ (o "topo" e o "fundo" do círculo);</li>
+<li>$1+\sen\alpha\ne0\iff\sen\alpha\ne-1\iff\alpha\ne\frac{3\pi}{2}+2k\pi$, que já está incluído na condição anterior.</li></ul>
+Domínio: $\mathbb{R}\setminus\left\{\frac{\pi}{2}+k\pi\right\}$, que é o <b>mesmo conjunto</b> que $\mathbb{R}\setminus\left\{-\frac{\pi}{2}+k\pi\right\}$, porque os dois descrevem os pontos $\pm\frac{\pi}{2},\pm\frac{3\pi}{2},\dots$ Logo (D).
+<div class="box trap"><b>⚠️ Armadilha:</b> a resposta certa vem escrita de forma diferente da tua. Antes de dizer "não está nas opções", escreve alguns valores de cada conjunto ($k=0,1,-1$).</div>
+<h4 class="sub">b)</h4>
+Denominador comum: $\dfrac{(1+\sen\alpha)^2+\cos^2\alpha}{\cos\alpha(1+\sen\alpha)}=\dfrac{1+2\sen\alpha+\sen^2\alpha+\cos^2\alpha}{\cos\alpha(1+\sen\alpha)}=\dfrac{2+2\sen\alpha}{\cos\alpha(1+\sen\alpha)}=\dfrac{2(1+\sen\alpha)}{\cos\alpha(1+\sen\alpha)}=\dfrac{2}{\cos\alpha}$.<br><b>Método 2 (testar):</b> com $\alpha=0$ a expressão dá $1+1=2$ e só $\frac{2}{\cos0}=2$ coincide (a (B) também dá 2; desempata com $\alpha=\frac{\pi}{6}$: a expressão dá $\frac{4}{\sqrt3}$, que é igual a (A)).<br><span class="ans">Respostas: a) (D); b) (A)</span></div></div>
+<div class="q" id="r15"><span class="n"><a href="#q15" style="color:inherit;text-decoration:none">Exercício 15</a></span><div class="sb">Calculadora: $y_1=\cos x+\cos(2x)$ em $[0,\pi]$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-15.png" alt="Gráfico de f(x) com pontos (0 ; 2), (1,05 ; 0) e (3,14 ; 0)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+<b>Pontos de interseção com os eixos:</b> com $Oy$, $(0\,;\,2)$, porque $f(0)=1+1=2$; com $Ox$ (zeros), $(1{,}05\,;\,0)$ e $(3{,}14\,;\,0)$. <span class="pts">[2 pts]</span><br>O polígono é o triângulo de vértices $(0;2)$, $(1{,}05;0)$ e $(3{,}14;0)$: base sobre o eixo $Ox$ igual a $3{,}14-1{,}05=2{,}09$ e altura 2.<br>Área $=\frac{2{,}09\times2}{2}\approx2{,}1$. <span class="pts">[2 pts]</span><br><span class="tip">Confirmação exata: os zeros são $\frac{\pi}{3}$ e $\pi$, logo a área é $\frac{(\pi-\pi/3)\cdot2}{2}=\frac{2\pi}{3}\approx2{,}09$ ✓.</span></div></div>
+<div class="q" id="r16"><span class="n"><a href="#q16" style="color:inherit;text-decoration:none">Exercício 16</a></span><div class="sb"><h4 class="sub">a)</h4>
+$g(x)=\sen^2x+1+2\cos x+\cos^2x=(\sen^2x+\cos^2x)+1+2\cos x=1+1+2\cos x=2\cos x+2=2(\cos x+1)$. ∎
+<h4 class="sub">b)</h4>
+$D_g=\mathbb{R}$. $-1\le\cos x\le1\Rightarrow0\le\cos x+1\le2\Rightarrow0\le g(x)\le4$, logo $D'_g=[0,4]$.<br>Zeros: $2(\cos x+1)=0\iff\cos x=-1\iff x=\pi+2k\pi,\ k\in\mathbb{Z}$.
+<h4 class="sub">c)</h4>
+Precisamos de $\cos\alpha$. $\alpha$ está no <b>4.º Q</b>, onde $\cos\alpha&gt;0$ (Técnica T4 da Ficha A).<br>$1+\tg^2\alpha=\frac{1}{\cos^2\alpha}\iff1+\frac19=\frac{1}{\cos^2\alpha}\iff\cos^2\alpha=\frac{9}{10}$, logo $\cos\alpha=\frac{3}{\sqrt{10}}=\frac{3\sqrt{10}}{10}$.<br>$g(\alpha)=2\left(\frac{3\sqrt{10}}{10}+1\right)=2+\frac{3\sqrt{10}}{5}$.
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> não escolher o sinal pelo quadrante. Aqui é o 4.º Q, logo o cosseno é <b>positivo</b>.</div></div></div>
+<div class="q" id="r17"><span class="n"><a href="#q17" style="color:inherit;text-decoration:none">Exercício 17</a></span><div class="sb">Numa função $A\sen(\dots)+B$ com $A&gt;0$, o contradomínio é $[B-A,\ B+A]$ (Técnica T1).<br>Aqui $A=a^2&gt;0$ e $B=\frac{k}{3}$, logo $\frac{k}{3}-a^2=-3$ e $\frac{k}{3}+a^2=5$. <span class="pts">[2 pts]</span><br>Somando as duas equações: $\frac{2k}{3}=2$, logo $k=3$. Subtraindo: $2a^2=8$, logo $a^2=4$ e $a=2$ (porque $a&gt;0$). <span class="pts">[2 pts]</span><br><span class="tip">Método 2: o centro do gráfico é a média $\frac{5+(-3)}{2}=1=\frac{k}{3}$ e a amplitude é metade da diferença, $\frac{5-(-3)}{2}=4=a^2$.</span><br><b>Verificação com os dados:</b> $g\left(\frac{3\pi}{8}\right)=4\sen\left(\frac{3\pi}{4}-\frac{\pi}{4}\right)+1=4\sen\frac{\pi}{2}+1=5$ ✓ e $g\left(\frac{7\pi}{8}\right)=4\sen\frac{3\pi}{2}+1=-3$ ✓. <span class="pts">[1 pt]</span></div></div>
+<div class="q" id="r18"><span class="n"><a href="#q18" style="color:inherit;text-decoration:none">Exercício 18</a></span><div class="sb"><b>Técnica T4 (ler os parâmetros do gráfico):</b><ul>
+<li>Máximo 4 e mínimo $-2$, logo a amplitude é $|a|=\frac{4-(-2)}{2}=3$. Só a opção (D) tem $|a|=3$.</li>
+<li>Confirmação com o período: máximos consecutivos em $-\frac{7\pi}{12}$ e $\frac{5\pi}{12}$, à distância $\pi$. Então $\frac{2\pi}{b}=\pi$, logo $b=2$ ✓.</li>
+<li>Confirmação do sinal: $f\left(\frac{5\pi}{12}\right)=1+3\sen\left(\frac{5\pi}{6}-\frac{\pi}{3}\right)=1+3\sen\frac{\pi}{2}=4$ ✓ (é mesmo um máximo).</li></ul>
+<span class="ans">Resposta: (D)</span></div></div>
+<div class="q" id="r19"><span class="n"><a href="#q19" style="color:inherit;text-decoration:none">Exercício 19</a></span><div class="sb"><b>Maximizantes:</b> $\cos(2x)=1\iff2x=2k\pi\iff x=k\pi$. Em $]0,50\pi[$ (extremos excluídos) fica $k=1,2,\dots,49$, ou seja, <b>49</b>.<br><b>Minimizantes:</b> $\cos(2x)=-1\iff2x=\pi+2k\pi\iff x=\frac{\pi}{2}+k\pi$. Para ficar em $]0,50\pi[$, $k$ vai de 0 a 49, ou seja, <b>50</b>.<br>Total: $49+50=99$.<br><b>Método 2 (pelo período):</b> o período é $\pi$. Divide $[0,50\pi[$ em 50 blocos $[k\pi,(k+1)\pi[$. Cada bloco tem um máximo, no início ($x=k\pi$), e um mínimo, no meio. Isso daria $50+50=100$. Mas o máximo do primeiro bloco é $x=0$, que está excluído porque o intervalo é aberto. Fica $100-1=99$.
+<div class="box trap"><b>⚠️ Mini-erro:</b> num intervalo <b>aberto</b>, verifica sempre se os extremos do intervalo são maximizantes ou minimizantes.</div>
+<span class="ans">Resposta: (B)</span></div></div>
+<div class="q" id="r20"><span class="n"><a href="#q20" style="color:inherit;text-decoration:none">Exercício 20</a></span><div class="sb">$-1\le\sen\left(2x-\frac{\pi}{6}\right)\le1$; multiplicando por $b&gt;0$ e somando $a-3$: $a-3-b\le f(x)\le a-3+b$. <span class="pts">[2 pts]</span><br>Logo $\begin{cases}a-3-b=-4\\a-3+b=2\end{cases}$. Somando: $2a-6=-2$, logo $a=2$. Substituindo: $-1+b=2$, logo $b=3$. <span class="pts">[3 pts]</span><br><span class="tip">Igual ao exercício 17.</span></div></div>
+<div class="q" id="r21"><span class="n"><a href="#q21" style="color:inherit;text-decoration:none">Exercício 21</a></span><div class="sb"><h4 class="sub">a)</h4>
+A tangente existe para $x\ne\frac{\pi}{2}+k\pi$. O denominador $1+\tg^2x\ge1$ nunca é zero. Logo (C).
+<h4 class="sub">b)</h4>
+<div class="m"><b>Método 1 — usar $1+\tg^2x=\frac{1}{\cos^2x}$</b>$g(x)=(1+\tg x)^2\cdot\cos^2x=\big[\cos x(1+\tg x)\big]^2=\left[\cos x+\cos x\cdot\frac{\sen x}{\cos x}\right]^2=(\cos x+\sen x)^2$. ∎</div>
+<div class="m"><b>Método 2 — passar tudo a senos e cossenos</b>$1+\tg x=\frac{\cos x+\sen x}{\cos x}$ e $1+\tg^2x=\frac{\cos^2x+\sen^2x}{\cos^2x}=\frac{1}{\cos^2x}$. Então $g(x)=\dfrac{(\cos x+\sen x)^2/\cos^2x}{1/\cos^2x}=(\cos x+\sen x)^2$. ∎</div></div></div>
+<div class="q" id="r22"><span class="n"><a href="#q22" style="color:inherit;text-decoration:none">Exercício 22</a></span><div class="sb">$h(0)=8+5\sen1\approx12{,}21$ m. <b>Equação:</b> $h(t)=h(0)$, com $t&gt;0$. <span class="pts">[1 pt]</span><br>Calculadora: $y_1=8+5\sen(0{,}2x+1)$ e $y_2=8+5\sen(1)$, janela $[0,48]\times[0,16]$. A primeira interseção depois de $t=0$ é $(5{,}71\,;\,12{,}21)$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-22.png" alt="Gráfico de h(t) e y = h(0) ≈ 12,21 com pontos (0 ; 12,21) e (5,71 ; 12,21)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Conversão: $0{,}71$ h. Usando mais casas ($5{,}708$ h), $0{,}708\times60\approx42{,}5$, logo <b>42 min</b>. Resposta: <b>5 h 42 min</b>. <span class="pts">[2 pts]</span>
+<div class="box trap"><b>⚠️ Mini-erro clássico:</b> 5,71 h <b>não</b> é 5 h 71 min! Multiplica a parte decimal por 60. E conserva pelo menos duas casas decimais nos cálculos intermédios: com $0{,}71\times60=42{,}6$ arredondarias para 43 min e perdias pontos.</div>
+<div class="m"><b>Método 2 — analítico</b>$\sen(0{,}2t+1)=\sen1\iff0{,}2t+1=1+2k\pi\ \vee\ 0{,}2t+1=\pi-1+2k\pi$. A primeira solução com $t&gt;0$ vem da segunda família com $k=0$: $0{,}2t=\pi-2$, logo $t=5(\pi-2)\approx5{,}708$ h ✓.</div></div></div>
+<div class="q" id="r23"><span class="n"><a href="#q23" style="color:inherit;text-decoration:none">Exercício 23</a></span><div class="sb"><h4 class="sub">a)</h4>
+$g\left(x+\frac{\pi}{2}\right)=-2\cos(2x+\pi)+1=2\cos(2x)+1$.<br>$f\left(x-\frac{\pi}{6}\right)=2\cos\left(-x+\frac{\pi}{6}+\frac{\pi}{3}\right)+1=2\cos\left(\frac{\pi}{2}-x\right)+1=2\sen x+1$.<br>Diferença: $2\cos(2x)+1-2\sen x-1=2\cos(2x)-2\sen x$, opção (A).
+<h4 class="sub">b)</h4>
+<b>Equação:</b> $f(x)=g(x)$, com $x\in[-\pi,\pi]$. Calculadora: $y_1=2\cos\left(-x+\frac{\pi}{3}\right)+1$, $y_2=-2\cos(2x)+1$, janela $[-\pi,\pi]\times[-1{,}5\,;\,3{,}5]$.
+<div class="graph"><img src="g-23b.png" alt="Gráficos de f e g com interseções em −2,79; −0,70; 1,40; 2,09" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Abcissas: $-2{,}79;\ -0{,}70;\ 1{,}40;\ 2{,}09$.
+<div class="m"><b>Método 2 (analítico, para confirmar)</b>$2\cos\left(\frac{\pi}{3}-x\right)+1=-2\cos2x+1\iff\cos\left(\frac{\pi}{3}-x\right)=\cos(\pi-2x)$, usando $-\cos\theta=\cos(\pi-\theta)$. Então $\frac{\pi}{3}-x=\pm(\pi-2x)+2k\pi$, o que dá $x=\frac{2\pi}{3}$ ou $x=\frac{4\pi}{9}-\frac{2k\pi}{3}$. No domínio: $\frac{2\pi}{3}\approx2{,}09$, $\frac{4\pi}{9}\approx1{,}40$, $-\frac{2\pi}{9}\approx-0{,}70$ e $-\frac{8\pi}{9}\approx-2{,}79$ ✓.</div>
+<h4 class="sub">c)</h4>
+<b>Equação:</b> $f(x)-g(x)=2$, com $x\in\,]0,\pi]$. Calculadora: $y_1=f(x)-g(x)$, $y_2=2$. Interseção: $(0{,}77\,;\,2)$.
+<div class="graph"><img src="g-23c.png" alt="Gráfico de f(x) − g(x) e y = 2 com interseção (0,77 ; 2)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Abcissa de $P$ e de $Q$: $x\approx0{,}8$ (às décimas, como pedido).
+<div class="box trap"><b>⚠️ Mini-erro:</b> apresentar $0{,}77$ quando pedem <b>décimas</b>. Lê sempre o arredondamento pedido no fim do enunciado.</div></div></div>
+<div class="q" id="r24"><span class="n"><a href="#q24" style="color:inherit;text-decoration:none">Exercício 24</a></span><div class="sb"><b>$a$ e $b$ (Técnica T4):</b> $a=\frac{3+(-1)}{2}=1$ (a linha do meio) e $|b|=\frac{3-(-1)}{2}=2$. Escolhemos $b=2$. <span class="pts">[2 pts]</span><br><b>$c$:</b> $\frac{2\pi}{|c|}=\pi$, logo $|c|=2$. Escolhemos $c=2$. <span class="pts">[1 pt]</span><br><b>$d$:</b> $f\left(\frac{\pi}{2}\right)=1+2\sen(\pi+d)=1-2\sen d$. Igualando a $1+\sqrt3$: $\sen d=-\frac{\sqrt3}{2}$, por exemplo $d=-\frac{\pi}{3}$. <span class="pts">[2 pts]</span><br><b>Resposta:</b> $a=1$, $b=2$, $c=2$, $d=-\frac{\pi}{3}$, ou seja, $f(x)=1+2\sen\left(2x-\frac{\pi}{3}\right)$. <span class="pts">[1 pt]</span><br><b>Verificação:</b> $f\left(\frac{\pi}{2}\right)=1+2\sen\left(\pi-\frac{\pi}{3}\right)=1+2\cdot\frac{\sqrt3}{2}=1+\sqrt3$ ✓.<br><span class="tip">Há outras respostas certas, por isso o enunciado diz "valores possíveis". Por exemplo, $d=-\frac{2\pi}{3}$, ou então $b=-2$ com $d=\frac{\pi}{3}$. Basta apresentar uma e verificá-la.</span></div></div>
+<div class="q" id="r25"><span class="n"><a href="#q25" style="color:inherit;text-decoration:none">Exercício 25</a></span><div class="sb"><h4 class="sub">a)</h4>
+<b>1.º ramo:</b> $\tg x\sen x=\frac{\sen^2x}{\cos x}=0\iff\sen x=0$, e em $\left]-\frac{\pi}{2},0\right]$ isso só acontece em $x=0$.<br><b>2.º ramo:</b> $2\sen x+1=0\iff\sen x=-\frac12$, que em $]0,2\pi]$ dá $x=\frac{7\pi}{6}$ e $x=\frac{11\pi}{6}$.<br>Total: <b>3 zeros</b>, opção (B).
+<h4 class="sub">b)</h4>
+Bissetriz dos quadrantes ímpares: $y=x$. Bissetriz dos quadrantes pares: $y=-x$. <span class="pts">[1 pt]</span><br>Calculadora: $y_1=f(x)$ (os dois ramos), $y_2=x$ e $y_3=-x$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-25.png" alt="Gráfico de f com as bissetrizes y = x e y = −x; pontos A(2,38 ; 2,38) e B(−0,85 ; 0,85)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+$A(2{,}38\,;\,2{,}38)$ e $B(-0{,}85\,;\,0{,}85)$.<br>$\overline{AB}=\sqrt{(2{,}38-(-0{,}85))^2+(2{,}38-0{,}85)^2}=\sqrt{3{,}23^2+1{,}53^2}\approx3{,}6$. <span class="pts">[2 pts]</span><br><span class="tip">Para não acumular erros, usa os valores com mais casas guardados na máquina ($2{,}380$ e $-0{,}846$): dá $3{,}57\approx3{,}6$.</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> "primeiro quadrante" refere-se aos quadrantes do <b>plano</b> ($x&gt;0$, $y&gt;0$), não ao círculo trigonométrico. O ponto $A$ tem $x\approx2{,}38$, que em radianos já está no 2.º quadrante do círculo, e mesmo assim é o ponto pedido.</div></div></div>
+<div class="q" id="r26"><span class="n"><a href="#q26" style="color:inherit;text-decoration:none">Exercício 26</a></span><div class="sb"><h4 class="sub">a)</h4>
+Reduções: $\cos\left(x-\frac{\pi}{2}\right)=\sen x$ e $\sen\left(\frac{\pi}{2}+x\right)=\cos x$, logo $f(x)=(1-\sen x\cos x)(\sen x+\cos x)$. <span class="pts">[1 pt]</span>
+<div class="m"><b>Método 1 — desenvolver e usar $1-\cos^2x=\sen^2x$</b>$f(x)=\sen x+\cos x-\sen^2x\cos x-\sen x\cos^2x=\sen x(1-\cos^2x)+\cos x(1-\sen^2x)=\sen x\cdot\sen^2x+\cos x\cdot\cos^2x=\sen^3x+\cos^3x$. ∎ <span class="pts">[2 pts]</span></div>
+<div class="m"><b>Método 2 — soma de cubos (do lado direito para o esquerdo)</b>$a^3+b^3=(a+b)(a^2-ab+b^2)$, logo $\cos^3x+\sen^3x=(\cos x+\sen x)(\cos^2x+\sen^2x-\sen x\cos x)=(\cos x+\sen x)(1-\sen x\cos x)$ ✓.</div>
+<h4 class="sub">b)</h4>
+$\cos^3x+\sen^3x=2\cos^3x\iff\sen^3x=\cos^3x\iff\sen x=\cos x$ (dois números com o mesmo cubo são iguais). <span class="pts">[2 pts]</span><br>Se fosse $\cos x=0$, teríamos também $\sen x=0$, o que é impossível. Então podemos dividir por $\cos x$: $\tg x=1\iff x=\frac{\pi}{4}+k\pi,\ k\in\mathbb{Z}$. <span class="pts">[2 pts]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> escrever só $x=\frac{\pi}{4}+2k\pi$. A tangente repete-se de $\pi$ em $\pi$, por isso $\frac{5\pi}{4}$ também é solução: aí $\sen=\cos=-\frac{\sqrt2}{2}$.</div>
+<h4 class="sub">c)</h4>
+$A(x,f(x))$ está à distância 2 da origem: $\sqrt{x^2+f(x)^2}=2$, com $x\in[0,\pi]$. <span class="pts">[2 pts]</span><br>Calculadora: $y_1=\sqrt{x^2+(\cos^3x+\sen^3x)^2}$ e $y_2=2$. Interseção em $x\approx1{,}77$. Depois calcula $f(1{,}77)\approx0{,}94$, usando mais casas decimais no $x$. <span class="pts">[3 pts]</span>
+<div class="graph"><img src="g-26c1.png" alt="Gráfico de raiz de x² + f(x)² e y = 2 com interseção (1,77 ; 2)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+<div class="graph"><img src="g-26c2.png" alt="Gráfico de f com o ponto A(1,77 ; 0,94)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+$A(1{,}77\,;\,0{,}94)$. <span class="pts">[1 pt]</span><br><span class="tip">Método alternativo de equacionar: $x^2+f(x)^2=4$, com $y_1=x^2+(\cos^3x+\sen^3x)^2$ e $y_2=4$. Dá a mesma abcissa.</span></div></div>
+<div class="q" id="r27"><span class="n"><a href="#q27" style="color:inherit;text-decoration:none">Exercício 27</a></span><div class="sb"><h4 class="sub">a)</h4>
+$P=\frac{2\pi}{2}=\pi$, opção (D).
+<h4 class="sub">b)</h4>
+$\sen\left(x-\frac{\pi}{2}\right)=-\cos x$, logo $g(x)=-\cos x+a\cos x=(a-1)\cos x$. Como $a-1&gt;0$, $D'_g=[-(a-1),\ a-1]=[1-a,\ a-1]$, opção (B).
+<h4 class="sub">c)</h4>
+Com $a=4$: $g(x)=3\cos x$. <b>Equação:</b> $3\cos(2x)=3\cos x$, com $x\in\,]0,2\pi[$.
+<div class="graph"><img src="g-27c.png" alt="Gráficos de f e g (a = 4) com interseções (2,09 ; −1,5) e (4,19 ; −1,5)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Abcissas: $2{,}09$ e $4{,}19$.
+<div class="m"><b>Método 2 (analítico)</b>$\cos(2x)=\cos x\iff2x=x+2k\pi\ \vee\ 2x=-x+2k\pi\iff x=2k\pi\ \vee\ x=\frac{2k\pi}{3}$. Em $]0,2\pi[$: $\frac{2\pi}{3}\approx2{,}09$ e $\frac{4\pi}{3}\approx4{,}19$ ✓.</div>
+<h4 class="sub">d)</h4>
+<b>Ponto $A$:</b> $3\cos(2x)=0$ com $x\in\left]0,\frac{\pi}{2}\right]$ dá $2x=\frac{\pi}{2}$, logo $x=\frac{\pi}{4}$ e $A\left(\frac{\pi}{4},0\right)$. <span class="pts">[1 pt]</span><br><b>Área:</b> a base $[OA]$ está sobre o eixo $Ox$, com comprimento $\frac{\pi}{4}$. A altura é a distância de $P$ ao eixo, $|f(x)|$. <span class="pts">[2 pts]</span><br>$\dfrac{\frac{\pi}{4}\cdot|3\cos(2x)|}{2}=\frac12$, com $x\in\left[-\frac{\pi}{2},0\right[$ (2.º ou 3.º quadrante, logo $x&lt;0$).<br>Calculadora: $y_1=\frac{\pi}{8}|3\cos(2x)|$ e $y_2=0{,}5$ em $\left[-\frac{\pi}{2},0\right]$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-27d.png" alt="Gráfico de (π/8)|3cos(2x)| e y = 0,5 com interseções (−1,005 ; 0,5) e (−0,566 ; 0,5)" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+$x\approx-1{,}005$ (com $f&lt;0$, logo $P$ no 3.º quadrante) <b>ou</b> $x\approx-0{,}566$ ($f&gt;0$, logo $P$ no 2.º quadrante). As duas servem. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> esquecer o <b>módulo</b> na altura (uma altura nunca é negativa). Sem o módulo perdes a solução do 3.º quadrante.</div></div></div>
+</section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){var go=function(){if(!window.renderMathInElement)return setTimeout(go,50);renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],macros:{"\\sen":"\\operatorname{sen}","\\tg":"\\operatorname{tg}"},throwOnError:false});};go();});
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
