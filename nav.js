@@ -54,6 +54,10 @@
       if (e.persisted && !(sessionStorage.getItem("go-mk") || localStorage.getItem("go-mk"))) location.reload();
     });
   }
+  // contador de visitas (nunca nos privados)
+  if (location.pathname.indexOf("/privado") !== 0) {
+    var gc = document.createElement("script"); gc.src = "/contador.js"; gc.defer = true; document.head.appendChild(gc);
+  }
   // não deixa meter os resumos dentro de um iframe noutro site
   if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) {} }
 

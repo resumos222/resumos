@@ -50,6 +50,7 @@
   const $ = id => document.getElementById(id);
   const enc = new TextEncoder(), dec = new TextDecoder();
   const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  try { if (localStorage.getItem("go-remember") !== "1" || Date.now() > (+localStorage.getItem("go-auth-exp") || 0)) { localStorage.removeItem("go-mk"); localStorage.removeItem("go-token"); } } catch (e) {}
   const get = k => sessionStorage.getItem(k) || localStorage.getItem(k);
   const remember = () => localStorage.getItem("go-remember") === "1";
   const id = new URLSearchParams(location.search).get("r");
@@ -80,7 +81,7 @@
   // com sessão iniciada vai buscar diretamente ao GitHub (abre logo, mesmo antes de o site ser republicado)
   const REPO = "resumos222/resumos", BRANCH = "main";     // igual ao CONFIG da página principal
   async function getFile() {
-    const tk = sessionStorage.getItem("go-token");
+    const tk = get("go-token");
     if (tk) {
       try {
         const r = await fetch(`https://api.github.com/repos/${REPO}/contents/privado/${id}.json?ref=${BRANCH}&t=${Date.now()}`,
@@ -114,8 +115,9 @@
       if (!r.ok) throw new Error(r.status === 404 ? "Ainda não está disponível (≈ 1 min). Tenta daqui a pouco." : "Sem ligação.");
       let mk;
       try { mk = await pwDecrypt($("pw").value, await r.json()); } catch { throw new Error("Password errada."); }
-      localStorage.setItem("go-remember", $("rem").checked ? "1" : "0");
-      (remember() ? localStorage : sessionStorage).setItem("go-mk", mk);
+      localStorage.setItem("go-remember", $("rem").checked ? "1" : "0"); localStorage.setItem("skipgc", "t");
+      if (remember()) { localStorage.setItem("go-mk", mk); localStorage.setItem("go-auth-exp", Date.now() + 30 * 864e5); sessionStorage.removeItem("go-mk"); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); }
+      else { sessionStorage.setItem("go-mk", mk); localStorage.removeItem("go-mk"); }
       await openWithRetry(mk);
     } catch (err) { $("go").disabled = false; $("err").textContent = err.message; $("pw").select(); }
   };

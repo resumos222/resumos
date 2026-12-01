@@ -6,7 +6,7 @@
 <title>Resumos</title>
 <meta name="description" content="Resumos e treinos interativos para o secundário — Matemática, Português, Geografia, Economia e Filosofia.">
 <meta name="theme-color" content="#000000">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://api.github.com https://*.goatcounter.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script>if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -259,6 +259,8 @@
   input.e { background:transparent; color:var(--txt); border:1px dashed #555; border-radius:8px; font:inherit; outline:none; width:100%; padding:6px 8px; }
   input.e:focus { border:1px solid var(--txt); }
   input.e.bad { border:1px solid var(--red); }
+  .gcset { display:flex; flex-direction:column; align-items:center; gap:6px; margin:14px auto 0; font-size:12px; color:var(--text-3); }
+  .gcset input.e { width:200px; text-align:center; font-size:16px; }
   input.e.title { display:block; text-align:center; padding:4px 10px; font-size:clamp(44px,7vw,80px); font-weight:700; letter-spacing:-.035em; margin:0; }
   .box input.e { text-align:center; font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; border-color:transparent; padding:2px; }
   .box input.e:hover { border-color:#555; }
@@ -321,7 +323,11 @@ const CONFIG = {
 
 const DEFAULT = { titulo: "LINKS", categorias: [ { nome: "Geral", links: [ { nome: "YouTube", url: "https://www.youtube.com", atalho: "yt" } ] } ] };
 
-try { localStorage.removeItem("go-token"); } catch {}     // versões antigas guardavam-no aqui
+// "Lembrar neste aparelho": a sessão fica guardada 30 dias; sem isso, só até fechares a app
+try {
+  const remOn = localStorage.getItem("go-remember") === "1", exp = +localStorage.getItem("go-auth-exp") || 0;
+  if (!remOn || Date.now() > exp) { localStorage.removeItem("go-token"); localStorage.removeItem("go-mk"); localStorage.removeItem("go-auth-exp"); }
+} catch {}
 const authGet = k => sessionStorage.getItem(k) || localStorage.getItem(k);
 let data = null, draft = null, token = authGet("go-token");
 let MK = null, PW = null, privList = null, privDraft = null;   // chave privada, password desta sessão, lista privada
@@ -619,6 +625,7 @@ function renderEdit() {
       <button class="mini" data-act="logout">Sair do admin</button>
     </div>
     <input class="e title" data-f="titulo" value="${esc(draft.titulo)}" placeholder="Título">
+    <label class="gcset">Contador de visitas · código do GoatCounter <input class="e" data-f="contador" value="${esc(draft.contador || "")}" placeholder="ex.: resumos" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <div class="cols" style="margin-top:44px">
       ${cats.map((c, ci) => `
         <div>
@@ -661,6 +668,11 @@ $("app").addEventListener("input", e => {
   if (!t.dataset.f || !draft) return;
   t.classList.remove("bad");
   if (t.dataset.f === "titulo") { draft.titulo = t.value; return; }
+  if (t.dataset.f === "contador") {   // aceita o código ou o link inteiro (https://codigo.goatcounter.com)
+    const v = t.value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").replace(/\/.*$/, "");
+    if (v) draft.contador = v; else delete draft.contador;
+    t.classList.toggle("bad", !!v && !/^[a-z0-9][a-z0-9-]{1,49}$/.test(v)); return;
+  }
   const c = draft.categorias[+t.dataset.c];
   if (t.dataset.l === undefined) c[t.dataset.f] = t.value;
   else c.links[+t.dataset.l][t.dataset.f] = t.dataset.f === "atalho" ? t.value.trim() : t.value;
@@ -692,6 +704,7 @@ $("app").addEventListener("click", e => {
 
 function validate() {
   const seen = {}, problems = [];
+  if (draft.contador && !/^[a-z0-9][a-z0-9-]{1,49}$/.test(draft.contador)) { problems.push(`O código do contador "${draft.contador}" não é válido (só letras minúsculas, números e -)`); document.querySelector('input[data-f="contador"]')?.classList.add("bad"); }
   draft.categorias.forEach((c, ci) => c.links.forEach((l, li) => {
     const sel = f => document.querySelector(`input[data-c="${ci}"][data-l="${li}"][data-f="${f}"]`);
     l.url = (l.url || "").trim();
@@ -992,8 +1005,24 @@ async function encMK(data, tipo) {
 }
 const decMK = async o => dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, MK, b64d(o.ct)));
 const remember = () => localStorage.getItem("go-remember") === "1";
-function storeAuth(k, v) { (remember() && k !== "go-token" ? localStorage : sessionStorage).setItem(k, v); }
-function clearAuth() { for (const k of ["go-token", "go-mk"]) { sessionStorage.removeItem(k); localStorage.removeItem(k); } localStorage.removeItem("go-remember"); MK = null; PW = null; privList = null; }
+const AUTH_DAYS = 30;
+function storeAuth(k, v) {
+  try {
+    if (remember()) { localStorage.setItem(k, v); sessionStorage.removeItem(k); localStorage.setItem("go-auth-exp", Date.now() + AUTH_DAYS * 864e5); }
+    else { sessionStorage.setItem(k, v); localStorage.removeItem(k); }
+  } catch { try { sessionStorage.setItem(k, v); } catch {} }
+}
+// liga/desliga o "Lembrar" e move o que já está guardado para o sítio certo
+function setRemember(on) {
+  try {
+    localStorage.setItem("skipgc", "t");   // o contador ignora as tuas próprias visitas
+    localStorage.setItem("go-remember", on ? "1" : "0");
+    for (const k of ["go-token", "go-mk"]) { const v = authGet(k); if (v) storeAuth(k, v); }
+    if (!on) localStorage.removeItem("go-auth-exp");
+    else if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // pede ao Safari para não apagar
+  } catch {}
+}
+function clearAuth() { for (const k of ["go-token", "go-mk", "go-auth-exp"]) { sessionStorage.removeItem(k); localStorage.removeItem(k); } MK = null; PW = null; privList = null; }
 
 async function mkFromStorage() { if (MK) return MK; const s = authGet("go-mk"); if (s) MK = await mkImport(s); return MK; }
 // abre a chave com a password (devolve false se ainda não existe chave)
@@ -1022,7 +1051,7 @@ function askPassword(title, text) {
       const pw = $("apw").value;
       try {
         const tk = await checkPassword(pw);
-        localStorage.setItem("go-remember", $("arem").checked ? "1" : "0");
+        setRemember($("arem").checked);
         if (!token) { token = tk; storeAuth("go-token", tk); }
         PW = pw; closeModal(); resolve(pw); upgradeCrypto(pw);
       } catch (err) { setMsg(/admin/.test(err.message) ? err.message : "Password errada."); $("apw").select(); }
@@ -1225,7 +1254,7 @@ function showLogin(cfg) {
     const pw = $("pw").value;
     try { token = await decrypt(pw, cfg); }
     catch { setMsg("Password errada."); $("pw").select(); return; }
-    localStorage.setItem("go-remember", $("rem").checked ? "1" : "0");
+    setRemember($("rem").checked);
     storeAuth("go-token", token); PW = pw;
     try { await unlockMK(pw); } catch {}
     closeModal(); renderView(); toast("Sessão iniciada");
@@ -1265,7 +1294,7 @@ function showSetup(reset) {
       if (!repo.permissions?.push) throw new Error("O token não tem permissão de escrita (Contents: Read and write).");
       setMsg("A guardar…", "");
       await commitFile("admin.json", JSON.stringify(await encrypt(p1, tk)) + "\n", "Configurar admin", tk);
-      token = tk; storeAuth("go-token", tk); PW = p1;
+      localStorage.setItem("skipgc", "t"); token = tk; storeAuth("go-token", tk); PW = p1;
       try { await unlockMK(p1); } catch { if (reset) toast("Atenção: os resumos privados continuam presos à password antiga"); }
       startEdit(); toast("✅ Admin configurado");
     } catch (err) { setMsg(err instanceof TypeError ? "Não consegui ligar ao GitHub (rede ou bloqueador de anúncios)." : err.message); }
@@ -1356,5 +1385,6 @@ function internalTarget(q) {
   renderView();
 })();
 </script>
+<script src="/contador.js" defer></script>
 </body>
 </html>
