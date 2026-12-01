@@ -161,6 +161,8 @@
   button.primary { background:var(--txt); color:#000; border-color:var(--txt); font-weight:600; }
   button.mini { padding:3px 8px; font-size:12px; color:var(--dim); }
   button.mini:hover { color:var(--txt); }
+  button.mini.novo { font-weight:600; text-decoration:line-through; opacity:.6; }
+  button.mini.novo.on { color:var(--accent); text-decoration:none; opacity:1; box-shadow:inset 0 0 0 1px var(--accent); }
   button.del:hover { color:var(--red); border-color:var(--red); }
   #adminBtn { position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:7px; height:44px; font-size:13px; font-weight:600; color:var(--text-2); background:var(--surface-2); border:none; border-radius:999px; padding:0 16px 0 14px; }
   #adminBtn:hover { color:var(--text); background:#3a3a3c; }
@@ -429,6 +431,7 @@ function markSeen(url) {
 }
 const FIRST_SEEN = (() => { try { let f = +localStorage.getItem("go-first"); if (!f) { f = Date.now(); localStorage.setItem("go-first", f); } return f; } catch { return Date.now(); } })();
 function isNew(item, url) {
+  if (item.novo === false) return false;      // o admin escolheu não mostrar «Novo»
   const t = Date.parse(item.adicionado || ""); if (!t) return false;
   if (t < FIRST_SEEN - 14 * 864e5) return false;
   return !seenSet().has(linkKey(url || item.url));
@@ -645,6 +648,7 @@ function renderEdit() {
                 <div class="row">
                   <input class="e key" data-c="${ci}" data-l="${li}" data-f="atalho" value="${esc(l.atalho)}" placeholder="atalho">
                   ${ownPath(l.url) || ownPdf(l.url) ? `<button class="mini" data-act="replace" data-c="${ci}" data-l="${li}" title="Substituir o ficheiro deste resumo por uma versão nova">↻</button>` : ""}
+                  ${l.url ? novoBtn(novoOn(l, !savedKeys().has(linkKey(l.url))), `data-act="link-novo" data-c="${ci}" data-l="${li}"`) : ""}
                   <button class="mini" data-act="link-up" data-c="${ci}" data-l="${li}">↑</button>
                   <button class="mini" data-act="link-down" data-c="${ci}" data-l="${li}">↓</button>
                   <button class="mini del" data-act="link-del" data-c="${ci}" data-l="${li}">✕</button>
@@ -659,9 +663,17 @@ function renderEdit() {
       ${privDraft.map((p, i) => `<div class="prow">
         <input class="e" data-p="${i}" data-pf="nome" value="${esc(p.nome)}" placeholder="Título">
         <select class="e" data-p="${i}" data-pf="cat">${[...new Set([...draft.categorias.map(c => c.nome), p.cat, "OUTROS"])].map(c => `<option ${c === p.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+        ${novoBtn(novoOn(p, false), `data-act="p-novo" data-p="${i}"`)}
         <button class="mini del" data-act="p-del" data-p="${i}" title="Apagar">✕</button></div>`).join("")}</div>` : ""}`;
 }
 
+const novoOn = (item, isDraftOnly) => item.novo !== false && (!!item.adicionado || isDraftOnly);
+const novoBtn = (on, attrs) => `<button class="mini novo${on ? " on" : ""}" ${attrs} title="${on ? "Aparece «Novo» a quem ainda não abriu. Clica para não mostrar." : "Não aparece «Novo». Clica para mostrar."}">Novo</button>`;
+function toggleNovo(item) {
+  if (novoOn(item, !item.adicionado && item.url !== undefined && !savedKeys().has(linkKey(item.url)))) item.novo = false;
+  else { delete item.novo; if (!item.adicionado) item.adicionado = new Date().toISOString().slice(0, 10); }
+}
+const savedKeys = () => { const k = new Set(); (data?.categorias || []).forEach(c => c.links.forEach(l => k.add(linkKey(l.url)))); return k; };
 function swap(arr, i, j) { if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
 
 $("app").addEventListener("input", e => {
@@ -692,6 +704,8 @@ $("app").addEventListener("click", e => {
     case "link-up":   swap(cats[ci].links, li, li - 1); break;
     case "link-down": swap(cats[ci].links, li, li + 1); break;
     case "link-del":  cats[ci].links.splice(li, 1); break;
+    case "link-novo": toggleNovo(cats[ci].links[li]); break;
+    case "p-novo": toggleNovo(privDraft[+b.dataset.p]); renderEdit(); return;
     case "cancel": draft = null; renderView(); return;
     case "logout": clearAuth(); token = null; draft = null; privDraft = null; renderView(); toast("Saíste do admin"); return;
     case "save": save(); return;
@@ -819,7 +833,7 @@ function guessMetaName(fname) {
   }
   return { nome: t ? t.charAt(0).toUpperCase() + t.slice(1) : "PDF", cat };
 }
-async function uploadPrivate(files) {
+async function uploadPrivate(files, novo = true) {
   if (!files.length) return setMsg("Escolhe pelo menos um ficheiro.");
   $("upGo").disabled = true;
   try {
@@ -838,12 +852,12 @@ async function uploadPrivate(files) {
       if (isPdfFile(f)) {
         const meta = guessMetaName(f.name);
         out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(new Uint8Array(await f.arrayBuffer()), "pdf")) + "\n" });
-        list.push({ id, nome: meta.nome, cat: meta.cat, tipo: "pdf", adicionado: today });
+        list.push({ id, nome: meta.nome, cat: meta.cat, tipo: "pdf", adicionado: today, ...(novo ? {} : { novo: false }) });
       } else {
         const raw = prepareHTML(await f.text());
         const meta = guessMeta(raw);
         out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(raw)) + "\n" });
-        list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: today });
+        list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: today, ...(novo ? {} : { novo: false }) });
       }
     }
     setMsg(`A enviar ${files.length} ficheiro${files.length > 1 ? "s" : ""}…`, "");
@@ -877,6 +891,7 @@ function showUpload(target) {
     <input id="upNewCat" class="hidden" placeholder="Nome da nova disciplina" style="margin-top:6px">
     <label>Endereço</label>
     <div class="slug"><span>${esc(location.host)}/</span><input id="upSlug" placeholder="economia-inflacao"></div></div>`}
+    ${replacing ? "" : `<label class="rem"><input type="checkbox" id="upNovo" checked> Mostrar «Novo» a quem ainda não abriu</label>`}
     <div id="upNote" class="note"></div>
     <div id="msg"></div>
     <div class="actions">
@@ -963,7 +978,7 @@ function showUpload(target) {
   };
   $("modal").querySelector("form").onsubmit = async e => {
     e.preventDefault();
-    if (priv) return uploadPrivate([...$("upFile").files]);
+    if (priv) return uploadPrivate([...$("upFile").files], $("upNovo").checked);
     if (!html && !pdf) return setMsg("Escolhe o ficheiro HTML ou PDF.");
     let slug, ci;
     if (replacing) { slug = ownPath(link.url) || ownPdf(link.url); }
@@ -983,8 +998,8 @@ function showUpload(target) {
     try {
       setMsg("A enviar…", "");
       if (!replacing) draft.categorias[ci].links.push(pdf
-        ? { nome: $("upTitle").value.trim(), url: `${location.origin}/pdf/?f=${slug}`, atalho: "", tipo: "pdf", adicionado: new Date().toISOString().slice(0, 10) }
-        : { nome: $("upTitle").value.trim(), url: `${location.origin}/${slug}/`, atalho: "", adicionado: new Date().toISOString().slice(0, 10) });
+        ? { nome: $("upTitle").value.trim(), url: `${location.origin}/pdf/?f=${slug}`, atalho: "", tipo: "pdf", adicionado: new Date().toISOString().slice(0, 10), ...($("upNovo").checked ? {} : { novo: false }) }
+        : { nome: $("upTitle").value.trim(), url: `${location.origin}/${slug}/`, atalho: "", adicionado: new Date().toISOString().slice(0, 10), ...($("upNovo").checked ? {} : { novo: false }) });
       else link.atualizado = new Date().toISOString().slice(0, 10);
       closeModal();
       await save([{ path: pdf ? `pdfs/${slug}.pdf` : `${slug}/index.html`, content: out }], (replacing ? "Atualizar " : "Novo ") + slug);
