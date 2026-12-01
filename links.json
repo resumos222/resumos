@@ -70,6 +70,13 @@
       "nome": "GEOGRAFIA",
       "links": [
         {
+          "nome": "Módulo inicial",
+          "url": "https://resumos.eu/geografia-modulo-inicial/",
+          "atalho": "",
+          "adicionado": "2026-12-01",
+          "novo": false
+        },
+        {
           "nome": "Áreas rurais e população: esquema + banco de perguntas",
           "url": "https://resumos.eu/geografia-areas-rurais-populacao/",
           "atalho": "",
@@ -94,13 +101,6 @@
           "nome": "Agricultura, PAC, espaço rural e recursos do subsolo",
           "url": "https://resumos.eu/geografia-pac-subsolo/",
           "atalho": ""
-        },
-        {
-          "nome": "Módulo inicial",
-          "url": "https://resumos.eu/geografia-modulo-inicial/",
-          "atalho": "",
-          "adicionado": "2026-12-01",
-          "novo": false
         }
       ]
     },
