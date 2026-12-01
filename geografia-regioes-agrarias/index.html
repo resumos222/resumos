@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geografia — Regiões agrárias: perceber primeiro, decorar depois</title>
+<meta name="description" content="Resumo de Geografia A sobre as regiões agrárias de Portugal: 5 regras para deduzir morfologia, sistema de culturas e povoamento, 3 âncoras por região e folha de autoteste.">
+<meta name="theme-color" content="#f6f7f7">
+
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--g:#2f6b3e;--g2:#e9f1ea;--txt:#1b1d1c;--dim:#5b625e;--line:#d9dfdd;--bg:#fff;--page:#f6f7f7;--trap:#a4361a;--trapbg:#fdf0ea;--star:#7a5c00;--starbg:#fbf5e2;--note:#eef1f3;--ok:#15803d;--okbg:#e8f5ec;--no:#b42318;--nobg:#fdecea}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--page);color:var(--txt);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 120px}
+header.cover{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--g);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.kicker{font-size:13px;color:var(--dim)}
+h1{font-size:clamp(26px,5.5vw,36px);line-height:1.15;margin:6px 0 6px;letter-spacing:-.02em}
+.sub{font-size:16px;color:var(--dim);margin:0}
+h2{font-size:clamp(21px,4vw,25px);color:var(--g);border-bottom:2px solid var(--g);padding-bottom:6px;margin:40px 0 14px}
+h3{font-size:17.5px;color:var(--g);margin:22px 0 6px}
+h4{font-size:15.5px;margin:14px 0 4px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+a{color:var(--g)}
+.small{font-size:14px;color:var(--dim)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(246,247,247,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -18px;padding:8px 18px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav.toc a{font-size:13.5px;text-decoration:none;color:var(--g);background:var(--g2);padding:6px 11px;border-radius:999px;font-weight:600}
+.card,.q{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;overflow-x:auto}
+.q>.n,.q .n{font-weight:700;color:var(--g);margin-right:4px}
+.tw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;background:var(--bg);font-size:14.5px;line-height:1.45;width:100%}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g2);font-weight:600}
+td.k{font-weight:600}
+.box{border-left:4px solid;padding:10px 14px;margin:12px 0;border-radius:2px;font-size:15.5px}
+.box ul{margin:4px 0}
+.trap{border-color:var(--trap);background:var(--trapbg)}
+.trap>b:first-child{color:var(--trap)}
+.star{border-color:var(--star);background:var(--starbg)}
+.star>b:first-child{color:var(--star)}
+.note{border-color:#8a959c;background:var(--note)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+details.sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+details.sol summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14.5px}
+.sb{margin-top:8px;font-size:15.5px}
+.ans{display:inline-block;background:#fdf6dc;border:1px solid #e6cf7a;border-radius:4px;padding:3px 10px;margin:6px 0;font-weight:600}
+.m{border-left:3px solid #9aa5a1;padding:2px 0 2px 12px;margin:8px 0}
+.m>b:first-child{display:block}
+.pts{color:var(--g);font-weight:700;font-size:13px}
+.tip{font-style:italic;color:var(--dim)}
+.al{margin:6px 0 6px 4px}
+.al>b:first-child{display:inline-block;min-width:22px}
+.opts{display:grid;grid-template-columns:repeat(4,auto);gap:4px 18px;justify-content:start;margin:6px 0}
+.opts.two{grid-template-columns:repeat(2,auto)}
+.opts.one{grid-template-columns:1fr}
+@media (max-width:560px){.opts{grid-template-columns:repeat(2,auto)}.opts.two,.opts.one{grid-template-columns:1fr}}
+.fig{float:right;max-width:44%;margin:2px 0 8px 14px}
+.fig img,.figc img,.graph img{max-width:100%;height:auto;display:block}
+.figc{margin:8px 0}
+.figc img{margin:0 auto}
+.graph{max-width:480px;margin:8px 0}
+.graph img{border:1px solid var(--line);border-radius:6px}
+@media (max-width:620px){.fig{float:none;max-width:100%!important;margin:8px auto}}
+.clr{clear:both}
+.calc{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--dim);margin-left:6px;white-space:nowrap}
+.tech{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tech h3{margin-top:4px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f1f3f2;padding:1px 4px;border-radius:3px}
+.katex{font-size:1.06em}
+.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+/* quiz */
+.mc .stem{margin-bottom:6px}
+.mc ol.ch{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.mc ol.ch button{width:100%;text-align:left;font:inherit;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;color:var(--txt);display:flex;gap:8px}
+.mc ol.ch button b{color:var(--g);min-width:18px}
+@media (hover:hover){.mc:not(.done) ol.ch button:hover{border-color:var(--g);background:var(--g2)}}
+.mc.done ol.ch button{cursor:default}
+.mc ol.ch button.right{border-color:var(--ok);background:var(--okbg)}
+.mc ol.ch button.wrong{border-color:var(--no);background:var(--nobg)}
+.mc .fb{margin-top:8px;font-size:15px;padding:8px 12px;border-radius:6px;background:var(--note)}
+.mc .fb .v{font-weight:700}
+.mc.ok .fb .v{color:var(--ok)}
+.mc.ko .fb .v{color:var(--no)}
+.qbar{position:sticky;bottom:0;z-index:6;margin:0 -18px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14.5px;padding-left:150px}
+.qbar .sc{font-weight:700;color:var(--g)}
+.qbar button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--txt)}
+.qbar button.on{background:var(--g);color:#fff;border-color:var(--g)}
+@media (max-width:560px){.qbar{padding-left:18px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+body.only-wrong .mc.ok,body.only-wrong .mc:not(.done){display:none}
+@media print{nav.toc,.qbar{display:none}details.sol{display:none}body{background:#fff}.card,.q,.tech{break-inside:avoid}}
+
+</style>
+<style>
+.rule{display:grid;grid-template-columns:1fr 24px 1.3fr;gap:8px;align-items:stretch;margin:10px 0}
+.rule .cond,.rule .res{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+.rule .res{border-left:4px solid var(--g)}
+.rule .arr{align-self:center;text-align:center;color:var(--dim);font-size:18px}
+.rule .res p{margin:6px 0 0}
+.rn{display:inline-block;font-size:11.5px;font-weight:700;color:var(--g);background:var(--g2);border-radius:999px;padding:1px 8px;margin-right:6px}
+.rg{display:block;margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tags span{font-size:12.5px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;background:#fafbfa}
+@media (max-width:620px){.rule{grid-template-columns:1fr}.rule .arr{transform:rotate(90deg);height:14px;line-height:14px}}
+.regs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.regs{grid-template-columns:1fr}}
+.reg{margin:0}.rh{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.anc{list-style:none;padding:0;margin:6px 0 0}.anc li{margin:2px 0}
+.selftest td{min-width:150px}.selftest td.k{min-width:110px}
+.selftest textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;resize:vertical;min-height:44px}
+.selftest .sol{display:none;font-size:13.5px;color:var(--g);margin-top:4px;font-weight:600}
+.selftest.show .sol{display:block}
+.btn{font:inherit;font-size:14px;border:1px solid var(--g);background:#fff;color:var(--g);border-radius:999px;padding:6px 14px;cursor:pointer}
+@media print{.noprint{display:none}.selftest textarea{border:none;min-height:60px}.selftest .sol{display:none!important}.btn{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <div class="kicker">Geografia A · 11.º ano</div>
+  <h1>Regiões agrárias: perceber primeiro, decorar depois</h1>
+  <p class="sub">A lógica (deduz-se) · o mapa com 3 âncoras por região (decora-se) · autoteste</p>
+</header>
+<nav class="toc"><a href="#logica">A lógica</a><a href="#mapa">O mapa</a><a href="#teste">Testa-te</a></nav>
+<p class="small">Primeiro a lógica (deduz-se). Depois o mapa com 3 âncoras por região (decora-se). No fim, testa-te de memória.</p>
+<h2 id="logica">1. A lógica: 5 regras que dão o «cartão de cidadão» quase todo</h2>
+<div class="rule"><div class="cond"><span class="rn">Regra 1</span><b>Chove muito</b> + relevo acidentado + muita gente (Reconquista desorganizada, heranças)</div><div class="arr">→</div><div class="res"><b class="rg">Entre Douro e Minho · Beira Litoral · Açores · Madeira</b><div class="tags"><span>minifúndio</span><span>irregular</span><span>fechado</span><span>policultura</span><span>regadio</span><span>contínuo</span><span>intensivo</span><span>disperso</span><span>autoconsumo</span></div></div></div>
+<div class="rule"><div class="cond"><span class="rn">Regra 2</span><b>Seco + interior</b> (clima continental: invernos frios, verões quentes, amplitude térmica alta) + solos pobres (xisto, granito)</div><div class="arr">→</div><div class="res"><b class="rg">Trás-os-Montes · Beira Interior</b><div class="tags"><span>campos abertos, médios</span><span>monocultura</span><span>sequeiro</span><span>pousio (descontínuo)</span><span>extensivo</span><span>concentrado</span></div></div></div>
+<div class="rule"><div class="cond"><span class="rn">Regra 3</span><b>Seco + plano</b> (peneplanície) + pouca gente (grandes doações na Reconquista)</div><div class="arr">→</div><div class="res"><b class="rg">Alentejo</b><div class="tags"><span>latifúndio</span><span>regular</span><span>aberto</span><span>monocultura</span><span>sequeiro</span><span>extensivo</span><span>concentrado</span></div><p><b>Exceção:</b> Alqueva tem água, por isso regadio <b>superintensivo</b> (olival).</p></div></div>
+<div class="rule"><div class="cond"><span class="rn">Regra 4</span><b>Plano + solos aluvionares</b> (os mais férteis) + água do Tejo + mercado de Lisboa</div><div class="arr">→</div><div class="res"><b class="rg">Ribatejo e Oeste</b><div class="tags"><span>médio/grande</span><span>aberto, regular</span><span>MONOcultura</span><span>regadio</span><span>INTENSIVO</span><span>mecanizado</span><span>mercado</span><span>misto</span></div><p>A exceção: monocultura <b>e</b> intensivo.</p></div></div>
+<div class="rule"><div class="cond"><span class="rn">Regra 5</span><b>Litoral ≠ interior</b> na mesma região (planície calcária no litoral, serra xistosa no interior)</div><div class="arr">→</div><div class="res"><b class="rg">Algarve</b><p><b>Litoral:</b> intensivo, regadio, policultura · <b>Interior:</b> extensivo, sequeiro, monocultura. As culturas são parecidas; muda a forma de as cultivar.</p></div></div>
+<div class="box star"><b>Como usar no teste:</b> se te derem uma paisagem, olha primeiro para a <b>água</b> e para o <b>relevo</b>. Escolhe a regra e já tens morfologia, sistema e povoamento. Depois justifica com o fator que te levou à regra.</div>
+<h3>Lembretes rápidos</h3><div class="tw"><table><tr><th>Confusão clássica</th><th>Como não errar</th></tr>
+<tr><td>Socalcos vs culturas por andares</td><td>Socalco = <b>patamar construído</b> (contra o declive). Por andares = <b>espécies mudam com a altitude</b>.</td></tr>
+<tr><td>Intensivo vs contínuo</td><td>Intensivo = solo <b>todo ocupado</b> (aproveitamento). Contínuo = <b>sem pousio</b> (afolhamento). São critérios diferentes.</td></tr>
+<tr><td>Rendimento vs produtividade</td><td>Rendimento = produção ÷ <b>hectare</b>. Produtividade = produção ÷ <b>trabalhador</b>.</td></tr>
+<tr><td>Barragem vs albufeira</td><td>A água para rega vem da <b>albufeira</b> (o lago), não da barragem (o muro).</td></tr></table></div>
+<h2 id="mapa">2. O mapa: 3 âncoras por região</h2><p class="small">As caixas seguem a ordem do mapa (norte em cima, litoral à esquerda; ilhas no fim). Decora só as linhas a negrito.</p><div class="regs">
+<div class="card reg"><div class="rh"><b>Entre Douro e Minho</b><span class="rn">Regra 1</span></div><div class="small">noroeste · chuva · granito</div><ul class="anc"><li><b>🌽 milho</b></li><li><b>🍇 vinho verde</b></li><li><b>🐄 vacas de leite</b></li></ul></div>
+<div class="card reg"><div class="rh"><b>Trás-os-Montes</b><span class="rn">Regra 2</span></div><div class="small">nordeste · continental · xisto · planaltos</div><ul class="anc"><li><b>🌾 centeio</b></li><li><b>🍇 vinha em socalcos (Alto Douro)</b></li><li><b>🌰 castanheiro (+ amendoeira)</b></li></ul></div>
+<div class="card reg"><div class="rh"><b>Beira Litoral</b><span class="rn">Regra 1</span></div><div class="small">Aveiro, Coimbra, Leiria · atlântica</div><ul class="anc"><li><b>🍚 arroz (Baixo Mondego)</b></li><li><b>🌽 milho</b></li><li><b>🐔 aves (intensivo)</b></li></ul></div>
+<div class="card reg"><div class="rh"><b>Beira Interior</b><span class="rn">Regra 2</span></div><div class="small">Serra da Estrela, Beira Baixa · amplitude térmica alta</div><ul class="anc"><li><b>🫒 olival</b></li><li><b>🍒 cerejeira (Fundão)</b></li><li><b>🐐 cabras e ovelhas (queijo da Serra)</b></li></ul></div>
+<div class="card reg"><div class="rh"><b>Ribatejo e Oeste</b><span class="rn">Regra 4</span></div><div class="small">Lisboa e Vale do Tejo · aluviões · mercado</div><ul class="anc"><li><b>🥬 hortícolas (tomate, alface, cenoura)</b></li><li><b>🍐 pera Rocha</b></li><li><b>🌼 colza (+ arroz e milho no Tejo)</b></li></ul></div>
+<div class="card reg"><div class="rh"><b>Alentejo</b><span class="rn">Regra 3</span></div><div class="small">peneplanície · quente e seco · latifúndio</div><ul class="anc"><li><b>🌾 trigo («celeiro de Portugal») + girassol</b></li><li><b>🐖 porco preto</b></li><li><b>🌳 montado de sobro e azinho · 🫒 Alqueva = olival superintensivo</b></li></ul></div>
+<div class="card reg"><div class="rh"><b>Algarve</b><span class="rn">Regra 5</span></div><div class="small">calcário no litoral · barrocal · serra xistosa</div><ul class="anc"><li><b>🍊 citrinos (litoral, intensivo)</b></li><li><b>🌸 amendoeira</b></li><li><b>🌿 figueira (+ alfarrobeira, interior)</b></li></ul></div>
+<div class="card reg"><div class="rh"><b>Açores</b><span class="rn">Regra 1</span></div><div class="small">vulcânicos férteis · muita chuva · pouca insolação</div><ul class="anc"><li><b>🐄 pastagens + vacas (extensivo)</b></li><li><b>🍵 chá</b></li><li><b>🍍 ananás</b></li></ul></div>
+<div class="card reg"><div class="rh"><b>Madeira</b><span class="rn">Regra 1</span></div><div class="small">vulcânicos ácidos · microfúndios · disperso</div><ul class="anc"><li><b>🍌 banana</b></li><li><b>⛰️ socalcos + levadas</b></li><li><b>🌺 flores (floricultura)</b></li></ul></div>
+</div>
+<div class="box note"><b>Gado para lembrar:</b> <b>bovinos</b> Alentejo e Açores (maiores efetivos) · <b>suínos</b> Alentejo · <b>ovinos</b> Alentejo e Beira Interior · <b>caprinos</b> Alentejo, Beira Interior, Trás-os-Montes · <b>aves</b> Beira Litoral e Ribatejo e Oeste · <b>coelhos</b> EDM, Trás-os-Montes, Beira Litoral.<br>
+<b>Floresta:</b> <b>pinheiro-bravo e eucalipto</b> no litoral Norte e Centro · <b>sobreiro e azinheira</b> no Alentejo · <b>castanheiro e carvalho</b> no interior Norte · <b>laurissilva</b> nas ilhas.</div>
+<h2 id="teste">3. Testa-te: preenche de memória</h2>
+<p>Escreve nas caixas (ou imprime esta parte e preenche à mão). Depois carrega em «Mostrar soluções», corrige e repete só o que falhaste até não falhares nenhuma.</p>
+<p class="noprint"><button type="button" class="btn" id="solbtn">Mostrar soluções</button> <button type="button" class="btn" id="clrbtn">Limpar</button> <button type="button" class="btn" onclick="print()">Imprimir</button></p>
+<div class="tw"><table class="selftest"><tr><th>Região</th><th>Regra (clima / relevo / solo)</th><th>Morfologia + povoamento</th><th>Sistema de culturas</th><th>3 âncoras</th></tr><tr><td class="k">Entre Douro e Minho</td><td><textarea rows="2" aria-label="Entre Douro e Minho – Regra"></textarea><div class="sol">Chove muito + relevo acidentado + muita gente (regra 1)</div></td><td><textarea rows="2" aria-label="Entre Douro e Minho – Morfologia"></textarea><div class="sol">Minifúndio irregular, fechado · povoamento disperso</div></td><td><textarea rows="2" aria-label="Entre Douro e Minho – Sistema"></textarea><div class="sol">Policultura, regadio, contínuo, intensivo, autoconsumo</div></td><td><textarea rows="2" aria-label="Entre Douro e Minho – Âncoras"></textarea><div class="sol">milho · vinho verde · vacas de leite</div></td></tr><tr><td class="k">Trás-os-Montes</td><td><textarea rows="2" aria-label="Trás-os-Montes – Regra"></textarea><div class="sol">Seco + interior: continental, xisto, planaltos (regra 2)</div></td><td><textarea rows="2" aria-label="Trás-os-Montes – Morfologia"></textarea><div class="sol">Campos abertos, médios · povoamento concentrado</div></td><td><textarea rows="2" aria-label="Trás-os-Montes – Sistema"></textarea><div class="sol">Monocultura, sequeiro, pousio (descontínuo), extensivo</div></td><td><textarea rows="2" aria-label="Trás-os-Montes – Âncoras"></textarea><div class="sol">centeio · vinha em socalcos (Alto Douro) · castanheiro</div></td></tr><tr><td class="k">Beira Litoral</td><td><textarea rows="2" aria-label="Beira Litoral – Regra"></textarea><div class="sol">Chove muito, atlântica (regra 1)</div></td><td><textarea rows="2" aria-label="Beira Litoral – Morfologia"></textarea><div class="sol">Minifúndio irregular, fechado · povoamento disperso</div></td><td><textarea rows="2" aria-label="Beira Litoral – Sistema"></textarea><div class="sol">Policultura, regadio, contínuo, intensivo</div></td><td><textarea rows="2" aria-label="Beira Litoral – Âncoras"></textarea><div class="sol">arroz (Baixo Mondego) · milho · aves</div></td></tr><tr><td class="k">Beira Interior</td><td><textarea rows="2" aria-label="Beira Interior – Regra"></textarea><div class="sol">Seco + interior, amplitude térmica alta (regra 2)</div></td><td><textarea rows="2" aria-label="Beira Interior – Morfologia"></textarea><div class="sol">Campos abertos, médios · povoamento concentrado</div></td><td><textarea rows="2" aria-label="Beira Interior – Sistema"></textarea><div class="sol">Monocultura, sequeiro, pousio, extensivo</div></td><td><textarea rows="2" aria-label="Beira Interior – Âncoras"></textarea><div class="sol">olival · cerejeira (Fundão) · cabras e ovelhas</div></td></tr><tr><td class="k">Ribatejo e Oeste</td><td><textarea rows="2" aria-label="Ribatejo e Oeste – Regra"></textarea><div class="sol">Plano + aluviões + água do Tejo + mercado de Lisboa (regra 4)</div></td><td><textarea rows="2" aria-label="Ribatejo e Oeste – Morfologia"></textarea><div class="sol">Médio/grande, aberto, regular · povoamento misto</div></td><td><textarea rows="2" aria-label="Ribatejo e Oeste – Sistema"></textarea><div class="sol">MONOcultura, regadio, INTENSIVO, mecanizado, para o mercado</div></td><td><textarea rows="2" aria-label="Ribatejo e Oeste – Âncoras"></textarea><div class="sol">hortícolas · pera Rocha · colza</div></td></tr><tr><td class="k">Alentejo</td><td><textarea rows="2" aria-label="Alentejo – Regra"></textarea><div class="sol">Seco + plano (peneplanície) + pouca gente (regra 3)</div></td><td><textarea rows="2" aria-label="Alentejo – Morfologia"></textarea><div class="sol">Latifúndio regular, aberto · povoamento concentrado</div></td><td><textarea rows="2" aria-label="Alentejo – Sistema"></textarea><div class="sol">Monocultura, sequeiro, extensivo (Alqueva: regadio superintensivo)</div></td><td><textarea rows="2" aria-label="Alentejo – Âncoras"></textarea><div class="sol">trigo + girassol · porco preto · montado de sobro e azinho</div></td></tr><tr><td class="k">Algarve</td><td><textarea rows="2" aria-label="Algarve – Regra"></textarea><div class="sol">Litoral calcário ≠ interior xistoso (regra 5)</div></td><td><textarea rows="2" aria-label="Algarve – Morfologia"></textarea><div class="sol">Varia entre litoral e interior</div></td><td><textarea rows="2" aria-label="Algarve – Sistema"></textarea><div class="sol">Litoral: intensivo, regadio, policultura · Interior: extensivo, sequeiro, monocultura</div></td><td><textarea rows="2" aria-label="Algarve – Âncoras"></textarea><div class="sol">citrinos · amendoeira · figueira</div></td></tr><tr><td class="k">Açores</td><td><textarea rows="2" aria-label="Açores – Regra"></textarea><div class="sol">Chove muito, solos vulcânicos férteis (regra 1)</div></td><td><textarea rows="2" aria-label="Açores – Morfologia"></textarea><div class="sol">Minifúndio irregular, fechado · povoamento disperso</div></td><td><textarea rows="2" aria-label="Açores – Sistema"></textarea><div class="sol">Policultura, intensivo (pastagens extensivas)</div></td><td><textarea rows="2" aria-label="Açores – Âncoras"></textarea><div class="sol">pastagens + vacas · chá · ananás</div></td></tr><tr><td class="k">Madeira</td><td><textarea rows="2" aria-label="Madeira – Regra"></textarea><div class="sol">Chove muito, relevo acidentado, vulcânicos ácidos (regra 1)</div></td><td><textarea rows="2" aria-label="Madeira – Morfologia"></textarea><div class="sol">Microfúndios · povoamento disperso</div></td><td><textarea rows="2" aria-label="Madeira – Sistema"></textarea><div class="sol">Policultura, regadio (levadas), intensivo</div></td><td><textarea rows="2" aria-label="Madeira – Âncoras"></textarea><div class="sol">banana · socalcos + levadas · flores</div></td></tr></table></div>
+<script>
+(function(){var t=document.querySelector(".selftest"),b=document.getElementById("solbtn");
+b.onclick=function(){var on=t.classList.toggle("show");b.textContent=on?"Esconder soluções":"Mostrar soluções";};
+document.getElementById("clrbtn").onclick=function(){t.querySelectorAll("textarea").forEach(function(x){x.value=""});};})();
+</script>
+
+</main>
+
+
+<script src="/nav.js" defer></script>
+</body>
+</html>

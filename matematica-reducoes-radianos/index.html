@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matemática — Ficha A: reduções, quadrantes e radianos · Exercícios resolvidos</title>
+<meta name="description" content="Ficha de Matemática A (11.º ano) sobre radianos, redução ao 1.º quadrante, sinais por quadrante, valores exatos e condições com seno e cosseno, com soluções resolvidas passo a passo.">
+<meta name="theme-color" content="#f6f7f7">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--g:#0f766e;--g2:#e3f2f0;--txt:#1b1d1c;--dim:#5b625e;--line:#d9dfdd;--bg:#fff;--page:#f6f7f7;--trap:#a4361a;--trapbg:#fdf0ea;--star:#7a5c00;--starbg:#fbf5e2;--note:#eef1f3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--page);color:var(--txt);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 120px}
+header.cover{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--g);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.kicker{font-size:13px;color:var(--dim)}
+h1{font-size:clamp(26px,5.5vw,36px);line-height:1.15;margin:6px 0 6px;letter-spacing:-.02em}
+.sub{font-size:16px;color:var(--dim);margin:0}
+h2{font-size:clamp(21px,4vw,25px);color:var(--g);border-bottom:2px solid var(--g);padding-bottom:6px;margin:40px 0 14px}
+h3{font-size:17.5px;color:var(--g);margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+.small{font-size:14px;color:var(--dim)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(246,247,247,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -18px;padding:8px 18px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav.toc a{font-size:13.5px;text-decoration:none;color:var(--g);background:var(--g2);padding:6px 11px;border-radius:999px;font-weight:600}
+.formula{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14.5px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:12px 0}
+@media (max-width:620px){.formula{grid-template-columns:1fr}}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0;overflow-x:auto}
+.q>.n{font-weight:700;color:var(--g);margin-right:4px}
+.calc{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--dim);margin-left:6px;white-space:nowrap}
+.al{margin:6px 0 6px 4px}
+.al>b:first-child{display:inline-block;min-width:22px}
+.opts{display:grid;grid-template-columns:repeat(4,auto);gap:4px 18px;justify-content:start;margin:6px 0}
+.opts.two{grid-template-columns:repeat(2,auto)}
+@media (max-width:560px){.opts{grid-template-columns:repeat(2,auto)}.opts.one{grid-template-columns:1fr}}
+.fig{float:right;max-width:44%;margin:2px 0 8px 14px}
+.fig img,.figc img{max-width:100%;height:auto;display:block}
+.figc{text-align:center;margin:8px 0}
+.figc img{margin:0 auto}
+@media (max-width:620px){.fig{float:none;max-width:min(100%,300px)!important;margin:8px auto}}
+.clr{clear:both}
+details.sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+details.sol summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14.5px}
+.sb{margin-top:8px;font-size:15.5px}
+.sb .pts{color:var(--dim);font-size:13px}
+.box{border-left:4px solid;padding:10px 14px;margin:12px 0;border-radius:2px;font-size:15px}
+.trap{border-color:var(--trap);background:var(--trapbg)}
+.trap>b:first-child{color:var(--trap)}
+.star{border-color:var(--star);background:var(--starbg)}
+.star>b:first-child{color:var(--star)}
+.note{border-color:#8a959c;background:var(--note)}
+.tw{overflow-x:auto;margin:8px 0;position:relative}.katex{position:relative}
+table{border-collapse:collapse;background:var(--bg);font-size:14.5px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g2)}
+.tech{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tech h3{margin-top:4px}
+.katex{font-size:1.06em}
+.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.m{border-left:3px solid #9aa5a1;padding:2px 0 2px 12px;margin:8px 0}
+.m>b:first-child{display:block}
+.ans{display:inline-block;background:#fdf6dc;border:1px solid #e6cf7a;border-radius:4px;padding:3px 10px;margin:6px 0;font-weight:600}
+.pts{color:#0f766e;font-weight:700;font-size:13px}
+.tip{font-style:italic;color:var(--dim)}
+.graph{max-width:480px;margin:8px 0}
+.graph img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+h4.sub{margin:12px 0 4px;font-size:15.5px}
+@media print{nav.toc{display:none}details.sol{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <div class="kicker">Ficha de preparação · 11.º ano</div>
+  <h1>Matemática A — Ficha A · Reduções, quadrantes e radianos</h1>
+  <p class="sub">Radianos, redução ao 1.º quadrante, sinais, valores exatos e condições com seno/cosseno</p>
+</header>
+<nav class="toc"><a href="#enunciado">Enunciado</a><a href="#respostas">Respostas rápidas</a><a href="#tecnicas">Técnicas</a><a href="#resolucoes">Resoluções</a></nav>
+<p class="small">Duração indicativa: 120 minutos · 200 pontos. Nos itens de escolha múltipla escolhe só uma opção. Nos de resposta aberta apresenta todos os cálculos e justificações; quando não é pedida aproximação, apresenta o valor exato. Em cada item podes abrir «Ver solução» depois de resolveres.</p>
+<div class="formula">
+<div><b>Comprimento de um arco de circunferência:</b> $\alpha r$ ($\alpha$ – amplitude, em radianos, do ângulo ao centro; $r$ – raio)</div>
+<div><b>Trigonometria:</b> $\sen^2\alpha+\cos^2\alpha=1$ · $\tg\alpha=\dfrac{\sen\alpha}{\cos\alpha}$ · $1+\tg^2\alpha=\dfrac{1}{\cos^2\alpha}$</div>
+<div><b>Área de um setor circular:</b> $\dfrac{\alpha r^2}{2}$ ($\alpha$ – amplitude, em radianos, do ângulo ao centro; $r$ – raio)</div>
+<div><b>Volume de uma pirâmide / cone:</b> $\frac13\times$ Área da base $\times$ Altura</div>
+<div><b>Área de um polígono regular:</b> Semiperímetro $\times$ Apótema</div>
+<div><b>Área de uma superfície esférica:</b> $4\pi r^2$ · <b>Volume da esfera:</b> $\frac43\pi r^3$</div>
+</div>
+<section id="enunciado">
+<h2>Enunciado</h2>
+
+<div class="q" id="q1"><span class="n">1.</span> O valor exato da expressão $\cos\frac{5\pi}{3}+\sen\left(-\frac{5\pi}{6}\right)+\tg\left(-\frac{7\pi}{4}\right)$ é:
+<div class="opts"><span><b>(A)</b> $0$</span><span><b>(B)</b> $1$</span><span><b>(C)</b> $\frac12$</span><span><b>(D)</b> $\sqrt3$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Reduz cada parcela ao 1.º quadrante (Técnicas T1 e T2):
+<ul><li>$\cos\frac{5\pi}{3}=\cos\left(2\pi-\frac{\pi}{3}\right)=\cos\frac{\pi}{3}=\frac12$ (4.º quadrante, onde o cosseno é positivo).</li>
+<li>$\sen\left(-\frac{5\pi}{6}\right)=-\sen\frac{5\pi}{6}=-\sen\left(\pi-\frac{\pi}{6}\right)=-\sen\frac{\pi}{6}=-\frac12$.</li>
+<li>$\tg\left(-\frac{7\pi}{4}\right)=\tg\left(-\frac{7\pi}{4}+2\pi\right)=\tg\frac{\pi}{4}=1$.</li></ul>
+Soma: $\frac12-\frac12+1=1$.<br>
+<b>Método 2 (verificação):</b> na calculadora, em <b>modo radianos</b>, $\cos(5\pi/3)+\sin(-5\pi/6)+\tan(-7\pi/4)=1$. No teste é para fazer sem calculadora, mas serve para confirmares quando estás a estudar.
+<div class="ans">Resposta: (B)</div></div></details></div>
+
+<div class="q" id="q2"><span class="n">2.</span> Numa circunferência, um arco tem $\frac{4\pi}{7}$ cm de comprimento e o setor circular correspondente tem $\frac{8\pi}{7}$ cm² de área. A amplitude, em radianos, do arco é:
+<div class="opts"><span><b>(A)</b> $\frac{\pi}{7}$</span><span><b>(B)</b> $\frac{6\pi}{7}$</span><span><b>(C)</b> $4$</span><span><b>(D)</b> $2$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Pelo formulário: comprimento $L=\alpha r$ e área $A=\frac{\alpha r^2}{2}$ (Técnica T8).
+<div class="m"><b>Método 1 — dividir as duas fórmulas</b>$\dfrac{A}{L}=\dfrac{\alpha r^2/2}{\alpha r}=\dfrac r2$. Fica $\dfrac{8\pi/7}{4\pi/7}=2=\dfrac r2$, logo $r=4$.<br>Então $\alpha=\dfrac Lr=\dfrac{4\pi/7}{4}=\dfrac{\pi}{7}$.</div>
+<div class="m"><b>Método 2 — sistema por substituição</b>De $\alpha r=\frac{4\pi}{7}$ tira-se $\alpha=\frac{4\pi}{7r}$. Substituindo na área: $\frac12\cdot\frac{4\pi}{7r}\cdot r^2=\frac{2\pi r}{7}=\frac{8\pi}{7}$, logo $r=4$ e $\alpha=\frac{\pi}{7}$.</div>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> fazer bem as contas e depois escolher a opção com «$\pi$» a mais. Antes de escolher, <b>compara letra a letra</b> o teu resultado com as opções: $\frac{\pi}{7}$ não é o mesmo que $\frac{6\pi}{7}$, e $1{,}5$ não é o mesmo que $1{,}5\pi$.</div>
+<div class="ans">Resposta: (A)</div></div></details></div>
+
+<div class="q" id="q3"><span class="n">3.</span> Qual dos seguintes pares de amplitudes correspondem a ângulos com o mesmo lado extremidade?
+<div class="opts"><span><b>(A)</b> $\frac{\pi}{8}$ e $\frac{9\pi}{8}$</span><span><b>(B)</b> $\frac{\pi}{10}$ e $-\frac{19\pi}{10}$</span><span><b>(C)</b> $\frac{\pi}{2}$ e $\frac{7\pi}{2}$</span><span><b>(D)</b> $\frac{2016\pi}{6}$ e $\frac{\pi}{6}$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>Ideia:</b> dois ângulos têm o mesmo lado extremidade quando a <b>diferença</b> entre eles é um múltiplo de $2\pi$ (um número inteiro de voltas completas). Ver <b>Técnica T1</b>.
+<div class="m"><b>Método 1 — calcular a diferença em cada opção</b><div class="tw"><table><tr><th>Opção</th><th>Diferença</th><th>Múltiplo de $2\pi$?</th></tr>
+<tr><td>(A)</td><td>$\frac{9\pi}{8}-\frac{\pi}{8}=\pi$</td><td>Não (meia volta)</td></tr>
+<tr><td>(B)</td><td>$\frac{\pi}{10}-\left(-\frac{19\pi}{10}\right)=\frac{20\pi}{10}=2\pi$</td><td><b>Sim</b> (1 volta)</td></tr>
+<tr><td>(C)</td><td>$\frac{7\pi}{2}-\frac{\pi}{2}=3\pi$</td><td>Não</td></tr>
+<tr><td>(D)</td><td>$\frac{2016\pi}{6}-\frac{\pi}{6}=\frac{2015\pi}{6}$</td><td>Não</td></tr></table></div></div>
+<div class="m"><b>Método 2 — reduzir cada ângulo a $[0,2\pi[$</b>$-\frac{19\pi}{10}+2\pi=\frac{\pi}{10}$, ou seja, $-\frac{19\pi}{10}$ «aterra» exatamente em $\frac{\pi}{10}$. Em (D), $\frac{2016\pi}{6}=336\pi$, que são 168 voltas completas, e por isso aterra em $0$ e não em $\frac{\pi}{6}$.</div>
+<div class="ans">Resposta: (B)</div></div></details></div>
+
+<div class="q" id="q4"><span class="n">4.</span> Seja $x\in\left]-\pi,-\frac{\pi}{2}\right[$.<br>Qual das expressões seguintes designa um número negativo?
+<div class="opts two"><span><b>(A)</b> $\sen\left(-\frac{\pi}{2}-x\right)$</span><span><b>(B)</b> $\sen(-24\pi+x)$</span><span><b>(C)</b> $\tg x$</span><span><b>(D)</b> $\cos\left(\frac{\pi}{2}+x\right)$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">$x\in\left]-\pi,-\frac{\pi}{2}\right[$ é o mesmo que $x\in\left]\pi,\frac{3\pi}{2}\right[$ (basta somar $2\pi$), portanto $x$ <b>está no 3.º quadrante</b>: $\sen x\lt 0$, $\cos x\lt 0$, $\tg x\gt 0$ (Técnica T3).
+<div class="m"><b>Método 1 — reduzir cada opção (Técnica T2)</b><ul>
+<li>(A) $\sen\left(-\frac{\pi}{2}-x\right)=-\sen\left(\frac{\pi}{2}+x\right)=-\cos x\gt 0$ (porque $\cos x\lt 0$).</li>
+<li>(B) $\sen(-24\pi+x)=\sen x$, porque $-24\pi$ são 12 voltas completas. Como $\sen x\lt 0$, este número é <b>negativo</b>. ✔</li>
+<li>(C) $\tg x\gt 0$ no 3.º quadrante.</li>
+<li>(D) $\cos\left(\frac{\pi}{2}+x\right)=-\sen x\gt 0$.</li></ul></div>
+<div class="m"><b>Método 2 — testar com um valor concreto</b>Escolhe $x=-\frac{3\pi}{4}$, que está no intervalo. Fica $\sen\left(-24\pi-\frac{3\pi}{4}\right)=\sen\left(-\frac{3\pi}{4}\right)=-\frac{\sqrt2}{2}\lt 0$. As outras três opções dão $+\frac{\sqrt2}{2}$, $1$ e $\frac{\sqrt2}{2}$. Num item de escolha múltipla, testar um valor é rápido e seguro.</div>
+<div class="ans">Resposta: (B)</div></div></details></div>
+
+<div class="q" id="q5"><div class="fig" style="max-width:22%"><img src="f-q5.png" alt="Circunferência de centro C e raio 1, com o ponto A e o ponto P; ângulo ACP de amplitude alfa sombreado" width="297" height="304" loading="lazy"></div><span class="n">5.</span> Na figura está representada uma circunferência de centro $C$ e raio $1$. $A$ é um ponto da circunferência.<br>Admite que um ponto $P$, partindo de $A$, se desloca sobre a circunferência, dando uma volta completa, no sentido positivo. Para cada posição do ponto $P$, seja $\alpha$ a amplitude, em radianos, do ângulo $ACP$ ($\alpha\in[0,2\pi]$) e seja $C(\alpha)$ o comprimento do arco de circunferência $AP$.<br>Qual dos gráficos seguintes pode ser o gráfico da função $C$?
+<div class="clr"></div><div class="figc" style="max-width:560px"><img src="f-q5g.png" alt="Quatro gráficos: (A) reta de 0 até 2π em α = 2π; (B) curva côncava até 1; (C) curva convexa até 2π; (D) curva em S até 1" width="909" height="423" loading="lazy"></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Pelo formulário, o comprimento do arco é $\alpha r$. Com $r=1$, fica $C(\alpha)=\alpha$ (Técnica T8).<br>
+O gráfico é portanto uma <b>reta que passa na origem</b>, com $C(0)=0$ e $C(2\pi)=2\pi$, que é o perímetro da circunferência. Isso é o gráfico (A).<br>
+<b>Porque não as outras:</b> (B) e (D) terminam em $1$ e não em $2\pi$. (C) não é linear: diria que o arco cresce cada vez mais depressa, quando na verdade cresce sempre ao mesmo ritmo.
+<div class="ans">Resposta: (A)</div></div></details></div>
+
+<div class="q" id="q6"><span class="n">6.</span> A expressão $\sen\left(x-\frac{11\pi}{2}\right)-2\cos(x+7\pi)$ é igual a:
+<div class="opts"><span><b>(A)</b> $\cos x$</span><span><b>(B)</b> $3\cos x$</span><span><b>(C)</b> $\sen x$</span><span><b>(D)</b> $-\cos x$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><div class="m"><b>Método 1 — tirar voltas e depois reduzir (Técnicas T1 e T2)</b>$x-\frac{11\pi}{2}=x-\frac{11\pi}{2}+6\pi=x+\frac{\pi}{2}$ (somámos 3 voltas). Então $\sen\left(x-\frac{11\pi}{2}\right)=\sen\left(x+\frac{\pi}{2}\right)=\cos x$.<br>$x+7\pi=x+\pi+6\pi$, logo $\cos(x+7\pi)=\cos(x+\pi)=-\cos x$.<br>Expressão: $\cos x-2(-\cos x)=3\cos x$.</div>
+<div class="m"><b>Método 2 — testar $x=0$</b>$\sen\left(-\frac{11\pi}{2}\right)-2\cos(7\pi)=\sen\left(\frac{\pi}{2}\right)-2(-1)=1+2=3$. Só a opção (B) dá $3$ quando $x=0$ ($3\cos0=3$).</div>
+<div class="box trap"><b>⚠️ Erro típico:</b> esquecer o sinal «−» que já está antes do 2. Fica $-2\cdot(-\cos x)=+2\cos x$.</div>
+<div class="ans">Resposta: (B)</div></div></details></div>
+
+<div class="q" id="q7"><span class="n">7.</span> Num determinado quadrante, o seno é crescente e é negativo.<br>Relativamente a esse quadrante, pode afirmar-se que:
+<div class="opts one"><span><b>(A)</b> a tangente é decrescente.</span><span><b>(B)</b> a tangente é positiva.</span><span><b>(C)</b> o produto do seno pelo cosseno é negativo.</span><span><b>(D)</b> existe um ângulo $\alpha$ tal que $\sen\alpha=-\frac23$ e $\cos\alpha=\frac{\sqrt7}{2}$.</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>Que quadrante é?</b> O seno é negativo nos 3.º e 4.º quadrantes. No 3.º quadrante desce de $0$ até $-1$ (decrescente) e no 4.º sobe de $-1$ até $0$ (crescente). Por isso é o <b>4.º quadrante</b>, onde $\sen\lt 0$, $\cos\gt 0$ e $\tg\lt 0$.
+<ul><li>(A) Falso. A tangente é <b>sempre crescente</b> em cada intervalo onde está definida.</li>
+<li>(B) Falso. No 4.º quadrante a tangente é negativa.</li>
+<li>(C) Verdadeiro. $\sen\alpha\cdot\cos\alpha=(-)\times(+)\lt 0$. ✔</li>
+<li>(D) Falso. Pela fórmula fundamental, $\left(-\frac23\right)^2+\left(\frac{\sqrt7}{2}\right)^2=\frac49+\frac74=\frac{79}{36}\neq1$. Repara também que $\frac{\sqrt7}{2}\approx1{,}32\gt 1$, e um cosseno nunca passa de $1$.</li></ul>
+<div class="ans">Resposta: (C)</div></div></details></div>
+
+<div class="q" id="q8"><span class="n">8.</span> Sejam $\alpha$, $\beta$ e $\gamma$ três números reais. Sabe-se que:
+<ul><li>$\alpha+\beta=\pi$</li><li>$\beta+\gamma=\frac{3\pi}{2}$</li></ul>
+Qual das expressões seguintes é equivalente a $\cos\alpha+\cos\beta+\sen\gamma$?
+<div class="opts"><span><b>(A)</b> $3\cos\alpha$</span><span><b>(B)</b> $2\cos\alpha+\sen\alpha$</span><span><b>(C)</b> $-\cos\alpha$</span><span><b>(D)</b> $\cos\alpha$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><div class="m"><b>Método 1 — escrever tudo em função de $\alpha$</b>$\beta=\pi-\alpha$, logo $\cos\beta=\cos(\pi-\alpha)=-\cos\alpha$.<br>$\gamma=\frac{3\pi}{2}-\beta=\frac{3\pi}{2}-\pi+\alpha=\frac{\pi}{2}+\alpha$, logo $\sen\gamma=\sen\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha$.<br>Soma: $\cos\alpha-\cos\alpha+\cos\alpha=\cos\alpha$.</div>
+<div class="m"><b>Método 2 — dar valores</b>Escolhe $\alpha=0$. Então $\beta=\pi$ e $\gamma=\frac{\pi}{2}$, e fica $\cos0+\cos\pi+\sen\frac{\pi}{2}=1-1+1=1$. As opções valem (A) $3$, (B) $2$, (C) $-1$ e (D) $1$. Só (D) serve.</div>
+<div class="ans">Resposta: (D)</div></div></details></div>
+
+<div class="q" id="q9"><span class="n">9.</span> Em cada uma das figuras seguintes está representado, na circunferência trigonométrica, o lado extremidade de um ângulo cujo lado origem é o semieixo positivo $Ox$.<br>Em qual das figuras esse ângulo pode ter $4$ radianos de amplitude?
+<div class="figc" style="max-width:520px"><img src="f-q9.png" alt="Quatro circunferências trigonométricas com o lado extremidade: (A) no 1.º quadrante; (B) no 2.º quadrante, perto de 115°; (C) no 2.º quadrante, perto de 170°; (D) no 3.º quadrante" width="892" height="561" loading="lazy"></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>Converter mentalmente:</b> $\pi\approx3{,}14$ e $\frac{3\pi}{2}\approx4{,}71$. Como $3{,}14\lt 4\lt 4{,}71$, um ângulo de 4 rad está no <b>3.º quadrante</b>.<br>
+<b>Método 2 (em graus):</b> $4\times\frac{180^\circ}{\pi}\approx229^\circ$, que fica entre $180^\circ$ e $270^\circ$, logo também no 3.º quadrante.<br>
+A única figura com o lado extremidade no 3.º quadrante (em baixo, à esquerda) é a (D). A (C) está quase sobre o semieixo negativo $Ox$, mas por cima, no 2.º quadrante, perto de $170^\circ$.
+<div class="box trap"><b>⚠️ Erro típico:</b> pensar que 4 rad é «pouco» porque 4 é um número pequeno. Lembra-te de que $1\text{ rad}\approx57^\circ$.</div>
+<div class="ans">Resposta: (D)</div></div></details></div>
+
+<div class="q" id="q10"><div class="fig" style="max-width:26%"><img src="f-q10.png" alt="Circunferência de centro O e raio 2, reta r de equação x = 1, ponto A no 3.º quadrante e ponto B de coordenadas (1, 6/5)" width="314" height="421" loading="lazy"></div><span class="n">10.</span> Na figura estão representados, num referencial o.n. $Oxy$ do plano:
+<ul><li>a circunferência de centro na origem e de raio $2$;</li><li>a reta $r$ de equação $x=1$;</li><li>o ponto $A$ pertencente à circunferência e de abcissa $-\frac25$;</li><li>o ponto $B$ de coordenadas $\left(1,\frac65\right)$;</li><li>o ângulo de amplitude $\alpha$, que tem por lado origem o semieixo positivo das abcissas e por lado extremidade a semirreta $\dot{O}A$;</li><li>o ângulo de amplitude $\beta$, que tem por lado origem o semieixo positivo das abcissas e por lado extremidade a semirreta $\dot{O}B$.</li></ul>
+O valor exato de $\tg^2\alpha-\tg^2\beta$ é:
+<div class="opts"><span><b>(A)</b> $\frac{564}{25}$</span><span><b>(B)</b> $\frac{381}{100}$</span><span><b>(C)</b> $\frac{614}{25}$</span><span><b>(D)</b> $\frac{318}{100}$</span></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><b>Ideia (Técnica T7):</b> se $P(x,y)$ está no lado extremidade de um ângulo, então $\tg=\dfrac yx$, qualquer que seja o raio.<br>
+<b>Ponto $A$:</b> está na circunferência $x^2+y^2=4$, com $x=-\frac25$. Fica $y^2=4-\frac{4}{25}=\frac{96}{25}$; pela figura $A$ está no 3.º Q, logo $y\lt 0$ e $y=-\frac{4\sqrt6}{5}$.<br>
+$\tg\alpha=\dfrac{-4\sqrt6/5}{-2/5}=2\sqrt6$, logo $\tg^2\alpha=24$. Repara que para $\tg^2$ nem precisavas do sinal: $\tg^2\alpha=\frac{y^2}{x^2}=\frac{96/25}{4/25}=24$.<br>
+<b>Ponto $B$:</b> $\tg\beta=\dfrac{6/5}{1}=\frac65$, logo $\tg^2\beta=\frac{36}{25}$.<br>
+$24-\frac{36}{25}=\frac{600-36}{25}=\frac{564}{25}$.
+<div class="ans">Resposta: (A)</div></div></details></div>
+
+<div class="q" id="q11"><span class="n">11.</span> Da amplitude de um certo ângulo orientado $\alpha$, sabe-se que $\tg(-\alpha)\times\sen(-90^\circ+\alpha)\lt 0$.<br>Qual das afirmações é necessariamente verdadeira?
+<div class="opts two"><span><b>(A)</b> $\alpha\in\left]-90^\circ,90^\circ\right[$</span><span><b>(B)</b> $\sen\alpha\lt 0$</span><span><b>(C)</b> $\sen\alpha=\sqrt{\frac{1}{1+\tg^2\alpha}}$</span><span><b>(D)</b> $\alpha$ pertence ao 3.º quadrante.</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Simplifica: $\tg(-\alpha)=-\tg\alpha$ e $\sen(-90^\circ+\alpha)=\sen(\alpha-90^\circ)=-\cos\alpha$.<br>
+O produto é $(-\tg\alpha)(-\cos\alpha)=\tg\alpha\cos\alpha=\dfrac{\sen\alpha}{\cos\alpha}\cos\alpha=\sen\alpha$.<br>
+Então a condição é simplesmente $\sen\alpha\lt 0$, ou seja, $\alpha$ está no 3.º <b>ou</b> no 4.º quadrante. A opção (D) não é <b>necessariamente</b> verdadeira (pode ser o 4.º Q) e a (A) também não (pode ser o 3.º Q). A (C) daria $\sen\alpha\ge0$.
+<div class="ans">Resposta: (B)</div></div></details></div>
+
+<div class="q" id="q12"><span class="n">12.</span> Sabendo que $\sen\beta\,\tg\beta=\frac{9}{20}$, determina, sem recorrer à calculadora, a não ser para efetuar eventuais cálculos numéricos, o valor exato de $\cos\beta$.
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>1) Escrever tudo em função de $\cos\beta$.</b> <span class="pts">[3 pts]</span><br>
+$\sen\beta\,\tg\beta=\sen\beta\cdot\dfrac{\sen\beta}{\cos\beta}=\dfrac{\sen^2\beta}{\cos\beta}=\dfrac{1-\cos^2\beta}{\cos\beta}$.<br>
+<b>2) Equação do 2.º grau</b>, com $c=\cos\beta$: <span class="pts">[3 pts]</span><br>
+$\dfrac{1-c^2}{c}=\dfrac{9}{20}\iff20-20c^2=9c\iff20c^2+9c-20=0$.<br>
+<b>3) Fórmula resolvente:</b> $c=\dfrac{-9\pm\sqrt{81+1600}}{40}=\dfrac{-9\pm41}{40}$, logo $c=\frac{32}{40}=\frac45$ ou $c=-\frac{50}{40}=-\frac54$. <span class="pts">[2 pts]</span><br>
+<b>4) Rejeitar:</b> $-\frac54\lt -1$ é impossível, porque o cosseno está sempre em $[-1,1]$. Logo $\cos\beta=\frac45$. <span class="pts">[1 pt]</span>
+<div class="box note"><b>Verificação:</b> com $\cos\beta=\frac45$ fica $\sen^2\beta=\frac{9}{25}$, e $\frac{\sen^2\beta}{\cos\beta}=\frac{9/25}{4/5}=\frac{9}{20}$ ✓.</div>
+<div class="box trap"><b>⚠️ Mini-erro:</b> esquecer de rejeitar a solução impossível. Escreve sempre a frase «como $-1\le\cos\beta\le1$, rejeita-se…», porque essa justificação também vale pontos.</div>
+<div class="ans">Resposta: $\cos\beta=\frac45$</div></div></details></div>
+
+<div class="q" id="q13"><span class="n">13.</span> Simplifica as seguintes expressões.
+<div class="al"><b>a)</b> $\cos(-x)+\sen(\pi+x)-\cos\left(\frac{\pi}{2}-x\right)+\sen(-x)$</div>
+<div class="al"><b>b)</b> $\sen\left(\frac{\pi}{2}+x\right)+2\sen\left(-\frac{\pi}{2}-x\right)+3\cos(x+11\pi)$</div>
+<div class="al"><b>c)</b> $\tg(-x)+\cos\left(\frac{5\pi}{2}+x\right)+3\sen\left(-\frac{3\pi}{2}+x\right)-\sen(8\pi+x)$</div>
+<div class="al"><b>d)</b> $\sen(-2\pi+x)-4\tg(-\pi+x)+\cos(13\pi-x)\tg(x-3\pi)$</div>
+<div class="al"><b>e)</b> $\tg(\pi-x)\sen\left(\frac{7\pi}{2}-x\right)+2\sen\left(\frac{3\pi}{2}+x\right)-\sen(-x)$</div>
+<div class="al"><b>f)</b> $-\sen(-15\pi-x)+\tg(\pi-x)\tg(\pi+x)+\cos\left(\frac{3\pi}{2}+x\right)\cos\left(\frac{3\pi}{2}-x\right)$</div>
+<div class="al"><b>g)</b> $-2\cos\left(x+\frac{\pi}{2}\right)+\sen\left(\frac{9\pi}{2}-x\right)-\cos(-x+7\pi)$</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Este é o exercício-tipo das <b>reduções</b>. Em cada parcela: (1) tira as voltas completas, isto é, múltiplos de $2\pi$, e de $\pi$ na tangente; (2) aplica a regra da Técnica T2. Em cada alínea vale 1 ponto por cada duas parcelas bem reduzidas e 1 ponto pelo resultado final.
+<h4 class="sub">a)</h4>
+$\cos(-x)=\cos x$; $\sen(\pi+x)=-\sen x$; $\cos\left(\frac{\pi}{2}-x\right)=\sen x$; $\sen(-x)=-\sen x$.<br>
+$\cos x-\sen x-\sen x-\sen x=\cos x-3\sen x$.
+<h4 class="sub">b)</h4>
+$\sen\left(\frac{\pi}{2}+x\right)=\cos x$; $\sen\left(-\frac{\pi}{2}-x\right)=-\sen\left(\frac{\pi}{2}+x\right)=-\cos x$; $\cos(x+11\pi)=\cos(x+\pi)=-\cos x$, porque $11\pi=10\pi+\pi$.<br>
+$\cos x-2\cos x-3\cos x=-4\cos x$.
+<h4 class="sub">c)</h4>
+$\tg(-x)=-\tg x$; $\cos\left(\frac{5\pi}{2}+x\right)=\cos\left(\frac{\pi}{2}+x\right)=-\sen x$; $\sen\left(-\frac{3\pi}{2}+x\right)=\sen\left(\frac{\pi}{2}+x\right)=\cos x$ (somámos $2\pi$); $\sen(8\pi+x)=\sen x$.<br>
+$-\tg x-\sen x+3\cos x-\sen x=3\cos x-2\sen x-\tg x$.
+<h4 class="sub">d)</h4>
+$\sen(-2\pi+x)=\sen x$; $\tg(-\pi+x)=\tg x$ (a tangente tem período $\pi$); $\cos(13\pi-x)=\cos(\pi-x)=-\cos x$; $\tg(x-3\pi)=\tg x$.<br>
+$\sen x-4\tg x+(-\cos x)\cdot\tg x=\sen x-4\tg x-\cos x\cdot\frac{\sen x}{\cos x}=\sen x-4\tg x-\sen x=-4\tg x$.
+<h4 class="sub">e)</h4>
+$\tg(\pi-x)=-\tg x$; $\sen\left(\frac{7\pi}{2}-x\right)=\sen\left(\frac{3\pi}{2}-x\right)=-\cos x$; $\sen\left(\frac{3\pi}{2}+x\right)=-\cos x$; $\sen(-x)=-\sen x$.<br>
+$(-\tg x)(-\cos x)-2\cos x+\sen x=\sen x-2\cos x+\sen x=2\sen x-2\cos x$.
+<h4 class="sub">f)</h4>
+$\sen(-15\pi-x)=-\sen(15\pi+x)=-\sen(\pi+x)=\sen x$, logo $-\sen(-15\pi-x)=-\sen x$.<br>
+$\tg(\pi-x)\tg(\pi+x)=(-\tg x)(\tg x)=-\tg^2x$; $\cos\left(\frac{3\pi}{2}+x\right)\cos\left(\frac{3\pi}{2}-x\right)=(\sen x)(-\sen x)=-\sen^2x$.<br>
+Total: $-\sen x-\tg^2x-\sen^2x$.
+<h4 class="sub">g)</h4>
+$\cos\left(x+\frac{\pi}{2}\right)=-\sen x$, logo $-2(-\sen x)=2\sen x$; $\sen\left(\frac{9\pi}{2}-x\right)=\sen\left(\frac{\pi}{2}-x\right)=\cos x$; $\cos(7\pi-x)=\cos(\pi-x)=-\cos x$, logo $-(-\cos x)=\cos x$.<br>
+$2\sen x+\cos x+\cos x=2\sen x+2\cos x$.
+<div class="box note"><b>Como confirmar sozinho (Método 2):</b> escolhe um valor «estranho», como $x=0{,}7$, e calcula na máquina a expressão original e a tua resposta. Se der o mesmo número, a simplificação está certa.</div></div></details></div>
+
+<div class="q" id="q14"><span class="n">14.</span> De dois ângulos, de amplitudes $\alpha$ e $\beta$, sabe-se que $\alpha\in\left]-270^\circ,-180^\circ\right[$ e que $\beta\in\left]270^\circ,360^\circ\right[$.<br>Então, pode afirmar-se que:
+<div class="opts two"><span><b>(A)</b> $\sen\alpha\times\cos\beta\lt 0$</span><span><b>(B)</b> $\tg\alpha\times\tg\beta\lt 0$</span><span><b>(C)</b> $\cos\alpha+\sen\beta\gt 0$</span><span><b>(D)</b> $\sen\alpha-\sen\beta\gt 0$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Somando $360^\circ$: $\alpha\in\left]90^\circ,180^\circ\right[$, ou seja, <b>2.º Q</b> ($\sen+$, $\cos-$, $\tg-$). $\beta$ está no <b>4.º Q</b> ($\sen-$, $\cos+$, $\tg-$).
+<div class="tw"><table><tr><th>Opção</th><th>Sinais</th><th>Conclusão</th></tr>
+<tr><td>(A)</td><td>$(+)\times(+)$</td><td>positivo → falsa</td></tr>
+<tr><td>(B)</td><td>$(-)\times(-)$</td><td>positivo → falsa</td></tr>
+<tr><td>(C)</td><td>$(-)+(-)$</td><td>negativo → falsa</td></tr>
+<tr><td>(D)</td><td>$(+)-(-)=(+)+(+)$</td><td><b>positivo → verdadeira</b></td></tr></table></div>
+<div class="ans">Resposta: (D)</div></div></details></div>
+
+<div class="q" id="q15"><span class="n">15.</span> De dois ângulos, de amplitudes $\alpha$ e $\beta$, sabe-se que $\alpha\in\left]\pi,\frac{3\pi}{2}\right[$ e que $\beta\in\left]-\frac{3\pi}{2},-\pi\right[$.<br>Então:
+<div class="opts two"><span><b>(A)</b> $\sen\alpha\times\cos\beta\lt 0$</span><span><b>(B)</b> $\tg\alpha\times\cos\beta\gt 0$</span><span><b>(C)</b> $\cos\alpha+\tg\beta\gt 0$</span><span><b>(D)</b> $\sen\alpha-\sen\beta\lt 0$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">$\alpha$ está no 3.º Q ($\sen-$, $\cos-$, $\tg+$). Somando $2\pi$: $\beta\in\left]\frac{\pi}{2},\pi\right[$, ou seja, <b>2.º Q</b> ($\sen+$, $\cos-$, $\tg-$).
+<ul><li>(A) $(-)(-)\gt 0$, falsa.</li><li>(B) $(+)(-)\lt 0$, falsa.</li><li>(C) $(-)+(-)\lt 0$, falsa.</li><li>(D) $(-)-(+)\lt 0$, <b>verdadeira</b>.</li></ul>
+<div class="box trap"><b>⚠️ Mini-erro:</b> $\beta\in\left]-\frac{3\pi}{2},-\pi\right[$ <b>não</b> está no 3.º Q! Com ângulos negativos, soma sempre $2\pi$ antes de decidir o quadrante.</div>
+<div class="ans">Resposta: (D)</div></div></details></div>
+
+<div class="q" id="q16"><div class="fig" style="max-width:22%"><img src="f-q16.png" alt="Circunferência trigonométrica com um ângulo alfa no 3.º quadrante e um ângulo beta no 4.º quadrante" width="248" height="234" loading="lazy"></div><span class="n">16.</span> Na figura está representada a circunferência trigonométrica, um ângulo $\alpha$ tal que $\pi\lt\alpha\lt\frac{3\pi}{2}$ e um ângulo $\beta$ tal que $-\frac{\pi}{2}\lt\beta\lt 0$.<br>Qual das seguintes afirmações é falsa?
+<div class="opts one"><span><b>(A)</b> $\cos\left(-\frac{\pi}{2}+\alpha\right)\cos\beta\lt 0$</span><span><b>(B)</b> $\sen(-\pi-\alpha)\cos\left(-\frac{3\pi}{2}-\alpha\right)\gt 0$</span><span><b>(C)</b> $-\sen\left(\frac{7\pi}{2}+\alpha\right)-\cos\beta\lt 0$</span><span><b>(D)</b> $-\tg(\pi-\alpha)\lt-\tg(-\beta)$</span></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb">$\alpha$ está no <b>3.º Q</b> ($\sen\alpha\lt 0$, $\cos\alpha\lt 0$, $\tg\alpha\gt 0$) e $\beta$ no <b>4.º Q</b> ($\sen\beta\lt 0$, $\cos\beta\gt 0$, $\tg\beta\lt 0$).<br>Simplifica cada expressão primeiro (Técnica T2) e só depois vê os sinais:
+<ul><li>(A) $\cos\left(\alpha-\frac{\pi}{2}\right)=\sen\alpha$, e $\sen\alpha\cdot\cos\beta=(-)(+)\lt 0$. Verdadeira.</li>
+<li>(B) $\sen(-\pi-\alpha)=-\sen(\pi+\alpha)=\sen\alpha$ e $\cos\left(-\frac{3\pi}{2}-\alpha\right)=\cos\left(\frac{3\pi}{2}+\alpha\right)=\sen\alpha$. O produto é $\sen^2\alpha\gt 0$. Verdadeira.</li>
+<li>(C) $\sen\left(\frac{7\pi}{2}+\alpha\right)=\sen\left(\frac{3\pi}{2}+\alpha\right)=-\cos\alpha$, logo a expressão é $\cos\alpha-\cos\beta=(-)-(+)\lt 0$. Verdadeira.</li>
+<li>(D) $-\tg(\pi-\alpha)=-(-\tg\alpha)=\tg\alpha\gt 0$ e $-\tg(-\beta)=\tg\beta\lt 0$. A afirmação diz «positivo &lt; negativo», o que é <b>falso</b>. ✔</li></ul>
+<div class="ans">Resposta: (D)</div></div></details></div>
+
+<div class="q" id="q17"><span class="n">17.</span> Sabe-se que $\tg x=\frac{\sqrt2}{2}$, com $x\in\left]-180^\circ,0^\circ\right[$.<br>Determina o valor exato de:
+$$\sen^2(180^\circ+x)-3\sen(90^\circ+x)+\cos(270^\circ+x)+\sen^2(90^\circ-x)$$
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>1) Simplificar</b> (Técnica T2). <span class="pts">[3 pts]</span><br>
+$\sen^2(180^\circ+x)=(-\sen x)^2=\sen^2x$; $\sen(90^\circ+x)=\cos x$; $\cos(270^\circ+x)=\sen x$; $\sen^2(90^\circ-x)=\cos^2x$.<br>
+Expressão: $\sen^2x+\cos^2x-3\cos x+\sen x=1-3\cos x+\sen x$.<br>
+<b>2) Quadrante.</b> $x\in\left]-180^\circ,0^\circ\right[$ significa 3.º ou 4.º Q. Como $\tg x\gt 0$, é o <b>3.º Q</b>: $\sen x\lt 0$ e $\cos x\lt 0$. <span class="pts">[2 pts]</span><br>
+<b>3) Calcular $\cos x$ e $\sen x$</b> (Técnica T4). <span class="pts">[4 pts]</span>
+<div class="m"><b>Método 1 — fórmula $1+\tg^2x=\frac{1}{\cos^2x}$</b>$1+\frac12=\frac{1}{\cos^2x}$, logo $\cos^2x=\frac23$ e $\cos x=-\sqrt{\frac23}=-\frac{\sqrt6}{3}$ (negativo, porque estamos no 3.º Q).<br>$\sen x=\tg x\cdot\cos x=\frac{\sqrt2}{2}\cdot\left(-\frac{\sqrt6}{3}\right)=-\frac{\sqrt{12}}{6}=-\frac{\sqrt3}{3}$.</div>
+<div class="m"><b>Método 2 — triângulo auxiliar</b>$\tg=\frac{\sqrt2}{2}=\frac{\text{oposto}}{\text{adjacente}}$. Toma oposto $\sqrt2$ e adjacente $2$; a hipotenusa é $\sqrt{2+4}=\sqrt6$. Então $|\cos x|=\frac{2}{\sqrt6}=\frac{\sqrt6}{3}$ e $|\sen x|=\frac{\sqrt2}{\sqrt6}=\frac{\sqrt3}{3}$. Os sinais vêm do 3.º Q, ambos negativos.</div>
+<b>4) Substituir:</b> $1-3\left(-\frac{\sqrt6}{3}\right)+\left(-\frac{\sqrt3}{3}\right)=1+\sqrt6-\frac{\sqrt3}{3}$. <span class="pts">[1 pt]</span>
+<div class="ans">Resposta: $1+\sqrt6-\frac{\sqrt3}{3}$</div></div></details></div>
+
+<div class="q" id="q18"><span class="n">18.</span> Seja $\cos\beta=k$ e $\beta\in\left]\frac{\pi}{2},\pi\right[$.<br>Escreve, em função de $k$, as seguintes razões trigonométricas.
+<div class="al"><b>a)</b> $\cos(-\beta)$</div><div class="al"><b>b)</b> $\cos(\pi-\beta)$</div><div class="al"><b>c)</b> $\cos\left(\frac{\pi}{2}-\beta\right)$</div><div class="al"><b>d)</b> $\cos\left(\frac{3\pi}{2}-\beta\right)$</div><div class="al"><b>e)</b> $\tg\beta$</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">$\beta$ está no <b>2.º quadrante</b>, logo $k=\cos\beta\lt 0$ e $\sen\beta\gt 0$.<br>
+<b>Passo-chave:</b> pela fórmula fundamental, $\sen^2\beta=1-k^2$, e como $\sen\beta\gt 0$ fica $\sen\beta=+\sqrt{1-k^2}$ (Técnica T4).
+<ul><li>a) $\cos(-\beta)=\cos\beta=k$ (o cosseno é par).</li>
+<li>b) $\cos(\pi-\beta)=-\cos\beta=-k$.</li>
+<li>c) $\cos\left(\frac{\pi}{2}-\beta\right)=\sen\beta=\sqrt{1-k^2}$.</li>
+<li>d) $\cos\left(\frac{3\pi}{2}-\beta\right)=-\sen\beta=-\sqrt{1-k^2}$.</li>
+<li>e) $\tg\beta=\dfrac{\sen\beta}{\cos\beta}=\dfrac{\sqrt{1-k^2}}{k}$. É negativo, como deve ser no 2.º Q, porque $k\lt 0$.</li></ul>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> depois de tirares a raiz, <b>escolhe o sinal pelo quadrante</b>. Aqui $\sen\beta=+\sqrt{1-k^2}$ e não $\pm$.</div></div></details></div>
+
+<div class="q" id="q19"><span class="n">19.</span> De dois ângulos, de amplitudes $\alpha$ e $\beta$, sabe-se que $\alpha\in\left]\pi,\frac{3\pi}{2}\right[$ e que $\beta\in\left]-2\pi,-\frac{3\pi}{2}\right[$.<br>Então, pode afirmar-se que:
+<div class="opts two"><span><b>(A)</b> $\sen\alpha\times\cos\beta\gt 0$</span><span><b>(B)</b> $\cos\alpha\times\tg\beta\gt 0$</span><span><b>(C)</b> $\sen\beta-\sen\alpha\lt 0$</span><span><b>(D)</b> $\sen\alpha-\cos\beta\lt 0$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">$\alpha$ está no <b>3.º Q</b> ($\sen-$, $\cos-$, $\tg+$). Somando $2\pi$: $\beta\in\left]0,\frac{\pi}{2}\right[$, ou seja, <b>1.º Q</b> (tudo positivo).
+<ul><li>(A) $(-)(+)\lt 0$, falsa.</li><li>(B) $(-)(+)\lt 0$, falsa.</li><li>(C) $(+)-(-)\gt 0$, falsa.</li><li>(D) $(-)-(+)\lt 0$, <b>verdadeira</b>.</li></ul>
+<p class="tip">É o mesmo raciocínio do exercício 14: localizar os quadrantes e fazer uma tabela de sinais.</p>
+<div class="ans">Resposta: (D)</div></div></details></div>
+
+<div class="q" id="q20"><span class="n">20.</span> Três amigos, a Ana, o Bernardo e a Carlota, resolveram o seguinte exercício:<br>«Determina o valor exato da expressão $\cos\left(-\frac{23\pi}{6}\right)+\tg(-10\pi)-\sen^2\left(\frac{\pi}{5}\right)-\cos^2\left(\frac{\pi}{5}+2\pi\right)-\sen\frac{5\pi}{4}$.»<br>No entanto, os três amigos obtiveram resultados diferentes:
+$$\text{Ana: }\frac{\sqrt3-\sqrt2}{2}-1\qquad\text{Bernardo: }\frac{-\sqrt3-\sqrt2}{2}-1\qquad\text{Carlota: }\frac{\sqrt3+\sqrt2-2}{2}$$
+Indica, justificando analiticamente, qual dos três amigos tinha razão.
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>Parcela a parcela</b> (Técnicas T1 e T2):
+<ul><li>$\cos\left(-\frac{23\pi}{6}\right)=\cos\frac{23\pi}{6}$ (o cosseno é par). Como $\frac{23\pi}{6}=4\pi-\frac{\pi}{6}$, fica $\cos\left(-\frac{\pi}{6}\right)=\frac{\sqrt3}{2}$. <span class="pts">[2 pts]</span></li>
+<li>$\tg(-10\pi)=\tg0=0$. <span class="pts">[1 pt]</span></li>
+<li>$\cos^2\left(\frac{\pi}{5}+2\pi\right)=\cos^2\frac{\pi}{5}$, logo $-\sen^2\frac{\pi}{5}-\cos^2\frac{\pi}{5}=-\left(\sen^2\frac{\pi}{5}+\cos^2\frac{\pi}{5}\right)=-1$, pela fórmula fundamental. Não precisas de saber quanto vale $\sen\frac{\pi}{5}$! <span class="pts">[2 pts]</span></li>
+<li>$\sen\frac{5\pi}{4}=\sen\left(\pi+\frac{\pi}{4}\right)=-\frac{\sqrt2}{2}$, logo $-\sen\frac{5\pi}{4}=+\frac{\sqrt2}{2}$. <span class="pts">[2 pts]</span></li></ul>
+Total: $\frac{\sqrt3}{2}+0-1+\frac{\sqrt2}{2}=\frac{\sqrt3+\sqrt2}{2}-1=\frac{\sqrt3+\sqrt2-2}{2}$. Quem tinha razão era a <b>Carlota</b>. <span class="pts">[1 pt]</span><br>
+<b>Onde erraram os outros:</b> a Ana trocou o sinal de $\sen\frac{5\pi}{4}$ e o Bernardo também usou $\cos\left(-\frac{23\pi}{6}\right)$ com o sinal errado.
+<div class="box trap"><b>⚠️ Mini-erro:</b> há <b>dois</b> sinais negativos seguidos: «$-\sen\frac{5\pi}{4}$» e «$\sen\frac{5\pi}{4}$ é negativo». Escreve sempre o passo intermédio, $-\left(-\frac{\sqrt2}{2}\right)$, antes de simplificar.</div>
+<div class="ans">Resposta: a Carlota</div></div></details></div>
+
+<div class="q" id="q21"><span class="n">21.</span> Sem recorrer à calculadora, determina o valor exato das seguintes expressões.
+<div class="al"><b>a)</b> $\frac32\tg\frac{5\pi}{6}-\sen\frac{3\pi}{4}\times\cos\frac{\pi}{6}-\cos\pi+\sen\frac{200\pi}{3}$</div>
+<div class="al"><b>b)</b> $\left(\cos\frac{11\pi}{6}+\sen\frac{21\pi}{2}\right)^2-\cos\frac{13\pi}{4}$</div>
+<div class="al"><b>c)</b> $2\cos\left(-\frac{5\pi}{3}\right)+2\cos\left(-\frac{\pi}{4}\right)-\sen\frac{39\pi}{2}+\sen(2025\pi)$</div>
+<div class="al"><b>d)</b> $\cos\frac{25\pi}{3}-\sen^2\left(\frac{5\pi}{4}\right)-\cos\left(-\frac{\pi}{2}\right)+\tg\left(-\frac{\pi}{6}\right)$</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Em todas as alíneas: (1) tirar voltas completas (T1), (2) reduzir ao 1.º quadrante com o sinal certo (T2/T3) e (3) usar a tabela de valores exatos (T5). Cada parcela certa vale cerca de 1 ponto.
+<h4 class="sub">a)</h4>
+<ul><li>$\tg\frac{5\pi}{6}=\tg\left(\pi-\frac{\pi}{6}\right)=-\tg\frac{\pi}{6}=-\frac{\sqrt3}{3}$, logo $\frac32\cdot\left(-\frac{\sqrt3}{3}\right)=-\frac{\sqrt3}{2}$.</li>
+<li>$\sen\frac{3\pi}{4}\cos\frac{\pi}{6}=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}=\frac{\sqrt6}{4}$.</li>
+<li>$-\cos\pi=-(-1)=1$.</li>
+<li>$\frac{200\pi}{3}=66\pi+\frac{2\pi}{3}$ (33 voltas), logo $\sen\frac{200\pi}{3}=\sen\frac{2\pi}{3}=\sen\frac{\pi}{3}=\frac{\sqrt3}{2}$.</li></ul>
+Total: $-\frac{\sqrt3}{2}-\frac{\sqrt6}{4}+1+\frac{\sqrt3}{2}=1-\frac{\sqrt6}{4}$.
+<p class="tip">Como descobrir quantas voltas há em $\frac{200\pi}{3}$: divide 200 por 6 (porque $2\pi=\frac{6\pi}{3}$). Dá 33 e sobra 2, por isso o ângulo aterra em $\frac{2\pi}{3}$.</p>
+<h4 class="sub">b)</h4>
+<ul><li>$\cos\frac{11\pi}{6}=\cos\left(2\pi-\frac{\pi}{6}\right)=\frac{\sqrt3}{2}$.</li>
+<li>$\frac{21\pi}{2}=10\pi+\frac{\pi}{2}$, logo $\sen\frac{21\pi}{2}=1$.</li>
+<li>$\left(\frac{\sqrt3}{2}+1\right)^2=\frac34+\sqrt3+1=\frac74+\sqrt3$. É o caso notável $(a+b)^2=a^2+2ab+b^2$; não te esqueças do termo do meio!</li>
+<li>$\frac{13\pi}{4}=2\pi+\frac{5\pi}{4}$, logo $\cos\frac{13\pi}{4}=\cos\frac{5\pi}{4}=-\frac{\sqrt2}{2}$, e com o «−» da expressão fica $+\frac{\sqrt2}{2}$.</li></ul>
+Total: $\frac74+\sqrt3+\frac{\sqrt2}{2}$.
+<h4 class="sub">c)</h4>
+<ul><li>$2\cos\left(-\frac{5\pi}{3}\right)=2\cos\frac{5\pi}{3}=2\cdot\frac12=1$.</li>
+<li>$2\cos\left(-\frac{\pi}{4}\right)=2\cdot\frac{\sqrt2}{2}=\sqrt2$.</li>
+<li>$\frac{39\pi}{2}=18\pi+\frac{3\pi}{2}$, logo $\sen\frac{39\pi}{2}=-1$, e com o «−» da expressão fica $+1$.</li>
+<li>$\sen(2025\pi)=0$ (o seno de qualquer múltiplo de $\pi$ é $0$).</li></ul>
+Total: $1+\sqrt2+1+0=2+\sqrt2$.
+<h4 class="sub">d)</h4>
+<ul><li>$\frac{25\pi}{3}=8\pi+\frac{\pi}{3}$, logo $\cos\frac{25\pi}{3}=\frac12$.</li>
+<li>$\sen^2\frac{5\pi}{4}=\left(-\frac{\sqrt2}{2}\right)^2=\frac12$. Ao quadrado o sinal desaparece.</li>
+<li>$\cos\left(-\frac{\pi}{2}\right)=0$.</li>
+<li>$\tg\left(-\frac{\pi}{6}\right)=-\frac{\sqrt3}{3}$.</li></ul>
+Total: $\frac12-\frac12-0-\frac{\sqrt3}{3}=-\frac{\sqrt3}{3}$.
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> $-1^2$ e $(-1)^2$ são coisas diferentes. $\sen^2x$ significa $(\sen x)^2$, que é sempre $\ge0$.</div></div></details></div>
+
+<div class="q" id="q22"><span class="n">22.</span> De três ângulos, de amplitudes $\alpha$, $\beta$ e $\gamma$, sabe-se que:
+<ul><li>$\alpha+\beta=\frac{3\pi}{2}$</li><li>$\alpha+\gamma=2022\pi$</li></ul>
+Qual das expressões seguintes é equivalente a $-\cos\gamma-\sen\beta+\cos\alpha$?
+<div class="opts"><span><b>(A)</b> $3\cos\alpha$</span><span><b>(B)</b> $\cos\alpha$</span><span><b>(C)</b> $2\cos\alpha+\sen\alpha$</span><span><b>(D)</b> $\cos\alpha+2\sen\alpha$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">$\gamma=2022\pi-\alpha$, que são 1011 voltas menos $\alpha$, logo $\cos\gamma=\cos(-\alpha)=\cos\alpha$.<br>
+$\beta=\frac{3\pi}{2}-\alpha$, logo $\sen\beta=\sen\left(\frac{3\pi}{2}-\alpha\right)=-\cos\alpha$.<br>
+Expressão: $-\cos\alpha-(-\cos\alpha)+\cos\alpha=\cos\alpha$.
+<p class="tip">Igual ao exercício 8. Também aqui funciona o método de dar valores: com $\alpha=0$ fica $\gamma=2022\pi$ e $\beta=\frac{3\pi}{2}$, e a expressão vale $-1-(-1)+1=1=\cos0$.</p>
+<div class="ans">Resposta: (B)</div></div></details></div>
+
+<div class="q" id="q23"><span class="n">23.</span> Considera $A(x)=\cos^2\left(-\frac{3\pi}{2}+x\right)+\tg(-2023\pi+x)\times\sen\left(x+\frac{3\pi}{2}\right)+\cos^2(2025\pi+x)$.<br>Para os valores de $x$ para os quais $A(x)$ tem significado, a expressão $A(x)$ é igual a:
+<div class="opts"><span><b>(A)</b> $-1$</span><span><b>(B)</b> $1$</span><span><b>(C)</b> $1-\sen x$</span><span><b>(D)</b> $1+\sen x$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><ul><li>$\cos\left(x-\frac{3\pi}{2}\right)=\cos\left(x+\frac{\pi}{2}\right)=-\sen x$ (somámos $2\pi$), logo ao quadrado fica $\sen^2x$.</li>
+<li>$\tg(x-2023\pi)=\tg x$ (a tangente repete-se de $\pi$ em $\pi$).</li>
+<li>$\sen\left(x+\frac{3\pi}{2}\right)=-\cos x$.</li>
+<li>$\cos(2025\pi+x)=\cos(\pi+x)=-\cos x$ (2025 é ímpar), logo ao quadrado fica $\cos^2x$.</li></ul>
+$A(x)=\sen^2x+\tg x\cdot(-\cos x)+\cos^2x=1-\sen x$.<br>
+<b>Método 2 (testar):</b> com $x=0$ fica $A(0)=\cos^2\left(-\frac{3\pi}{2}\right)+0+\cos^2(2025\pi)=0+0+1=1$, o que exclui (A) e deixa (B), (C) e (D) empatadas. Com $x=\frac{\pi}{6}$: $A=1-\frac12=\frac12$, o que só bate com (C).
+<div class="ans">Resposta: (C)</div></div></details></div>
+
+<div class="q" id="q24"><div class="fig" style="max-width:24%"><img src="f-q24.png" alt="Circunferência trigonométrica, reta r de equação x = 1, reta s que passa pela origem, pelo ponto A no 2.º quadrante e pelo ponto T da reta r" width="264" height="421" loading="lazy"></div><span class="n">24.</span> Na figura estão representadas, num referencial o.n. $Oxy$, a circunferência trigonométrica e as retas $r$ e $s$. Sabe-se que:
+<ul><li>$r$ tem equação $x=1$;</li><li>$A$, situado no segundo quadrante, pertence à circunferência;</li><li>$T$ pertence à reta $r$ e tem coordenadas $\left(1,-\sqrt2\right)$;</li><li>$s$ passa na origem do referencial e contém os pontos $A$ e $T$;</li><li>$\alpha$ tem por lado origem o semieixo positivo das abcissas e por lado extremidade a semirreta $\dot{O}A$ $\left(\alpha\in\left]\frac{\pi}{2},\pi\right[\right)$.</li></ul>
+Determina, sem recorrer à calculadora, o valor exato de:
+$$\frac{\sqrt2}{2}\sen\left(\frac{\pi}{2}-\alpha\right)\times\cos\left(-\frac{\pi}{2}-\alpha\right)-\cos^2\left(\frac{3\pi}{2}-\alpha\right)-\tg(-\alpha)$$
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><b>1) Obter $\tg\alpha$ a partir da figura</b> (Técnica T7). <span class="pts">[2 pts]</span><br>
+A reta $s$ passa em $O$ e em $T\left(1,-\sqrt2\right)$, por isso o seu declive é $-\sqrt2$. O declive de uma reta que passa na origem é a tangente do ângulo que ela faz com $Ox$. Logo $\tg\alpha=-\sqrt2$. Confirma-se pelo quadrante: no 2.º Q a tangente é negativa ✓.<br>
+<b>2) Simplificar</b> (Técnica T2). <span class="pts">[3 pts]</span>
+<ul><li>$\sen\left(\frac{\pi}{2}-\alpha\right)=\cos\alpha$; $\cos\left(-\frac{\pi}{2}-\alpha\right)=\cos\left(\frac{\pi}{2}+\alpha\right)=-\sen\alpha$</li>
+<li>$\cos\left(\frac{3\pi}{2}-\alpha\right)=-\sen\alpha$, logo ao quadrado fica $\sen^2\alpha$</li>
+<li>$\tg(-\alpha)=-\tg\alpha$</li></ul>
+Expressão: $-\frac{\sqrt2}{2}\sen\alpha\cos\alpha-\sen^2\alpha+\tg\alpha$.<br>
+<b>3) Calcular $\sen\alpha$ e $\cos\alpha$</b> (2.º Q). <span class="pts">[3 pts]</span> $1+2=\frac{1}{\cos^2\alpha}$, logo $\cos^2\alpha=\frac13$ e $\cos\alpha=-\frac{\sqrt3}{3}$. Daí $\sen\alpha=\tg\alpha\cos\alpha=\left(-\sqrt2\right)\left(-\frac{\sqrt3}{3}\right)=\frac{\sqrt6}{3}$.<br>
+<b>4) Substituir.</b> <span class="pts">[2 pts]</span> $\sen\alpha\cos\alpha=\frac{\sqrt6}{3}\cdot\left(-\frac{\sqrt3}{3}\right)=-\frac{\sqrt{18}}{9}=-\frac{\sqrt2}{3}$.<br>
+$-\frac{\sqrt2}{2}\cdot\left(-\frac{\sqrt2}{3}\right)-\frac23+\left(-\sqrt2\right)=\frac26-\frac23-\sqrt2=-\frac13-\sqrt2$.
+<div class="m"><b>Método 2 para o passo 3 — coordenadas de $A$</b>$A$ está na reta $y=-\sqrt2x$ e na circunferência $x^2+y^2=1$. Substituindo: $x^2+2x^2=1$, logo $x=-\frac{\sqrt3}{3}$ (porque $A$ está no 2.º Q) e $y=-\sqrt2\cdot\left(-\frac{\sqrt3}{3}\right)=\frac{\sqrt6}{3}$. Como $A=(\cos\alpha,\sen\alpha)$, obténs os mesmos valores.</div>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> o ponto que está na reta $x=1$ <b>não</b> está na circunferência. A ordenada de $T$ é a <b>tangente</b>, não o seno.</div>
+<div class="ans">Resposta: $-\frac13-\sqrt2$</div></div></details></div>
+
+<div class="q" id="q25"><span class="n">25.</span> Seja $\alpha$ um valor pertencente ao intervalo $\left[\pi,\frac{3\pi}{2}\right[$. Para cada $k\in\mathbb{R}$, considera a condição $k^2+2\cos\alpha=1$.<br>Quais são os valores reais de $k$ para os quais a condição é possível?
+<div class="opts two"><span><b>(A)</b> $\left[-\sqrt3,-1\right[\cup\left]1,\sqrt3\right]$</span><span><b>(B)</b> $\left]-\sqrt3,-1\right]\cup\left[1,\sqrt3\right[$</span><span><b>(C)</b> $\left[-1,0\right[$</span><span><b>(D)</b> $\left[-\sqrt3,-1\right[$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Mesma técnica do exercício 26 (Técnica T6).<br>
+<b>1)</b> Isola o cosseno: $\cos\alpha=\dfrac{1-k^2}{2}$.<br>
+<b>2)</b> Para $\alpha\in\left[\pi,\frac{3\pi}{2}\right[$, o cosseno vai de $-1$ (em $\pi$, incluído) até $0$ (em $\frac{3\pi}{2}$, excluído). Logo $\cos\alpha\in[-1,0[$.<br>
+<b>3)</b> $-1\le\dfrac{1-k^2}{2}\lt 0\iff-2\le1-k^2\lt 0\iff-3\le-k^2\lt -1\iff1\lt k^2\le3$.<br>
+<b>4)</b> $k^2\gt 1\iff k\lt -1\ \vee\ k\gt 1$ e $k^2\le3\iff-\sqrt3\le k\le\sqrt3$. A interseção é $\left[-\sqrt3,-1\right[\cup\left]1,\sqrt3\right]$.
+<div class="box trap"><b>⚠️ Mini-erro:</b> de $k^2\gt 1$ não sai só $k\gt 1$; também há a parte negativa. E repara nos parênteses: o «$\lt 0$» estrito passa a «$k^2\gt 1$» estrito e dá os «]» e «[» abertos junto de $\pm1$.</div>
+<div class="ans">Resposta: (A)</div></div></details></div>
+
+<div class="q" id="q26"><span class="n">26.</span> De um ângulo de amplitude $\alpha$, sabe-se que $\alpha\in\left]-30^\circ,60^\circ\right]$.<br>O conjunto dos valores de $k$ para os quais se tem $\sen(90^\circ-\alpha)=\dfrac{1-\sqrt3k}{2}$ é:
+<div class="opts two"><span><b>(A)</b> $\left]-\frac{\sqrt3}{3},0\right]$</span><span><b>(B)</b> $\left[\frac{\sqrt3}{3}-1,0\right[$</span><span><b>(C)</b> $\left]\frac{\sqrt3}{3}-1,0\right]$</span><span><b>(D)</b> $\left[-\frac{\sqrt3}{3},0\right]$</span></div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">É exatamente o tipo de pergunta em que mais se erra nos testes. Segue a <b>Técnica T6</b> passo a passo.<br>
+<b>1)</b> $\sen(90^\circ-\alpha)=\cos\alpha$, por isso a condição é $\cos\alpha=\frac{1-\sqrt3k}{2}$.<br>
+<b>2) Que valores toma $\cos\alpha$ para $\alpha\in\left]-30^\circ,60^\circ\right]$?</b> Percorre o arco no círculo:
+<ul><li>de $-30^\circ$ (excluído) até $0^\circ$, o cosseno sobe de $\frac{\sqrt3}{2}$ até $1$;</li><li>de $0^\circ$ até $60^\circ$ (incluído), desce de $1$ até $\frac12$.</li></ul>
+O valor mais pequeno é $\frac12$ (atingido em $60^\circ$, que está incluído) e o maior é $1$ (em $0^\circ$). O valor $\frac{\sqrt3}{2}$, apesar de $-30^\circ$ estar excluído, é atingido em $+30^\circ$. Logo $\cos\alpha\in\left[\frac12,1\right]$, um intervalo <b>fechado</b>.<br>
+<b>3) Resolver a dupla desigualdade:</b><br>
+$\frac12\le\frac{1-\sqrt3k}{2}\le1\iff1\le1-\sqrt3k\le2\iff0\le-\sqrt3k\le1\iff0\ge k\ge-\frac{1}{\sqrt3}$.<br>
+Ao dividir por $-\sqrt3$ (um número negativo) <b>os sinais das desigualdades trocam</b>. Fica $k\in\left[-\frac{\sqrt3}{3},0\right]$.
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> usar $-1\le\cos\le1$ em vez dos valores que o cosseno toma <b>naquele intervalo</b>. Desenha sempre o arco no círculo antes de escrever a desigualdade, e vê ponto a ponto se cada extremo é atingido («[») ou não («]»).</div>
+<div class="ans">Resposta: (D)</div></div></details></div>
+
+<div class="q" id="q27"><span class="n">27.</span> Seja $\alpha\in[2\pi,3\pi]$ tal que $\tg(\pi-\alpha)=\sqrt8$.<br>Determina o valor exato de:
+$$\cos\left(\frac{9\pi}{2}+\alpha\right)\sen(23\pi+\alpha)-\sen\left(-\frac{5\pi}{2}+\alpha\right)$$
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>1) Tirar informação do dado.</b> $\tg(\pi-\alpha)=-\tg\alpha=\sqrt8$, logo $\tg\alpha=-\sqrt8=-2\sqrt2$. <span class="pts">[2 pts]</span><br>
+<b>2) Quadrante.</b> $\alpha\in[2\pi,3\pi]$ é o mesmo que $[0,\pi]$ depois de tirar uma volta, ou seja, 1.º ou 2.º Q. Como $\tg\alpha\lt 0$, é o <b>2.º Q</b>: $\sen\alpha\gt 0$ e $\cos\alpha\lt 0$. <span class="pts">[2 pts]</span><br>
+<b>3) Simplificar a expressão.</b> <span class="pts">[3 pts]</span>
+<ul><li>$\cos\left(\frac{9\pi}{2}+\alpha\right)=\cos\left(\frac{\pi}{2}+\alpha\right)=-\sen\alpha$</li>
+<li>$\sen(23\pi+\alpha)=\sen(\pi+\alpha)=-\sen\alpha$ ($23\pi=22\pi+\pi$)</li>
+<li>$\sen\left(-\frac{5\pi}{2}+\alpha\right)=\sen\left(\alpha-\frac{\pi}{2}\right)=-\cos\alpha$</li></ul>
+Expressão: $(-\sen\alpha)(-\sen\alpha)-(-\cos\alpha)=\sen^2\alpha+\cos\alpha$.<br>
+<b>4) Calcular</b> (Técnica T4). <span class="pts">[3 pts]</span> $1+\tg^2\alpha=1+8=9=\frac{1}{\cos^2\alpha}$, logo $\cos^2\alpha=\frac19$ e $\cos\alpha=-\frac13$ (2.º Q). Então $\sen^2\alpha=1-\frac19=\frac89$.<br>
+Resultado: $\frac89-\frac13=\frac89-\frac39=\frac59$.
+<p class="tip">Truque que poupa tempo: como só aparece $\sen^2\alpha$, não precisas de calcular $\sen\alpha$ nem de escolher o seu sinal.</p>
+<div class="ans">Resposta: $\frac59$</div></div></details></div>
+
+<div class="q" id="q28"><span class="n">28.</span> Sem recorrer à calculadora, determina os valores de $k$ para os quais se tem:
+$$\sen x=k^2+2k+1\ \wedge\ x\in\left]\frac{\pi}{2},\pi\right[$$
+Apresenta a tua resposta na forma de intervalo ou de reunião de intervalos de números reais.
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>1) Valores do seno no intervalo</b> (Técnica T6). <span class="pts">[4 pts]</span><br>
+Para $x\in\left]\frac{\pi}{2},\pi\right[$ (2.º Q, com os dois extremos excluídos), o seno desce de $1$ até $0$ sem atingir nenhum deles. Logo $\sen x\in\left]0,1\right[$.<br>
+<b>2) Escrever a condição.</b> <span class="pts">[2 pts]</span> Repara que $k^2+2k+1=(k+1)^2$ (caso notável). Fica $0\lt (k+1)^2\lt 1$.<br>
+<b>3) Resolver.</b> <span class="pts">[4 pts]</span>
+<div class="m"><b>Método 1 — com módulo</b>$0\lt (k+1)^2\lt 1\iff0\lt |k+1|\lt 1\iff-1\lt k+1\lt 1\ \wedge\ k+1\neq0\iff-2\lt k\lt 0\ \wedge\ k\neq-1$.</div>
+<div class="m"><b>Método 2 — duas inequações do 2.º grau</b>$(k+1)^2\gt 0$ é verdade para todo o $k\neq-1$.<br>$(k+1)^2\lt 1\iff k^2+2k\lt 0\iff k(k+2)\lt 0$. Os zeros são $-2$ e $0$, a parábola tem a concavidade para cima e é negativa entre os zeros, logo $-2\lt k\lt 0$.<br>Interseção: $\left]-2,0\right[$ sem o $-1$.</div>
+<b>Resposta:</b> $k\in\left]-2,-1\right[\cup\left]-1,0\right[$. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> usar $[-1,1]$ em vez de $]0,1[$. Aqui o intervalo de $x$ é aberto, e isso faz com que o $0$ e o $1$ fiquem de fora. É por isso que o $-1$ tem de ser excluído da resposta.</div>
+<div class="ans">Resposta: $k\in\left]-2,-1\right[\cup\left]-1,0\right[$</div></div></details></div>
+<p style="text-align:center;font-weight:700;margin-top:18px">FIM DA FICHA</p>
+</section>
+
+<section id="respostas">
+<h2>Respostas rápidas</h2>
+<p class="small">Primeiro corrige com esta tabela. Depois lê a resolução completa (em cada item, «Ver solução», ou na secção <a href="#resolucoes">Resoluções</a>) só dos itens que erraste ou em que hesitaste. Os valores <b style="color:var(--g)">[x pts]</b> indicam como os pontos se distribuem pelos passos, como nos critérios de correção.</p>
+<div class="tw"><table>
+<tr><th>Item</th><th>Resposta</th><th>Pontos</th></tr>
+<tr><td><a href="#q1">1</a></td><td>(B) $1$</td><td>5</td></tr>
+<tr><td><a href="#q2">2</a></td><td>(A) $\frac{\pi}{7}$</td><td>5</td></tr>
+<tr><td><a href="#q3">3</a></td><td>(B)</td><td>5</td></tr>
+<tr><td><a href="#q4">4</a></td><td>(B)</td><td>5</td></tr>
+<tr><td><a href="#q5">5</a></td><td>(A)</td><td>5</td></tr>
+<tr><td><a href="#q6">6</a></td><td>(B) $3\cos x$</td><td>5</td></tr>
+<tr><td><a href="#q7">7</a></td><td>(C)</td><td>5</td></tr>
+<tr><td><a href="#q8">8</a></td><td>(D) $\cos\alpha$</td><td>5</td></tr>
+<tr><td><a href="#q9">9</a></td><td>(D)</td><td>5</td></tr>
+<tr><td><a href="#q10">10</a></td><td>(A) $\frac{564}{25}$</td><td>5</td></tr>
+<tr><td><a href="#q11">11</a></td><td>(B) $\sen\alpha\lt 0$</td><td>5</td></tr>
+<tr><td><a href="#q12">12</a></td><td>$\cos\beta=\frac45$</td><td>9</td></tr>
+<tr><td><a href="#q13">13</a></td><td>a) $\cos x-3\sen x$; b) $-4\cos x$; c) $3\cos x-2\sen x-\tg x$; d) $-4\tg x$; e) $2\sen x-2\cos x$; f) $-\sen x-\sen^2x-\tg^2x$; g) $2\sen x+2\cos x$</td><td>21</td></tr>
+<tr><td><a href="#q14">14</a></td><td>(D)</td><td>5</td></tr>
+<tr><td><a href="#q15">15</a></td><td>(D)</td><td>5</td></tr>
+<tr><td><a href="#q16">16</a></td><td>(D)</td><td>5</td></tr>
+<tr><td><a href="#q17">17</a></td><td>$1+\sqrt6-\frac{\sqrt3}{3}$</td><td>10</td></tr>
+<tr><td><a href="#q18">18</a></td><td>a) $k$; b) $-k$; c) $\sqrt{1-k^2}$; d) $-\sqrt{1-k^2}$; e) $\frac{\sqrt{1-k^2}}{k}$</td><td>10</td></tr>
+<tr><td><a href="#q19">19</a></td><td>(D)</td><td>5</td></tr>
+<tr><td><a href="#q20">20</a></td><td>A Carlota: $\frac{\sqrt3+\sqrt2-2}{2}$</td><td>8</td></tr>
+<tr><td><a href="#q21">21</a></td><td>a) $1-\frac{\sqrt6}{4}$; b) $\frac74+\sqrt3+\frac{\sqrt2}{2}$; c) $2+\sqrt2$; d) $-\frac{\sqrt3}{3}$</td><td>16</td></tr>
+<tr><td><a href="#q22">22</a></td><td>(B) $\cos\alpha$</td><td>5</td></tr>
+<tr><td><a href="#q23">23</a></td><td>(C) $1-\sen x$</td><td>5</td></tr>
+<tr><td><a href="#q24">24</a></td><td>$-\frac13-\sqrt2$</td><td>10</td></tr>
+<tr><td><a href="#q25">25</a></td><td>(A) $\left[-\sqrt3,-1\right[\cup\left]1,\sqrt3\right]$</td><td>5</td></tr>
+<tr><td><a href="#q26">26</a></td><td>(D) $\left[-\frac{\sqrt3}{3},0\right]$</td><td>5</td></tr>
+<tr><td><a href="#q27">27</a></td><td>$\frac59$</td><td>10</td></tr>
+<tr><td><a href="#q28">28</a></td><td>$k\in\left]-2,-1\right[\cup\left]-1,0\right[$</td><td>11</td></tr>
+<tr><td></td><td><b>Total</b></td><td><b>200</b></td></tr>
+</table></div>
+</section>
+
+<section id="tecnicas">
+<h2>Técnicas (explicadas uma vez, usadas em vários exercícios)</h2>
+<div class="tech"><h3>T1 — Reduzir um ângulo a uma volta</h3>
+<p>Uma volta completa é $2\pi$ (ou $360^\circ$). Somar ou tirar voltas <b>não muda</b> o ponto do círculo, por isso não muda o seno, o cosseno nem a tangente.</p>
+<p><b>Truque para frações de $\pi$:</b> em $\frac{a\pi}{b}$, uma volta vale $\frac{2b\pi}{b}$. Divide $a$ por $2b$ e fica só com o resto. Exemplo: $\frac{200\pi}{3}$: $200\div6=33$, resto $2$, logo aterra em $\frac{2\pi}{3}$.</p>
+<p><b>Ângulos negativos:</b> soma voltas até ficar entre $0$ e $2\pi$. Por exemplo, $-\frac{7\pi}{4}+2\pi=\frac{\pi}{4}$.</p>
+<p><b>Múltiplos inteiros de $\pi$:</b> $\sen(k\pi)=0$ sempre; $\cos(k\pi)=1$ se $k$ é par e $-1$ se $k$ é ímpar. A tangente repete-se de $\pi$ em $\pi$ (e não só de $2\pi$ em $2\pi$).</p></div>
+<div class="tech"><h3>T2 — Fórmulas de redução ao 1.º quadrante</h3>
+<div class="tw"><table><tr><th></th><th>$-x$</th><th>$\pi-x$</th><th>$\pi+x$</th><th>$\frac{\pi}{2}-x$</th><th>$\frac{\pi}{2}+x$</th><th>$\frac{3\pi}{2}-x$</th><th>$\frac{3\pi}{2}+x$</th></tr>
+<tr><td class="k">sen</td><td>$-\sen x$</td><td>$\sen x$</td><td>$-\sen x$</td><td>$\cos x$</td><td>$\cos x$</td><td>$-\cos x$</td><td>$-\cos x$</td></tr>
+<tr><td class="k">cos</td><td>$\cos x$</td><td>$-\cos x$</td><td>$-\cos x$</td><td>$\sen x$</td><td>$-\sen x$</td><td>$-\sen x$</td><td>$\sen x$</td></tr>
+<tr><td class="k">tg</td><td>$-\tg x$</td><td>$-\tg x$</td><td>$\tg x$</td><td>$\frac{1}{\tg x}$</td><td>$-\frac{1}{\tg x}$</td><td>$\frac{1}{\tg x}$</td><td>$-\frac{1}{\tg x}$</td></tr></table></div>
+<p><b>Não precisas de decorar a tabela. Usa a regra em 2 passos:</b></p>
+<p>(1) <b>Que função fica?</b> Com $\pi$ ou $2\pi$, a função mantém-se (sen fica sen). Com $\frac{\pi}{2}$ ou $\frac{3\pi}{2}$, troca-se (sen passa a cos e cos passa a sen).</p>
+<p>(2) <b>Que sinal?</b> Finge que $x$ é um ângulo agudo pequeno, por exemplo $10^\circ$. Vê em que quadrante cai o ângulo original e põe o sinal que a função <b>original</b> tem nesse quadrante.</p>
+<p><b>Exemplo:</b> $\cos\left(\frac{3\pi}{2}+x\right)$. Há $\frac{3\pi}{2}$, por isso cos passa a sen. Com $x=10^\circ$ ficamos nos $280^\circ$ (4.º Q), onde o cosseno é $+$. Resultado: $+\sen x$ ✓.</p>
+<p><b>Atenção a $\sen(-\text{algo})$:</b> primeiro tira o «−» para fora, $\sen(-a)=-\sen a$, e só depois reduz o $a$.</p></div>
+<div class="tech"><h3>T3 — Sinais por quadrante</h3>
+<div class="tw" style="max-width:360px"><table><tr><th>Quadrante</th><th>1.º</th><th>2.º</th><th>3.º</th><th>4.º</th></tr>
+<tr><td class="k">sen</td><td>+</td><td>+</td><td>−</td><td>−</td></tr>
+<tr><td class="k">cos</td><td>+</td><td>−</td><td>−</td><td>+</td></tr>
+<tr><td class="k">tg</td><td>+</td><td>−</td><td>+</td><td>−</td></tr></table></div>
+<p>Para memorizar: o seno é o $y$ (positivo em cima), o cosseno é o $x$ (positivo à direita) e a tangente é $\frac yx$ (positiva quando os dois têm o mesmo sinal: 1.º e 3.º Q).</p></div>
+<div class="tech"><h3>T4 — Fórmula fundamental: de uma razão para as outras</h3>
+<p>$\sen^2\alpha+\cos^2\alpha=1$ e $1+\tg^2\alpha=\dfrac{1}{\cos^2\alpha}$ (obtém-se dividindo a primeira por $\cos^2\alpha$).</p>
+<p><b>Protocolo:</b> (1) descobrir o quadrante; (2) usar a fórmula para obter o quadrado da razão que falta; (3) tirar a raiz, o que dá $\pm$; (4) <b>escolher o sinal pelo quadrante</b>; (5) se for preciso, $\tg=\frac{\sen}{\cos}$, ou $\sen=\tg\cdot\cos$.</p>
+<p><b>Alternativa:</b> desenhar um triângulo retângulo auxiliar com os catetos tirados da fração, calcular a hipotenusa por Pitágoras e no fim pôr os sinais do quadrante.</p></div>
+<div class="tech"><h3>T5 — Valores exatos</h3>
+<div class="tw"><table><tr><th></th><th>$0$</th><th>$\frac{\pi}{6}$ (30°)</th><th>$\frac{\pi}{4}$ (45°)</th><th>$\frac{\pi}{3}$ (60°)</th><th>$\frac{\pi}{2}$ (90°)</th><th>$\pi$</th><th>$\frac{3\pi}{2}$</th></tr>
+<tr><td class="k">sen</td><td>$0$</td><td>$\frac12$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac{\sqrt3}{2}$</td><td>$1$</td><td>$0$</td><td>$-1$</td></tr>
+<tr><td class="k">cos</td><td>$1$</td><td>$\frac{\sqrt3}{2}$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac12$</td><td>$0$</td><td>$-1$</td><td>$0$</td></tr>
+<tr><td class="k">tg</td><td>$0$</td><td>$\frac{\sqrt3}{3}$</td><td>$1$</td><td>$\sqrt3$</td><td>—</td><td>$0$</td><td>—</td></tr></table></div></div>
+<div class="tech"><h3>T6 — Condição com seno/cosseno num intervalo (sai muito em teste)</h3>
+<p><b>Problema-tipo:</b> «para que valores de $k$ é possível $\sen x=(\text{expressão com }k)$, com $x$ num certo intervalo?»</p>
+<p><b>Passo 1:</b> isola o seno ou o cosseno.</p>
+<p><b>Passo 2 (o mais importante):</b> descobre que valores o seno ou o cosseno toma <b>nesse intervalo de $x$</b>. Desenha o arco no círculo trigonométrico e percorre-o do início ao fim. Vê qual é o valor mínimo e o máximo, e se cada extremo é atingido (parêntese «[») ou não («]»). Na maior parte das vezes <b>não</b> é $[-1,1]$!</p>
+<p><b>Passo 3:</b> escreve a dupla desigualdade e resolve-a. Ao multiplicar ou dividir por um número negativo, <b>troca os sinais</b>.</p>
+<p><b>Passo 4:</b> responde com um intervalo ou uma reunião de intervalos.</p></div>
+<div class="tech"><h3>T7 — Pontos na circunferência e na reta $x=1$</h3>
+<p>Na circunferência trigonométrica, o ponto associado a $\alpha$ é $P(\cos\alpha,\sen\alpha)$. Numa circunferência de raio $r$, é $(r\cos\alpha,\ r\sen\alpha)$.</p>
+<p>Na reta tangente $x=1$, o ponto do lado extremidade (ou do seu prolongamento) é $T(1,\tg\alpha)$. A ordenada desse ponto é a <b>tangente</b>, não o seno!</p>
+<p>Para qualquer ponto $(x,y)\neq(0,0)$ no lado extremidade: $\tg\alpha=\frac yx$, que é o declive da reta que passa em $O$.</p></div>
+<div class="tech"><h3>T8 — Radianos: arco e setor</h3>
+<p>Arco: $L=\alpha r$. Setor: $A=\dfrac{\alpha r^2}{2}$. Ambas as fórmulas exigem $\alpha$ <b>em radianos</b>.</p>
+<p>Conversão: $180^\circ=\pi$ rad. $1\text{ rad}\approx57{,}3^\circ$; $\pi\approx3{,}14$; $\frac{\pi}{2}\approx1{,}57$; $\frac{3\pi}{2}\approx4{,}71$; $2\pi\approx6{,}28$.</p>
+<p><b>Cuidado com a resposta:</b> quando dá «$\alpha=1{,}5$», a resposta é $1{,}5$ rad e não $1{,}5\pi$.</p></div>
+</section>
+
+<section id="resolucoes">
+<h2>Resoluções completas</h2>
+<div class="q" id="r1"><span class="n"><a href="#q1" style="color:inherit;text-decoration:none">Exercício 1</a></span><div class="sb">Reduz cada parcela ao 1.º quadrante (Técnicas T1 e T2):
+<ul><li>$\cos\frac{5\pi}{3}=\cos\left(2\pi-\frac{\pi}{3}\right)=\cos\frac{\pi}{3}=\frac12$ (4.º quadrante, onde o cosseno é positivo).</li>
+<li>$\sen\left(-\frac{5\pi}{6}\right)=-\sen\frac{5\pi}{6}=-\sen\left(\pi-\frac{\pi}{6}\right)=-\sen\frac{\pi}{6}=-\frac12$.</li>
+<li>$\tg\left(-\frac{7\pi}{4}\right)=\tg\left(-\frac{7\pi}{4}+2\pi\right)=\tg\frac{\pi}{4}=1$.</li></ul>
+Soma: $\frac12-\frac12+1=1$.<br>
+<b>Método 2 (verificação):</b> na calculadora, em <b>modo radianos</b>, $\cos(5\pi/3)+\sin(-5\pi/6)+\tan(-7\pi/4)=1$. No teste é para fazer sem calculadora, mas serve para confirmares quando estás a estudar.
+<div class="ans">Resposta: (B)</div></div></div>
+<div class="q" id="r2"><span class="n"><a href="#q2" style="color:inherit;text-decoration:none">Exercício 2</a></span><div class="sb">Pelo formulário: comprimento $L=\alpha r$ e área $A=\frac{\alpha r^2}{2}$ (Técnica T8).
+<div class="m"><b>Método 1 — dividir as duas fórmulas</b>$\dfrac{A}{L}=\dfrac{\alpha r^2/2}{\alpha r}=\dfrac r2$. Fica $\dfrac{8\pi/7}{4\pi/7}=2=\dfrac r2$, logo $r=4$.<br>Então $\alpha=\dfrac Lr=\dfrac{4\pi/7}{4}=\dfrac{\pi}{7}$.</div>
+<div class="m"><b>Método 2 — sistema por substituição</b>De $\alpha r=\frac{4\pi}{7}$ tira-se $\alpha=\frac{4\pi}{7r}$. Substituindo na área: $\frac12\cdot\frac{4\pi}{7r}\cdot r^2=\frac{2\pi r}{7}=\frac{8\pi}{7}$, logo $r=4$ e $\alpha=\frac{\pi}{7}$.</div>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> fazer bem as contas e depois escolher a opção com «$\pi$» a mais. Antes de escolher, <b>compara letra a letra</b> o teu resultado com as opções: $\frac{\pi}{7}$ não é o mesmo que $\frac{6\pi}{7}$, e $1{,}5$ não é o mesmo que $1{,}5\pi$.</div>
+<div class="ans">Resposta: (A)</div></div></div>
+<div class="q" id="r3"><span class="n"><a href="#q3" style="color:inherit;text-decoration:none">Exercício 3</a></span><div class="sb"><b>Ideia:</b> dois ângulos têm o mesmo lado extremidade quando a <b>diferença</b> entre eles é um múltiplo de $2\pi$ (um número inteiro de voltas completas). Ver <b>Técnica T1</b>.
+<div class="m"><b>Método 1 — calcular a diferença em cada opção</b><div class="tw"><table><tr><th>Opção</th><th>Diferença</th><th>Múltiplo de $2\pi$?</th></tr>
+<tr><td>(A)</td><td>$\frac{9\pi}{8}-\frac{\pi}{8}=\pi$</td><td>Não (meia volta)</td></tr>
+<tr><td>(B)</td><td>$\frac{\pi}{10}-\left(-\frac{19\pi}{10}\right)=\frac{20\pi}{10}=2\pi$</td><td><b>Sim</b> (1 volta)</td></tr>
+<tr><td>(C)</td><td>$\frac{7\pi}{2}-\frac{\pi}{2}=3\pi$</td><td>Não</td></tr>
+<tr><td>(D)</td><td>$\frac{2016\pi}{6}-\frac{\pi}{6}=\frac{2015\pi}{6}$</td><td>Não</td></tr></table></div></div>
+<div class="m"><b>Método 2 — reduzir cada ângulo a $[0,2\pi[$</b>$-\frac{19\pi}{10}+2\pi=\frac{\pi}{10}$, ou seja, $-\frac{19\pi}{10}$ «aterra» exatamente em $\frac{\pi}{10}$. Em (D), $\frac{2016\pi}{6}=336\pi$, que são 168 voltas completas, e por isso aterra em $0$ e não em $\frac{\pi}{6}$.</div>
+<div class="ans">Resposta: (B)</div></div></div>
+<div class="q" id="r4"><span class="n"><a href="#q4" style="color:inherit;text-decoration:none">Exercício 4</a></span><div class="sb">$x\in\left]-\pi,-\frac{\pi}{2}\right[$ é o mesmo que $x\in\left]\pi,\frac{3\pi}{2}\right[$ (basta somar $2\pi$), portanto $x$ <b>está no 3.º quadrante</b>: $\sen x\lt 0$, $\cos x\lt 0$, $\tg x\gt 0$ (Técnica T3).
+<div class="m"><b>Método 1 — reduzir cada opção (Técnica T2)</b><ul>
+<li>(A) $\sen\left(-\frac{\pi}{2}-x\right)=-\sen\left(\frac{\pi}{2}+x\right)=-\cos x\gt 0$ (porque $\cos x\lt 0$).</li>
+<li>(B) $\sen(-24\pi+x)=\sen x$, porque $-24\pi$ são 12 voltas completas. Como $\sen x\lt 0$, este número é <b>negativo</b>. ✔</li>
+<li>(C) $\tg x\gt 0$ no 3.º quadrante.</li>
+<li>(D) $\cos\left(\frac{\pi}{2}+x\right)=-\sen x\gt 0$.</li></ul></div>
+<div class="m"><b>Método 2 — testar com um valor concreto</b>Escolhe $x=-\frac{3\pi}{4}$, que está no intervalo. Fica $\sen\left(-24\pi-\frac{3\pi}{4}\right)=\sen\left(-\frac{3\pi}{4}\right)=-\frac{\sqrt2}{2}\lt 0$. As outras três opções dão $+\frac{\sqrt2}{2}$, $1$ e $\frac{\sqrt2}{2}$. Num item de escolha múltipla, testar um valor é rápido e seguro.</div>
+<div class="ans">Resposta: (B)</div></div></div>
+<div class="q" id="r5"><span class="n"><a href="#q5" style="color:inherit;text-decoration:none">Exercício 5</a></span><div class="sb">Pelo formulário, o comprimento do arco é $\alpha r$. Com $r=1$, fica $C(\alpha)=\alpha$ (Técnica T8).<br>
+O gráfico é portanto uma <b>reta que passa na origem</b>, com $C(0)=0$ e $C(2\pi)=2\pi$, que é o perímetro da circunferência. Isso é o gráfico (A).<br>
+<b>Porque não as outras:</b> (B) e (D) terminam em $1$ e não em $2\pi$. (C) não é linear: diria que o arco cresce cada vez mais depressa, quando na verdade cresce sempre ao mesmo ritmo.
+<div class="ans">Resposta: (A)</div></div></div>
+<div class="q" id="r6"><span class="n"><a href="#q6" style="color:inherit;text-decoration:none">Exercício 6</a></span><div class="sb"><div class="m"><b>Método 1 — tirar voltas e depois reduzir (Técnicas T1 e T2)</b>$x-\frac{11\pi}{2}=x-\frac{11\pi}{2}+6\pi=x+\frac{\pi}{2}$ (somámos 3 voltas). Então $\sen\left(x-\frac{11\pi}{2}\right)=\sen\left(x+\frac{\pi}{2}\right)=\cos x$.<br>$x+7\pi=x+\pi+6\pi$, logo $\cos(x+7\pi)=\cos(x+\pi)=-\cos x$.<br>Expressão: $\cos x-2(-\cos x)=3\cos x$.</div>
+<div class="m"><b>Método 2 — testar $x=0$</b>$\sen\left(-\frac{11\pi}{2}\right)-2\cos(7\pi)=\sen\left(\frac{\pi}{2}\right)-2(-1)=1+2=3$. Só a opção (B) dá $3$ quando $x=0$ ($3\cos0=3$).</div>
+<div class="box trap"><b>⚠️ Erro típico:</b> esquecer o sinal «−» que já está antes do 2. Fica $-2\cdot(-\cos x)=+2\cos x$.</div>
+<div class="ans">Resposta: (B)</div></div></div>
+<div class="q" id="r7"><span class="n"><a href="#q7" style="color:inherit;text-decoration:none">Exercício 7</a></span><div class="sb"><b>Que quadrante é?</b> O seno é negativo nos 3.º e 4.º quadrantes. No 3.º quadrante desce de $0$ até $-1$ (decrescente) e no 4.º sobe de $-1$ até $0$ (crescente). Por isso é o <b>4.º quadrante</b>, onde $\sen\lt 0$, $\cos\gt 0$ e $\tg\lt 0$.
+<ul><li>(A) Falso. A tangente é <b>sempre crescente</b> em cada intervalo onde está definida.</li>
+<li>(B) Falso. No 4.º quadrante a tangente é negativa.</li>
+<li>(C) Verdadeiro. $\sen\alpha\cdot\cos\alpha=(-)\times(+)\lt 0$. ✔</li>
+<li>(D) Falso. Pela fórmula fundamental, $\left(-\frac23\right)^2+\left(\frac{\sqrt7}{2}\right)^2=\frac49+\frac74=\frac{79}{36}\neq1$. Repara também que $\frac{\sqrt7}{2}\approx1{,}32\gt 1$, e um cosseno nunca passa de $1$.</li></ul>
+<div class="ans">Resposta: (C)</div></div></div>
+<div class="q" id="r8"><span class="n"><a href="#q8" style="color:inherit;text-decoration:none">Exercício 8</a></span><div class="sb"><div class="m"><b>Método 1 — escrever tudo em função de $\alpha$</b>$\beta=\pi-\alpha$, logo $\cos\beta=\cos(\pi-\alpha)=-\cos\alpha$.<br>$\gamma=\frac{3\pi}{2}-\beta=\frac{3\pi}{2}-\pi+\alpha=\frac{\pi}{2}+\alpha$, logo $\sen\gamma=\sen\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha$.<br>Soma: $\cos\alpha-\cos\alpha+\cos\alpha=\cos\alpha$.</div>
+<div class="m"><b>Método 2 — dar valores</b>Escolhe $\alpha=0$. Então $\beta=\pi$ e $\gamma=\frac{\pi}{2}$, e fica $\cos0+\cos\pi+\sen\frac{\pi}{2}=1-1+1=1$. As opções valem (A) $3$, (B) $2$, (C) $-1$ e (D) $1$. Só (D) serve.</div>
+<div class="ans">Resposta: (D)</div></div></div>
+<div class="q" id="r9"><span class="n"><a href="#q9" style="color:inherit;text-decoration:none">Exercício 9</a></span><div class="sb"><b>Converter mentalmente:</b> $\pi\approx3{,}14$ e $\frac{3\pi}{2}\approx4{,}71$. Como $3{,}14\lt 4\lt 4{,}71$, um ângulo de 4 rad está no <b>3.º quadrante</b>.<br>
+<b>Método 2 (em graus):</b> $4\times\frac{180^\circ}{\pi}\approx229^\circ$, que fica entre $180^\circ$ e $270^\circ$, logo também no 3.º quadrante.<br>
+A única figura com o lado extremidade no 3.º quadrante (em baixo, à esquerda) é a (D). A (C) está quase sobre o semieixo negativo $Ox$, mas por cima, no 2.º quadrante, perto de $170^\circ$.
+<div class="box trap"><b>⚠️ Erro típico:</b> pensar que 4 rad é «pouco» porque 4 é um número pequeno. Lembra-te de que $1\text{ rad}\approx57^\circ$.</div>
+<div class="ans">Resposta: (D)</div></div></div>
+<div class="q" id="r10"><span class="n"><a href="#q10" style="color:inherit;text-decoration:none">Exercício 10</a></span><div class="sb"><b>Ideia (Técnica T7):</b> se $P(x,y)$ está no lado extremidade de um ângulo, então $\tg=\dfrac yx$, qualquer que seja o raio.<br>
+<b>Ponto $A$:</b> está na circunferência $x^2+y^2=4$, com $x=-\frac25$. Fica $y^2=4-\frac{4}{25}=\frac{96}{25}$; pela figura $A$ está no 3.º Q, logo $y\lt 0$ e $y=-\frac{4\sqrt6}{5}$.<br>
+$\tg\alpha=\dfrac{-4\sqrt6/5}{-2/5}=2\sqrt6$, logo $\tg^2\alpha=24$. Repara que para $\tg^2$ nem precisavas do sinal: $\tg^2\alpha=\frac{y^2}{x^2}=\frac{96/25}{4/25}=24$.<br>
+<b>Ponto $B$:</b> $\tg\beta=\dfrac{6/5}{1}=\frac65$, logo $\tg^2\beta=\frac{36}{25}$.<br>
+$24-\frac{36}{25}=\frac{600-36}{25}=\frac{564}{25}$.
+<div class="ans">Resposta: (A)</div></div></div>
+<div class="q" id="r11"><span class="n"><a href="#q11" style="color:inherit;text-decoration:none">Exercício 11</a></span><div class="sb">Simplifica: $\tg(-\alpha)=-\tg\alpha$ e $\sen(-90^\circ+\alpha)=\sen(\alpha-90^\circ)=-\cos\alpha$.<br>
+O produto é $(-\tg\alpha)(-\cos\alpha)=\tg\alpha\cos\alpha=\dfrac{\sen\alpha}{\cos\alpha}\cos\alpha=\sen\alpha$.<br>
+Então a condição é simplesmente $\sen\alpha\lt 0$, ou seja, $\alpha$ está no 3.º <b>ou</b> no 4.º quadrante. A opção (D) não é <b>necessariamente</b> verdadeira (pode ser o 4.º Q) e a (A) também não (pode ser o 3.º Q). A (C) daria $\sen\alpha\ge0$.
+<div class="ans">Resposta: (B)</div></div></div>
+<div class="q" id="r12"><span class="n"><a href="#q12" style="color:inherit;text-decoration:none">Exercício 12</a></span><div class="sb"><b>1) Escrever tudo em função de $\cos\beta$.</b> <span class="pts">[3 pts]</span><br>
+$\sen\beta\,\tg\beta=\sen\beta\cdot\dfrac{\sen\beta}{\cos\beta}=\dfrac{\sen^2\beta}{\cos\beta}=\dfrac{1-\cos^2\beta}{\cos\beta}$.<br>
+<b>2) Equação do 2.º grau</b>, com $c=\cos\beta$: <span class="pts">[3 pts]</span><br>
+$\dfrac{1-c^2}{c}=\dfrac{9}{20}\iff20-20c^2=9c\iff20c^2+9c-20=0$.<br>
+<b>3) Fórmula resolvente:</b> $c=\dfrac{-9\pm\sqrt{81+1600}}{40}=\dfrac{-9\pm41}{40}$, logo $c=\frac{32}{40}=\frac45$ ou $c=-\frac{50}{40}=-\frac54$. <span class="pts">[2 pts]</span><br>
+<b>4) Rejeitar:</b> $-\frac54\lt -1$ é impossível, porque o cosseno está sempre em $[-1,1]$. Logo $\cos\beta=\frac45$. <span class="pts">[1 pt]</span>
+<div class="box note"><b>Verificação:</b> com $\cos\beta=\frac45$ fica $\sen^2\beta=\frac{9}{25}$, e $\frac{\sen^2\beta}{\cos\beta}=\frac{9/25}{4/5}=\frac{9}{20}$ ✓.</div>
+<div class="box trap"><b>⚠️ Mini-erro:</b> esquecer de rejeitar a solução impossível. Escreve sempre a frase «como $-1\le\cos\beta\le1$, rejeita-se…», porque essa justificação também vale pontos.</div>
+<div class="ans">Resposta: $\cos\beta=\frac45$</div></div></div>
+<div class="q" id="r13"><span class="n"><a href="#q13" style="color:inherit;text-decoration:none">Exercício 13</a></span><div class="sb">Este é o exercício-tipo das <b>reduções</b>. Em cada parcela: (1) tira as voltas completas, isto é, múltiplos de $2\pi$, e de $\pi$ na tangente; (2) aplica a regra da Técnica T2. Em cada alínea vale 1 ponto por cada duas parcelas bem reduzidas e 1 ponto pelo resultado final.
+<h4 class="sub">a)</h4>
+$\cos(-x)=\cos x$; $\sen(\pi+x)=-\sen x$; $\cos\left(\frac{\pi}{2}-x\right)=\sen x$; $\sen(-x)=-\sen x$.<br>
+$\cos x-\sen x-\sen x-\sen x=\cos x-3\sen x$.
+<h4 class="sub">b)</h4>
+$\sen\left(\frac{\pi}{2}+x\right)=\cos x$; $\sen\left(-\frac{\pi}{2}-x\right)=-\sen\left(\frac{\pi}{2}+x\right)=-\cos x$; $\cos(x+11\pi)=\cos(x+\pi)=-\cos x$, porque $11\pi=10\pi+\pi$.<br>
+$\cos x-2\cos x-3\cos x=-4\cos x$.
+<h4 class="sub">c)</h4>
+$\tg(-x)=-\tg x$; $\cos\left(\frac{5\pi}{2}+x\right)=\cos\left(\frac{\pi}{2}+x\right)=-\sen x$; $\sen\left(-\frac{3\pi}{2}+x\right)=\sen\left(\frac{\pi}{2}+x\right)=\cos x$ (somámos $2\pi$); $\sen(8\pi+x)=\sen x$.<br>
+$-\tg x-\sen x+3\cos x-\sen x=3\cos x-2\sen x-\tg x$.
+<h4 class="sub">d)</h4>
+$\sen(-2\pi+x)=\sen x$; $\tg(-\pi+x)=\tg x$ (a tangente tem período $\pi$); $\cos(13\pi-x)=\cos(\pi-x)=-\cos x$; $\tg(x-3\pi)=\tg x$.<br>
+$\sen x-4\tg x+(-\cos x)\cdot\tg x=\sen x-4\tg x-\cos x\cdot\frac{\sen x}{\cos x}=\sen x-4\tg x-\sen x=-4\tg x$.
+<h4 class="sub">e)</h4>
+$\tg(\pi-x)=-\tg x$; $\sen\left(\frac{7\pi}{2}-x\right)=\sen\left(\frac{3\pi}{2}-x\right)=-\cos x$; $\sen\left(\frac{3\pi}{2}+x\right)=-\cos x$; $\sen(-x)=-\sen x$.<br>
+$(-\tg x)(-\cos x)-2\cos x+\sen x=\sen x-2\cos x+\sen x=2\sen x-2\cos x$.
+<h4 class="sub">f)</h4>
+$\sen(-15\pi-x)=-\sen(15\pi+x)=-\sen(\pi+x)=\sen x$, logo $-\sen(-15\pi-x)=-\sen x$.<br>
+$\tg(\pi-x)\tg(\pi+x)=(-\tg x)(\tg x)=-\tg^2x$; $\cos\left(\frac{3\pi}{2}+x\right)\cos\left(\frac{3\pi}{2}-x\right)=(\sen x)(-\sen x)=-\sen^2x$.<br>
+Total: $-\sen x-\tg^2x-\sen^2x$.
+<h4 class="sub">g)</h4>
+$\cos\left(x+\frac{\pi}{2}\right)=-\sen x$, logo $-2(-\sen x)=2\sen x$; $\sen\left(\frac{9\pi}{2}-x\right)=\sen\left(\frac{\pi}{2}-x\right)=\cos x$; $\cos(7\pi-x)=\cos(\pi-x)=-\cos x$, logo $-(-\cos x)=\cos x$.<br>
+$2\sen x+\cos x+\cos x=2\sen x+2\cos x$.
+<div class="box note"><b>Como confirmar sozinho (Método 2):</b> escolhe um valor «estranho», como $x=0{,}7$, e calcula na máquina a expressão original e a tua resposta. Se der o mesmo número, a simplificação está certa.</div></div></div>
+<div class="q" id="r14"><span class="n"><a href="#q14" style="color:inherit;text-decoration:none">Exercício 14</a></span><div class="sb">Somando $360^\circ$: $\alpha\in\left]90^\circ,180^\circ\right[$, ou seja, <b>2.º Q</b> ($\sen+$, $\cos-$, $\tg-$). $\beta$ está no <b>4.º Q</b> ($\sen-$, $\cos+$, $\tg-$).
+<div class="tw"><table><tr><th>Opção</th><th>Sinais</th><th>Conclusão</th></tr>
+<tr><td>(A)</td><td>$(+)\times(+)$</td><td>positivo → falsa</td></tr>
+<tr><td>(B)</td><td>$(-)\times(-)$</td><td>positivo → falsa</td></tr>
+<tr><td>(C)</td><td>$(-)+(-)$</td><td>negativo → falsa</td></tr>
+<tr><td>(D)</td><td>$(+)-(-)=(+)+(+)$</td><td><b>positivo → verdadeira</b></td></tr></table></div>
+<div class="ans">Resposta: (D)</div></div></div>
+<div class="q" id="r15"><span class="n"><a href="#q15" style="color:inherit;text-decoration:none">Exercício 15</a></span><div class="sb">$\alpha$ está no 3.º Q ($\sen-$, $\cos-$, $\tg+$). Somando $2\pi$: $\beta\in\left]\frac{\pi}{2},\pi\right[$, ou seja, <b>2.º Q</b> ($\sen+$, $\cos-$, $\tg-$).
+<ul><li>(A) $(-)(-)\gt 0$, falsa.</li><li>(B) $(+)(-)\lt 0$, falsa.</li><li>(C) $(-)+(-)\lt 0$, falsa.</li><li>(D) $(-)-(+)\lt 0$, <b>verdadeira</b>.</li></ul>
+<div class="box trap"><b>⚠️ Mini-erro:</b> $\beta\in\left]-\frac{3\pi}{2},-\pi\right[$ <b>não</b> está no 3.º Q! Com ângulos negativos, soma sempre $2\pi$ antes de decidir o quadrante.</div>
+<div class="ans">Resposta: (D)</div></div></div>
+<div class="q" id="r16"><span class="n"><a href="#q16" style="color:inherit;text-decoration:none">Exercício 16</a></span><div class="sb">$\alpha$ está no <b>3.º Q</b> ($\sen\alpha\lt 0$, $\cos\alpha\lt 0$, $\tg\alpha\gt 0$) e $\beta$ no <b>4.º Q</b> ($\sen\beta\lt 0$, $\cos\beta\gt 0$, $\tg\beta\lt 0$).<br>Simplifica cada expressão primeiro (Técnica T2) e só depois vê os sinais:
+<ul><li>(A) $\cos\left(\alpha-\frac{\pi}{2}\right)=\sen\alpha$, e $\sen\alpha\cdot\cos\beta=(-)(+)\lt 0$. Verdadeira.</li>
+<li>(B) $\sen(-\pi-\alpha)=-\sen(\pi+\alpha)=\sen\alpha$ e $\cos\left(-\frac{3\pi}{2}-\alpha\right)=\cos\left(\frac{3\pi}{2}+\alpha\right)=\sen\alpha$. O produto é $\sen^2\alpha\gt 0$. Verdadeira.</li>
+<li>(C) $\sen\left(\frac{7\pi}{2}+\alpha\right)=\sen\left(\frac{3\pi}{2}+\alpha\right)=-\cos\alpha$, logo a expressão é $\cos\alpha-\cos\beta=(-)-(+)\lt 0$. Verdadeira.</li>
+<li>(D) $-\tg(\pi-\alpha)=-(-\tg\alpha)=\tg\alpha\gt 0$ e $-\tg(-\beta)=\tg\beta\lt 0$. A afirmação diz «positivo &lt; negativo», o que é <b>falso</b>. ✔</li></ul>
+<div class="ans">Resposta: (D)</div></div></div>
+<div class="q" id="r17"><span class="n"><a href="#q17" style="color:inherit;text-decoration:none">Exercício 17</a></span><div class="sb"><b>1) Simplificar</b> (Técnica T2). <span class="pts">[3 pts]</span><br>
+$\sen^2(180^\circ+x)=(-\sen x)^2=\sen^2x$; $\sen(90^\circ+x)=\cos x$; $\cos(270^\circ+x)=\sen x$; $\sen^2(90^\circ-x)=\cos^2x$.<br>
+Expressão: $\sen^2x+\cos^2x-3\cos x+\sen x=1-3\cos x+\sen x$.<br>
+<b>2) Quadrante.</b> $x\in\left]-180^\circ,0^\circ\right[$ significa 3.º ou 4.º Q. Como $\tg x\gt 0$, é o <b>3.º Q</b>: $\sen x\lt 0$ e $\cos x\lt 0$. <span class="pts">[2 pts]</span><br>
+<b>3) Calcular $\cos x$ e $\sen x$</b> (Técnica T4). <span class="pts">[4 pts]</span>
+<div class="m"><b>Método 1 — fórmula $1+\tg^2x=\frac{1}{\cos^2x}$</b>$1+\frac12=\frac{1}{\cos^2x}$, logo $\cos^2x=\frac23$ e $\cos x=-\sqrt{\frac23}=-\frac{\sqrt6}{3}$ (negativo, porque estamos no 3.º Q).<br>$\sen x=\tg x\cdot\cos x=\frac{\sqrt2}{2}\cdot\left(-\frac{\sqrt6}{3}\right)=-\frac{\sqrt{12}}{6}=-\frac{\sqrt3}{3}$.</div>
+<div class="m"><b>Método 2 — triângulo auxiliar</b>$\tg=\frac{\sqrt2}{2}=\frac{\text{oposto}}{\text{adjacente}}$. Toma oposto $\sqrt2$ e adjacente $2$; a hipotenusa é $\sqrt{2+4}=\sqrt6$. Então $|\cos x|=\frac{2}{\sqrt6}=\frac{\sqrt6}{3}$ e $|\sen x|=\frac{\sqrt2}{\sqrt6}=\frac{\sqrt3}{3}$. Os sinais vêm do 3.º Q, ambos negativos.</div>
+<b>4) Substituir:</b> $1-3\left(-\frac{\sqrt6}{3}\right)+\left(-\frac{\sqrt3}{3}\right)=1+\sqrt6-\frac{\sqrt3}{3}$. <span class="pts">[1 pt]</span>
+<div class="ans">Resposta: $1+\sqrt6-\frac{\sqrt3}{3}$</div></div></div>
+<div class="q" id="r18"><span class="n"><a href="#q18" style="color:inherit;text-decoration:none">Exercício 18</a></span><div class="sb">$\beta$ está no <b>2.º quadrante</b>, logo $k=\cos\beta\lt 0$ e $\sen\beta\gt 0$.<br>
+<b>Passo-chave:</b> pela fórmula fundamental, $\sen^2\beta=1-k^2$, e como $\sen\beta\gt 0$ fica $\sen\beta=+\sqrt{1-k^2}$ (Técnica T4).
+<ul><li>a) $\cos(-\beta)=\cos\beta=k$ (o cosseno é par).</li>
+<li>b) $\cos(\pi-\beta)=-\cos\beta=-k$.</li>
+<li>c) $\cos\left(\frac{\pi}{2}-\beta\right)=\sen\beta=\sqrt{1-k^2}$.</li>
+<li>d) $\cos\left(\frac{3\pi}{2}-\beta\right)=-\sen\beta=-\sqrt{1-k^2}$.</li>
+<li>e) $\tg\beta=\dfrac{\sen\beta}{\cos\beta}=\dfrac{\sqrt{1-k^2}}{k}$. É negativo, como deve ser no 2.º Q, porque $k\lt 0$.</li></ul>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> depois de tirares a raiz, <b>escolhe o sinal pelo quadrante</b>. Aqui $\sen\beta=+\sqrt{1-k^2}$ e não $\pm$.</div></div></div>
+<div class="q" id="r19"><span class="n"><a href="#q19" style="color:inherit;text-decoration:none">Exercício 19</a></span><div class="sb">$\alpha$ está no <b>3.º Q</b> ($\sen-$, $\cos-$, $\tg+$). Somando $2\pi$: $\beta\in\left]0,\frac{\pi}{2}\right[$, ou seja, <b>1.º Q</b> (tudo positivo).
+<ul><li>(A) $(-)(+)\lt 0$, falsa.</li><li>(B) $(-)(+)\lt 0$, falsa.</li><li>(C) $(+)-(-)\gt 0$, falsa.</li><li>(D) $(-)-(+)\lt 0$, <b>verdadeira</b>.</li></ul>
+<p class="tip">É o mesmo raciocínio do exercício 14: localizar os quadrantes e fazer uma tabela de sinais.</p>
+<div class="ans">Resposta: (D)</div></div></div>
+<div class="q" id="r20"><span class="n"><a href="#q20" style="color:inherit;text-decoration:none">Exercício 20</a></span><div class="sb"><b>Parcela a parcela</b> (Técnicas T1 e T2):
+<ul><li>$\cos\left(-\frac{23\pi}{6}\right)=\cos\frac{23\pi}{6}$ (o cosseno é par). Como $\frac{23\pi}{6}=4\pi-\frac{\pi}{6}$, fica $\cos\left(-\frac{\pi}{6}\right)=\frac{\sqrt3}{2}$. <span class="pts">[2 pts]</span></li>
+<li>$\tg(-10\pi)=\tg0=0$. <span class="pts">[1 pt]</span></li>
+<li>$\cos^2\left(\frac{\pi}{5}+2\pi\right)=\cos^2\frac{\pi}{5}$, logo $-\sen^2\frac{\pi}{5}-\cos^2\frac{\pi}{5}=-\left(\sen^2\frac{\pi}{5}+\cos^2\frac{\pi}{5}\right)=-1$, pela fórmula fundamental. Não precisas de saber quanto vale $\sen\frac{\pi}{5}$! <span class="pts">[2 pts]</span></li>
+<li>$\sen\frac{5\pi}{4}=\sen\left(\pi+\frac{\pi}{4}\right)=-\frac{\sqrt2}{2}$, logo $-\sen\frac{5\pi}{4}=+\frac{\sqrt2}{2}$. <span class="pts">[2 pts]</span></li></ul>
+Total: $\frac{\sqrt3}{2}+0-1+\frac{\sqrt2}{2}=\frac{\sqrt3+\sqrt2}{2}-1=\frac{\sqrt3+\sqrt2-2}{2}$. Quem tinha razão era a <b>Carlota</b>. <span class="pts">[1 pt]</span><br>
+<b>Onde erraram os outros:</b> a Ana trocou o sinal de $\sen\frac{5\pi}{4}$ e o Bernardo também usou $\cos\left(-\frac{23\pi}{6}\right)$ com o sinal errado.
+<div class="box trap"><b>⚠️ Mini-erro:</b> há <b>dois</b> sinais negativos seguidos: «$-\sen\frac{5\pi}{4}$» e «$\sen\frac{5\pi}{4}$ é negativo». Escreve sempre o passo intermédio, $-\left(-\frac{\sqrt2}{2}\right)$, antes de simplificar.</div>
+<div class="ans">Resposta: a Carlota</div></div></div>
+<div class="q" id="r21"><span class="n"><a href="#q21" style="color:inherit;text-decoration:none">Exercício 21</a></span><div class="sb">Em todas as alíneas: (1) tirar voltas completas (T1), (2) reduzir ao 1.º quadrante com o sinal certo (T2/T3) e (3) usar a tabela de valores exatos (T5). Cada parcela certa vale cerca de 1 ponto.
+<h4 class="sub">a)</h4>
+<ul><li>$\tg\frac{5\pi}{6}=\tg\left(\pi-\frac{\pi}{6}\right)=-\tg\frac{\pi}{6}=-\frac{\sqrt3}{3}$, logo $\frac32\cdot\left(-\frac{\sqrt3}{3}\right)=-\frac{\sqrt3}{2}$.</li>
+<li>$\sen\frac{3\pi}{4}\cos\frac{\pi}{6}=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}=\frac{\sqrt6}{4}$.</li>
+<li>$-\cos\pi=-(-1)=1$.</li>
+<li>$\frac{200\pi}{3}=66\pi+\frac{2\pi}{3}$ (33 voltas), logo $\sen\frac{200\pi}{3}=\sen\frac{2\pi}{3}=\sen\frac{\pi}{3}=\frac{\sqrt3}{2}$.</li></ul>
+Total: $-\frac{\sqrt3}{2}-\frac{\sqrt6}{4}+1+\frac{\sqrt3}{2}=1-\frac{\sqrt6}{4}$.
+<p class="tip">Como descobrir quantas voltas há em $\frac{200\pi}{3}$: divide 200 por 6 (porque $2\pi=\frac{6\pi}{3}$). Dá 33 e sobra 2, por isso o ângulo aterra em $\frac{2\pi}{3}$.</p>
+<h4 class="sub">b)</h4>
+<ul><li>$\cos\frac{11\pi}{6}=\cos\left(2\pi-\frac{\pi}{6}\right)=\frac{\sqrt3}{2}$.</li>
+<li>$\frac{21\pi}{2}=10\pi+\frac{\pi}{2}$, logo $\sen\frac{21\pi}{2}=1$.</li>
+<li>$\left(\frac{\sqrt3}{2}+1\right)^2=\frac34+\sqrt3+1=\frac74+\sqrt3$. É o caso notável $(a+b)^2=a^2+2ab+b^2$; não te esqueças do termo do meio!</li>
+<li>$\frac{13\pi}{4}=2\pi+\frac{5\pi}{4}$, logo $\cos\frac{13\pi}{4}=\cos\frac{5\pi}{4}=-\frac{\sqrt2}{2}$, e com o «−» da expressão fica $+\frac{\sqrt2}{2}$.</li></ul>
+Total: $\frac74+\sqrt3+\frac{\sqrt2}{2}$.
+<h4 class="sub">c)</h4>
+<ul><li>$2\cos\left(-\frac{5\pi}{3}\right)=2\cos\frac{5\pi}{3}=2\cdot\frac12=1$.</li>
+<li>$2\cos\left(-\frac{\pi}{4}\right)=2\cdot\frac{\sqrt2}{2}=\sqrt2$.</li>
+<li>$\frac{39\pi}{2}=18\pi+\frac{3\pi}{2}$, logo $\sen\frac{39\pi}{2}=-1$, e com o «−» da expressão fica $+1$.</li>
+<li>$\sen(2025\pi)=0$ (o seno de qualquer múltiplo de $\pi$ é $0$).</li></ul>
+Total: $1+\sqrt2+1+0=2+\sqrt2$.
+<h4 class="sub">d)</h4>
+<ul><li>$\frac{25\pi}{3}=8\pi+\frac{\pi}{3}$, logo $\cos\frac{25\pi}{3}=\frac12$.</li>
+<li>$\sen^2\frac{5\pi}{4}=\left(-\frac{\sqrt2}{2}\right)^2=\frac12$. Ao quadrado o sinal desaparece.</li>
+<li>$\cos\left(-\frac{\pi}{2}\right)=0$.</li>
+<li>$\tg\left(-\frac{\pi}{6}\right)=-\frac{\sqrt3}{3}$.</li></ul>
+Total: $\frac12-\frac12-0-\frac{\sqrt3}{3}=-\frac{\sqrt3}{3}$.
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> $-1^2$ e $(-1)^2$ são coisas diferentes. $\sen^2x$ significa $(\sen x)^2$, que é sempre $\ge0$.</div></div></div>
+<div class="q" id="r22"><span class="n"><a href="#q22" style="color:inherit;text-decoration:none">Exercício 22</a></span><div class="sb">$\gamma=2022\pi-\alpha$, que são 1011 voltas menos $\alpha$, logo $\cos\gamma=\cos(-\alpha)=\cos\alpha$.<br>
+$\beta=\frac{3\pi}{2}-\alpha$, logo $\sen\beta=\sen\left(\frac{3\pi}{2}-\alpha\right)=-\cos\alpha$.<br>
+Expressão: $-\cos\alpha-(-\cos\alpha)+\cos\alpha=\cos\alpha$.
+<p class="tip">Igual ao exercício 8. Também aqui funciona o método de dar valores: com $\alpha=0$ fica $\gamma=2022\pi$ e $\beta=\frac{3\pi}{2}$, e a expressão vale $-1-(-1)+1=1=\cos0$.</p>
+<div class="ans">Resposta: (B)</div></div></div>
+<div class="q" id="r23"><span class="n"><a href="#q23" style="color:inherit;text-decoration:none">Exercício 23</a></span><div class="sb"><ul><li>$\cos\left(x-\frac{3\pi}{2}\right)=\cos\left(x+\frac{\pi}{2}\right)=-\sen x$ (somámos $2\pi$), logo ao quadrado fica $\sen^2x$.</li>
+<li>$\tg(x-2023\pi)=\tg x$ (a tangente repete-se de $\pi$ em $\pi$).</li>
+<li>$\sen\left(x+\frac{3\pi}{2}\right)=-\cos x$.</li>
+<li>$\cos(2025\pi+x)=\cos(\pi+x)=-\cos x$ (2025 é ímpar), logo ao quadrado fica $\cos^2x$.</li></ul>
+$A(x)=\sen^2x+\tg x\cdot(-\cos x)+\cos^2x=1-\sen x$.<br>
+<b>Método 2 (testar):</b> com $x=0$ fica $A(0)=\cos^2\left(-\frac{3\pi}{2}\right)+0+\cos^2(2025\pi)=0+0+1=1$, o que exclui (A) e deixa (B), (C) e (D) empatadas. Com $x=\frac{\pi}{6}$: $A=1-\frac12=\frac12$, o que só bate com (C).
+<div class="ans">Resposta: (C)</div></div></div>
+<div class="q" id="r24"><span class="n"><a href="#q24" style="color:inherit;text-decoration:none">Exercício 24</a></span><div class="sb"><b>1) Obter $\tg\alpha$ a partir da figura</b> (Técnica T7). <span class="pts">[2 pts]</span><br>
+A reta $s$ passa em $O$ e em $T\left(1,-\sqrt2\right)$, por isso o seu declive é $-\sqrt2$. O declive de uma reta que passa na origem é a tangente do ângulo que ela faz com $Ox$. Logo $\tg\alpha=-\sqrt2$. Confirma-se pelo quadrante: no 2.º Q a tangente é negativa ✓.<br>
+<b>2) Simplificar</b> (Técnica T2). <span class="pts">[3 pts]</span>
+<ul><li>$\sen\left(\frac{\pi}{2}-\alpha\right)=\cos\alpha$; $\cos\left(-\frac{\pi}{2}-\alpha\right)=\cos\left(\frac{\pi}{2}+\alpha\right)=-\sen\alpha$</li>
+<li>$\cos\left(\frac{3\pi}{2}-\alpha\right)=-\sen\alpha$, logo ao quadrado fica $\sen^2\alpha$</li>
+<li>$\tg(-\alpha)=-\tg\alpha$</li></ul>
+Expressão: $-\frac{\sqrt2}{2}\sen\alpha\cos\alpha-\sen^2\alpha+\tg\alpha$.<br>
+<b>3) Calcular $\sen\alpha$ e $\cos\alpha$</b> (2.º Q). <span class="pts">[3 pts]</span> $1+2=\frac{1}{\cos^2\alpha}$, logo $\cos^2\alpha=\frac13$ e $\cos\alpha=-\frac{\sqrt3}{3}$. Daí $\sen\alpha=\tg\alpha\cos\alpha=\left(-\sqrt2\right)\left(-\frac{\sqrt3}{3}\right)=\frac{\sqrt6}{3}$.<br>
+<b>4) Substituir.</b> <span class="pts">[2 pts]</span> $\sen\alpha\cos\alpha=\frac{\sqrt6}{3}\cdot\left(-\frac{\sqrt3}{3}\right)=-\frac{\sqrt{18}}{9}=-\frac{\sqrt2}{3}$.<br>
+$-\frac{\sqrt2}{2}\cdot\left(-\frac{\sqrt2}{3}\right)-\frac23+\left(-\sqrt2\right)=\frac26-\frac23-\sqrt2=-\frac13-\sqrt2$.
+<div class="m"><b>Método 2 para o passo 3 — coordenadas de $A$</b>$A$ está na reta $y=-\sqrt2x$ e na circunferência $x^2+y^2=1$. Substituindo: $x^2+2x^2=1$, logo $x=-\frac{\sqrt3}{3}$ (porque $A$ está no 2.º Q) e $y=-\sqrt2\cdot\left(-\frac{\sqrt3}{3}\right)=\frac{\sqrt6}{3}$. Como $A=(\cos\alpha,\sen\alpha)$, obténs os mesmos valores.</div>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> o ponto que está na reta $x=1$ <b>não</b> está na circunferência. A ordenada de $T$ é a <b>tangente</b>, não o seno.</div>
+<div class="ans">Resposta: $-\frac13-\sqrt2$</div></div></div>
+<div class="q" id="r25"><span class="n"><a href="#q25" style="color:inherit;text-decoration:none">Exercício 25</a></span><div class="sb">Mesma técnica do exercício 26 (Técnica T6).<br>
+<b>1)</b> Isola o cosseno: $\cos\alpha=\dfrac{1-k^2}{2}$.<br>
+<b>2)</b> Para $\alpha\in\left[\pi,\frac{3\pi}{2}\right[$, o cosseno vai de $-1$ (em $\pi$, incluído) até $0$ (em $\frac{3\pi}{2}$, excluído). Logo $\cos\alpha\in[-1,0[$.<br>
+<b>3)</b> $-1\le\dfrac{1-k^2}{2}\lt 0\iff-2\le1-k^2\lt 0\iff-3\le-k^2\lt -1\iff1\lt k^2\le3$.<br>
+<b>4)</b> $k^2\gt 1\iff k\lt -1\ \vee\ k\gt 1$ e $k^2\le3\iff-\sqrt3\le k\le\sqrt3$. A interseção é $\left[-\sqrt3,-1\right[\cup\left]1,\sqrt3\right]$.
+<div class="box trap"><b>⚠️ Mini-erro:</b> de $k^2\gt 1$ não sai só $k\gt 1$; também há a parte negativa. E repara nos parênteses: o «$\lt 0$» estrito passa a «$k^2\gt 1$» estrito e dá os «]» e «[» abertos junto de $\pm1$.</div>
+<div class="ans">Resposta: (A)</div></div></div>
+<div class="q" id="r26"><span class="n"><a href="#q26" style="color:inherit;text-decoration:none">Exercício 26</a></span><div class="sb">É exatamente o tipo de pergunta em que mais se erra nos testes. Segue a <b>Técnica T6</b> passo a passo.<br>
+<b>1)</b> $\sen(90^\circ-\alpha)=\cos\alpha$, por isso a condição é $\cos\alpha=\frac{1-\sqrt3k}{2}$.<br>
+<b>2) Que valores toma $\cos\alpha$ para $\alpha\in\left]-30^\circ,60^\circ\right]$?</b> Percorre o arco no círculo:
+<ul><li>de $-30^\circ$ (excluído) até $0^\circ$, o cosseno sobe de $\frac{\sqrt3}{2}$ até $1$;</li><li>de $0^\circ$ até $60^\circ$ (incluído), desce de $1$ até $\frac12$.</li></ul>
+O valor mais pequeno é $\frac12$ (atingido em $60^\circ$, que está incluído) e o maior é $1$ (em $0^\circ$). O valor $\frac{\sqrt3}{2}$, apesar de $-30^\circ$ estar excluído, é atingido em $+30^\circ$. Logo $\cos\alpha\in\left[\frac12,1\right]$, um intervalo <b>fechado</b>.<br>
+<b>3) Resolver a dupla desigualdade:</b><br>
+$\frac12\le\frac{1-\sqrt3k}{2}\le1\iff1\le1-\sqrt3k\le2\iff0\le-\sqrt3k\le1\iff0\ge k\ge-\frac{1}{\sqrt3}$.<br>
+Ao dividir por $-\sqrt3$ (um número negativo) <b>os sinais das desigualdades trocam</b>. Fica $k\in\left[-\frac{\sqrt3}{3},0\right]$.
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> usar $-1\le\cos\le1$ em vez dos valores que o cosseno toma <b>naquele intervalo</b>. Desenha sempre o arco no círculo antes de escrever a desigualdade, e vê ponto a ponto se cada extremo é atingido («[») ou não («]»).</div>
+<div class="ans">Resposta: (D)</div></div></div>
+<div class="q" id="r27"><span class="n"><a href="#q27" style="color:inherit;text-decoration:none">Exercício 27</a></span><div class="sb"><b>1) Tirar informação do dado.</b> $\tg(\pi-\alpha)=-\tg\alpha=\sqrt8$, logo $\tg\alpha=-\sqrt8=-2\sqrt2$. <span class="pts">[2 pts]</span><br>
+<b>2) Quadrante.</b> $\alpha\in[2\pi,3\pi]$ é o mesmo que $[0,\pi]$ depois de tirar uma volta, ou seja, 1.º ou 2.º Q. Como $\tg\alpha\lt 0$, é o <b>2.º Q</b>: $\sen\alpha\gt 0$ e $\cos\alpha\lt 0$. <span class="pts">[2 pts]</span><br>
+<b>3) Simplificar a expressão.</b> <span class="pts">[3 pts]</span>
+<ul><li>$\cos\left(\frac{9\pi}{2}+\alpha\right)=\cos\left(\frac{\pi}{2}+\alpha\right)=-\sen\alpha$</li>
+<li>$\sen(23\pi+\alpha)=\sen(\pi+\alpha)=-\sen\alpha$ ($23\pi=22\pi+\pi$)</li>
+<li>$\sen\left(-\frac{5\pi}{2}+\alpha\right)=\sen\left(\alpha-\frac{\pi}{2}\right)=-\cos\alpha$</li></ul>
+Expressão: $(-\sen\alpha)(-\sen\alpha)-(-\cos\alpha)=\sen^2\alpha+\cos\alpha$.<br>
+<b>4) Calcular</b> (Técnica T4). <span class="pts">[3 pts]</span> $1+\tg^2\alpha=1+8=9=\frac{1}{\cos^2\alpha}$, logo $\cos^2\alpha=\frac19$ e $\cos\alpha=-\frac13$ (2.º Q). Então $\sen^2\alpha=1-\frac19=\frac89$.<br>
+Resultado: $\frac89-\frac13=\frac89-\frac39=\frac59$.
+<p class="tip">Truque que poupa tempo: como só aparece $\sen^2\alpha$, não precisas de calcular $\sen\alpha$ nem de escolher o seu sinal.</p>
+<div class="ans">Resposta: $\frac59$</div></div></div>
+<div class="q" id="r28"><span class="n"><a href="#q28" style="color:inherit;text-decoration:none">Exercício 28</a></span><div class="sb"><b>1) Valores do seno no intervalo</b> (Técnica T6). <span class="pts">[4 pts]</span><br>
+Para $x\in\left]\frac{\pi}{2},\pi\right[$ (2.º Q, com os dois extremos excluídos), o seno desce de $1$ até $0$ sem atingir nenhum deles. Logo $\sen x\in\left]0,1\right[$.<br>
+<b>2) Escrever a condição.</b> <span class="pts">[2 pts]</span> Repara que $k^2+2k+1=(k+1)^2$ (caso notável). Fica $0\lt (k+1)^2\lt 1$.<br>
+<b>3) Resolver.</b> <span class="pts">[4 pts]</span>
+<div class="m"><b>Método 1 — com módulo</b>$0\lt (k+1)^2\lt 1\iff0\lt |k+1|\lt 1\iff-1\lt k+1\lt 1\ \wedge\ k+1\neq0\iff-2\lt k\lt 0\ \wedge\ k\neq-1$.</div>
+<div class="m"><b>Método 2 — duas inequações do 2.º grau</b>$(k+1)^2\gt 0$ é verdade para todo o $k\neq-1$.<br>$(k+1)^2\lt 1\iff k^2+2k\lt 0\iff k(k+2)\lt 0$. Os zeros são $-2$ e $0$, a parábola tem a concavidade para cima e é negativa entre os zeros, logo $-2\lt k\lt 0$.<br>Interseção: $\left]-2,0\right[$ sem o $-1$.</div>
+<b>Resposta:</b> $k\in\left]-2,-1\right[\cup\left]-1,0\right[$. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> usar $[-1,1]$ em vez de $]0,1[$. Aqui o intervalo de $x$ é aberto, e isso faz com que o $0$ e o $1$ fiquem de fora. É por isso que o $-1$ tem de ser excluído da resposta.</div>
+<div class="ans">Resposta: $k\in\left]-2,-1\right[\cup\left]-1,0\right[$</div></div></div>
+</section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){var go=function(){if(!window.renderMathInElement)return setTimeout(go,50);renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],macros:{"\\sen":"\\operatorname{sen}","\\tg":"\\operatorname{tg}"},throwOnError:false});};go();});
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>

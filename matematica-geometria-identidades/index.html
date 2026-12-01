@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matemática — Ficha C: geometria, áreas e identidades · Exercícios resolvidos</title>
+<meta name="description" content="Ficha de Matemática A (11.º ano) sobre geometria com trigonometria: problemas «mostra que», áreas e perímetros em função de um ângulo, identidades e problemas de calculadora, com soluções resolvidas passo a passo.">
+<meta name="theme-color" content="#f6f7f7">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--g:#0f766e;--g2:#e3f2f0;--txt:#1b1d1c;--dim:#5b625e;--line:#d9dfdd;--bg:#fff;--page:#f6f7f7;--trap:#a4361a;--trapbg:#fdf0ea;--star:#7a5c00;--starbg:#fbf5e2;--note:#eef1f3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--page);color:var(--txt);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 120px}
+header.cover{background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--g);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.kicker{font-size:13px;color:var(--dim)}
+h1{font-size:clamp(26px,5.5vw,36px);line-height:1.15;margin:6px 0 6px;letter-spacing:-.02em}
+.sub{font-size:16px;color:var(--dim);margin:0}
+h2{font-size:clamp(21px,4vw,25px);color:var(--g);border-bottom:2px solid var(--g);padding-bottom:6px;margin:40px 0 14px}
+h3{font-size:17.5px;color:var(--g);margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+.small{font-size:14px;color:var(--dim)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(246,247,247,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -18px;padding:8px 18px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav.toc a{font-size:13.5px;text-decoration:none;color:var(--g);background:var(--g2);padding:6px 11px;border-radius:999px;font-weight:600}
+.formula{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14.5px;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:12px 0}
+@media (max-width:620px){.formula{grid-template-columns:1fr}}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0;overflow-x:auto}
+.q>.n{font-weight:700;color:var(--g);margin-right:4px}
+.calc{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--dim);margin-left:6px;white-space:nowrap}
+.al{margin:6px 0 6px 4px}
+.al>b:first-child{display:inline-block;min-width:22px}
+.opts{display:grid;grid-template-columns:repeat(4,auto);gap:4px 18px;justify-content:start;margin:6px 0}
+.opts.two{grid-template-columns:repeat(2,auto)}
+@media (max-width:560px){.opts{grid-template-columns:repeat(2,auto)}.opts.one{grid-template-columns:1fr}}
+.fig{float:right;max-width:44%;margin:2px 0 8px 14px}
+.fig img,.figc img{max-width:100%;height:auto;display:block}
+.figc{text-align:center;margin:8px 0}
+.figc img{margin:0 auto}
+@media (max-width:620px){.fig{float:none;max-width:min(100%,300px)!important;margin:8px auto}}
+.clr{clear:both}
+details.sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+details.sol summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14.5px}
+.sb{margin-top:8px;font-size:15.5px}
+.sb .pts{color:var(--dim);font-size:13px}
+.box{border-left:4px solid;padding:10px 14px;margin:12px 0;border-radius:2px;font-size:15px}
+.trap{border-color:var(--trap);background:var(--trapbg)}
+.trap>b:first-child{color:var(--trap)}
+.star{border-color:var(--star);background:var(--starbg)}
+.star>b:first-child{color:var(--star)}
+.note{border-color:#8a959c;background:var(--note)}
+.tw{overflow-x:auto;margin:8px 0;position:relative}.katex{position:relative}
+table{border-collapse:collapse;background:var(--bg);font-size:14.5px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g2)}
+.tech{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tech h3{margin-top:4px}
+.katex{font-size:1.06em}
+.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.m{border-left:3px solid #9aa5a1;padding:2px 0 2px 12px;margin:8px 0}
+.m>b:first-child{display:block}
+.ans{display:inline-block;background:#fdf6dc;border:1px solid #e6cf7a;border-radius:4px;padding:3px 10px;margin:6px 0;font-weight:600}
+.pts{color:#0f766e;font-weight:700;font-size:13px}
+.tip{font-style:italic;color:var(--dim)}
+.graph{max-width:480px;margin:8px 0}
+.graph img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+h4.sub{margin:12px 0 4px;font-size:15.5px}
+@media print{nav.toc{display:none}details.sol{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <div class="kicker">Ficha de preparação · 11.º ano</div>
+  <h1>Matemática A — Ficha C · Geometria, áreas e identidades</h1>
+  <p class="sub">Problemas «mostra que», áreas e perímetros em função de um ângulo, identidades e problemas de nível de exame</p>
+</header>
+<nav class="toc"><a href="#enunciado">Enunciado</a><a href="#respostas">Respostas rápidas</a><a href="#tecnicas">Técnicas</a><a href="#resolucoes">Resoluções</a></nav>
+<p class="small">Duração indicativa: 120–135 minutos · 200 pontos. Nos itens de escolha múltipla escolhe só uma opção. Nos de resposta aberta apresenta todos os cálculos e justificações; quando não é pedida aproximação, apresenta o valor exato. Os itens com <span class="calc">🖩 calculadora</span> usam a calculadora gráfica. Em cada item podes abrir «Ver solução» depois de resolveres.</p>
+<div class="formula">
+<div><b>Comprimento de um arco de circunferência:</b> $\alpha r$ ($\alpha$ – amplitude, em radianos, do ângulo ao centro; $r$ – raio)</div>
+<div><b>Trigonometria:</b> $\sen^2\alpha+\cos^2\alpha=1$ · $\tg\alpha=\dfrac{\sen\alpha}{\cos\alpha}$ · $1+\tg^2\alpha=\dfrac{1}{\cos^2\alpha}$</div>
+<div><b>Área de um setor circular:</b> $\dfrac{\alpha r^2}{2}$ ($\alpha$ – amplitude, em radianos, do ângulo ao centro; $r$ – raio)</div>
+<div><b>Volume de uma pirâmide / cone:</b> $\frac13\times$ Área da base $\times$ Altura</div>
+<div><b>Área de um polígono regular:</b> Semiperímetro $\times$ Apótema</div>
+<div><b>Área de uma superfície esférica:</b> $4\pi r^2$ · <b>Volume da esfera:</b> $\frac43\pi r^3$</div>
+</div>
+<section id="enunciado">
+<h2>Enunciado</h2>
+
+<div class="q" id="q1"><div class="fig" style="max-width:34%"><img src="f-q1.png" alt="Triângulo ABC com ângulo de 30° em A, 45° em B e lado BC = 2" width="397" height="210" loading="lazy"></div><span class="n">1.</span> Na figura está representado o triângulo $[ABC]$. Sabe-se que:
+<ul><li>$C\hat{B}A=45^\circ$</li><li>$C\hat{A}B=30^\circ$</li><li>$\overline{BC}=2$ u.c.</li></ul>
+Determina, sem recorrer à calculadora, o valor exato de $\overline{AB}$.
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><b>Ideia (Técnica T1):</b> o triângulo não é retângulo, por isso traça-se a <b>altura</b> $[CH]$, com $H$ em $[AB]$. Ficas com dois triângulos retângulos, $[CHB]$ e $[CHA]$, e $\overline{AB}=\overline{AH}+\overline{HB}$. <span class="pts">[2 pts]</span><br>
+<b>Triângulo $[CHB]$</b> (ângulo de $45^\circ$ em $B$, hipotenusa $\overline{BC}=2$): <span class="pts">[3 pts]</span><br>
+$\overline{CH}=2\sen45^\circ=2\cdot\frac{\sqrt2}{2}=\sqrt2$ e $\overline{HB}=2\cos45^\circ=\sqrt2$.<br>
+<b>Triângulo $[CHA]$</b> (ângulo de $30^\circ$ em $A$): <span class="pts">[3 pts]</span>
+<div class="m"><b>Método 1 — tangente</b>$\tg30^\circ=\dfrac{\overline{CH}}{\overline{AH}}\iff\dfrac{\sqrt3}{3}=\dfrac{\sqrt2}{\overline{AH}}\iff\overline{AH}=\dfrac{3\sqrt2}{\sqrt3}=\sqrt3\sqrt2=\sqrt6$.</div>
+<div class="m"><b>Método 2 — seno e depois cosseno</b>$\sen30^\circ=\dfrac{\overline{CH}}{\overline{AC}}\iff\frac12=\frac{\sqrt2}{\overline{AC}}\iff\overline{AC}=2\sqrt2$. Depois $\overline{AH}=\overline{AC}\cos30^\circ=2\sqrt2\cdot\frac{\sqrt3}{2}=\sqrt6$ ✓.</div>
+$\overline{AB}=\sqrt6+\sqrt2$. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> «simplificar» $\sqrt6+\sqrt2$ para $\sqrt8$. Raízes <b>não se somam</b> assim!</div>
+<div class="ans">Resposta: $\overline{AB}=\sqrt6+\sqrt2$</div></div></details></div>
+
+<div class="q" id="q2"><div class="fig" style="max-width:26%"><img src="f-q2.png" alt="Triângulo equilátero ABC com um círculo inscrito de centro O; D é o ponto médio de AB" width="322" height="258" loading="lazy"></div><span class="n">2.</span> Na figura estão representados um triângulo equilátero $[ABC]$, de lado $2\sqrt3$, e um círculo inscrito em $[ABC]$, de centro $O$.<br>Determina a área do círculo.
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb">O raio é $r=\overline{OD}$, com $D$ o ponto médio de $[AB]$, logo $\overline{AD}=\sqrt3$.
+<div class="m"><b>Método 1 — trigonometria</b>$[AO]$ é bissetriz do ângulo de $60^\circ$, logo $O\hat{A}D=30^\circ$. No triângulo retângulo $[ADO]$: $\tg30^\circ=\dfrac{r}{\sqrt3}$, logo $r=\sqrt3\cdot\frac{\sqrt3}{3}=1$. <span class="pts">[4 pts]</span></div>
+<div class="m"><b>Método 2 — altura do triângulo</b>Altura $=\overline{CD}=\sqrt{(2\sqrt3)^2-(\sqrt3)^2}=\sqrt9=3$. No triângulo equilátero, o centro está a $\frac13$ da altura a partir da base, logo $r=1$.</div>
+Área $=\pi r^2=\pi$. <span class="pts">[2 pts]</span>
+<div class="ans">Resposta: $\pi$</div></div></details></div>
+
+<div class="q" id="q3"><div class="fig" style="max-width:24%"><img src="f-q3.png" alt="Trapézio retângulo ABCD com P ponto médio de AB, triângulo APD retângulo em P, ângulos alfa em A e beta em D" width="339" height="328" loading="lazy"></div><span class="n">3.</span> Na figura está representado o trapézio retângulo $[ABCD]$. Sabe-se que:
+<ul><li>$P$ é o ponto médio de $[AB]$;</li><li>o triângulo $[APD]$ é retângulo em $P$;</li><li>$\dfrac{\overline{BC}}{\overline{DC}}=\sqrt5$;</li><li>$\alpha\in\left]0,\frac{\pi}{2}\right[$ é a amplitude, em radianos, do ângulo $BAD$;</li><li>$\beta\in\left]0,\frac{\pi}{2}\right[$ é a amplitude, em radianos, do ângulo $ADP$.</li></ul>
+Qual das seguintes opções é verdadeira?
+<div class="opts"><span><b>(A)</b> $\sen\alpha=\frac{\sqrt6}{6}$</span><span><b>(B)</b> $\tg\alpha=\sqrt6$</span><span><b>(C)</b> $\sen\beta=\frac{\sqrt6}{6}$</span><span><b>(D)</b> $\tg\beta=\sqrt6$</span></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb">$[PBCD]$ é um retângulo, logo $\overline{DP}=\overline{BC}$ e $\overline{DC}=\overline{PB}=\overline{AP}$ (porque $P$ é o ponto médio).<br>
+No triângulo $[APD]$: $\tg\alpha=\dfrac{\overline{DP}}{\overline{AP}}=\dfrac{\overline{BC}}{\overline{DC}}=\sqrt5$. Isto elimina (B).<br>
+$1+\tg^2\alpha=6=\frac{1}{\cos^2\alpha}$, logo $\cos\alpha=\frac{1}{\sqrt6}=\frac{\sqrt6}{6}$ e $\sen\alpha=\frac{\sqrt5}{\sqrt6}$. Isto elimina (A).<br>
+$\beta=\frac{\pi}{2}-\alpha$ (os ângulos agudos de um triângulo retângulo são complementares), logo $\sen\beta=\cos\alpha=\frac{\sqrt6}{6}$ ✓ e $\tg\beta=\frac{1}{\sqrt5}$, o que elimina (D).
+<div class="ans">Resposta: (C)</div></div></details></div>
+
+<div class="q" id="q4"><div class="fig" style="max-width:32%"><img src="f-q4.png" alt="Semicircunferência de diâmetro AB = 6 com triângulo ABC inscrito; ângulo alfa em A; a região entre o triângulo e a semicircunferência está sombreada" width="396" height="198" loading="lazy"></div><span class="n">4.</span> Na figura está representado um triângulo $[ABC]$, inscrito numa semicircunferência de diâmetro $[AB]$. Sabe-se que $\overline{AB}=6$ u.c. Seja $\alpha$ a amplitude do ângulo $BAC$.<br>Mostra que a área da região sombreada na figura é dada, em função de $\alpha$, por $\frac92\pi-18\sen\alpha\cos\alpha$.
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><b>Estratégia (Técnica T3):</b> região sombreada = semicírculo − triângulo. <span class="pts">[1 pt]</span><br>
+<b>Semicírculo:</b> o raio é $3$, logo a área é $\frac{\pi\cdot3^2}{2}=\frac{9\pi}{2}$. <span class="pts">[1 pt]</span><br>
+<b>Triângulo:</b> um triângulo inscrito numa semicircunferência, com um lado igual ao diâmetro, é <b>retângulo em $C$</b>. Então $\overline{AC}=6\cos\alpha$ e $\overline{BC}=6\sen\alpha$. <span class="pts">[3 pts]</span><br>
+Área do triângulo $=\dfrac{\overline{AC}\cdot\overline{BC}}{2}=\dfrac{36\sen\alpha\cos\alpha}{2}=18\sen\alpha\cos\alpha$. <span class="pts">[1 pt]</span>
+<p class="tip">Método 2 para a área do triângulo: base $[AB]=6$ e altura igual à distância de $C$ a $[AB]$, que é $\overline{AC}\sen\alpha=6\cos\alpha\sen\alpha$. A área é $\frac{6\cdot6\cos\alpha\sen\alpha}{2}$, o mesmo resultado.</p>
+Área sombreada $=\frac92\pi-18\sen\alpha\cos\alpha$. ∎ <span class="pts">[1 pt]</span></div></details></div>
+
+<div class="q" id="q5"><div class="fig" style="max-width:22%"><img src="f-q5.png" alt="Hexágono regular ABCDEF com o triângulo BDF sombreado" width="272" height="234" loading="lazy"></div><span class="n">5.</span> Na figura está representado um hexágono regular $[ABCDEF]$, de lado $3$, numa dada unidade.<br>Determina o perímetro do triângulo $[BDF]$.
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb">Pela simetria do hexágono regular, $[BDF]$ é <b>equilátero</b>, por isso basta calcular $\overline{BD}$. <span class="pts">[1 pt]</span>
+<div class="m"><b>Método 1 — triângulo $[BCD]$</b>Cada ângulo interno do hexágono mede $\frac{(6-2)\cdot180^\circ}{6}=120^\circ$. No triângulo isósceles $[BCD]$ ($\overline{BC}=\overline{CD}=3$, $B\hat{C}D=120^\circ$), a altura que parte de $C$ divide-o em dois triângulos retângulos com ângulo de $60^\circ$ em $C$.<br>Metade de $\overline{BD}$ é $3\sen60^\circ=\frac{3\sqrt3}{2}$, logo $\overline{BD}=3\sqrt3$. <span class="pts">[4 pts]</span></div>
+<div class="m"><b>Método 2 — centro do hexágono</b>O hexágono divide-se em 6 triângulos equiláteros de lado 3. A distância $\overline{BD}$ é o dobro da altura de um deles: $2\cdot\frac{3\sqrt3}{2}=3\sqrt3$.</div>
+Perímetro $=3\cdot3\sqrt3=9\sqrt3$. <span class="pts">[1 pt]</span>
+<div class="ans">Resposta: $9\sqrt3$</div></div></details></div>
+
+<div class="q" id="q6"><div class="fig" style="max-width:36%"><img src="f-q6.png" alt="Circunferência de centro O e raio 1, pontos A(1,0), B no 2.º quadrante, C no eixo Ox com a mesma abcissa de B, D(−3,0); triângulo BCD sombreado" width="546" height="281" loading="lazy"></div><span class="n">6.</span> Na figura está representada, num referencial o.n. $Oxy$, uma circunferência de centro $O$ e raio $1$. Sabe-se que:
+<ul><li>os pontos $A$ e $B$ pertencem à circunferência;</li><li>o ponto $A$ tem coordenadas $(1,0)$;</li><li>os pontos $B$ e $C$ têm a mesma abcissa;</li><li>o ponto $C$ tem ordenada zero;</li><li>o ponto $D$ tem coordenadas $(-3,0)$;</li><li>$\alpha$ é a amplitude, em radianos, do ângulo $AOB$, com $\alpha\in\left]\frac{\pi}{2},\pi\right[$.</li></ul>
+Qual das expressões seguintes representa, em função de $\alpha$, a área do triângulo $[BCD]$?
+<div class="opts two"><span><b>(A)</b> $\frac12(-3-\sen\alpha)\cos\alpha$</span><span><b>(B)</b> $\frac12(-3+\sen\alpha)\cos\alpha$</span><span><b>(C)</b> $\frac12(3+\cos\alpha)\sen\alpha$</span><span><b>(D)</b> $\frac12(3-\cos\alpha)\sen\alpha$</span></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb">$B=(\cos\alpha,\sen\alpha)$ (Técnica T2). Como $\alpha$ está no 2.º Q, $\cos\alpha\lt 0$ e $\sen\alpha\gt 0$.<br>
+Base: $\overline{DC}=x_C-x_D=\cos\alpha-(-3)=3+\cos\alpha$. Altura: $\overline{BC}=\sen\alpha$.<br>
+Área $=\frac{(3+\cos\alpha)\sen\alpha}{2}$, opção (C).<br>
+<b>Método 2 (testar):</b> com $\alpha=\frac{2\pi}{3}$ fica $C=\left(-\frac12,0\right)$, base $=2{,}5$, altura $=\frac{\sqrt3}{2}$ e área $\approx1{,}08$. A (C) dá $\frac12\cdot2{,}5\cdot0{,}866\approx1{,}08$ ✓ e a (D) dá $1{,}52$ ✗.
+<div class="box trap"><b>⚠️ Mini-erro:</b> escrever $\overline{CO}=\cos\alpha$. Um comprimento é positivo, e aqui $\cos\alpha\lt 0$, logo $\overline{CO}=-\cos\alpha$. Calcular comprimentos por <b>diferença de abcissas</b> (a maior menos a menor) evita este erro.</div>
+<div class="ans">Resposta: (C)</div></div></details></div>
+
+<div class="q" id="q7"><div class="fig" style="max-width:26%"><img src="f-q7.png" alt="Trapézio retângulo PQRS com RQ = 1 cm, QP = 4 cm, ângulo x em P e T o pé da perpendicular de Q" width="273" height="210" loading="lazy"></div><span class="n">7.</span> Numa fábrica produzem-se peças com a forma de trapézios retângulos, como mostra a figura.<br>Seja $x$ a amplitude do ângulo $QPT$ e $x\in\left[0,\frac{\pi}{2}\right]$.
+<div class="al"><b>a)</b> Mostra que a área de cada peça é dada (em cm²) em função de $x$ (em radianos) por $A(x)=4\sen x(1+2\cos x)$.</div>
+<div class="al"><b>b)</b> Determina $A\left(\frac{\pi}{2}\right)$ e interpreta geometricamente o valor obtido.</div>
+<div class="al"><b>c)</b> <span class="calc">🖩 calculadora</span> Um cliente pretende que a área de cada peça seja inferior a 3 cm². Utiliza a calculadora para determinar graficamente os valores de $x$, arredondados às centésimas, para os quais tal se verifica. Apresenta todos os elementos recolhidos na utilização da calculadora, nomeadamente o(s) gráfico(s) obtido(s), bem como as coordenadas relevantes de algum(ns) ponto(s).</div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+No triângulo retângulo $[QTP]$ (hipotenusa $\overline{QP}=4$): $\overline{QT}=4\sen x$ (altura da peça) e $\overline{TP}=4\cos x$. <span class="pts">[2 pts]</span>
+<div class="m"><b>Método 1 — fórmula do trapézio</b>Bases: $\overline{RQ}=1$ e $\overline{SP}=1+4\cos x$. Área $=\dfrac{1+(1+4\cos x)}{2}\cdot4\sen x=(1+2\cos x)\cdot4\sen x$. ∎ <span class="pts">[4 pts]</span></div>
+<div class="m"><b>Método 2 — retângulo + triângulo</b>Retângulo $[RQTS]$: $1\cdot4\sen x$. Triângulo $[QTP]$: $\frac{4\cos x\cdot4\sen x}{2}=8\sen x\cos x$. Soma: $4\sen x+8\sen x\cos x=4\sen x(1+2\cos x)$. ∎</div>
+<h4 class="sub">b)</h4>
+$A\left(\frac{\pi}{2}\right)=4\cdot1\cdot(1+0)=4$ cm².<br>
+<b>Interpretação:</b> com $x=\frac{\pi}{2}$, o lado $[QP]$ fica vertical e $P$ coincide com $T$. O triângulo desaparece e a peça é um <b>retângulo</b> de 1 cm por 4 cm, com área 4 cm².
+<h4 class="sub">c)</h4>
+<b>Condição:</b> $A(x)\lt 3$, com $x\in\left[0,\frac{\pi}{2}\right]$. Calculadora: $y_1=4\sen x(1+2\cos x)$ e $y_2=3$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-7c.png" alt="Gráfico de y1 = A(x) e da reta y2 = 3; interseção em (0,26 ; 3)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Os gráficos só se intersetam em $(0{,}26\,;\,3)$. À esquerda desse ponto, $y_1\lt 3$; à direita, $y_1\gt 3$ até $\frac{\pi}{2}$, onde vale $4$. <span class="pts">[3 pts]</span><br>
+Resposta: $x\in\left[0\,;\,0{,}26\right[$. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> numa <b>inequação</b> a resposta é um <b>intervalo</b> e não só o ponto de interseção. Vê no gráfico onde a curva está <b>abaixo</b> da reta.</div></div></details></div>
+
+<div class="q" id="q8"><span class="n">8.</span> Prova que, no respetivo domínio, se tem:
+<div class="al"><b>a)</b> $(1-\cos^2\alpha)(1+\tg^2\alpha)=\tg^2\alpha$</div>
+<div class="al"><b>b)</b> $\tg^2\alpha+\sen^2\alpha=\dfrac{1-\cos^4\alpha}{\cos^2\alpha}$</div>
+<div class="al"><b>c)</b> $\dfrac{\sen\alpha-2\sen^3\alpha}{2\cos^3\alpha-\cos\alpha}=\tg\alpha$</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb">Técnica T4: começa pelo lado mais complicado e usa as relações fundamentais.
+<h4 class="sub">a)</h4>
+<div class="m"><b>Método 1</b>$(1-\cos^2\alpha)(1+\tg^2\alpha)=\sen^2\alpha\cdot\dfrac{1}{\cos^2\alpha}=\tg^2\alpha$. ∎</div>
+<div class="m"><b>Método 2 — desenvolver</b>$1+\tg^2\alpha-\cos^2\alpha-\cos^2\alpha\tg^2\alpha=1+\tg^2\alpha-\cos^2\alpha-\sen^2\alpha=1+\tg^2\alpha-1=\tg^2\alpha$. ∎</div>
+<h4 class="sub">b)</h4>
+<div class="m"><b>Método 1 — da direita para a esquerda (diferença de quadrados)</b>$\dfrac{1-\cos^4\alpha}{\cos^2\alpha}=\dfrac{(1-\cos^2\alpha)(1+\cos^2\alpha)}{\cos^2\alpha}=\dfrac{\sen^2\alpha(1+\cos^2\alpha)}{\cos^2\alpha}=\dfrac{\sen^2\alpha}{\cos^2\alpha}+\sen^2\alpha=\tg^2\alpha+\sen^2\alpha$. ∎</div>
+<div class="m"><b>Método 2 — da esquerda para a direita</b>$\tg^2\alpha+\sen^2\alpha=\dfrac{\sen^2\alpha+\sen^2\alpha\cos^2\alpha}{\cos^2\alpha}=\dfrac{\sen^2\alpha(1+\cos^2\alpha)}{\cos^2\alpha}=\dfrac{(1-\cos^2\alpha)(1+\cos^2\alpha)}{\cos^2\alpha}=\dfrac{1-\cos^4\alpha}{\cos^2\alpha}$. ∎</div>
+<h4 class="sub">c)</h4>
+Põe em evidência: $\dfrac{\sen\alpha(1-2\sen^2\alpha)}{\cos\alpha(2\cos^2\alpha-1)}$.<br>
+Repara que $1-2\sen^2\alpha=1-2(1-\cos^2\alpha)=2\cos^2\alpha-1$. Os parênteses são iguais e cortam-se: fica $\dfrac{\sen\alpha}{\cos\alpha}=\tg\alpha$. ∎</div></details></div>
+
+<div class="q" id="q9"><span class="n">9.</span> Mostra que, para todo o $x$ onde a expressão tem significado, é válida a seguinte igualdade:
+$$\cos^4x+\sen^2x\cos^2x+\sen^2x+\tg^2x=\frac{1}{\cos^2x}$$
+<details class="sol"><summary>Ver solução</summary><div class="sb">$\cos^4x+\sen^2x\cos^2x=\cos^2x(\cos^2x+\sen^2x)=\cos^2x$. <span class="pts">[2 pts]</span><br>
+Fica $\cos^2x+\sen^2x+\tg^2x=1+\tg^2x=\dfrac{1}{\cos^2x}$. ∎ <span class="pts">[3 pts]</span>
+<p class="tip">Igual aos exercícios 8 e 14: procurar «$\sen^2+\cos^2$» escondido e pôr em evidência.</p></div></details></div>
+
+<div class="q" id="q10"><div class="fig" style="max-width:24%"><img src="f-q10.png" alt="Circunferência de centro C e raio 3, corda AB, ângulo ao centro x; segmento circular entre a corda e o arco sombreado" width="306" height="304" loading="lazy"></div><span class="n">10.</span> Considera a circunferência de raio 3, representada na figura. Sabe-se que:
+<ul><li>$C$ é o centro da circunferência;</li><li>$[AB]$ é uma corda;</li><li>$x$ é a amplitude, em radianos, do ângulo ao centro correspondente ao arco $AB$;</li><li>$x\in\left]0,\pi\right[$.</li></ul>
+<div class="al"><b>a)</b> Mostra que a área da região sombreada é dada por $\frac92x-9\cos\left(\frac x2\right)\sen\left(\frac x2\right)$.</div>
+<div class="al"><b>b)</b> Mostra que o perímetro da região sombreada é dado por $3x+6\sen\left(\frac x2\right)$.</div>
+<div class="al"><b>c)</b> Supondo que $x=\frac{\pi}{2}$, determina a área da região sombreada.</div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb">A região sombreada é o <b>segmento circular</b> (entre a corda $[AB]$ e o arco $AB$), que é igual ao setor menos o triângulo $[ACB]$.<br>
+<b>Elementos do triângulo:</b> a altura de $C$ para $[AB]$ divide o ângulo $x$ ao meio. No triângulo retângulo resultante (hipotenusa 3, ângulo $\frac x2$): metade da corda é $3\sen\frac x2$ e a altura é $3\cos\frac x2$.
+<h4 class="sub">a)</h4>
+Setor: $\frac{x\cdot3^2}{2}=\frac92x$. Triângulo: $\frac{\text{base}\times\text{altura}}{2}=\frac{2\cdot3\sen\frac x2\cdot3\cos\frac x2}{2}=9\sen\frac x2\cos\frac x2$.<br>
+Área $=\frac92x-9\cos\frac x2\sen\frac x2$. ∎
+<h4 class="sub">b)</h4>
+Perímetro = arco + corda $=3x+2\cdot3\sen\frac x2=3x+6\sen\frac x2$. ∎
+<div class="box trap"><b>⚠️ Mini-erro:</b> no perímetro do segmento <b>não</b> entram os raios $[CA]$ e $[CB]$, porque não fazem parte da fronteira da região sombreada.</div>
+<h4 class="sub">c)</h4>
+$\frac92\cdot\frac{\pi}{2}-9\cos\frac{\pi}{4}\sen\frac{\pi}{4}=\frac{9\pi}{4}-9\cdot\frac{\sqrt2}{2}\cdot\frac{\sqrt2}{2}=\frac{9\pi}{4}-\frac92$.
+<p class="tip">Confirmação: com $x=\frac{\pi}{2}$ é um quarto de círculo ($\frac{9\pi}{4}$) menos um triângulo retângulo de catetos 3 e 3 ($\frac92$) ✓.</p>
+<div class="ans">Resposta: $\frac{9\pi}{4}-\frac92$</div></div></details></div>
+
+<div class="q" id="q11"><div class="fig" style="max-width:28%"><img src="f-q11.png" alt="Trapézio ABCD com AB = BC = CD = 2 e ângulo x em B" width="314" height="187" loading="lazy"></div><span class="n">11.</span> Na figura está representado o trapézio $[ABCD]$, em que $\overline{AB}=\overline{BC}=\overline{CD}=2$ m.<br>Seja $x$ a amplitude, em radianos, do ângulo $ABC$ $\left(x\in\left]\frac{\pi}{2},\pi\right[\right)$. Sem recorreres à calculadora, resolve os itens seguintes.
+<div class="al"><b>a)</b> Mostra que a área do trapézio $[ABCD]$ é dada, em função de $x$, por $4\sen x-4\cos x\sen x$.</div>
+<div class="al"><b>b)</b> Para um certo valor de $x$, tem-se $\cos\left(\frac{3\pi}{2}-x\right)=-\frac35$. Determina para esse valor de $x$ a área do trapézio $[ABCD]$.</div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+Traça as alturas a partir de $A$ e de $D$ até à reta $BC$. Usa o ângulo agudo $\pi-x$, que é o ângulo que $[BA]$ faz com o prolongamento de $[CB]$. <span class="pts">[1 pt]</span><br>
+Altura: $h=2\sen(\pi-x)=2\sen x$. Saliência de cada lado: $2\cos(\pi-x)=-2\cos x$, que é positiva porque $\cos x\lt 0$. <span class="pts">[2 pts]</span>
+<div class="m"><b>Método 1 — fórmula do trapézio</b>Base maior $\overline{AD}=2+2(-2\cos x)=2-4\cos x$. Área $=\dfrac{2+(2-4\cos x)}{2}\cdot2\sen x=(2-2\cos x)\cdot2\sen x=4\sen x-4\sen x\cos x$. ∎ <span class="pts">[3 pts]</span></div>
+<div class="m"><b>Método 2 — retângulo + 2 triângulos</b>Retângulo: $2\cdot2\sen x=4\sen x$. Cada triângulo: $\frac{(-2\cos x)(2\sen x)}{2}=-2\sen x\cos x$. Total: $4\sen x-4\sen x\cos x$. ∎</div>
+<h4 class="sub">b)</h4>
+$\cos\left(\frac{3\pi}{2}-x\right)=-\sen x=-\frac35$, logo $\sen x=\frac35$. <span class="pts">[2 pts]</span><br>
+2.º Q, logo $\cos x=-\sqrt{1-\frac{9}{25}}=-\frac45$. <span class="pts">[1 pt]</span><br>
+Área $=4\cdot\frac35-4\cdot\left(-\frac45\right)\cdot\frac35=\frac{12}{5}+\frac{48}{25}=\frac{60+48}{25}=\frac{108}{25}$ m². <span class="pts">[2 pts]</span>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> o sinal do cosseno vem do quadrante (2.º Q, logo negativo). Com $+\frac45$ a área daria $\frac{12}{25}$, que está errado.</div>
+<div class="ans">Resposta: b) $\frac{108}{25}$ m²</div></div></details></div>
+
+<div class="q" id="q12"><span class="n">12.</span> Um balão está preso ao solo por dois cabos, em dois pontos que distam 50 metros. O cabo mais curto mede 70 metros e o ângulo que o outro cabo faz com o solo tem amplitude $42^\circ$.
+<div class="figc" style="max-width:520px"><img src="f-q12.jpg" alt="Balão preso ao solo por dois cabos: o cabo longo faz 42° com o solo, o cabo curto mede 70 m e os pontos de fixação distam 50 m" width="1157" height="491" loading="lazy"></div>
+Determina, com arredondamento às décimas do metro:
+<div class="al"><b>a)</b> o comprimento do outro cabo. Se, nos cálculos intermédios, procederes a arredondamentos, conserva três casas decimais;</div>
+<div class="al"><b>b)</b> a distância do balão ao solo. Se, nos cálculos intermédios, procederes a arredondamentos, conserva três casas decimais.</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><b>Esquema:</b> $A$ é o ponto do cabo longo (ângulo de $42^\circ$), $B$ é o ponto do cabo curto ($\overline{AB}=50$), $C$ é o balão e $H$ é o pé da perpendicular de $C$ ao solo. $B$ fica entre $A$ e $H$. Seja $L=\overline{AC}$.
+<h4 class="sub">a)</h4>
+No triângulo retângulo $[AHC]$: $\overline{CH}=L\sen42^\circ$ e $\overline{AH}=L\cos42^\circ$, logo $\overline{BH}=L\cos42^\circ-50$. <span class="pts">[2 pts]</span><br>
+Pitágoras em $[BHC]$: $(L\cos42^\circ-50)^2+(L\sen42^\circ)^2=70^2$. <span class="pts">[2 pts]</span><br>
+Desenvolvendo e usando $\cos^2+\sen^2=1$: $L^2-100\cos42^\circ L+2500=4900\iff L^2-74{,}3L-2400=0$ (com $\cos42^\circ\approx0{,}743$).<br>
+$L=\dfrac{74{,}3+\sqrt{74{,}3^2+9600}}{2}=\dfrac{74{,}3+122{,}965}{2}\approx98{,}633$. A solução negativa é rejeitada. <span class="pts">[2 pts]</span><br>
+$\overline{AC}\approx98{,}6$ m. <span class="pts">[1 pt]</span>
+<h4 class="sub">b)</h4>
+<div class="m"><b>Método 1 — usar a alínea a)</b>$\overline{CH}=L\sen42^\circ\approx98{,}633\times0{,}669\approx65{,}985$, logo $\approx66{,}0$ m.</div>
+<div class="m"><b>Método 2 — sistema com $h$ e $x=\overline{BH}$</b>$\tg42^\circ=\dfrac{h}{50+x}$ e $h^2+x^2=70^2$. Substituindo $h=0{,}900(50+x)$ e resolvendo a equação do 2.º grau, fica $x\approx23{,}331$ e $h\approx0{,}900\times73{,}331\approx66{,}0$ m ✓.</div>
+<div class="box trap"><b>⚠️ Mini-erro:</b> arredondar cedo demais (por exemplo, $\cos42^\circ\approx0{,}7$). Usa as <b>três casas decimais</b> pedidas em todos os cálculos intermédios e só arredondes às décimas no fim.</div>
+<div class="ans">Resposta: a) $\approx98{,}6$ m; b) $\approx66{,}0$ m</div></div></details></div>
+
+<div class="q" id="q13"><div class="fig" style="max-width:22%"><img src="f-q13.png" alt="Circunferência trigonométrica, reta x = 1, quadrilátero ABCD com B(1,0), C na reta x = 1, D na circunferência e A no eixo Ox" width="264" height="328" loading="lazy"></div><span class="n">13.</span> Na figura estão representados, num referencial o.n. $Oxy$, a circunferência trigonométrica, o quadrilátero $[ABCD]$ e a reta de equação $x=1$. Sabe-se que:
+<ul><li>$B$ tem coordenadas $(1,0)$;</li><li>$C$ pertence à reta de equação $x=1$;</li><li>$D$ é o ponto de interseção da semirreta $\dot{O}C$ com a circunferência trigonométrica;</li><li>$A$ pertence ao semieixo positivo $Ox$ e tem a mesma abcissa que $D$;</li><li>$B\hat{O}C=\alpha$, $0\lt\alpha\lt\frac{\pi}{2}$ e $\sen\alpha=\frac23$.</li></ul>
+Determina o valor exato da área do quadrilátero $[ABCD]$. Apresenta o resultado na forma $\frac{a\sqrt b}{c}$, $a,b,c\in\mathbb{N}\setminus\{0\}$.
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><b>Coordenadas (Técnica T2):</b> $D(\cos\alpha,\sen\alpha)$, $A(\cos\alpha,0)$, $B(1,0)$, $C(1,\tg\alpha)$. <span class="pts">[2 pts]</span><br>
+<b>Valores:</b> $\cos\alpha=\sqrt{1-\frac49}=\frac{\sqrt5}{3}$ (1.º Q) e $\tg\alpha=\dfrac{2/3}{\sqrt5/3}=\frac{2}{\sqrt5}=\frac{2\sqrt5}{5}$. <span class="pts">[2 pts]</span>
+<div class="m"><b>Método 1 — diferença de triângulos</b>$[ABCD]$ = triângulo $[OBC]$ menos triângulo $[OAD]$.<br>$A_{[OBC]}=\frac{1\cdot\tg\alpha}{2}=\frac{\sqrt5}{5}$; $A_{[OAD]}=\frac{\cos\alpha\sen\alpha}{2}=\frac{\frac{\sqrt5}{3}\cdot\frac23}{2}=\frac{\sqrt5}{9}$.<br>Área $=\frac{\sqrt5}{5}-\frac{\sqrt5}{9}=\frac{9\sqrt5-5\sqrt5}{45}=\frac{4\sqrt5}{45}$. <span class="pts">[5 pts]</span></div>
+<div class="m"><b>Método 2 — trapézio (lados verticais paralelos)</b>Bases $\overline{AD}=\sen\alpha=\frac23$ e $\overline{BC}=\tg\alpha=\frac{2\sqrt5}{5}$; altura $\overline{AB}=1-\cos\alpha=1-\frac{\sqrt5}{3}$.<br>Área $=\frac12\left(\frac23+\frac{2\sqrt5}{5}\right)\left(1-\frac{\sqrt5}{3}\right)=\frac{(10+6\sqrt5)(3-\sqrt5)}{90}=\frac{30-10\sqrt5+18\sqrt5-30}{90}=\frac{8\sqrt5}{90}=\frac{4\sqrt5}{45}$ ✓.</div>
+<p class="tip">O Método 1 tem contas mais simples. Quando a figura é «um triângulo grande menos um pequeno», usa essa ideia.</p>
+<div class="ans">Resposta: $\frac{4\sqrt5}{45}$</div></div></details></div>
+
+<div class="q" id="q14"><span class="n">14.</span> Mostra que, para todo o $\alpha$ onde as expressões têm significado, são válidas as seguintes igualdades.
+<div class="al"><b>a)</b> $\dfrac{\cos\alpha-\frac{1}{\cos\alpha}}{\sen\alpha-\frac{1}{\sen\alpha}}=\tg^3\alpha$</div>
+<div class="al"><b>b)</b> $\dfrac{\cos\alpha-\frac{1}{\sen\alpha}}{\sen\alpha-\frac{1}{\cos\alpha}}=\dfrac{1}{\tg\alpha}$</div>
+<div class="al"><b>c)</b> $(1+\tg^2\alpha)(\cos^2\alpha-\sen^2\alpha)=1-\tg^2\alpha$</div>
+<details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+Reduz o numerador e o denominador ao mesmo denominador:<br>
+$\dfrac{\frac{\cos^2\alpha-1}{\cos\alpha}}{\frac{\sen^2\alpha-1}{\sen\alpha}}=\dfrac{\frac{-\sen^2\alpha}{\cos\alpha}}{\frac{-\cos^2\alpha}{\sen\alpha}}=\dfrac{\sen^2\alpha}{\cos\alpha}\cdot\dfrac{\sen\alpha}{\cos^2\alpha}=\dfrac{\sen^3\alpha}{\cos^3\alpha}=\tg^3\alpha$. ∎
+<p class="tip">Truque: $\cos^2\alpha-1=-\sen^2\alpha$ e $\sen^2\alpha-1=-\cos^2\alpha$, que é a fórmula fundamental «virada».</p>
+<h4 class="sub">b)</h4>
+$\dfrac{\frac{\sen\alpha\cos\alpha-1}{\sen\alpha}}{\frac{\sen\alpha\cos\alpha-1}{\cos\alpha}}=\dfrac{\cos\alpha}{\sen\alpha}=\dfrac{1}{\tg\alpha}$. ∎ Os dois numeradores são iguais e cortam-se.
+<h4 class="sub">c)</h4>
+<div class="m"><b>Método 1</b>$(1+\tg^2\alpha)(\cos^2\alpha-\sen^2\alpha)=\dfrac{\cos^2\alpha-\sen^2\alpha}{\cos^2\alpha}=1-\dfrac{\sen^2\alpha}{\cos^2\alpha}=1-\tg^2\alpha$. ∎</div>
+<div class="m"><b>Método 2 — desenvolver</b>$\cos^2\alpha-\sen^2\alpha+\tg^2\alpha\cos^2\alpha-\tg^2\alpha\sen^2\alpha=\cos^2\alpha-\sen^2\alpha+\sen^2\alpha-\tg^2\alpha\sen^2\alpha=\cos^2\alpha-\tg^2\alpha(1-\cos^2\alpha)=\cos^2\alpha-\tg^2\alpha+\sen^2\alpha=1-\tg^2\alpha$. ∎</div></div></details></div>
+
+<div class="q" id="q15"><div class="fig" style="max-width:28%"><img src="f-q15.png" alt="Quadrado ABCD de lado a com quatro triângulos isósceles iguais AEB, BFC, CGD e DHA; a região que sobra (uma estrela de quatro pontas) está sombreada" width="405" height="328" loading="lazy"></div><span class="n">15.</span> <span class="calc">🖩 calculadora</span> Na figura está representado um quadrado $[ABCD]$, de lado $a$. Sabe-se que:
+<ul><li>$\overline{AE}=\overline{AH}=\overline{BE}=\overline{BF}=\overline{CF}=\overline{CG}=\overline{DG}=\overline{DH}$;</li><li>$x$ é a amplitude, em radianos, do ângulo $EAB$;</li><li>$x\in\left]0,\frac{\pi}{4}\right[$.</li></ul>
+<div class="al"><b>a)</b> Mostra que a área da região sombreada é dada, em função de $x$, por $A(x)=a^2(1-\tg x)$.</div>
+<div class="al"><b>b.i)</b> Considera, na resolução das duas alíneas seguintes, que $a=6$.<br>Seja $\theta\in\left]0,\frac{\pi}{4}\right[$ tal que $\sen\theta=\frac13$. Determina, recorrendo a processos analíticos, o valor exato de $A(\theta)$.</div>
+<div class="al"><b>b.ii)</b> Determina, recorrendo à calculadora gráfica, o valor de $x$ para o qual a área da região sombreada é igual a metade da área do quadrado. Reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) que visualizares na calculadora e que permite(m) resolver o problema. Apresenta o valor de $x$ arredondado às centésimas.</div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+Região sombreada = quadrado − 4 triângulos iguais ($[AEB]$, $[BFC]$, $[CGD]$ e $[DHA]$). <span class="pts">[2 pts]</span><br>
+Triângulo $[AEB]$: é isósceles ($\overline{AE}=\overline{BE}$), por isso a altura de $E$ cai no ponto médio $M$ de $[AB]$, com $\overline{AM}=\frac a2$.<br>
+No triângulo retângulo $[AME]$: $\overline{EM}=\frac a2\tg x$. <span class="pts">[2 pts]</span><br>
+Área de $[AEB]$ $=\dfrac{a\cdot\frac a2\tg x}{2}=\dfrac{a^2\tg x}{4}$. Quatro triângulos: $a^2\tg x$.<br>
+$A(x)=a^2-a^2\tg x=a^2(1-\tg x)$. ∎ <span class="pts">[2 pts]</span>
+<h4 class="sub">b.i)</h4>
+$\cos\theta=\sqrt{1-\frac19}=\frac{2\sqrt2}{3}$ (1.º Q) e $\tg\theta=\dfrac{1/3}{2\sqrt2/3}=\dfrac{1}{2\sqrt2}=\dfrac{\sqrt2}{4}$.<br>
+$A(\theta)=36\left(1-\frac{\sqrt2}{4}\right)=36-9\sqrt2$.
+<h4 class="sub">b.ii)</h4>
+<b>Equação:</b> $36(1-\tg x)=18$, com $x\in\left]0,\frac{\pi}{4}\right[$.
+<div class="graph"><img src="g-15b.png" alt="Gráfico de y1 = 36(1 − tg x) e da reta y2 = 18; interseção em (0,46 ; 18)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Resposta: $x\approx0{,}46$.
+<p class="tip">Método 2 (analítico): $1-\tg x=\frac12$, logo $\tg x=\frac12$ e $x=\tg^{-1}(0{,}5)\approx0{,}46$ ✓.</p>
+<div class="ans">Resposta: b.i) $36-9\sqrt2$; b.ii) $x\approx0{,}46$</div></div></details></div>
+
+<div class="q" id="q16"><div class="fig" style="max-width:28%"><img src="f-q16.png" alt="Circunferência centrada na origem, A no 2.º quadrante, B no semieixo negativo Ox, C no 3.º quadrante; setor OAB e triângulo OBC sombreados" width="405" height="374" loading="lazy"></div><span class="n">16.</span> Na figura estão representados, num referencial o.n. $Oxy$, a circunferência centrada na origem e de perímetro igual a $4\pi$, o setor circular de centro $O$ delimitado pelo arco $AB$ e o triângulo $[OBC]$. Sabe-se que:
+<ul><li>$A$ pertence ao segundo quadrante e à circunferência;</li><li>$B$ é a interseção da circunferência com o semieixo negativo $Ox$;</li><li>$C$ pertence ao terceiro quadrante e à circunferência;</li><li>$\alpha$ é a amplitude, em radianos, do ângulo orientado que tem por lado origem o semieixo positivo $Ox$ e por lado extremidade a semirreta $\dot{O}A$, $\alpha\in\left]\frac{\pi}{2},\pi\right[$;</li><li>$\alpha+\frac{\pi}{2}$ é a amplitude, em radianos, do ângulo orientado que tem por lado origem o semieixo positivo $Ox$ e por lado extremidade a semirreta $\dot{O}C$.</li></ul>
+Seja $P(\alpha)$ a expressão que dá o perímetro da região sombreada, em função de $\alpha$. Mostra que $\dfrac{P(\alpha)}{2}=2+\pi-\alpha+\sqrt{2-2\sen\alpha}$.
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><b>Raio:</b> $2\pi r=4\pi$, logo $r=2$. <span class="pts">[1 pt]</span><br>
+<b>Fronteira da região sombreada:</b> $[OA]$ + arco $AB$ + $[BC]$ + $[CO]$. <span class="pts">[1 pt]</span>
+<ul><li>$\overline{OA}=\overline{OC}=2$.</li><li>Arco $AB$: o ângulo $A\hat{O}B=\pi-\alpha$, logo o comprimento é $2(\pi-\alpha)$. <span class="pts">[2 pts]</span></li></ul>
+<b>Corda $[BC]$:</b> <span class="pts">[4 pts]</span>
+<div class="m"><b>Método 1 — coordenadas</b>$B(-2,0)$ e $C\left(2\cos\left(\alpha+\frac{\pi}{2}\right),2\sen\left(\alpha+\frac{\pi}{2}\right)\right)=(-2\sen\alpha,\ 2\cos\alpha)$.<br>$\overline{BC}^2=(-2\sen\alpha+2)^2+(2\cos\alpha)^2=4\sen^2\alpha-8\sen\alpha+4+4\cos^2\alpha=8-8\sen\alpha$.<br>$\overline{BC}=\sqrt{8-8\sen\alpha}=\sqrt{4(2-2\sen\alpha)}=2\sqrt{2-2\sen\alpha}$.</div>
+<div class="m"><b>Método 2 — triângulo isósceles $[OBC]$</b>$B\hat{O}C=\left(\alpha+\frac{\pi}{2}\right)-\pi=\alpha-\frac{\pi}{2}$. A altura de $O$ divide a corda ao meio, logo $\overline{BC}=2\cdot2\sen\left(\frac{\alpha}{2}-\frac{\pi}{4}\right)$. Esta forma está certa mas não é a pedida, por isso para este exercício o Método 1 é melhor.</div>
+<b>Total:</b> $P(\alpha)=2+2+2(\pi-\alpha)+2\sqrt{2-2\sen\alpha}$, logo $\dfrac{P(\alpha)}{2}=2+\pi-\alpha+\sqrt{2-2\sen\alpha}$. ∎ <span class="pts">[2 pts]</span>
+<div class="box note"><b>Estratégia:</b> num «mostra que», olha para a expressão final para saber que forma procurar. Aqui o $\sqrt{2-2\sen\alpha}$ indica que a corda deve ser calculada por coordenadas, com Pitágoras.</div></div></details></div>
+
+<div class="q" id="q17"><div class="fig" style="max-width:22%"><img src="f-q17a.png" alt="Circunferência trigonométrica, reta r tangente em E(1,0), A no 4.º quadrante, B na reta r, trapézio ABCD sombreado" width="281" height="421" loading="lazy"><img src="f-q17b.png" alt="A mesma figura com o setor circular de ângulo alfa tracejado" width="281" height="421" loading="lazy" style="margin-top:6px"></div><span class="n">17.</span> <span class="calc">🖩 calculadora</span> Na figura estão representados, num referencial o.n. $Oxy$, a circunferência trigonométrica, o trapézio $[ABCD]$ e a reta $r$. Sabe-se que:
+<ul><li>$E$ tem coordenadas $(1,0)$;</li><li>$r$ é tangente à circunferência no ponto $E$;</li><li>$A$ pertence ao quarto quadrante e à circunferência;</li><li>$B$ é o ponto de interseção da reta $r$ com a semirreta $\dot{O}A$;</li><li>$C$ é o ponto do eixo $Oy$ com ordenada igual à do ponto $B$;</li><li>$D$ é o ponto do eixo $Oy$ com ordenada igual à do ponto $A$;</li><li>$\alpha$ é a amplitude, em radianos, do ângulo orientado que tem por lado origem o semieixo positivo $Ox$ e por lado extremidade a semirreta $\dot{O}A$, $\alpha\in\left]\frac{3\pi}{2},2\pi\right[$.</li></ul>
+<div class="al"><b>a)</b> Mostra que a área do trapézio $[ABCD]$ pode ser dada, em função de $\alpha$, por $\frac12(\sen\alpha\cos\alpha-\tg\alpha)$.</div>
+<div class="al"><b>b)</b> Para uma certa posição do ponto $A$, sabe-se que $\cos(-\alpha)=\frac45$. Sem recorrer à calculadora, determina, para essa posição do ponto $A$, o valor exato da área do trapézio $[ABCD]$. Apresenta o resultado sob a forma de fração irredutível.</div>
+<div class="al"><b>c)</b> Considera o setor circular de ângulo ao centro de amplitude $\alpha$, limitado pelos raios $[OE]$ e $[OA]$ e pelo arco maior $EA$, representado a tracejado na segunda figura. Determina, recorrendo às capacidades gráficas da calculadora, o valor de $\alpha$, arredondado às centésimas, para o qual a área do trapézio $[ADCB]$ é igual à área do setor circular.<br>Na tua resposta:<ul><li>apresenta uma equação que te permita resolver o problema;</li><li>reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver a equação, e apresenta as coordenadas do(s) ponto(s) relevante(s) arredondadas às centésimas.</li></ul></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+<b>Coordenadas (Técnica T2):</b> $A(\cos\alpha,\sen\alpha)$, $B(1,\tg\alpha)$, $C(0,\tg\alpha)$, $D(0,\sen\alpha)$. No 4.º Q: $\cos\alpha\gt 0$, $\sen\alpha\lt 0$ e $\tg\alpha\lt\sen\alpha\lt 0$ ($B$ está abaixo de $A$). <span class="pts">[2 pts]</span><br>
+Lados paralelos (horizontais): $\overline{DA}=\cos\alpha$ e $\overline{CB}=1$. Altura: $\overline{DC}=\sen\alpha-\tg\alpha$ (a maior ordenada menos a menor). <span class="pts">[2 pts]</span><br>
+Área $=\dfrac{(1+\cos\alpha)(\sen\alpha-\tg\alpha)}{2}=\dfrac{\sen\alpha-\tg\alpha+\sen\alpha\cos\alpha-\tg\alpha\cos\alpha}{2}$. Como $\tg\alpha\cos\alpha=\sen\alpha$, fica $\dfrac{\sen\alpha\cos\alpha-\tg\alpha}{2}$. ∎ <span class="pts">[2 pts]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> usar $\tg\alpha-\sen\alpha$ para a altura, o que dá um número negativo. Para um comprimento vertical faz sempre <b>ordenada de cima menos ordenada de baixo</b>.</div>
+<h4 class="sub">b)</h4>
+$\cos(-\alpha)=\cos\alpha=\frac45$. 4.º Q, logo $\sen\alpha=-\frac35$ e $\tg\alpha=-\frac34$. <span class="pts">[3 pts]</span><br>
+Área $=\frac12\left(-\frac35\cdot\frac45+\frac34\right)=\frac12\left(-\frac{12}{25}+\frac34\right)=\frac12\cdot\frac{-48+75}{100}=\frac{27}{200}$. <span class="pts">[3 pts]</span>
+<h4 class="sub">c)</h4>
+Área do setor (raio 1, ângulo $\alpha$): $\frac{\alpha}{2}$. <b>Equação:</b> $\frac12(\sen\alpha\cos\alpha-\tg\alpha)=\frac{\alpha}{2}$, com $\alpha\in\left]\frac{3\pi}{2},2\pi\right[$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-17c.png" alt="Gráfico de y1 = (sen x cos x − tg x)/2 e de y2 = x/2; interseção em (4,91 ; 2,45)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Interseção: $(4{,}91\,;\,2{,}45)$, logo $\alpha\approx4{,}91$. <span class="pts">[4 pts]</span>
+<div class="ans">Resposta: b) $\frac{27}{200}$; c) $\alpha\approx4{,}91$</div></div></details></div>
+
+<div class="q" id="q18"><div class="fig" style="max-width:26%"><img src="f-q18.png" alt="Circunferência trigonométrica, reta r tangente em (1,0), A no 2.º quadrante e B simétrico de A, D na reta r e C simétrico de D; trapézio ABCD" width="363" height="491" loading="lazy"></div><span class="n">18.</span> <span class="calc">🖩 calculadora</span> Na figura estão representados, num referencial o.n. $Oxy$, a circunferência trigonométrica, o trapézio $[ABCD]$ e a reta $r$. Sabe-se que:
+<ul><li>$r$ é tangente à circunferência no ponto de coordenadas $(1,0)$;</li><li>$A$ pertence ao segundo quadrante e à circunferência;</li><li>$B$ é o simétrico de $A$ em relação ao eixo $Ox$;</li><li>$D$ pertence à reta $r$;</li><li>$C$ é o simétrico de $D$ em relação ao eixo $Ox$;</li><li>$\alpha$ é a amplitude, em radianos, do ângulo orientado que tem por lado origem o semieixo positivo $Ox$ e por lado extremidade a semirreta $\dot{O}A$, $\alpha\in\left]\frac{\pi}{2},\pi\right[$;</li><li>$\alpha-\frac{\pi}{2}$ é a amplitude, em radianos, do ângulo orientado que tem por lado origem o semieixo positivo $Ox$ e por lado extremidade a semirreta $\dot{O}D$.</li></ul>
+<div class="al"><b>a)</b> Mostra que a área do trapézio $[ABCD]$ pode ser dada pela expressão $\dfrac{-\cos^2\alpha-\cos\alpha+1}{\sen\alpha}(1-\cos\alpha)$.</div>
+<div class="al"><b>b)</b> Para uma certa posição do ponto $A$, sabe-se que $\cos\left(\frac{\pi}{2}+\alpha\right)=-\frac13$. Sem recorrer à calculadora, determina, para essa posição do ponto $A$, a área do trapézio $[ABCD]$. Apresenta o resultado na forma $a+\frac{b\sqrt c}{d}$, $a,b,c,d\in\mathbb{N}\setminus\{0\}$.</div>
+<div class="al"><b>c)</b> Considera, para um certo valor de $\beta\in\left]\frac{4\pi}{5},\pi\right[$, a área do trapézio $[ABCD]$. Sabe-se que, quando esse valor de $\beta$ diminui $\frac{\pi}{6}$ radianos, a área do trapézio $[ABCD]$ reduz para metade. Determina, recorrendo às capacidades gráficas da calculadora, o valor de $\beta$, sabendo que, no intervalo considerado, esse valor existe e é único. Apresenta o resultado arredondado às centésimas.<br>Na tua resposta:<ul><li>apresenta uma equação que te permita resolver o problema;</li><li>reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver a equação, e apresenta as coordenadas do(s) ponto(s) relevante(s) arredondadas às centésimas.</li></ul></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+<b>Coordenadas:</b> $A(\cos\alpha,\sen\alpha)$ e $B(\cos\alpha,-\sen\alpha)$, logo $\overline{AB}=2\sen\alpha$.<br>
+$D$ está na reta $x=1$ e no lado extremidade de $\alpha-\frac{\pi}{2}$, logo $D\left(1,\tg\left(\alpha-\frac{\pi}{2}\right)\right)$ (Técnica T2). <span class="pts">[2 pts]</span><br>
+$\tg\left(\alpha-\frac{\pi}{2}\right)=\dfrac{\sen(\alpha-\pi/2)}{\cos(\alpha-\pi/2)}=\dfrac{-\cos\alpha}{\sen\alpha}$, que é positivo no 2.º Q. Então $\overline{DC}=\dfrac{-2\cos\alpha}{\sen\alpha}$. <span class="pts">[2 pts]</span><br>
+Altura (distância entre as retas verticais): $1-\cos\alpha$.<br>
+Área $=\dfrac{\overline{AB}+\overline{DC}}{2}(1-\cos\alpha)=\left(\sen\alpha-\dfrac{\cos\alpha}{\sen\alpha}\right)(1-\cos\alpha)=\dfrac{\sen^2\alpha-\cos\alpha}{\sen\alpha}(1-\cos\alpha)=\dfrac{1-\cos^2\alpha-\cos\alpha}{\sen\alpha}(1-\cos\alpha)$. ∎ <span class="pts">[2 pts]</span>
+<h4 class="sub">b)</h4>
+$\cos\left(\frac{\pi}{2}+\alpha\right)=-\sen\alpha=-\frac13$, logo $\sen\alpha=\frac13$; 2.º Q, logo $\cos\alpha=-\frac{2\sqrt2}{3}$. <span class="pts">[3 pts]</span><br>
+Numerador: $-\frac89+\frac{2\sqrt2}{3}+1=\frac19+\frac{2\sqrt2}{3}$. Dividindo por $\sen\alpha=\frac13$: $\frac13+2\sqrt2$. <span class="pts">[2 pts]</span><br>
+Vezes $(1-\cos\alpha)=1+\frac{2\sqrt2}{3}$: $\left(\frac13+2\sqrt2\right)\left(1+\frac{2\sqrt2}{3}\right)=\frac13+\frac{2\sqrt2}{9}+2\sqrt2+\frac83=3+\frac{20\sqrt2}{9}$. <span class="pts">[2 pts]</span>
+<p class="tip">Verificação numérica: $3+\frac{20\cdot1{,}414}{9}\approx6{,}14$, e a expressão de a) com $\alpha=\pi-\operatorname{arcsen}\frac13$ dá $6{,}14$ ✓.</p>
+<h4 class="sub">c)</h4>
+<b>Equação:</b> $A\left(\beta-\frac{\pi}{6}\right)=\frac12A(\beta)$, com $\beta\in\left]\frac{4\pi}{5},\pi\right[$ e $A$ a expressão de a). <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-18c.png" alt="Gráfico de y1 = A(x − π/6) e de y2 = A(x)/2; interseção em (2,68 ; 2,32)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Interseção em $x\approx2{,}68$, logo $\beta\approx2{,}68$. <span class="pts">[4 pts]</span>
+<div class="box note"><b>Dica de calculadora:</b> define $y_1=A(x)$ uma vez e depois usa $y_2=y_1(x-\pi/6)$ e $y_3=y_1(x)/2$. Escreves menos e enganas-te menos.</div>
+<div class="ans">Resposta: b) $3+\frac{20\sqrt2}{9}$; c) $\beta\approx2{,}68$</div></div></details></div>
+
+<div class="q" id="q19"><div class="fig" style="max-width:24%"><img src="f-q19.png" alt="Circunferência trigonométrica, reta r tangente em (1,0), A no 3.º quadrante, B na reta r com a ordenada de A, C interseção de r com a reta OA; triângulo ABC sombreado" width="298" height="491" loading="lazy"></div><span class="n">19.</span> <span class="calc">🖩 calculadora</span> Na figura estão representados, num referencial o.n. $Oxy$, a circunferência trigonométrica, o triângulo $[ABC]$ e a reta $r$. Sabe-se que:
+<ul><li>$r$ é tangente à circunferência no ponto de coordenadas $(1,0)$;</li><li>$A$ pertence ao terceiro quadrante e à circunferência;</li><li>$B$ é o ponto da reta $r$ com ordenada igual à do ponto $A$;</li><li>$C$ é o ponto de interseção da reta $r$ com a reta $OA$;</li><li>$\alpha$ é a amplitude, em radianos, do ângulo orientado que tem por lado origem o semieixo positivo $Ox$ e por lado extremidade a semirreta $\dot{O}A$, $\alpha\in\left]\pi,\frac{3\pi}{2}\right[$.</li></ul>
+<div class="al"><b>a)</b> Mostra que a área do triângulo $[ABC]$ pode ser dada, em função de $\alpha$, por $A(\alpha)=\dfrac{\sen\alpha}{2}\left(-2+\cos\alpha+\dfrac{1}{\cos\alpha}\right)$.</div>
+<div class="al"><b>b)</b> Para uma certa posição do ponto $A$, sabe-se que $\cos\left(-\frac{\pi}{2}-\alpha\right)=\frac35$. Sem recorrer à calculadora, determina, para essa posição do ponto $A$, o valor exato da área do triângulo $[ABC]$. Apresenta o resultado sob a forma de fração irredutível.</div>
+<div class="al"><b>c)</b> Considera, para um certo valor de $\alpha_1\in\left]\frac{9\pi}{8},\frac{11\pi}{8}\right[$, a área do triângulo $[ABC]$. Sabe-se que, quando esse valor de $\alpha_1$ aumenta $\frac{\pi}{8}$ radianos, a área do triângulo $[ABC]$ triplica. Determina, recorrendo às capacidades gráficas da calculadora, o valor de $\alpha_1$, sabendo que, no intervalo considerado, esse valor existe e é único. Apresenta o resultado arredondado às centésimas.<br>Na tua resposta:<ul><li>apresenta uma equação que te permita resolver o problema;</li><li>reproduz, num referencial, o(s) gráfico(s) da(s) função(ões) visualizado(s) na calculadora que te permite(m) resolver a equação, e apresenta as coordenadas do(s) ponto(s) relevante(s) arredondadas às centésimas.</li></ul></div>
+<div class="clr"></div><details class="sol"><summary>Ver solução</summary><div class="sb"><h4 class="sub">a)</h4>
+$A(\cos\alpha,\sen\alpha)$, $B(1,\sen\alpha)$, $C(1,\tg\alpha)$. No 3.º Q: $\cos\alpha\lt 0$, $\sen\alpha\lt 0$, $\tg\alpha\gt 0$. <span class="pts">[2 pts]</span><br>
+Catetos: $\overline{AB}=1-\cos\alpha$ (horizontal) e $\overline{BC}=\tg\alpha-\sen\alpha$ (vertical, de cima para baixo). <span class="pts">[2 pts]</span><br>
+Área $=\dfrac{(1-\cos\alpha)(\tg\alpha-\sen\alpha)}{2}$. Como $\tg\alpha-\sen\alpha=\sen\alpha\left(\frac{1}{\cos\alpha}-1\right)$:<br>
+$\dfrac{\sen\alpha}{2}(1-\cos\alpha)\left(\dfrac{1}{\cos\alpha}-1\right)=\dfrac{\sen\alpha}{2}\left(\dfrac{1}{\cos\alpha}-1-1+\cos\alpha\right)=\dfrac{\sen\alpha}{2}\left(-2+\cos\alpha+\dfrac{1}{\cos\alpha}\right)$. ∎ <span class="pts">[2 pts]</span>
+<h4 class="sub">b)</h4>
+$\cos\left(-\frac{\pi}{2}-\alpha\right)=\cos\left(\frac{\pi}{2}+\alpha\right)=-\sen\alpha=\frac35$, logo $\sen\alpha=-\frac35$. 3.º Q, logo $\cos\alpha=-\frac45$. <span class="pts">[3 pts]</span><br>
+$A=\dfrac{-3/5}{2}\left(-2-\frac45-\frac54\right)=-\frac{3}{10}\cdot\left(-\frac{40+16+25}{20}\right)=\frac{3}{10}\cdot\frac{81}{20}=\frac{243}{200}$. <span class="pts">[4 pts]</span>
+<div class="box note"><b>Verificação pelos catetos:</b> $\overline{AB}=1+\frac45=\frac95$ e $\overline{BC}=\tg\alpha-\sen\alpha=\frac34+\frac35=\frac{27}{20}$. Área $=\frac{\frac95\cdot\frac{27}{20}}{2}=\frac{243}{200}$ ✓.</div>
+<h4 class="sub">c)</h4>
+<b>Equação:</b> $A\left(\alpha_1+\frac{\pi}{8}\right)=3A(\alpha_1)$, com $\alpha_1\in\left]\frac{9\pi}{8},\frac{11\pi}{8}\right[$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-19c.png" alt="Gráfico de y1 = A(x + π/8) e de y2 = 3A(x); interseção em (4,22 ; 6,07)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Interseção em $x\approx4{,}22$, logo $\alpha_1\approx4{,}22$. <span class="pts">[4 pts]</span>
+<p class="tip">Mesma técnica do exercício 18c.</p>
+<div class="ans">Resposta: b) $\frac{243}{200}$; c) $\alpha_1\approx4{,}22$</div></div></details></div>
+<p style="text-align:center;font-weight:700;margin-top:18px">FIM DA FICHA</p>
+</section>
+
+<section id="respostas">
+<h2>Respostas rápidas</h2>
+<p class="small">Primeiro corrige com esta tabela. Depois lê a resolução completa (em cada item, «Ver solução», ou na secção <a href="#resolucoes">Resoluções</a>) só dos itens que erraste ou em que hesitaste. Os valores <b style="color:var(--g)">[x pts]</b> indicam como os pontos se distribuem pelos passos, como nos critérios de correção.</p>
+<div class="tw"><table>
+<tr><th>Item</th><th>Resposta</th><th>Pontos</th></tr>
+<tr><td><a href="#q1">1</a></td><td>$\overline{AB}=\sqrt6+\sqrt2$</td><td>9</td></tr>
+<tr><td><a href="#q2">2</a></td><td>$\pi$</td><td>6</td></tr>
+<tr><td><a href="#q3">3</a></td><td>(C) $\sen\beta=\frac{\sqrt6}{6}$</td><td>4</td></tr>
+<tr><td><a href="#q4">4</a></td><td>Semicírculo $\frac{9\pi}{2}$ menos o triângulo $18\sen\alpha\cos\alpha$</td><td>7</td></tr>
+<tr><td><a href="#q5">5</a></td><td>$9\sqrt3$</td><td>6</td></tr>
+<tr><td><a href="#q6">6</a></td><td>(C)</td><td>4</td></tr>
+<tr><td><a href="#q7">7</a></td><td>a) —; b) $A=4$: a peça é um retângulo $1\times4$; c) $x\in\left[0\,;\,0{,}26\right[$</td><td>15</td></tr>
+<tr><td><a href="#q8">8</a></td><td>Demonstrações (ver resolução)</td><td>10</td></tr>
+<tr><td><a href="#q9">9</a></td><td>Demonstração (ver resolução)</td><td>5</td></tr>
+<tr><td><a href="#q10">10</a></td><td>a), b) —; c) $\frac{9\pi}{4}-\frac92$</td><td>11</td></tr>
+<tr><td><a href="#q11">11</a></td><td>a) —; b) $\frac{108}{25}$ m²</td><td>11</td></tr>
+<tr><td><a href="#q12">12</a></td><td>a) $\approx98{,}6$ m; b) $\approx66{,}0$ m</td><td>13</td></tr>
+<tr><td><a href="#q13">13</a></td><td>$\frac{4\sqrt5}{45}$</td><td>9</td></tr>
+<tr><td><a href="#q14">14</a></td><td>Demonstrações (ver resolução)</td><td>9</td></tr>
+<tr><td><a href="#q15">15</a></td><td>a) —; b.i) $36-9\sqrt2$; b.ii) $x\approx0{,}46$</td><td>15</td></tr>
+<tr><td><a href="#q16">16</a></td><td>Demonstração: $P=2+2+2(\pi-\alpha)+2\sqrt{2-2\sen\alpha}$</td><td>10</td></tr>
+<tr><td><a href="#q17">17</a></td><td>a) —; b) $\frac{27}{200}$; c) $\alpha\approx4{,}91$</td><td>18</td></tr>
+<tr><td><a href="#q18">18</a></td><td>a) —; b) $3+\frac{20\sqrt2}{9}$; c) $\beta\approx2{,}68$</td><td>19</td></tr>
+<tr><td><a href="#q19">19</a></td><td>a) —; b) $\frac{243}{200}$; c) $\alpha_1\approx4{,}22$</td><td>19</td></tr>
+<tr><td></td><td><b>Total</b></td><td><b>200</b></td></tr>
+</table></div>
+</section>
+
+<section id="tecnicas">
+<h2>Técnicas (explicadas uma vez, usadas em vários exercícios)</h2>
+<div class="tech"><h3>T1 — Trigonometria no triângulo retângulo</h3>
+<p>$\sen\alpha=\dfrac{\text{oposto}}{\text{hipotenusa}}$, $\cos\alpha=\dfrac{\text{adjacente}}{\text{hipotenusa}}$, $\tg\alpha=\dfrac{\text{oposto}}{\text{adjacente}}$.</p>
+<p>Com a hipotenusa $h$ conhecida: oposto $=h\sen\alpha$ e adjacente $=h\cos\alpha$. Esta é a forma mais rápida de exprimir lados «em função de $\alpha$».</p>
+<p><b>Triângulo não retângulo?</b> Traça uma <b>altura</b> para o partir em dois triângulos retângulos.</p>
+<p>Os ângulos agudos de um triângulo retângulo são complementares: $\sen\beta=\cos\alpha$ se $\alpha+\beta=\frac{\pi}{2}$.</p></div>
+<div class="tech"><h3>T2 — Coordenadas e comprimentos no círculo trigonométrico</h3>
+<p>Ponto da circunferência de raio $r$: $(r\cos\alpha,\ r\sen\alpha)$. Ponto na reta $x=1$ sobre o lado extremidade: $(1,\tg\alpha)$.</p>
+<p><b>Comprimentos a partir de coordenadas:</b> horizontal = abcissa maior − abcissa menor; vertical = ordenada maior − ordenada menor. Assim nunca obténs um comprimento negativo. Por exemplo, no 2.º Q, $\overline{OC}=0-\cos\alpha=-\cos\alpha$.</p>
+<p>Distância entre dois pontos: $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$.</p></div>
+<div class="tech"><h3>T3 — Áreas e perímetros em função de um ângulo («Mostra que…»)</h3>
+<p><b>Estratégias:</b> (1) fórmula direta (trapézio $\frac{B+b}{2}h$, triângulo $\frac{b\cdot h}{2}$); (2) <b>decompor</b> em retângulo + triângulos; (3) <b>subtrair</b>: figura grande − figura pequena (por exemplo, setor − triângulo = segmento circular); (4) olhar para a expressão final pedida para adivinhar o caminho.</p>
+<p><b>Estratégia de teste (muito importante):</b> se não conseguires chegar à expressão de um «mostra que», <b>usa a expressão dada na alínea seguinte</b>. Assim não perdes pontos duas vezes.</p>
+<p>Setor: $\frac{\alpha r^2}{2}$; arco: $\alpha r$; segmento circular: setor − triângulo. Um triângulo inscrito numa semicircunferência com um lado igual ao diâmetro é retângulo.</p></div>
+<div class="tech"><h3>T4 — Provar identidades</h3>
+<p>Parte do lado mais complicado. Ferramentas: $\sen^2+\cos^2=1$ (e as formas $1-\cos^2=\sen^2$, $\cos^2-1=-\sen^2$), $\tg=\frac{\sen}{\cos}$, $1+\tg^2=\frac{1}{\cos^2}$, casos notáveis ($a^2-b^2$, $(a\pm b)^2$, $a^3+b^3$), denominador comum e pôr em evidência. Nunca «passes» termos de um lado para o outro.</p></div>
+<div class="tech"><h3>T5 — Valor exato a partir de uma condição</h3>
+<p>(1) Simplifica a condição dada com as reduções (por exemplo, $\cos\left(\frac{3\pi}{2}-x\right)=-\sen x$). (2) Descobre o quadrante pelo intervalo. (3) Fórmula fundamental para as outras razões, com o <b>sinal do quadrante</b>. (4) Substitui na expressão da área. (5) Simplifica até à forma pedida (fração irredutível, $\frac{a\sqrt b}{c}$, …).</p></div>
+<div class="tech"><h3>T6 — Itens de calculadora</h3>
+<p>Equação → gráficos com referencial e janela → pontos com coordenadas → resposta com o arredondamento pedido. Calculadora em <b>radianos</b>. Para «a área aumenta/diminui/triplica quando o ângulo varia $k$», a equação é do tipo $A(x\pm k)=n\cdot A(x)$. Define $A$ uma vez em $y_1$ e usa $y_1(x\pm k)$.</p></div>
+</section>
+
+<section id="resolucoes">
+<h2>Resoluções completas</h2>
+<div class="q" id="r1"><span class="n"><a href="#q1" style="color:inherit;text-decoration:none">Exercício 1</a></span><div class="sb"><b>Ideia (Técnica T1):</b> o triângulo não é retângulo, por isso traça-se a <b>altura</b> $[CH]$, com $H$ em $[AB]$. Ficas com dois triângulos retângulos, $[CHB]$ e $[CHA]$, e $\overline{AB}=\overline{AH}+\overline{HB}$. <span class="pts">[2 pts]</span><br>
+<b>Triângulo $[CHB]$</b> (ângulo de $45^\circ$ em $B$, hipotenusa $\overline{BC}=2$): <span class="pts">[3 pts]</span><br>
+$\overline{CH}=2\sen45^\circ=2\cdot\frac{\sqrt2}{2}=\sqrt2$ e $\overline{HB}=2\cos45^\circ=\sqrt2$.<br>
+<b>Triângulo $[CHA]$</b> (ângulo de $30^\circ$ em $A$): <span class="pts">[3 pts]</span>
+<div class="m"><b>Método 1 — tangente</b>$\tg30^\circ=\dfrac{\overline{CH}}{\overline{AH}}\iff\dfrac{\sqrt3}{3}=\dfrac{\sqrt2}{\overline{AH}}\iff\overline{AH}=\dfrac{3\sqrt2}{\sqrt3}=\sqrt3\sqrt2=\sqrt6$.</div>
+<div class="m"><b>Método 2 — seno e depois cosseno</b>$\sen30^\circ=\dfrac{\overline{CH}}{\overline{AC}}\iff\frac12=\frac{\sqrt2}{\overline{AC}}\iff\overline{AC}=2\sqrt2$. Depois $\overline{AH}=\overline{AC}\cos30^\circ=2\sqrt2\cdot\frac{\sqrt3}{2}=\sqrt6$ ✓.</div>
+$\overline{AB}=\sqrt6+\sqrt2$. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> «simplificar» $\sqrt6+\sqrt2$ para $\sqrt8$. Raízes <b>não se somam</b> assim!</div>
+<div class="ans">Resposta: $\overline{AB}=\sqrt6+\sqrt2$</div></div></div>
+<div class="q" id="r2"><span class="n"><a href="#q2" style="color:inherit;text-decoration:none">Exercício 2</a></span><div class="sb">O raio é $r=\overline{OD}$, com $D$ o ponto médio de $[AB]$, logo $\overline{AD}=\sqrt3$.
+<div class="m"><b>Método 1 — trigonometria</b>$[AO]$ é bissetriz do ângulo de $60^\circ$, logo $O\hat{A}D=30^\circ$. No triângulo retângulo $[ADO]$: $\tg30^\circ=\dfrac{r}{\sqrt3}$, logo $r=\sqrt3\cdot\frac{\sqrt3}{3}=1$. <span class="pts">[4 pts]</span></div>
+<div class="m"><b>Método 2 — altura do triângulo</b>Altura $=\overline{CD}=\sqrt{(2\sqrt3)^2-(\sqrt3)^2}=\sqrt9=3$. No triângulo equilátero, o centro está a $\frac13$ da altura a partir da base, logo $r=1$.</div>
+Área $=\pi r^2=\pi$. <span class="pts">[2 pts]</span>
+<div class="ans">Resposta: $\pi$</div></div></div>
+<div class="q" id="r3"><span class="n"><a href="#q3" style="color:inherit;text-decoration:none">Exercício 3</a></span><div class="sb">$[PBCD]$ é um retângulo, logo $\overline{DP}=\overline{BC}$ e $\overline{DC}=\overline{PB}=\overline{AP}$ (porque $P$ é o ponto médio).<br>
+No triângulo $[APD]$: $\tg\alpha=\dfrac{\overline{DP}}{\overline{AP}}=\dfrac{\overline{BC}}{\overline{DC}}=\sqrt5$. Isto elimina (B).<br>
+$1+\tg^2\alpha=6=\frac{1}{\cos^2\alpha}$, logo $\cos\alpha=\frac{1}{\sqrt6}=\frac{\sqrt6}{6}$ e $\sen\alpha=\frac{\sqrt5}{\sqrt6}$. Isto elimina (A).<br>
+$\beta=\frac{\pi}{2}-\alpha$ (os ângulos agudos de um triângulo retângulo são complementares), logo $\sen\beta=\cos\alpha=\frac{\sqrt6}{6}$ ✓ e $\tg\beta=\frac{1}{\sqrt5}$, o que elimina (D).
+<div class="ans">Resposta: (C)</div></div></div>
+<div class="q" id="r4"><span class="n"><a href="#q4" style="color:inherit;text-decoration:none">Exercício 4</a></span><div class="sb"><b>Estratégia (Técnica T3):</b> região sombreada = semicírculo − triângulo. <span class="pts">[1 pt]</span><br>
+<b>Semicírculo:</b> o raio é $3$, logo a área é $\frac{\pi\cdot3^2}{2}=\frac{9\pi}{2}$. <span class="pts">[1 pt]</span><br>
+<b>Triângulo:</b> um triângulo inscrito numa semicircunferência, com um lado igual ao diâmetro, é <b>retângulo em $C$</b>. Então $\overline{AC}=6\cos\alpha$ e $\overline{BC}=6\sen\alpha$. <span class="pts">[3 pts]</span><br>
+Área do triângulo $=\dfrac{\overline{AC}\cdot\overline{BC}}{2}=\dfrac{36\sen\alpha\cos\alpha}{2}=18\sen\alpha\cos\alpha$. <span class="pts">[1 pt]</span>
+<p class="tip">Método 2 para a área do triângulo: base $[AB]=6$ e altura igual à distância de $C$ a $[AB]$, que é $\overline{AC}\sen\alpha=6\cos\alpha\sen\alpha$. A área é $\frac{6\cdot6\cos\alpha\sen\alpha}{2}$, o mesmo resultado.</p>
+Área sombreada $=\frac92\pi-18\sen\alpha\cos\alpha$. ∎ <span class="pts">[1 pt]</span></div></div>
+<div class="q" id="r5"><span class="n"><a href="#q5" style="color:inherit;text-decoration:none">Exercício 5</a></span><div class="sb">Pela simetria do hexágono regular, $[BDF]$ é <b>equilátero</b>, por isso basta calcular $\overline{BD}$. <span class="pts">[1 pt]</span>
+<div class="m"><b>Método 1 — triângulo $[BCD]$</b>Cada ângulo interno do hexágono mede $\frac{(6-2)\cdot180^\circ}{6}=120^\circ$. No triângulo isósceles $[BCD]$ ($\overline{BC}=\overline{CD}=3$, $B\hat{C}D=120^\circ$), a altura que parte de $C$ divide-o em dois triângulos retângulos com ângulo de $60^\circ$ em $C$.<br>Metade de $\overline{BD}$ é $3\sen60^\circ=\frac{3\sqrt3}{2}$, logo $\overline{BD}=3\sqrt3$. <span class="pts">[4 pts]</span></div>
+<div class="m"><b>Método 2 — centro do hexágono</b>O hexágono divide-se em 6 triângulos equiláteros de lado 3. A distância $\overline{BD}$ é o dobro da altura de um deles: $2\cdot\frac{3\sqrt3}{2}=3\sqrt3$.</div>
+Perímetro $=3\cdot3\sqrt3=9\sqrt3$. <span class="pts">[1 pt]</span>
+<div class="ans">Resposta: $9\sqrt3$</div></div></div>
+<div class="q" id="r6"><span class="n"><a href="#q6" style="color:inherit;text-decoration:none">Exercício 6</a></span><div class="sb">$B=(\cos\alpha,\sen\alpha)$ (Técnica T2). Como $\alpha$ está no 2.º Q, $\cos\alpha\lt 0$ e $\sen\alpha\gt 0$.<br>
+Base: $\overline{DC}=x_C-x_D=\cos\alpha-(-3)=3+\cos\alpha$. Altura: $\overline{BC}=\sen\alpha$.<br>
+Área $=\frac{(3+\cos\alpha)\sen\alpha}{2}$, opção (C).<br>
+<b>Método 2 (testar):</b> com $\alpha=\frac{2\pi}{3}$ fica $C=\left(-\frac12,0\right)$, base $=2{,}5$, altura $=\frac{\sqrt3}{2}$ e área $\approx1{,}08$. A (C) dá $\frac12\cdot2{,}5\cdot0{,}866\approx1{,}08$ ✓ e a (D) dá $1{,}52$ ✗.
+<div class="box trap"><b>⚠️ Mini-erro:</b> escrever $\overline{CO}=\cos\alpha$. Um comprimento é positivo, e aqui $\cos\alpha\lt 0$, logo $\overline{CO}=-\cos\alpha$. Calcular comprimentos por <b>diferença de abcissas</b> (a maior menos a menor) evita este erro.</div>
+<div class="ans">Resposta: (C)</div></div></div>
+<div class="q" id="r7"><span class="n"><a href="#q7" style="color:inherit;text-decoration:none">Exercício 7</a></span><div class="sb"><h4 class="sub">a)</h4>
+No triângulo retângulo $[QTP]$ (hipotenusa $\overline{QP}=4$): $\overline{QT}=4\sen x$ (altura da peça) e $\overline{TP}=4\cos x$. <span class="pts">[2 pts]</span>
+<div class="m"><b>Método 1 — fórmula do trapézio</b>Bases: $\overline{RQ}=1$ e $\overline{SP}=1+4\cos x$. Área $=\dfrac{1+(1+4\cos x)}{2}\cdot4\sen x=(1+2\cos x)\cdot4\sen x$. ∎ <span class="pts">[4 pts]</span></div>
+<div class="m"><b>Método 2 — retângulo + triângulo</b>Retângulo $[RQTS]$: $1\cdot4\sen x$. Triângulo $[QTP]$: $\frac{4\cos x\cdot4\sen x}{2}=8\sen x\cos x$. Soma: $4\sen x+8\sen x\cos x=4\sen x(1+2\cos x)$. ∎</div>
+<h4 class="sub">b)</h4>
+$A\left(\frac{\pi}{2}\right)=4\cdot1\cdot(1+0)=4$ cm².<br>
+<b>Interpretação:</b> com $x=\frac{\pi}{2}$, o lado $[QP]$ fica vertical e $P$ coincide com $T$. O triângulo desaparece e a peça é um <b>retângulo</b> de 1 cm por 4 cm, com área 4 cm².
+<h4 class="sub">c)</h4>
+<b>Condição:</b> $A(x)\lt 3$, com $x\in\left[0,\frac{\pi}{2}\right]$. Calculadora: $y_1=4\sen x(1+2\cos x)$ e $y_2=3$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-7c.png" alt="Gráfico de y1 = A(x) e da reta y2 = 3; interseção em (0,26 ; 3)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Os gráficos só se intersetam em $(0{,}26\,;\,3)$. À esquerda desse ponto, $y_1\lt 3$; à direita, $y_1\gt 3$ até $\frac{\pi}{2}$, onde vale $4$. <span class="pts">[3 pts]</span><br>
+Resposta: $x\in\left[0\,;\,0{,}26\right[$. <span class="pts">[1 pt]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> numa <b>inequação</b> a resposta é um <b>intervalo</b> e não só o ponto de interseção. Vê no gráfico onde a curva está <b>abaixo</b> da reta.</div></div></div>
+<div class="q" id="r8"><span class="n"><a href="#q8" style="color:inherit;text-decoration:none">Exercício 8</a></span><div class="sb">Técnica T4: começa pelo lado mais complicado e usa as relações fundamentais.
+<h4 class="sub">a)</h4>
+<div class="m"><b>Método 1</b>$(1-\cos^2\alpha)(1+\tg^2\alpha)=\sen^2\alpha\cdot\dfrac{1}{\cos^2\alpha}=\tg^2\alpha$. ∎</div>
+<div class="m"><b>Método 2 — desenvolver</b>$1+\tg^2\alpha-\cos^2\alpha-\cos^2\alpha\tg^2\alpha=1+\tg^2\alpha-\cos^2\alpha-\sen^2\alpha=1+\tg^2\alpha-1=\tg^2\alpha$. ∎</div>
+<h4 class="sub">b)</h4>
+<div class="m"><b>Método 1 — da direita para a esquerda (diferença de quadrados)</b>$\dfrac{1-\cos^4\alpha}{\cos^2\alpha}=\dfrac{(1-\cos^2\alpha)(1+\cos^2\alpha)}{\cos^2\alpha}=\dfrac{\sen^2\alpha(1+\cos^2\alpha)}{\cos^2\alpha}=\dfrac{\sen^2\alpha}{\cos^2\alpha}+\sen^2\alpha=\tg^2\alpha+\sen^2\alpha$. ∎</div>
+<div class="m"><b>Método 2 — da esquerda para a direita</b>$\tg^2\alpha+\sen^2\alpha=\dfrac{\sen^2\alpha+\sen^2\alpha\cos^2\alpha}{\cos^2\alpha}=\dfrac{\sen^2\alpha(1+\cos^2\alpha)}{\cos^2\alpha}=\dfrac{(1-\cos^2\alpha)(1+\cos^2\alpha)}{\cos^2\alpha}=\dfrac{1-\cos^4\alpha}{\cos^2\alpha}$. ∎</div>
+<h4 class="sub">c)</h4>
+Põe em evidência: $\dfrac{\sen\alpha(1-2\sen^2\alpha)}{\cos\alpha(2\cos^2\alpha-1)}$.<br>
+Repara que $1-2\sen^2\alpha=1-2(1-\cos^2\alpha)=2\cos^2\alpha-1$. Os parênteses são iguais e cortam-se: fica $\dfrac{\sen\alpha}{\cos\alpha}=\tg\alpha$. ∎</div></div>
+<div class="q" id="r9"><span class="n"><a href="#q9" style="color:inherit;text-decoration:none">Exercício 9</a></span><div class="sb">$\cos^4x+\sen^2x\cos^2x=\cos^2x(\cos^2x+\sen^2x)=\cos^2x$. <span class="pts">[2 pts]</span><br>
+Fica $\cos^2x+\sen^2x+\tg^2x=1+\tg^2x=\dfrac{1}{\cos^2x}$. ∎ <span class="pts">[3 pts]</span>
+<p class="tip">Igual aos exercícios 8 e 14: procurar «$\sen^2+\cos^2$» escondido e pôr em evidência.</p></div></div>
+<div class="q" id="r10"><span class="n"><a href="#q10" style="color:inherit;text-decoration:none">Exercício 10</a></span><div class="sb">A região sombreada é o <b>segmento circular</b> (entre a corda $[AB]$ e o arco $AB$), que é igual ao setor menos o triângulo $[ACB]$.<br>
+<b>Elementos do triângulo:</b> a altura de $C$ para $[AB]$ divide o ângulo $x$ ao meio. No triângulo retângulo resultante (hipotenusa 3, ângulo $\frac x2$): metade da corda é $3\sen\frac x2$ e a altura é $3\cos\frac x2$.
+<h4 class="sub">a)</h4>
+Setor: $\frac{x\cdot3^2}{2}=\frac92x$. Triângulo: $\frac{\text{base}\times\text{altura}}{2}=\frac{2\cdot3\sen\frac x2\cdot3\cos\frac x2}{2}=9\sen\frac x2\cos\frac x2$.<br>
+Área $=\frac92x-9\cos\frac x2\sen\frac x2$. ∎
+<h4 class="sub">b)</h4>
+Perímetro = arco + corda $=3x+2\cdot3\sen\frac x2=3x+6\sen\frac x2$. ∎
+<div class="box trap"><b>⚠️ Mini-erro:</b> no perímetro do segmento <b>não</b> entram os raios $[CA]$ e $[CB]$, porque não fazem parte da fronteira da região sombreada.</div>
+<h4 class="sub">c)</h4>
+$\frac92\cdot\frac{\pi}{2}-9\cos\frac{\pi}{4}\sen\frac{\pi}{4}=\frac{9\pi}{4}-9\cdot\frac{\sqrt2}{2}\cdot\frac{\sqrt2}{2}=\frac{9\pi}{4}-\frac92$.
+<p class="tip">Confirmação: com $x=\frac{\pi}{2}$ é um quarto de círculo ($\frac{9\pi}{4}$) menos um triângulo retângulo de catetos 3 e 3 ($\frac92$) ✓.</p>
+<div class="ans">Resposta: $\frac{9\pi}{4}-\frac92$</div></div></div>
+<div class="q" id="r11"><span class="n"><a href="#q11" style="color:inherit;text-decoration:none">Exercício 11</a></span><div class="sb"><h4 class="sub">a)</h4>
+Traça as alturas a partir de $A$ e de $D$ até à reta $BC$. Usa o ângulo agudo $\pi-x$, que é o ângulo que $[BA]$ faz com o prolongamento de $[CB]$. <span class="pts">[1 pt]</span><br>
+Altura: $h=2\sen(\pi-x)=2\sen x$. Saliência de cada lado: $2\cos(\pi-x)=-2\cos x$, que é positiva porque $\cos x\lt 0$. <span class="pts">[2 pts]</span>
+<div class="m"><b>Método 1 — fórmula do trapézio</b>Base maior $\overline{AD}=2+2(-2\cos x)=2-4\cos x$. Área $=\dfrac{2+(2-4\cos x)}{2}\cdot2\sen x=(2-2\cos x)\cdot2\sen x=4\sen x-4\sen x\cos x$. ∎ <span class="pts">[3 pts]</span></div>
+<div class="m"><b>Método 2 — retângulo + 2 triângulos</b>Retângulo: $2\cdot2\sen x=4\sen x$. Cada triângulo: $\frac{(-2\cos x)(2\sen x)}{2}=-2\sen x\cos x$. Total: $4\sen x-4\sen x\cos x$. ∎</div>
+<h4 class="sub">b)</h4>
+$\cos\left(\frac{3\pi}{2}-x\right)=-\sen x=-\frac35$, logo $\sen x=\frac35$. <span class="pts">[2 pts]</span><br>
+2.º Q, logo $\cos x=-\sqrt{1-\frac{9}{25}}=-\frac45$. <span class="pts">[1 pt]</span><br>
+Área $=4\cdot\frac35-4\cdot\left(-\frac45\right)\cdot\frac35=\frac{12}{5}+\frac{48}{25}=\frac{60+48}{25}=\frac{108}{25}$ m². <span class="pts">[2 pts]</span>
+<div class="box trap"><b>⚠️ Erro muito frequente:</b> o sinal do cosseno vem do quadrante (2.º Q, logo negativo). Com $+\frac45$ a área daria $\frac{12}{25}$, que está errado.</div>
+<div class="ans">Resposta: b) $\frac{108}{25}$ m²</div></div></div>
+<div class="q" id="r12"><span class="n"><a href="#q12" style="color:inherit;text-decoration:none">Exercício 12</a></span><div class="sb"><b>Esquema:</b> $A$ é o ponto do cabo longo (ângulo de $42^\circ$), $B$ é o ponto do cabo curto ($\overline{AB}=50$), $C$ é o balão e $H$ é o pé da perpendicular de $C$ ao solo. $B$ fica entre $A$ e $H$. Seja $L=\overline{AC}$.
+<h4 class="sub">a)</h4>
+No triângulo retângulo $[AHC]$: $\overline{CH}=L\sen42^\circ$ e $\overline{AH}=L\cos42^\circ$, logo $\overline{BH}=L\cos42^\circ-50$. <span class="pts">[2 pts]</span><br>
+Pitágoras em $[BHC]$: $(L\cos42^\circ-50)^2+(L\sen42^\circ)^2=70^2$. <span class="pts">[2 pts]</span><br>
+Desenvolvendo e usando $\cos^2+\sen^2=1$: $L^2-100\cos42^\circ L+2500=4900\iff L^2-74{,}3L-2400=0$ (com $\cos42^\circ\approx0{,}743$).<br>
+$L=\dfrac{74{,}3+\sqrt{74{,}3^2+9600}}{2}=\dfrac{74{,}3+122{,}965}{2}\approx98{,}633$. A solução negativa é rejeitada. <span class="pts">[2 pts]</span><br>
+$\overline{AC}\approx98{,}6$ m. <span class="pts">[1 pt]</span>
+<h4 class="sub">b)</h4>
+<div class="m"><b>Método 1 — usar a alínea a)</b>$\overline{CH}=L\sen42^\circ\approx98{,}633\times0{,}669\approx65{,}985$, logo $\approx66{,}0$ m.</div>
+<div class="m"><b>Método 2 — sistema com $h$ e $x=\overline{BH}$</b>$\tg42^\circ=\dfrac{h}{50+x}$ e $h^2+x^2=70^2$. Substituindo $h=0{,}900(50+x)$ e resolvendo a equação do 2.º grau, fica $x\approx23{,}331$ e $h\approx0{,}900\times73{,}331\approx66{,}0$ m ✓.</div>
+<div class="box trap"><b>⚠️ Mini-erro:</b> arredondar cedo demais (por exemplo, $\cos42^\circ\approx0{,}7$). Usa as <b>três casas decimais</b> pedidas em todos os cálculos intermédios e só arredondes às décimas no fim.</div>
+<div class="ans">Resposta: a) $\approx98{,}6$ m; b) $\approx66{,}0$ m</div></div></div>
+<div class="q" id="r13"><span class="n"><a href="#q13" style="color:inherit;text-decoration:none">Exercício 13</a></span><div class="sb"><b>Coordenadas (Técnica T2):</b> $D(\cos\alpha,\sen\alpha)$, $A(\cos\alpha,0)$, $B(1,0)$, $C(1,\tg\alpha)$. <span class="pts">[2 pts]</span><br>
+<b>Valores:</b> $\cos\alpha=\sqrt{1-\frac49}=\frac{\sqrt5}{3}$ (1.º Q) e $\tg\alpha=\dfrac{2/3}{\sqrt5/3}=\frac{2}{\sqrt5}=\frac{2\sqrt5}{5}$. <span class="pts">[2 pts]</span>
+<div class="m"><b>Método 1 — diferença de triângulos</b>$[ABCD]$ = triângulo $[OBC]$ menos triângulo $[OAD]$.<br>$A_{[OBC]}=\frac{1\cdot\tg\alpha}{2}=\frac{\sqrt5}{5}$; $A_{[OAD]}=\frac{\cos\alpha\sen\alpha}{2}=\frac{\frac{\sqrt5}{3}\cdot\frac23}{2}=\frac{\sqrt5}{9}$.<br>Área $=\frac{\sqrt5}{5}-\frac{\sqrt5}{9}=\frac{9\sqrt5-5\sqrt5}{45}=\frac{4\sqrt5}{45}$. <span class="pts">[5 pts]</span></div>
+<div class="m"><b>Método 2 — trapézio (lados verticais paralelos)</b>Bases $\overline{AD}=\sen\alpha=\frac23$ e $\overline{BC}=\tg\alpha=\frac{2\sqrt5}{5}$; altura $\overline{AB}=1-\cos\alpha=1-\frac{\sqrt5}{3}$.<br>Área $=\frac12\left(\frac23+\frac{2\sqrt5}{5}\right)\left(1-\frac{\sqrt5}{3}\right)=\frac{(10+6\sqrt5)(3-\sqrt5)}{90}=\frac{30-10\sqrt5+18\sqrt5-30}{90}=\frac{8\sqrt5}{90}=\frac{4\sqrt5}{45}$ ✓.</div>
+<p class="tip">O Método 1 tem contas mais simples. Quando a figura é «um triângulo grande menos um pequeno», usa essa ideia.</p>
+<div class="ans">Resposta: $\frac{4\sqrt5}{45}$</div></div></div>
+<div class="q" id="r14"><span class="n"><a href="#q14" style="color:inherit;text-decoration:none">Exercício 14</a></span><div class="sb"><h4 class="sub">a)</h4>
+Reduz o numerador e o denominador ao mesmo denominador:<br>
+$\dfrac{\frac{\cos^2\alpha-1}{\cos\alpha}}{\frac{\sen^2\alpha-1}{\sen\alpha}}=\dfrac{\frac{-\sen^2\alpha}{\cos\alpha}}{\frac{-\cos^2\alpha}{\sen\alpha}}=\dfrac{\sen^2\alpha}{\cos\alpha}\cdot\dfrac{\sen\alpha}{\cos^2\alpha}=\dfrac{\sen^3\alpha}{\cos^3\alpha}=\tg^3\alpha$. ∎
+<p class="tip">Truque: $\cos^2\alpha-1=-\sen^2\alpha$ e $\sen^2\alpha-1=-\cos^2\alpha$, que é a fórmula fundamental «virada».</p>
+<h4 class="sub">b)</h4>
+$\dfrac{\frac{\sen\alpha\cos\alpha-1}{\sen\alpha}}{\frac{\sen\alpha\cos\alpha-1}{\cos\alpha}}=\dfrac{\cos\alpha}{\sen\alpha}=\dfrac{1}{\tg\alpha}$. ∎ Os dois numeradores são iguais e cortam-se.
+<h4 class="sub">c)</h4>
+<div class="m"><b>Método 1</b>$(1+\tg^2\alpha)(\cos^2\alpha-\sen^2\alpha)=\dfrac{\cos^2\alpha-\sen^2\alpha}{\cos^2\alpha}=1-\dfrac{\sen^2\alpha}{\cos^2\alpha}=1-\tg^2\alpha$. ∎</div>
+<div class="m"><b>Método 2 — desenvolver</b>$\cos^2\alpha-\sen^2\alpha+\tg^2\alpha\cos^2\alpha-\tg^2\alpha\sen^2\alpha=\cos^2\alpha-\sen^2\alpha+\sen^2\alpha-\tg^2\alpha\sen^2\alpha=\cos^2\alpha-\tg^2\alpha(1-\cos^2\alpha)=\cos^2\alpha-\tg^2\alpha+\sen^2\alpha=1-\tg^2\alpha$. ∎</div></div></div>
+<div class="q" id="r15"><span class="n"><a href="#q15" style="color:inherit;text-decoration:none">Exercício 15</a></span><div class="sb"><h4 class="sub">a)</h4>
+Região sombreada = quadrado − 4 triângulos iguais ($[AEB]$, $[BFC]$, $[CGD]$ e $[DHA]$). <span class="pts">[2 pts]</span><br>
+Triângulo $[AEB]$: é isósceles ($\overline{AE}=\overline{BE}$), por isso a altura de $E$ cai no ponto médio $M$ de $[AB]$, com $\overline{AM}=\frac a2$.<br>
+No triângulo retângulo $[AME]$: $\overline{EM}=\frac a2\tg x$. <span class="pts">[2 pts]</span><br>
+Área de $[AEB]$ $=\dfrac{a\cdot\frac a2\tg x}{2}=\dfrac{a^2\tg x}{4}$. Quatro triângulos: $a^2\tg x$.<br>
+$A(x)=a^2-a^2\tg x=a^2(1-\tg x)$. ∎ <span class="pts">[2 pts]</span>
+<h4 class="sub">b.i)</h4>
+$\cos\theta=\sqrt{1-\frac19}=\frac{2\sqrt2}{3}$ (1.º Q) e $\tg\theta=\dfrac{1/3}{2\sqrt2/3}=\dfrac{1}{2\sqrt2}=\dfrac{\sqrt2}{4}$.<br>
+$A(\theta)=36\left(1-\frac{\sqrt2}{4}\right)=36-9\sqrt2$.
+<h4 class="sub">b.ii)</h4>
+<b>Equação:</b> $36(1-\tg x)=18$, com $x\in\left]0,\frac{\pi}{4}\right[$.
+<div class="graph"><img src="g-15b.png" alt="Gráfico de y1 = 36(1 − tg x) e da reta y2 = 18; interseção em (0,46 ; 18)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Resposta: $x\approx0{,}46$.
+<p class="tip">Método 2 (analítico): $1-\tg x=\frac12$, logo $\tg x=\frac12$ e $x=\tg^{-1}(0{,}5)\approx0{,}46$ ✓.</p>
+<div class="ans">Resposta: b.i) $36-9\sqrt2$; b.ii) $x\approx0{,}46$</div></div></div>
+<div class="q" id="r16"><span class="n"><a href="#q16" style="color:inherit;text-decoration:none">Exercício 16</a></span><div class="sb"><b>Raio:</b> $2\pi r=4\pi$, logo $r=2$. <span class="pts">[1 pt]</span><br>
+<b>Fronteira da região sombreada:</b> $[OA]$ + arco $AB$ + $[BC]$ + $[CO]$. <span class="pts">[1 pt]</span>
+<ul><li>$\overline{OA}=\overline{OC}=2$.</li><li>Arco $AB$: o ângulo $A\hat{O}B=\pi-\alpha$, logo o comprimento é $2(\pi-\alpha)$. <span class="pts">[2 pts]</span></li></ul>
+<b>Corda $[BC]$:</b> <span class="pts">[4 pts]</span>
+<div class="m"><b>Método 1 — coordenadas</b>$B(-2,0)$ e $C\left(2\cos\left(\alpha+\frac{\pi}{2}\right),2\sen\left(\alpha+\frac{\pi}{2}\right)\right)=(-2\sen\alpha,\ 2\cos\alpha)$.<br>$\overline{BC}^2=(-2\sen\alpha+2)^2+(2\cos\alpha)^2=4\sen^2\alpha-8\sen\alpha+4+4\cos^2\alpha=8-8\sen\alpha$.<br>$\overline{BC}=\sqrt{8-8\sen\alpha}=\sqrt{4(2-2\sen\alpha)}=2\sqrt{2-2\sen\alpha}$.</div>
+<div class="m"><b>Método 2 — triângulo isósceles $[OBC]$</b>$B\hat{O}C=\left(\alpha+\frac{\pi}{2}\right)-\pi=\alpha-\frac{\pi}{2}$. A altura de $O$ divide a corda ao meio, logo $\overline{BC}=2\cdot2\sen\left(\frac{\alpha}{2}-\frac{\pi}{4}\right)$. Esta forma está certa mas não é a pedida, por isso para este exercício o Método 1 é melhor.</div>
+<b>Total:</b> $P(\alpha)=2+2+2(\pi-\alpha)+2\sqrt{2-2\sen\alpha}$, logo $\dfrac{P(\alpha)}{2}=2+\pi-\alpha+\sqrt{2-2\sen\alpha}$. ∎ <span class="pts">[2 pts]</span>
+<div class="box note"><b>Estratégia:</b> num «mostra que», olha para a expressão final para saber que forma procurar. Aqui o $\sqrt{2-2\sen\alpha}$ indica que a corda deve ser calculada por coordenadas, com Pitágoras.</div></div></div>
+<div class="q" id="r17"><span class="n"><a href="#q17" style="color:inherit;text-decoration:none">Exercício 17</a></span><div class="sb"><h4 class="sub">a)</h4>
+<b>Coordenadas (Técnica T2):</b> $A(\cos\alpha,\sen\alpha)$, $B(1,\tg\alpha)$, $C(0,\tg\alpha)$, $D(0,\sen\alpha)$. No 4.º Q: $\cos\alpha\gt 0$, $\sen\alpha\lt 0$ e $\tg\alpha\lt\sen\alpha\lt 0$ ($B$ está abaixo de $A$). <span class="pts">[2 pts]</span><br>
+Lados paralelos (horizontais): $\overline{DA}=\cos\alpha$ e $\overline{CB}=1$. Altura: $\overline{DC}=\sen\alpha-\tg\alpha$ (a maior ordenada menos a menor). <span class="pts">[2 pts]</span><br>
+Área $=\dfrac{(1+\cos\alpha)(\sen\alpha-\tg\alpha)}{2}=\dfrac{\sen\alpha-\tg\alpha+\sen\alpha\cos\alpha-\tg\alpha\cos\alpha}{2}$. Como $\tg\alpha\cos\alpha=\sen\alpha$, fica $\dfrac{\sen\alpha\cos\alpha-\tg\alpha}{2}$. ∎ <span class="pts">[2 pts]</span>
+<div class="box trap"><b>⚠️ Mini-erro:</b> usar $\tg\alpha-\sen\alpha$ para a altura, o que dá um número negativo. Para um comprimento vertical faz sempre <b>ordenada de cima menos ordenada de baixo</b>.</div>
+<h4 class="sub">b)</h4>
+$\cos(-\alpha)=\cos\alpha=\frac45$. 4.º Q, logo $\sen\alpha=-\frac35$ e $\tg\alpha=-\frac34$. <span class="pts">[3 pts]</span><br>
+Área $=\frac12\left(-\frac35\cdot\frac45+\frac34\right)=\frac12\left(-\frac{12}{25}+\frac34\right)=\frac12\cdot\frac{-48+75}{100}=\frac{27}{200}$. <span class="pts">[3 pts]</span>
+<h4 class="sub">c)</h4>
+Área do setor (raio 1, ângulo $\alpha$): $\frac{\alpha}{2}$. <b>Equação:</b> $\frac12(\sen\alpha\cos\alpha-\tg\alpha)=\frac{\alpha}{2}$, com $\alpha\in\left]\frac{3\pi}{2},2\pi\right[$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-17c.png" alt="Gráfico de y1 = (sen x cos x − tg x)/2 e de y2 = x/2; interseção em (4,91 ; 2,45)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Interseção: $(4{,}91\,;\,2{,}45)$, logo $\alpha\approx4{,}91$. <span class="pts">[4 pts]</span>
+<div class="ans">Resposta: b) $\frac{27}{200}$; c) $\alpha\approx4{,}91$</div></div></div>
+<div class="q" id="r18"><span class="n"><a href="#q18" style="color:inherit;text-decoration:none">Exercício 18</a></span><div class="sb"><h4 class="sub">a)</h4>
+<b>Coordenadas:</b> $A(\cos\alpha,\sen\alpha)$ e $B(\cos\alpha,-\sen\alpha)$, logo $\overline{AB}=2\sen\alpha$.<br>
+$D$ está na reta $x=1$ e no lado extremidade de $\alpha-\frac{\pi}{2}$, logo $D\left(1,\tg\left(\alpha-\frac{\pi}{2}\right)\right)$ (Técnica T2). <span class="pts">[2 pts]</span><br>
+$\tg\left(\alpha-\frac{\pi}{2}\right)=\dfrac{\sen(\alpha-\pi/2)}{\cos(\alpha-\pi/2)}=\dfrac{-\cos\alpha}{\sen\alpha}$, que é positivo no 2.º Q. Então $\overline{DC}=\dfrac{-2\cos\alpha}{\sen\alpha}$. <span class="pts">[2 pts]</span><br>
+Altura (distância entre as retas verticais): $1-\cos\alpha$.<br>
+Área $=\dfrac{\overline{AB}+\overline{DC}}{2}(1-\cos\alpha)=\left(\sen\alpha-\dfrac{\cos\alpha}{\sen\alpha}\right)(1-\cos\alpha)=\dfrac{\sen^2\alpha-\cos\alpha}{\sen\alpha}(1-\cos\alpha)=\dfrac{1-\cos^2\alpha-\cos\alpha}{\sen\alpha}(1-\cos\alpha)$. ∎ <span class="pts">[2 pts]</span>
+<h4 class="sub">b)</h4>
+$\cos\left(\frac{\pi}{2}+\alpha\right)=-\sen\alpha=-\frac13$, logo $\sen\alpha=\frac13$; 2.º Q, logo $\cos\alpha=-\frac{2\sqrt2}{3}$. <span class="pts">[3 pts]</span><br>
+Numerador: $-\frac89+\frac{2\sqrt2}{3}+1=\frac19+\frac{2\sqrt2}{3}$. Dividindo por $\sen\alpha=\frac13$: $\frac13+2\sqrt2$. <span class="pts">[2 pts]</span><br>
+Vezes $(1-\cos\alpha)=1+\frac{2\sqrt2}{3}$: $\left(\frac13+2\sqrt2\right)\left(1+\frac{2\sqrt2}{3}\right)=\frac13+\frac{2\sqrt2}{9}+2\sqrt2+\frac83=3+\frac{20\sqrt2}{9}$. <span class="pts">[2 pts]</span>
+<p class="tip">Verificação numérica: $3+\frac{20\cdot1{,}414}{9}\approx6{,}14$, e a expressão de a) com $\alpha=\pi-\operatorname{arcsen}\frac13$ dá $6{,}14$ ✓.</p>
+<h4 class="sub">c)</h4>
+<b>Equação:</b> $A\left(\beta-\frac{\pi}{6}\right)=\frac12A(\beta)$, com $\beta\in\left]\frac{4\pi}{5},\pi\right[$ e $A$ a expressão de a). <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-18c.png" alt="Gráfico de y1 = A(x − π/6) e de y2 = A(x)/2; interseção em (2,68 ; 2,32)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Interseção em $x\approx2{,}68$, logo $\beta\approx2{,}68$. <span class="pts">[4 pts]</span>
+<div class="box note"><b>Dica de calculadora:</b> define $y_1=A(x)$ uma vez e depois usa $y_2=y_1(x-\pi/6)$ e $y_3=y_1(x)/2$. Escreves menos e enganas-te menos.</div>
+<div class="ans">Resposta: b) $3+\frac{20\sqrt2}{9}$; c) $\beta\approx2{,}68$</div></div></div>
+<div class="q" id="r19"><span class="n"><a href="#q19" style="color:inherit;text-decoration:none">Exercício 19</a></span><div class="sb"><h4 class="sub">a)</h4>
+$A(\cos\alpha,\sen\alpha)$, $B(1,\sen\alpha)$, $C(1,\tg\alpha)$. No 3.º Q: $\cos\alpha\lt 0$, $\sen\alpha\lt 0$, $\tg\alpha\gt 0$. <span class="pts">[2 pts]</span><br>
+Catetos: $\overline{AB}=1-\cos\alpha$ (horizontal) e $\overline{BC}=\tg\alpha-\sen\alpha$ (vertical, de cima para baixo). <span class="pts">[2 pts]</span><br>
+Área $=\dfrac{(1-\cos\alpha)(\tg\alpha-\sen\alpha)}{2}$. Como $\tg\alpha-\sen\alpha=\sen\alpha\left(\frac{1}{\cos\alpha}-1\right)$:<br>
+$\dfrac{\sen\alpha}{2}(1-\cos\alpha)\left(\dfrac{1}{\cos\alpha}-1\right)=\dfrac{\sen\alpha}{2}\left(\dfrac{1}{\cos\alpha}-1-1+\cos\alpha\right)=\dfrac{\sen\alpha}{2}\left(-2+\cos\alpha+\dfrac{1}{\cos\alpha}\right)$. ∎ <span class="pts">[2 pts]</span>
+<h4 class="sub">b)</h4>
+$\cos\left(-\frac{\pi}{2}-\alpha\right)=\cos\left(\frac{\pi}{2}+\alpha\right)=-\sen\alpha=\frac35$, logo $\sen\alpha=-\frac35$. 3.º Q, logo $\cos\alpha=-\frac45$. <span class="pts">[3 pts]</span><br>
+$A=\dfrac{-3/5}{2}\left(-2-\frac45-\frac54\right)=-\frac{3}{10}\cdot\left(-\frac{40+16+25}{20}\right)=\frac{3}{10}\cdot\frac{81}{20}=\frac{243}{200}$. <span class="pts">[4 pts]</span>
+<div class="box note"><b>Verificação pelos catetos:</b> $\overline{AB}=1+\frac45=\frac95$ e $\overline{BC}=\tg\alpha-\sen\alpha=\frac34+\frac35=\frac{27}{20}$. Área $=\frac{\frac95\cdot\frac{27}{20}}{2}=\frac{243}{200}$ ✓.</div>
+<h4 class="sub">c)</h4>
+<b>Equação:</b> $A\left(\alpha_1+\frac{\pi}{8}\right)=3A(\alpha_1)$, com $\alpha_1\in\left]\frac{9\pi}{8},\frac{11\pi}{8}\right[$. <span class="pts">[2 pts]</span>
+<div class="graph"><img src="g-19c.png" alt="Gráfico de y1 = A(x + π/8) e de y2 = 3A(x); interseção em (4,22 ; 6,07)" width="860" height="520" loading="lazy"><div class="small">Janela: ver eixos · ecrã da calculadora (reprodução)</div></div>
+Interseção em $x\approx4{,}22$, logo $\alpha_1\approx4{,}22$. <span class="pts">[4 pts]</span>
+<p class="tip">Mesma técnica do exercício 18c.</p>
+<div class="ans">Resposta: b) $\frac{243}{200}$; c) $\alpha_1\approx4{,}22$</div></div></div>
+</section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){var go=function(){if(!window.renderMathInElement)return setTimeout(go,50);renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],macros:{"\\sen":"\\operatorname{sen}","\\tg":"\\operatorname{tg}"},throwOnError:false});};go();});
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
