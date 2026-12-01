@@ -215,6 +215,8 @@
   .punlock { display:flex; align-items:center; gap:8px; margin:0 auto 40px; min-height:44px; padding:0 18px; border-radius:999px; border:none;
              background:var(--surface-2); color:var(--text); font-weight:600; font-size:14px; cursor:pointer; }
   .punlock svg { color:var(--accent); }
+  #modal h3.hico { display:flex; align-items:center; gap:9px; }
+  #modal h3.hico svg { color:var(--text-2); flex:none; }
   #modal .rem { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:var(--text-2); cursor:pointer; }
   #modal .rem input { width:auto; }
   .seg { display:flex; gap:4px; padding:3px; background:#000; border:1px solid var(--soft); border-radius:10px; margin:4px 0 6px; }
@@ -307,7 +309,7 @@
 </svg>
 <main id="app"></main>
 <button id="lockBtn" aria-label="Cadeado"></button>
-<button id="adminBtn">🔒 Admin</button>
+<button id="adminBtn">Admin</button>
 <div id="modal" class="hidden"></div>
 <div id="toast" class="hidden"></div>
 
@@ -824,7 +826,7 @@ async function uploadPrivate(files) {
     setMsg("A preparar a chave…", "");
     await ensureMK();
     // askPassword pode ter substituído a janela: reabre o estado
-    if (!$("upGo")) { $("modal").innerHTML = `<div class="boxm"><h3>🔒 A guardar…</h3><div id="msg"></div></div>`; $("modal").classList.remove("hidden"); }
+    if (!$("upGo")) { $("modal").innerHTML = `<div class="boxm"><h3 class="hico">${ICON_PAD_CLOSED}A guardar…</h3><div id="msg"></div></div>`; $("modal").classList.remove("hidden"); }
     setMsg("A ler a tua lista…", "");
     const list = clone((await loadPrivate()) || []);                  // versão mais recente, direto do GitHub
     const out = []; let n = 0;
@@ -1236,7 +1238,7 @@ $("adminBtn").addEventListener("click", async () => {
 
 function showLogin(cfg) {
   $("modal").innerHTML = `<form class="boxm">
-    <h3>🔒 Admin</h3>
+    <h3 class="hico">${ICON_PAD_CLOSED}Admin</h3>
     <label>Password</label>
     <input id="pw" type="password" autocomplete="current-password">
     <label class="rem"><input type="checkbox" id="rem" ${remember() ? "checked" : ""}> Lembrar neste aparelho</label>
