@@ -194,6 +194,8 @@
   .links a.first { background:rgba(250,45,72,.14); box-shadow:none; color:var(--text); border-radius:8px; }
   .links a.first .chev { color:var(--accent); }
   .links a small { margin-left:0; }
+  .pdf { display:inline-block; font-style:normal; font-size:10px; font-weight:700; letter-spacing:.04em; color:var(--text-2); border:1px solid var(--text-3);
+         border-radius:5px; padding:1px 5px; margin-left:7px; vertical-align:2px; }
   .new { display:inline-block; font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:#fff; background:var(--accent);
          border-radius:999px; padding:2px 7px; margin-left:7px; vertical-align:2px; }
   .psec svg { color:var(--accent); }
@@ -383,9 +385,9 @@ function lastOpened() {
     const l = JSON.parse(localStorage.getItem("go-last") || "null");
     if (!l || !l.path || Date.now() - l.t > 45 * 864e5) return null;      // só últimos 45 dias
     // encontra o resumo na lista para usar o nome que lhe deste
+    const target = linkKey(l.path + (l.search || ""));
     for (const c of data.categorias) for (const x of c.links) {
-      let p; try { p = new URL(x.url, location.href); } catch { continue; }
-      if (p.origin === location.origin && p.pathname === l.path) return { url: l.path + (l.hash || ""), nome: x.nome, cat: c.nome };
+      if (linkKey(x.url) === target) return { url: l.path + (l.search || "") + (l.hash || ""), nome: x.nome, cat: c.nome };
     }
     if (l.path === "/privado/" && privList) {
       const id = new URLSearchParams(l.search || "").get("r"), p = privList.find(x => x.id === id);
@@ -409,7 +411,9 @@ const ICON_EDIT = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" s
 // Quem chega pela primeira vez só vê "Novo" no que foi acrescentado nos 14 dias antes de chegar.
 function linkKey(url) {
   try { const u = new URL(url, location.href); if (u.origin !== location.origin) return u.href;
-        return u.pathname === "/privado/" ? "/privado/?r=" + u.searchParams.get("r") : u.pathname.replace(/\/?$/, "/"); } catch { return url; }
+        if (u.pathname === "/privado/") return "/privado/?r=" + u.searchParams.get("r");
+        if (u.pathname === "/pdf/") return "/pdf/?f=" + u.searchParams.get("f");
+        return u.pathname.replace(/\/?$/, "/"); } catch { return url; }
 }
 const seenSet = () => { try { return new Set(JSON.parse(localStorage.getItem("go-seen") || "[]")); } catch { return new Set(); } };
 function markSeen(url) {
@@ -449,7 +453,7 @@ function renderView() {
         <div class="col">
           <div class="box${c.links.some(l => isNew(l, l.url)) ? " hasnew" : ""}">${esc(c.nome)}</div>
           <div class="links">
-            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(safeUrl(l.url))}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
+            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(safeUrl(l.url))}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${ownPdf(l.url) ? '<em class="pdf">PDF</em>' : ""}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
               : `<span class="empty">—</span>`}
           </div>
         </div>`).join("")}
@@ -631,7 +635,7 @@ function renderEdit() {
                 <input class="e url" data-c="${ci}" data-l="${li}" data-f="url" value="${esc(l.url)}" placeholder="https://…">
                 <div class="row">
                   <input class="e key" data-c="${ci}" data-l="${li}" data-f="atalho" value="${esc(l.atalho)}" placeholder="atalho">
-                  ${ownPath(l.url) ? `<button class="mini" data-act="replace" data-c="${ci}" data-l="${li}" title="Substituir o ficheiro deste resumo por uma versão nova">↻</button>` : ""}
+                  ${ownPath(l.url) || ownPdf(l.url) ? `<button class="mini" data-act="replace" data-c="${ci}" data-l="${li}" title="Substituir o ficheiro deste resumo por uma versão nova">↻</button>` : ""}
                   <button class="mini" data-act="link-up" data-c="${ci}" data-l="${li}">↑</button>
                   <button class="mini" data-act="link-down" data-c="${ci}" data-l="${li}">↓</button>
                   <button class="mini del" data-act="link-del" data-c="${ci}" data-l="${li}">✕</button>
@@ -646,7 +650,7 @@ function renderEdit() {
       ${privDraft.map((p, i) => `<div class="prow">
         <input class="e" data-p="${i}" data-pf="nome" value="${esc(p.nome)}" placeholder="Título">
         <select class="e" data-p="${i}" data-pf="cat">${[...new Set([...draft.categorias.map(c => c.nome), p.cat, "OUTROS"])].map(c => `<option ${c === p.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
-        <button class="mini del" data-act="p-del" data-p="${i}" title="Tirar da lista">✕</button></div>`).join("")}</div>` : ""}`;
+        <button class="mini del" data-act="p-del" data-p="${i}" title="Apagar">✕</button></div>`).join("")}</div>` : ""}`;
 }
 
 function swap(arr, i, j) { if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
@@ -678,7 +682,7 @@ $("app").addEventListener("click", e => {
     case "logout": clearAuth(); token = null; draft = null; privDraft = null; renderView(); toast("Saíste do admin"); return;
     case "save": save(); return;
     case "upload": showUpload(); return;
-    case "p-del": if (confirm(`Tirar "${privDraft[+b.dataset.p].nome}" dos teus resumos privados?`)) { privDraft.splice(+b.dataset.p, 1); renderEdit(); } return;
+    case "p-del": if (confirm(`Apagar "${privDraft[+b.dataset.p].nome}"? (só fica apagado de vez quando carregares em Guardar)`)) { privDraft.splice(+b.dataset.p, 1); renderEdit(); } return;
     case "replace": showUpload({ ci, li }); return;
   }
   renderEdit();
@@ -711,6 +715,17 @@ async function save(extra = [], message = "Atualizar resumos") {
   draft.categorias.forEach(c => c.links.forEach(l => { if (!l.adicionado && !before.has(linkKey(l.url))) l.adicionado = today; }));
   try {
     const files = [...extra, { path: "links.json", content: JSON.stringify(draft, null, 2) + "\n" }];
+    // resumos/PDFs que tiraste da lista: apaga também o ficheiro (senão continuava acessível pelo endereço)
+    const keep = new Set(); draft.categorias.forEach(c => c.links.forEach(l => { const f = fileOf(l.url); if (f) keep.add(f); }));
+    const gone = []; data.categorias.forEach(c => c.links.forEach(l => { const f = fileOf(l.url); if (f && !keep.has(f) && !gone.some(g => g.f === f)) gone.push({ f, nome: l.nome }); }));
+    const pKeep = new Set((privDraft || []).map(p => p.id));
+    const pGone = privDraft ? (privList || []).filter(p => !pKeep.has(p.id)) : [];
+    if (gone.length || pGone.length) {
+      const names = [...gone.map(g => "• " + g.nome), ...pGone.map(p => "• " + p.nome + " (privado)")].join("\n");
+      if (!confirm(`Vão ser apagados de vez (também do GitHub):\n\n${names}\n\nContinuar?`)) { m.textContent = "Nada foi guardado."; return; }
+      gone.forEach(g => files.push({ path: g.f, remove: true }));
+      pGone.forEach(p => files.push({ path: `privado/${p.id}.json`, remove: true }));
+    }
     const privChanged = privDraft && JSON.stringify(privDraft) !== JSON.stringify(privList) && await mkFromStorage();
     if (privChanged) files.push(await privListFile(privDraft));
     await commitFiles(files, message);
@@ -725,9 +740,18 @@ async function save(extra = [], message = "Atualizar resumos") {
 // ---------- carregar resumo (HTML) ----------
 // devolve "economia-pib" se o link for um resumo deste site, senão null
 function ownPath(url) {
-  try { const u = new URL(url, location.href); if (u.origin !== location.origin) return null; const p = u.pathname.replace(/^\/|\/$/g, ""); return p && !p.includes("/") && p !== "privacidade" ? p : null; } catch { return null; }
+  try { const u = new URL(url, location.href); if (u.origin !== location.origin) return null; const p = u.pathname.replace(/^\/|\/$/g, ""); return p && !p.includes("/") && !RESERVED.has(p) ? p : null; } catch { return null; }
 }
-const RESERVED = new Set(["privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static"]);
+function ownPdf(url) {
+  try { const u = new URL(url, location.href); return u.origin === location.origin && u.pathname === "/pdf/" ? u.searchParams.get("f") : null; } catch { return null; }
+}
+function fileOf(url) {
+  const pdf = ownPdf(url); if (pdf) return `pdfs/${pdf}.pdf`;
+  const p = ownPath(url); return p ? `${p}/index.html` : null;
+}
+const isPdfFile = f => /\.pdf$/i.test(f.name) || f.type === "application/pdf";
+const MAX_MB = 40;
+const RESERVED = new Set(["pdf", "pdfs", "privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static"]);
 const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? u : "#"; } catch { return "#"; } };
 const slugify = t => fold(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "resumo";
 const NAV_TAG = '<script src="/nav.js" defer><\/script>';
@@ -768,6 +792,18 @@ function guessMeta(html) {
   if (ci >= 0) { const parts = t.split(/\s+[—–-]\s+/); if (parts.length > 1 && fold(parts[0]).includes(fold(cat))) t = parts.slice(1).join(" — "); }
   return { nome: t ? t.charAt(0).toUpperCase() + t.slice(1) : "Resumo", cat };
 }
+function guessMetaName(fname) {
+  let t = fname.replace(/\.pdf$/i, "").replace(/[_]+/g, " ").replace(/\s*-\s*/g, " — ").replace(/\s+/g, " ").trim();
+  const ft = fold(t);
+  const ci = data.categorias.findIndex(c => ft.includes(fold(c.nome)));
+  const cat = ci >= 0 ? data.categorias[ci].nome : "OUTROS";
+  if (ci >= 0) {
+    const parts = t.split(/\s+[—–-]\s+/);
+    if (parts.length > 1 && fold(parts[0]).includes(fold(cat))) t = parts.slice(1).join(" — ");
+    else if (fold(t).startsWith(fold(cat))) t = t.slice(cat.length).replace(/^[\s—–:._-]+/, "");   // "Filosofia apontamentos" → "Apontamentos"
+  }
+  return { nome: t ? t.charAt(0).toUpperCase() + t.slice(1) : "PDF", cat };
+}
 async function uploadPrivate(files) {
   if (!files.length) return setMsg("Escolhe pelo menos um ficheiro.");
   $("upGo").disabled = true;
@@ -781,11 +817,19 @@ async function uploadPrivate(files) {
     const out = []; let n = 0;
     for (const f of files) {
       n++; setMsg(`A cifrar ${n} de ${files.length}: ${f.name}`, "");
-      const raw = prepareHTML(await f.text());
-      const meta = guessMeta(raw);
+      if (f.size / 1048576 > MAX_MB) throw new Error(`“${f.name}” tem mais de ${MAX_MB} MB. Comprime-o primeiro.`);
       const id = b64e(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g, c => ({ "+": "a", "/": "b", "=": "" }[c]));
-      out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(raw)) + "\n" });
-      list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: new Date().toISOString().slice(0, 10) });
+      const today = new Date().toISOString().slice(0, 10);
+      if (isPdfFile(f)) {
+        const meta = guessMetaName(f.name);
+        out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(new Uint8Array(await f.arrayBuffer()), "pdf")) + "\n" });
+        list.push({ id, nome: meta.nome, cat: meta.cat, tipo: "pdf", adicionado: today });
+      } else {
+        const raw = prepareHTML(await f.text());
+        const meta = guessMeta(raw);
+        out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(raw)) + "\n" });
+        list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: today });
+      }
     }
     setMsg(`A enviar ${files.length} ficheiro${files.length > 1 ? "s" : ""}…`, "");
     out.push(await privListFile(list));
@@ -806,10 +850,10 @@ function showUpload(target) {
   const cats = draft.categorias.map((c, i) => `<option value="${i}">${esc(c.nome)}</option>`).join("");
   $("modal").innerHTML = `<form class="boxm" style="max-width:460px">
     <h3>${replacing ? "↻ Substituir resumo" : "⬆ Carregar resumo"}</h3>
-    <p>${replacing ? `Escolhe a versão nova de <b>${esc(link.nome)}</b>. O endereço e o progresso guardado ficam iguais.` : "Escolhe o ficheiro HTML do resumo. O resto é preenchido sozinho — confirma e publica."}</p>
+    <p>${replacing ? `Escolhe a versão nova de <b>${esc(link.nome)}</b>. O endereço e o progresso guardado ficam iguais.` : "Escolhe o ficheiro HTML ou PDF. O resto é preenchido sozinho — confirma e publica."}</p>
     ${replacing ? "" : `<div class="seg"><button type="button" class="on" id="segPub">🌍 Público</button><button type="button" id="segPriv">🔒 Só para mim</button></div>`}
-    <label id="upFileLbl">Ficheiro HTML</label>
-    <input type="file" id="upFile" accept=".html,.htm,text/html">
+    <label id="upFileLbl">Ficheiro HTML ou PDF</label>
+    <input type="file" id="upFile" accept=".html,.htm,text/html,.pdf,application/pdf">
     ${replacing ? "" : `<div id="pubFields">
     <label>Título</label>
     <input id="upTitle" placeholder="Ex.: Inflação e taxas de juro">
@@ -826,21 +870,21 @@ function showUpload(target) {
     </div></form>`;
   $("modal").classList.remove("hidden");
   $("x").onclick = closeModal;
-  let html = "", slugTouched = false, keyFix = null, priv = false;
+  let html = "", pdf = null, slugTouched = false, keyFix = null, priv = false;
   if (!replacing) {
     const setMode = p => {
       priv = p;
       $("segPub").classList.toggle("on", !p); $("segPriv").classList.toggle("on", p);
       $("pubFields").classList.toggle("hidden", p);
       $("upFile").multiple = p;
-      $("upFileLbl").textContent = p ? "Ficheiros HTML (podes escolher vários de uma vez)" : "Ficheiro HTML";
+      $("upFileLbl").textContent = p ? "Ficheiros HTML ou PDF (podes escolher vários de uma vez)" : "Ficheiro HTML ou PDF";
       $("upNote").innerHTML = p ? "🔒 Ficam <b>cifrados com a tua password</b>: no GitHub só há texto ilegível e só aparecem a ti, depois de entrares. O título e a disciplina são lidos de cada ficheiro." : "";
       $("upGo").textContent = p ? "Guardar privado" : "Publicar";
     };
     $("segPub").onclick = () => setMode(false);
     $("segPriv").onclick = () => setMode(true);
   }
-  const taken = new Set(); draft.categorias.forEach(c => c.links.forEach(l => { const sl = ownPath(l.url); if (sl) taken.add(sl); }));
+  const taken = new Set(); draft.categorias.forEach(c => c.links.forEach(l => { const sl = ownPath(l.url) || ownPdf(l.url); if (sl) taken.add(sl); }));
   if (!replacing) {
     $("upCat").onchange = () => $("upNewCat").classList.toggle("hidden", $("upCat").value !== "new");
     $("upSlug").oninput = () => { slugTouched = true; };
@@ -850,6 +894,25 @@ function showUpload(target) {
   $("upFile").onchange = async () => {
     if (priv) { const n = $("upFile").files.length; setMsg(n ? `${n} ficheiro${n > 1 ? "s" : ""} escolhido${n > 1 ? "s" : ""}.` : "", ""); return; }
     const f = $("upFile").files[0]; if (!f) return;
+    html = ""; pdf = null;
+    if (isPdfFile(f)) {
+      const mb = f.size / 1048576;
+      if (mb > MAX_MB) { $("upNote").innerHTML = `<span class="warn">⚠ Este PDF tem ${mb.toFixed(0)} MB — o máximo é ${MAX_MB} MB. Comprime-o primeiro (ex.: ilovepdf.com → Comprimir).</span>`; return; }
+      if (replacing && !ownPdf(link.url)) { $("upNote").innerHTML = '<span class="warn">⚠ Este item é um HTML; escolhe um ficheiro HTML.</span>'; return; }
+      pdf = new Uint8Array(await f.arrayBuffer());
+      const notes = [];
+      if (mb > 15) notes.push(`<span class="warn">⚠ ${mb.toFixed(1)} MB é grande — vai demorar a abrir no telemóvel. Se der, comprime-o.</span>`);
+      if (!replacing) {
+        const meta = guessMetaName(f.name);
+        if (!$("upTitle").value) $("upTitle").value = meta.nome;
+        const gi = data.categorias.findIndex(c => c.nome === meta.cat); if (gi >= 0) $("upCat").value = String(gi);
+        $("upTitle").oninput();
+      }
+      notes.push("✓ PDF: abre no leitor do site, com o botão “← Resumos”.");
+      $("upNote").innerHTML = notes.join("<br>");
+      return;
+    }
+    if (replacing && ownPdf(link.url)) { $("upNote").innerHTML = '<span class="warn">⚠ Este item é um PDF; escolhe um ficheiro PDF.</span>'; return; }
     html = await f.text();
     const notes = [];
     if (!/<html|<body|<!doctype/i.test(html)) notes.push('<span class="warn">⚠ Isto não parece um ficheiro HTML completo.</span>');
@@ -886,9 +949,9 @@ function showUpload(target) {
   $("modal").querySelector("form").onsubmit = async e => {
     e.preventDefault();
     if (priv) return uploadPrivate([...$("upFile").files]);
-    if (!html) return setMsg("Escolhe o ficheiro HTML.");
+    if (!html && !pdf) return setMsg("Escolhe o ficheiro HTML ou PDF.");
     let slug, ci;
-    if (replacing) { slug = ownPath(link.url); }
+    if (replacing) { slug = ownPath(link.url) || ownPdf(link.url); }
     else {
       const title = $("upTitle").value.trim();
       if (!title) return setMsg("Falta o título.");
@@ -899,15 +962,17 @@ function showUpload(target) {
       slug = slugify($("upSlug").value || title);
       if (taken.has(slug) || RESERVED.has(slug)) return setMsg(`O endereço /${slug} já está a ser usado. Escolhe outro.`);
     }
-    let out = prepareHTML(html);
-    if (keyFix) for (const k of keyFix) out = out.split(`"${k}"`).join(`"${k}-${slug}"`).split(`'${k}'`).join(`'${k}-${slug}'`).split("`" + k + "`").join("`" + k + "-" + slug + "`");
+    let out = pdf || prepareHTML(html);
+    if (keyFix && !pdf) for (const k of keyFix) out = out.split(`"${k}"`).join(`"${k}-${slug}"`).split(`'${k}'`).join(`'${k}-${slug}'`).split("`" + k + "`").join("`" + k + "-" + slug + "`");
     $("upGo").disabled = true;
     try {
       setMsg("A enviar…", "");
-      if (!replacing) draft.categorias[ci].links.push({ nome: $("upTitle").value.trim(), url: `${location.origin}/${slug}/`, atalho: "", adicionado: new Date().toISOString().slice(0, 10) });
+      if (!replacing) draft.categorias[ci].links.push(pdf
+        ? { nome: $("upTitle").value.trim(), url: `${location.origin}/pdf/?f=${slug}`, atalho: "", tipo: "pdf", adicionado: new Date().toISOString().slice(0, 10) }
+        : { nome: $("upTitle").value.trim(), url: `${location.origin}/${slug}/`, atalho: "", adicionado: new Date().toISOString().slice(0, 10) });
       else link.atualizado = new Date().toISOString().slice(0, 10);
       closeModal();
-      await save([{ path: `${slug}/index.html`, content: out }], (replacing ? "Atualizar resumo " : "Novo resumo ") + slug);
+      await save([{ path: pdf ? `pdfs/${slug}.pdf` : `${slug}/index.html`, content: out }], (replacing ? "Atualizar " : "Novo ") + slug);
       if (draft) { toast("Não foi possível guardar — vê a mensagem em cima"); return; }
       toast(replacing ? "✅ Resumo atualizado · fica disponível em ~1 min" : `✅ Publicado em ${location.host}/${slug} · fica disponível em ~1 min`);
     } catch (err) { $("upGo").disabled = false; setMsg(err.message); }
@@ -920,10 +985,10 @@ function showUpload(target) {
 // privado/<id>.json   = cada resumo privado, cifrado com essa chave
 // No GitHub só há texto ilegível; só abre no browser de quem sabe a password.
 const mkImport = b64 => crypto.subtle.importKey("raw", b64d(b64), "AES-GCM", false, ["encrypt", "decrypt"]);
-async function encMK(text) {
+async function encMK(data, tipo) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, MK, enc.encode(text)));
-  return { v: 2, iv: b64e(iv), ct: b64e(ct) };
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, MK, data instanceof Uint8Array ? data : enc.encode(data)));
+  return tipo ? { v: 2, t: tipo, iv: b64e(iv), ct: b64e(ct) } : { v: 2, iv: b64e(iv), ct: b64e(ct) };
 }
 const decMK = async o => dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, MK, b64d(o.ct)));
 const remember = () => localStorage.getItem("go-remember") === "1";
@@ -983,6 +1048,7 @@ async function loadPrivate() {
   }
   if (!ok) return privList || [];
   try { privList = txt ? JSON.parse(await decMK(JSON.parse(txt))) : []; } catch { privList = privList || []; }
+  try { const m = {}; (privList || []).forEach(x => m[x.id] = x.nome); sessionStorage.setItem("go-ptitles", JSON.stringify(m)); } catch {}
   return privList;
 }
 async function privListFile(list) {
@@ -1021,7 +1087,7 @@ async function renderPrivate() {
   w.innerHTML = `<h2 class="sec psec">${ICON_LOCK_S}<span>Os meus resumos</span><button class="plogout" id="plogout" title="Terminar sessão neste aparelho">Sair</button></h2>
     <div class="cols pcols">${Object.entries(groups).map(([cat, its]) => `
       <div class="col"><div class="box pbox${its.some(([p]) => isNew(p, "/privado/?r=" + p.id)) ? " hasnew" : ""}">${esc(cat)}</div><div class="links">
-        ${its.map(([p, i]) => `<a href="/privado/?r=${esc(p.id)}" data-id="p-${i}"><span class="t">${esc(p.nome)}${isNew(p, "/privado/?r=" + p.id) ? '<em class="new">Novo</em>' : ""}</span><svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
+        ${its.map(([p, i]) => `<a href="/privado/?r=${esc(p.id)}" data-id="p-${i}"><span class="t">${esc(p.nome)}${p.tipo === "pdf" ? '<em class="pdf">PDF</em>' : ""}${isNew(p, "/privado/?r=" + p.id) ? '<em class="new">Novo</em>' : ""}</span><svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
       </div></div>`).join("")}</div>`;
   $("plogout").onclick = () => { clearAuth(); token = null; renderView(); toast("Bloqueado"); };
   // "Continuar" pode ser um resumo privado
@@ -1043,7 +1109,7 @@ async function upgradeCrypto(pw) {
 
 // ---------- GitHub ----------
 const enc = new TextEncoder(), dec = new TextDecoder();
-function b64e(u8) { let s = ""; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+function b64e(u8) { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
 const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const gh = path => `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}` + (path ? "/" + path : "");
 const ghHeaders = tk => ({ Authorization: "Bearer " + tk, Accept: "application/vnd.github+json" });
@@ -1074,9 +1140,9 @@ async function commitFiles(files, message, tk = token) {
       const base = await ghApi("GET", `git/commits/${parent}`, null, tk);
       const tree = [];
       for (let i = 0; i < files.length; i += 4) {              // envia até 4 ficheiros em paralelo
-        const blobs = await Promise.all(files.slice(i, i + 4).map(f =>
-          ghApi("POST", "git/blobs", { content: b64e(enc.encode(f.content)), encoding: "base64" }, tk)));
-        blobs.forEach((bl, j) => tree.push({ path: files[i + j].path, mode: "100644", type: "blob", sha: bl.sha }));
+        const blobs = await Promise.all(files.slice(i, i + 4).map(f => f.remove ? null :
+          ghApi("POST", "git/blobs", { content: b64e(f.content instanceof Uint8Array ? f.content : enc.encode(f.content)), encoding: "base64" }, tk)));
+        blobs.forEach((bl, j) => tree.push({ path: files[i + j].path, mode: "100644", type: "blob", sha: bl ? bl.sha : null }));   // sha null = apagar
       }
       const nt = await ghApi("POST", "git/trees", { base_tree: base.tree.sha, tree }, tk);
       const nc = await ghApi("POST", "git/commits", { message, tree: nt.sha, parents: [parent] }, tk);

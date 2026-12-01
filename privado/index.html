@@ -63,7 +63,17 @@
   async function open(mkB64) {
     const mk = await crypto.subtle.importKey("raw", b64d(mkB64), "AES-GCM", false, ["decrypt"]);
     const o = await getFile();
-    const html = dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, mk, b64d(o.ct)));
+    const plain = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(o.iv) }, mk, b64d(o.ct)));
+    if (o.t === "pdf") {                 // PDF privado: abre no leitor do site
+      $("loading").classList.add("hidden"); $("login").classList.add("hidden");
+      let title = "PDF";
+      try { const l = JSON.parse(sessionStorage.getItem("go-ptitles") || "{}"); title = l[id] || title; } catch (e) {}
+      const { renderPdf } = await import("/pdf/viewer.js");
+      await renderPdf(plain, title);
+      const s = document.createElement("script"); s.src = "/nav.js"; document.body.appendChild(s);
+      return;
+    }
+    const html = dec.decode(plain);
     // substitui esta página pelo resumo (mantém o endereço, o progresso guardado e o botão "← Resumos")
     document.open(); document.write(html); document.close();
   }

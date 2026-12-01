@@ -1,6 +1,6 @@
 // sw.js — faz o resumos.eu funcionar como app e offline
 // Para forçar todos os telemóveis a atualizar a app, muda o número da versão.
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = "resumos-" + VERSION;
 const CORE = ["/", "/index.html", "/links.json", "/nav.js", "/manifest.webmanifest",
               "/favicon.ico", "/favicon-32.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png",

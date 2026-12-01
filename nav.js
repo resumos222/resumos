@@ -8,7 +8,7 @@
       var t = (document.title || "").split("·")[0].trim();
       localStorage.setItem("go-last", JSON.stringify({
         path: location.pathname,
-        search: location.pathname === "/privado/" ? location.search : "",
+        search: (location.pathname === "/privado/" || location.pathname === "/pdf/") ? location.search : "",
         hash: location.hash,
         title: t,
         t: Date.now()
@@ -20,7 +20,9 @@
 
   // marca este resumo como visto (tira a etiqueta "Novo" na página principal)
   try {
-    var key = location.pathname === "/privado/" ? "/privado/?r=" + new URLSearchParams(location.search).get("r") : location.pathname.replace(/\/?$/, "/");
+    var key = location.pathname === "/privado/" ? "/privado/?r=" + new URLSearchParams(location.search).get("r")
+            : location.pathname === "/pdf/" ? "/pdf/?f=" + new URLSearchParams(location.search).get("f")
+            : location.pathname.replace(/\/?$/, "/");
     var seen = JSON.parse(localStorage.getItem("go-seen") || "[]");
     if (seen.indexOf(key) < 0) { seen.push(key); localStorage.setItem("go-seen", JSON.stringify(seen.slice(-800))); }
   } catch (e) {}

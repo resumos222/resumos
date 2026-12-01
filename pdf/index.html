@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Resumos</title>
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }</script>
+<style>
+  @font-face { font-family:"Inter"; font-weight:100 900; font-display:swap; src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2"); }
+  html { background:#121212; -webkit-text-size-adjust:100%; }
+  body { margin:0; color:#f5f5f7; font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif; }
+  .msg { max-width:420px; margin:0 auto; padding:calc(20vh + env(safe-area-inset-top)) 24px 0; text-align:center; color:#a1a1a6; }
+  .spin { width:34px; height:34px; margin:0 auto 18px; border-radius:50%; border:3px solid rgba(255,255,255,.12); border-top-color:#fa2d48; animation:spin .9s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="msg" id="msg"><div class="spin"></div><p id="msgt">A abrir o PDF…</p></div>
+<script type="module">
+  import { renderPdf } from "/pdf/viewer.js";
+  const f = new URLSearchParams(location.search).get("f");
+  if (!f || !/^[a-z0-9-]{1,90}$/.test(f)) location.replace("/");
+  else {
+    let title = f.replace(/-/g, " ");
+    try {   // título bonito a partir da lista de resumos
+      const d = await (await fetch("/links.json", { cache: "no-store" })).json();
+      for (const c of d.categorias || []) for (const l of c.links || []) if ((l.url || "").includes("/pdf/?f=" + f)) title = l.nome;
+    } catch (e) {}
+    document.title = title;
+    let n = 0;
+    const load = async () => {
+      try {
+        const r = await fetch("/pdfs/" + f + ".pdf", { cache: "no-store" });
+        if (r.status === 404 && n++ < 36) { document.getElementById("msgt").textContent = "A publicar… fica disponível dentro de cerca de 1 minuto."; return setTimeout(load, 5000); }
+        if (!r.ok) throw new Error();
+        const bytes = new Uint8Array(await r.arrayBuffer());
+        document.getElementById("msg").remove();
+        await renderPdf(bytes, title);
+      } catch (e) { document.getElementById("msgt").textContent = "Não foi possível abrir este PDF (sem ligação ou já não existe)."; document.querySelector(".spin")?.remove(); }
+    };
+    load();
+  }
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
