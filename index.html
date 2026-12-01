@@ -215,6 +215,12 @@
   @media (hover:hover) { #lockBtn:hover { color:var(--text); } }
   #lockBtn:active { transform:scale(.94); }
   .editing #lockBtn { display:none; }
+  #calcBtn { position:fixed; left:18px; bottom:calc(72px + env(safe-area-inset-bottom)); width:44px; height:44px; border-radius:50%;
+             display:grid; place-items:center; background:var(--surface-2); color:var(--text-3); z-index:5; text-decoration:none;
+             -webkit-tap-highlight-color:transparent; transition:color .2s, transform .2s var(--ease); }
+  @media (hover:hover) { #calcBtn:hover { color:var(--text); } }
+  #calcBtn:active { transform:scale(.94); }
+  .editing #calcBtn, #calcBtn.hidden { display:none; }
   .punlock { display:flex; align-items:center; gap:8px; margin:0 auto 40px; min-height:44px; padding:0 18px; border-radius:999px; border:none;
              background:var(--surface-2); color:var(--text); font-weight:600; font-size:14px; cursor:pointer; }
   .punlock svg { color:var(--accent); }
@@ -311,6 +317,7 @@
   </filter>
 </svg>
 <main id="app"></main>
+<a id="calcBtn" href="/media/" aria-label="Calculadora de nota final" title="Calculadora de nota final"><svg width="17" height="19" viewBox="0 0 17 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="14" height="16" rx="3.2"/><path d="M5 5.6h7"/><path d="M5.2 10h.01M8.5 10h.01M11.8 10h.01M5.2 13.6h.01M8.5 13.6h.01M11.8 13.6h.01" stroke-width="2.6"/></svg></a>
 <button id="lockBtn" aria-label="Cadeado"></button>
 <button id="adminBtn">Admin</button>
 <div id="modal" class="hidden"></div>
@@ -779,7 +786,7 @@ function ownPdf(url) {
 function buildSitemap(d) {
   const base = "https://resumos.eu", seen = new Set(), rows = [];
   const add = (loc, mod) => { if (seen.has(loc)) return; seen.add(loc); rows.push(`  <url><loc>${loc}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ""}</url>`); };
-  add(base + "/"); add(base + "/privacidade/");
+  add(base + "/"); add(base + "/media/"); add(base + "/privacidade/");
   d.categorias.forEach(c => c.links.forEach(l => {
     const mod = /^\d{4}-\d{2}-\d{2}$/.test(l.atualizado || l.adicionado || "") ? (l.atualizado || l.adicionado) : "";
     const pdf = ownPdf(l.url), p = ownPath(l.url);
@@ -793,7 +800,7 @@ function fileOf(url) {
 }
 const isPdfFile = f => /\.pdf$/i.test(f.name) || f.type === "application/pdf";
 const MAX_MB = 40;
-const RESERVED = new Set(["pdf", "pdfs", "privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static", "robots", "sitemap", "contador", "gc"]);
+const RESERVED = new Set(["pdf", "pdfs", "privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static", "robots", "sitemap", "contador", "gc", "media"]);
 const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? u : "#"; } catch { return "#"; } };
 const slugify = t => fold(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "resumo";
 const NAV_TAG = '<script src="/nav.js" defer><\/script>';
@@ -1394,7 +1401,7 @@ function internalTarget(q) {
   let q = params.get("q");
   const notFound = params.has("nf");
   if (!q && location.hash.length > 1 && !notFound) { try { q = decodeURIComponent(location.hash.slice(1)); } catch { q = location.hash.slice(1); } }
-  if (q) { $("adminBtn").classList.add("hidden"); $("lockBtn").classList.add("hidden"); }
+  if (q) { $("adminBtn").classList.add("hidden"); $("lockBtn").classList.add("hidden"); $("calcBtn").classList.add("hidden"); }
   data = await loadData();
   if (q && notFound) {
     const slug = q.replace(/^\/+|\/+$/g, "").split("/")[0];
@@ -1404,7 +1411,7 @@ function internalTarget(q) {
     const url = internalTarget(q);
     if (url) return location.replace(url);
     history.replaceState(null, "", "/");
-    $("adminBtn").classList.remove("hidden"); $("lockBtn").classList.remove("hidden");
+    $("adminBtn").classList.remove("hidden"); $("lockBtn").classList.remove("hidden"); $("calcBtn").classList.remove("hidden");
     renderView();
     const hits = search(q);
     if (hits && hits.length) { $("q").value = q.replace(/[-_/]+/g, " "); $("q").dispatchEvent(new Event("input")); }

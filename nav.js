@@ -15,8 +15,8 @@
       }));
     } catch (e) {}
   }
-  save();
-  window.addEventListener("hashchange", save);
+  var isTool = location.pathname.indexOf("/media") === 0; // a calculadora não entra no "Continuar onde paraste"
+  if (!isTool) { save(); window.addEventListener("hashchange", save); }
 
   // marca este resumo como visto (tira a etiqueta "Novo" na página principal)
   try {
