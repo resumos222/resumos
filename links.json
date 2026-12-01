@@ -57,6 +57,16 @@
       ]
     },
     {
+      "nome": "FILOSOFIA",
+      "links": [
+        {
+          "nome": "Descartes e o problema do conhecimento",
+          "url": "https://resumos.eu/filosofia-descartes/#inicio",
+          "atalho": ""
+        }
+      ]
+    },
+    {
       "nome": "GEOGRAFIA",
       "links": [
         {
@@ -84,6 +94,13 @@
           "nome": "Agricultura, PAC, espaço rural e recursos do subsolo",
           "url": "https://resumos.eu/geografia-pac-subsolo/",
           "atalho": ""
+        },
+        {
+          "nome": "Módulo inicial",
+          "url": "https://resumos.eu/geografia-modulo-inicial/",
+          "atalho": "",
+          "adicionado": "2026-12-01",
+          "novo": false
         }
       ]
     },
@@ -127,16 +144,6 @@
         {
           "nome": "Múltiplas de exame (2020–2026)",
           "url": "https://resumos.eu/economia-multiplas/",
-          "atalho": ""
-        }
-      ]
-    },
-    {
-      "nome": "FILOSOFIA",
-      "links": [
-        {
-          "nome": "Descartes e o problema do conhecimento",
-          "url": "https://resumos.eu/filosofia-descartes/#inicio",
           "atalho": ""
         }
       ]
