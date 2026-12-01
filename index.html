@@ -230,6 +230,8 @@
              padding:0 18px; border-radius:999px; background:var(--surface-2); }
   .spin { width:34px; height:34px; margin:0 auto; border-radius:50%; border:3px solid rgba(255,255,255,.12); border-top-color:var(--accent); animation:spin .9s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
+  .box { position:relative; }
+  .box.hasnew::after { content:""; position:absolute; top:-4px; right:-4px; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--bg); }
   .foot { text-align:center; margin-top:60px; font-size:12px; }
   .foot a { color:var(--text-3); text-decoration:none; padding:12px; }
   @media (hover:hover) { .foot a:hover { color:var(--text-2); } }
@@ -370,6 +372,8 @@ function resolve(input) {
   return CONFIG.fallback.replace("%s", encodeURIComponent(q));
 }
 
+document.addEventListener("click", e => { const a = e.target.closest(".links a, #cont a"); if (a && !draft) markSeen(a.getAttribute("href")); }, true);
+
 // ---------- continuar onde paraste ----------
 function lastOpened() {
   try {
@@ -398,7 +402,22 @@ const ICON_LOCK = '<svg width="13" height="15" viewBox="0 0 13 15" fill="none" s
 const ICON_EDIT = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 2.2l2.6 2.6L5 11.6l-3.2.6.6-3.2z"/></svg>';
 
 // etiqueta "Novo" nos resumos carregados nos últimos 7 dias
-const isNew = l => { const t = Date.parse(l.adicionado || ""); return t && Date.now() - t < 7 * 864e5; };
+// etiqueta "Novo": fica até ESTA pessoa abrir o resumo; depois desaparece e não volta.
+// Quem chega pela primeira vez só vê "Novo" no que foi acrescentado nos 14 dias antes de chegar.
+function linkKey(url) {
+  try { const u = new URL(url, location.href); if (u.origin !== location.origin) return u.href;
+        return u.pathname === "/privado/" ? "/privado/?r=" + u.searchParams.get("r") : u.pathname.replace(/\/?$/, "/"); } catch { return url; }
+}
+const seenSet = () => { try { return new Set(JSON.parse(localStorage.getItem("go-seen") || "[]")); } catch { return new Set(); } };
+function markSeen(url) {
+  try { const s = seenSet(); s.add(linkKey(url)); localStorage.setItem("go-seen", JSON.stringify([...s].slice(-800))); } catch {}
+}
+const FIRST_SEEN = (() => { try { let f = +localStorage.getItem("go-first"); if (!f) { f = Date.now(); localStorage.setItem("go-first", f); } return f; } catch { return Date.now(); } })();
+function isNew(item, url) {
+  const t = Date.parse(item.adicionado || ""); if (!t) return false;
+  if (t < FIRST_SEEN - 14 * 864e5) return false;
+  return !seenSet().has(linkKey(url || item.url));
+}
 
 // ---------- vista normal ----------
 function renderView() {
@@ -425,9 +444,9 @@ function renderView() {
     <div class="cols">
       ${data.categorias.map((c, ci) => `
         <div class="col">
-          <div class="box">${esc(c.nome)}</div>
+          <div class="box${c.links.some(l => isNew(l, l.url)) ? " hasnew" : ""}">${esc(c.nome)}</div>
           <div class="links">
-            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(l.url)}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${isNew(l) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
+            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(l.url)}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
               : `<span class="empty">—</span>`}
           </div>
         </div>`).join("")}
@@ -471,7 +490,7 @@ function renderView() {
   // o campo responde logo; o resto atualiza no frame seguinte (não bloqueia o teclado, ex.: apagar com o botão)
   q.addEventListener("input", () => { if (!pending) pending = requestAnimationFrame(update); });
   q.addEventListener("keydown", e => {
-    if (e.key === "Enter") { e.preventDefault(); const url = resolve(q.value); if (url) { q.blur(); location.href = url; } }
+    if (e.key === "Enter") { e.preventDefault(); const url = resolve(q.value); if (url) { q.blur(); markSeen(url); location.href = url; } }
     if (e.key === "Escape") { q.value = ""; update(); }
   });
 }
@@ -680,13 +699,19 @@ function validate() {
   return problems;
 }
 
-async function save() {
+async function save(extra = [], message = "Atualizar resumos") {
   const problems = validate(), m = $("editMsg");
   if (problems.length) { m.innerHTML = `<span class="err">${esc(problems[0])}</span>`; return; }
   m.textContent = "A guardar…";
+  const before = new Set(); data.categorias.forEach(c => c.links.forEach(l => before.add(linkKey(l.url))));
+  const today = new Date().toISOString().slice(0, 10);
+  draft.categorias.forEach(c => c.links.forEach(l => { if (!l.adicionado && !before.has(linkKey(l.url))) l.adicionado = today; }));
   try {
-    await commitFile("links.json", JSON.stringify(draft, null, 2) + "\n", "Atualizar links");
-    if (privDraft && JSON.stringify(privDraft) !== JSON.stringify(privList) && await mkFromStorage()) await savePrivList(privDraft);
+    const files = [...extra, { path: "links.json", content: JSON.stringify(draft, null, 2) + "\n" }];
+    const privChanged = privDraft && JSON.stringify(privDraft) !== JSON.stringify(privList) && await mkFromStorage();
+    if (privChanged) files.push(await privListFile(privDraft));
+    await commitFiles(files, message);
+    if (privChanged) privListSaved(privDraft);
     data = clone(draft); draft = null; privDraft = null;
     localStorage.setItem("go-links", JSON.stringify({ savedAt: Date.now(), data }));
     renderView();
@@ -746,18 +771,21 @@ async function uploadPrivate(files) {
     await ensureMK();
     // askPassword pode ter substituído a janela: reabre o estado
     if (!$("upGo")) { $("modal").innerHTML = `<div class="boxm"><h3>🔒 A guardar…</h3><div id="msg"></div></div>`; $("modal").classList.remove("hidden"); }
-    const list = clone((await loadPrivate()) || []);
-    let n = 0;
+    setMsg("A ler a tua lista…", "");
+    const list = clone((await loadPrivate()) || []);                  // versão mais recente, direto do GitHub
+    const out = []; let n = 0;
     for (const f of files) {
-      n++; setMsg(`A cifrar e enviar ${n} de ${files.length}: ${f.name}`, "");
+      n++; setMsg(`A cifrar ${n} de ${files.length}: ${f.name}`, "");
       const raw = prepareHTML(await f.text());
       const meta = guessMeta(raw);
       const id = b64e(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g, c => ({ "+": "a", "/": "b", "=": "" }[c]));
-      await commitFile(`privado/${id}.json`, JSON.stringify(await encMK(raw)) + "\n", "Atualizar área privada");
+      out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(raw)) + "\n" });
       list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: new Date().toISOString().slice(0, 10) });
     }
-    setMsg("A atualizar a lista…", "");
-    await savePrivList(list);
+    setMsg(`A enviar ${files.length} ficheiro${files.length > 1 ? "s" : ""}…`, "");
+    out.push(await privListFile(list));
+    await commitFiles(out, "Atualizar área privada");
+    privListSaved(list);
     closeModal();
     if (draft) { privDraft = clone(list); renderEdit(); } else renderView();
     toast(`🔒 ${files.length} resumo${files.length > 1 ? "s" : ""} privado${files.length > 1 ? "s" : ""} guardado${files.length > 1 ? "s" : ""}`);
@@ -870,13 +898,12 @@ function showUpload(target) {
     if (keyFix) for (const k of keyFix) out = out.split(`"${k}"`).join(`"${k}-${slug}"`).split(`'${k}'`).join(`'${k}-${slug}'`).split("`" + k + "`").join("`" + k + "-" + slug + "`");
     $("upGo").disabled = true;
     try {
-      setMsg("A enviar o ficheiro…", "");
-      await commitFile(`${slug}/index.html`, out, (replacing ? "Atualizar resumo " : "Novo resumo ") + slug);
+      setMsg("A enviar…", "");
       if (!replacing) draft.categorias[ci].links.push({ nome: $("upTitle").value.trim(), url: `${location.origin}/${slug}/`, atalho: "", adicionado: new Date().toISOString().slice(0, 10) });
       else link.atualizado = new Date().toISOString().slice(0, 10);
-      setMsg("A atualizar a lista…", "");
       closeModal();
-      await save();
+      await save([{ path: `${slug}/index.html`, content: out }], (replacing ? "Atualizar resumo " : "Novo resumo ") + slug);
+      if (draft) { toast("Não foi possível guardar — vê a mensagem em cima"); return; }
       toast(replacing ? "✅ Resumo atualizado · fica disponível em ~1 min" : `✅ Publicado em ${location.host}/${slug} · fica disponível em ~1 min`);
     } catch (err) { $("upGo").disabled = false; setMsg(err.message); }
   };
@@ -944,16 +971,19 @@ async function ensureMK() {
 }
 async function loadPrivate() {
   if (!await mkFromStorage()) return null;
-  try {
-    const r = await fetch("/privado/lista.json?t=" + Date.now(), { cache: "no-store" });
-    privList = r.ok ? JSON.parse(await decMK(await r.json())) : [];
-  } catch { privList = privList || []; }
+  let txt = null, ok = false;
+  if (token) { try { txt = await ghRead("privado/lista.json"); ok = true; } catch {} }   // sempre a versão mais recente
+  if (!ok) {                                                                           // sem internet: cópia do site
+    try { const r = await fetch("/privado/lista.json?t=" + Date.now(), { cache: "no-store" }); txt = r.ok ? await r.text() : null; ok = true; } catch {}
+  }
+  if (!ok) return privList || [];
+  try { privList = txt ? JSON.parse(await decMK(JSON.parse(txt))) : []; } catch { privList = privList || []; }
   return privList;
 }
-async function savePrivList(list) {
-  await commitFile("privado/lista.json", JSON.stringify(await encMK(JSON.stringify(list))) + "\n", "Atualizar área privada");
-  privList = list;
+async function privListFile(list) {
+  return { path: "privado/lista.json", content: JSON.stringify(await encMK(JSON.stringify(list))) + "\n" };
 }
+function privListSaved(list) { privList = list; }
 const ICON_PAD_CLOSED = '<svg width="15" height="17" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="6.6" width="9.8" height="7" rx="2"/><path d="M3.8 6.6V4.6a2.7 2.7 0 0 1 5.4 0v2"/></svg>';
 const ICON_PAD_OPEN = '<svg width="15" height="17" viewBox="0 0 13 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="6.6" width="9.8" height="7" rx="2"/><path d="M3.8 6.6V4.6a2.7 2.7 0 0 1 5.3-.6"/></svg>';
 function updateLock() {
@@ -985,8 +1015,8 @@ async function renderPrivate() {
   list.forEach((p, i) => (groups[p.cat || "OUTROS"] ||= []).push([p, i]));
   w.innerHTML = `<h2 class="sec psec">${ICON_LOCK_S}<span>Os meus resumos</span><button class="plogout" id="plogout" title="Terminar sessão neste aparelho">Sair</button></h2>
     <div class="cols pcols">${Object.entries(groups).map(([cat, its]) => `
-      <div class="col"><div class="box pbox">${esc(cat)}</div><div class="links">
-        ${its.map(([p, i]) => `<a href="/privado/?r=${esc(p.id)}" data-id="p-${i}"><span class="t">${esc(p.nome)}${isNew(p) ? '<em class="new">Novo</em>' : ""}</span><svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
+      <div class="col"><div class="box pbox${its.some(([p]) => isNew(p, "/privado/?r=" + p.id)) ? " hasnew" : ""}">${esc(cat)}</div><div class="links">
+        ${its.map(([p, i]) => `<a href="/privado/?r=${esc(p.id)}" data-id="p-${i}"><span class="t">${esc(p.nome)}${isNew(p, "/privado/?r=" + p.id) ? '<em class="new">Novo</em>' : ""}</span><svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
       </div></div>`).join("")}</div>`;
   $("plogout").onclick = () => { clearAuth(); token = null; renderView(); toast("Bloqueado"); };
   // "Continuar" pode ser um resumo privado
@@ -1001,18 +1031,54 @@ const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const gh = path => `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}` + (path ? "/" + path : "");
 const ghHeaders = tk => ({ Authorization: "Bearer " + tk, Accept: "application/vnd.github+json" });
 
-async function commitFile(path, text, message, tk = token) {
-  const url = gh("contents/" + path);
-  let sha;
-  const g = await fetch(url + "?ref=" + CONFIG.branch, { headers: ghHeaders(tk), cache: "no-store" });
-  if (g.ok) sha = (await g.json()).sha;
-  else if (g.status === 401) throw new Error("O token já não é válido (expirou?). Usa 'Esqueci a password' com um token novo.");
-  else if (g.status !== 404) throw new Error("Erro do GitHub (" + g.status + ")");
-  const p = await fetch(url, { method: "PUT", headers: ghHeaders(tk),
-    body: JSON.stringify({ message, content: b64e(enc.encode(text)), branch: CONFIG.branch, sha }) });
-  if (!p.ok) throw new Error(p.status === 403 || p.status === 404
-    ? "O token não tem permissão de escrita neste repositório."
-    : "Erro do GitHub ao guardar (" + p.status + ")");
+function ghError(status, what) {
+  if (status === 401) return new Error("O token já não é válido (expirou?). Usa 'Esqueci a password' com um token novo.");
+  if (status === 403 || status === 404) return new Error("O token não tem permissão de escrita neste repositório.");
+  if (!status) return new Error("Sem ligação ao GitHub. Tenta outra vez.");
+  return new Error(`Erro do GitHub ao ${what} (${status}).`);
+}
+async function ghApi(method, path, body, tk = token) {
+  let r;
+  try {
+    r = await fetch(gh(path), { method, cache: "no-store",
+      headers: { ...ghHeaders(tk), ...(body ? { "Content-Type": "application/json" } : {}) },
+      body: body ? JSON.stringify(body) : undefined });
+  } catch { const e = ghError(0); e.status = 0; throw e; }
+  if (!r.ok) { const e = ghError(r.status, "guardar"); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+// Grava todos os ficheiros num único commit (assim o site só é republicado uma vez).
+// files = [{ path, content }]. Se outra gravação entrar pelo meio, tenta outra vez sozinho.
+async function commitFiles(files, message, tk = token) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const ref = await ghApi("GET", `git/ref/heads/${CONFIG.branch}`, null, tk);
+      const parent = ref.object.sha;
+      const base = await ghApi("GET", `git/commits/${parent}`, null, tk);
+      const tree = [];
+      for (let i = 0; i < files.length; i += 4) {              // envia até 4 ficheiros em paralelo
+        const blobs = await Promise.all(files.slice(i, i + 4).map(f =>
+          ghApi("POST", "git/blobs", { content: b64e(enc.encode(f.content)), encoding: "base64" }, tk)));
+        blobs.forEach((bl, j) => tree.push({ path: files[i + j].path, mode: "100644", type: "blob", sha: bl.sha }));
+      }
+      const nt = await ghApi("POST", "git/trees", { base_tree: base.tree.sha, tree }, tk);
+      const nc = await ghApi("POST", "git/commits", { message, tree: nt.sha, parents: [parent] }, tk);
+      await ghApi("PATCH", `git/refs/heads/${CONFIG.branch}`, { sha: nc.sha }, tk);
+      return nc.sha;
+    } catch (err) {
+      if ((err.status === 422 || err.status === 409) && attempt < 2) continue;   // alguém gravou entretanto: repete
+      throw err;
+    }
+  }
+}
+const commitFile = (path, text, message, tk = token) => commitFiles([{ path, content: text }], message, tk);
+// lê a versão mais recente de um ficheiro diretamente do GitHub (o site publicado demora ~1 min a atualizar)
+async function ghRead(path, tk = token) {
+  const r = await fetch(gh("contents/" + path) + "?ref=" + CONFIG.branch + "&t=" + Date.now(),
+    { cache: "no-store", headers: { ...ghHeaders(tk), Accept: "application/vnd.github.raw+json" } });
+  if (r.status === 404) return null;
+  if (!r.ok) throw ghError(r.status, "ler");
+  return r.text();
 }
 
 // ---------- password (cifra o token com a tua password) ----------
@@ -1036,7 +1102,17 @@ function toast(t) { const el = $("toast"); el.textContent = t; el.classList.remo
 function closeModal() { $("modal").classList.add("hidden"); $("modal").innerHTML = ""; }
 function setMsg(t, cls = "err") { $("msg").innerHTML = `<span class="${cls}">${esc(t)}</span>`; }
 $("modal").addEventListener("mousedown", e => { if (e.target.id === "modal") closeModal(); });
-function startEdit() { closeModal(); draft = clone(data); privDraft = privList ? clone(privList) : null; renderEdit(); }
+async function startEdit() {
+  closeModal();
+  if (token) {
+    try {
+      const txt = await ghRead("links.json");
+      if (txt) { const fresh = norm(JSON.parse(txt)); if (JSON.stringify(fresh) !== JSON.stringify(data)) { data = fresh; localStorage.setItem("go-links", JSON.stringify({ savedAt: Date.now(), data })); } }
+    } catch {}
+    if (await mkFromStorage()) { try { await loadPrivate(); } catch {} }
+  }
+  draft = clone(data); privDraft = privList ? clone(privList) : null; renderEdit();
+}
 
 $("adminBtn").addEventListener("click", async () => {
   if (token) return startEdit();

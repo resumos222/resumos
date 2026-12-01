@@ -18,6 +18,13 @@
   save();
   window.addEventListener("hashchange", save);
 
+  // marca este resumo como visto (tira a etiqueta "Novo" na página principal)
+  try {
+    var key = location.pathname === "/privado/" ? "/privado/?r=" + new URLSearchParams(location.search).get("r") : location.pathname.replace(/\/?$/, "/");
+    var seen = JSON.parse(localStorage.getItem("go-seen") || "[]");
+    if (seen.indexOf(key) < 0) { seen.push(key); localStorage.setItem("go-seen", JSON.stringify(seen.slice(-800))); }
+  } catch (e) {}
+
   // ---------- app offline + atualizações ----------
   (function () {
     if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
