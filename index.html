@@ -775,7 +775,7 @@ async function save(extra = [], message = "Atualizar resumos") {
     data = clone(draft); draft = null; privDraft = null;
     localStorage.setItem("go-links", JSON.stringify({ savedAt: Date.now(), data }));
     renderView();
-    toast("✅ Guardado · noutros aparelhos aparece em ~1 min");
+    toast("Guardado. Noutros aparelhos aparece daqui a 1 minuto");
   } catch (err) { m.innerHTML = `<span class="err">${esc(err.message)}</span>`; }
 }
 
@@ -1043,7 +1043,7 @@ function showUpload(target) {
       closeModal();
       await save([{ path: pdf ? `pdfs/${slug}.pdf` : `${slug}/index.html`, content: out }], (replacing ? "Atualizar " : "Novo ") + slug);
       if (draft) { toast("Não foi possível guardar — vê a mensagem em cima"); return; }
-      toast(replacing ? "✅ Resumo atualizado · fica disponível em ~1 min" : `✅ Publicado em ${location.host}/${slug} · fica disponível em ~1 min`);
+      toast(replacing ? "Resumo atualizado. Aparece daqui a 1 minuto" : `Publicado em ${location.host}/${slug}. Aparece daqui a 1 minuto`);
     } catch (err) { $("upGo").disabled = false; setMsg(err.message); }
   };
 }
@@ -1224,18 +1224,20 @@ async function ghApi(method, path, body, tk = token) {
 async function commitFiles(files, message, tk = token) {
   for (let attempt = 0; ; attempt++) {
     try {
-      const ref = await ghApi("GET", `git/ref/heads/${CONFIG.branch}`, null, tk);
+      const prog = f => { try { window.pnProgress && window.pnProgress(f); } catch {} };   // barra de progresso do painel
+      const ref = await ghApi("GET", `git/ref/heads/${CONFIG.branch}`, null, tk); prog(.08);
       const parent = ref.object.sha;
-      const base = await ghApi("GET", `git/commits/${parent}`, null, tk);
+      const base = await ghApi("GET", `git/commits/${parent}`, null, tk); prog(.14);
       const tree = [];
       for (let i = 0; i < files.length; i += 4) {              // envia até 4 ficheiros em paralelo
         const blobs = await Promise.all(files.slice(i, i + 4).map(f => f.remove ? null :
           ghApi("POST", "git/blobs", { content: b64e(f.content instanceof Uint8Array ? f.content : enc.encode(f.content)), encoding: "base64" }, tk)));
         blobs.forEach((bl, j) => tree.push({ path: files[i + j].path, mode: "100644", type: "blob", sha: bl ? bl.sha : null }));   // sha null = apagar
+        prog(.14 + .68 * Math.min(1, (i + 4) / files.length));
       }
-      const nt = await ghApi("POST", "git/trees", { base_tree: base.tree.sha, tree }, tk);
-      const nc = await ghApi("POST", "git/commits", { message, tree: nt.sha, parents: [parent] }, tk);
-      await ghApi("PATCH", `git/refs/heads/${CONFIG.branch}`, { sha: nc.sha }, tk);
+      const nt = await ghApi("POST", "git/trees", { base_tree: base.tree.sha, tree }, tk); prog(.88);
+      const nc = await ghApi("POST", "git/commits", { message, tree: nt.sha, parents: [parent] }, tk); prog(.94);
+      await ghApi("PATCH", `git/refs/heads/${CONFIG.branch}`, { sha: nc.sha }, tk); prog(1);
       return nc.sha;
     } catch (err) {
       if ((err.status === 422 || err.status === 409) && attempt < 2) continue;   // alguém gravou entretanto: repete
@@ -1288,8 +1290,21 @@ async function startEdit() {
 }
 
 // Admin (link no rodapé): sem sessão pede a password; com sessão mostra «Editar» e «Terminar sessão»
+// o painel de admin vive em /painel.js + /painel.css (só são descarregados por quem entra no admin)
+let pnLoad = null;
+async function openPanel(from) {
+  const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+  if (!window.Painel) {
+    pnLoad ||= Promise.all([
+      new Promise((res, rej) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/painel.css?v=2"; l.onload = res; l.onerror = rej; document.head.appendChild(l); }),
+      new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/painel.js?v=2"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }),
+    ]);
+    try { await pnLoad; } catch { pnLoad = null; toast("Sem ligação — tenta outra vez"); return; }
+  }
+  Painel.open(rect);
+}
 async function openAdmin() {
-  if (token) return showAdminMenu();
+  if (token) return openPanel($("admLink"));
   let cfg = null;
   try { const r = await fetch("admin.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) cfg = await r.json(); } catch {}
   if (cfg && cfg.ct) showLogin(cfg); else showSetup(false);
@@ -1338,7 +1353,7 @@ function showLogin(cfg) {
     setRemember($("rem").checked);
     storeAuth("go-token", token); PW = pw; setPLock(false);
     try { await unlockMK(pw); } catch {}
-    closeModal(); renderView(); toast("Sessão iniciada");
+    closeModal(); renderView(); openPanel($("admLink"));
     upgradeCrypto(pw);
   };
 }
@@ -1377,7 +1392,7 @@ function showSetup(reset) {
       await commitFile("admin.json", JSON.stringify(await encrypt(p1, tk)) + "\n", "Configurar admin", tk);
       localStorage.setItem("skipgc", "t"); token = tk; storeAuth("go-token", tk); PW = p1;
       try { await unlockMK(p1); } catch { if (reset) toast("Atenção: os resumos privados continuam presos à password antiga"); }
-      startEdit(); toast("✅ Admin configurado");
+      startEdit(); toast("Admin configurado");
     } catch (err) { setMsg(err instanceof TypeError ? "Não consegui ligar ao GitHub (rede ou bloqueador de anúncios)." : err.message); }
   };
 }
