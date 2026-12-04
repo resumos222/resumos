@@ -1,0 +1,173 @@
+/* =========================================================================
+   resumos.eu · tema comum para todos os resumos
+   - uma cor por disciplina (html[data-sub]): Emerald, Solar Flare, Glacier Blue, Blood Moon, Void Purple
+   - modo claro / escuro (html[data-theme], escolhido no botão e guardado)
+   - três famílias de página (html[data-fam]): tpl (fichas), app (treinos), tabs (treinos simples)
+   Este ficheiro só muda o aspeto. Não altera conteúdo nem funcionamento.
+   ========================================================================= */
+
+/* ---------- 1. Tokens base ---------- */
+:root[data-theme="light"]{
+  --t-page:#f6f7f7; --t-card:#ffffff; --t-ink:#1b1d1c; --t-mut:#5b625e; --t-line:#d9dfdd; --t-note:#eef1f3; --t-head:#f0f2f1;
+  --t-trap:#a4361a; --t-trapbg:#fdf0ea; --t-star:#7a5c00; --t-starbg:#fbf5e2;
+  --t-ok:#15803d; --t-okbg:#e8f5ec; --t-no:#b42318; --t-nobg:#fdecea;
+  --t-ansbg:#fdf6dc; --t-ansbd:#e6cf7a; --t-glass:rgba(246,247,247,.94); --t-bar:rgba(255,255,255,.96);
+  --t-onacc:#ffffff;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --t-page:#0f1112; --t-card:#181b1d; --t-ink:#e8eaea; --t-mut:#a3aba8; --t-line:#2d3235; --t-note:#22272a; --t-head:#20252a;
+  --t-trap:#ff9e80; --t-trapbg:#2e1b15; --t-star:#f0c75e; --t-starbg:#2a2413;
+  --t-ok:#5fd38f; --t-okbg:#132a1d; --t-no:#ff8a80; --t-nobg:#341817;
+  --t-ansbg:#2c2614; --t-ansbd:#6b5a22; --t-glass:rgba(15,17,18,.92); --t-bar:rgba(24,27,29,.96);
+  --t-onacc:#0f1112;
+  color-scheme:dark;
+}
+
+/* ---------- 2. Cor de cada disciplina ---------- */
+/* paletas: Emerald (Matemática), Solar Flare (Geografia), Glacier Blue (Português), Blood Moon (Economia), Void Purple (Filosofia) */
+:root[data-theme="light"][data-sub="mat"]{--t-acc:#2E7D5B;--t-tint:#D6F7E8}
+:root[data-theme="light"][data-sub="geo"]{--t-acc:#914000;--t-tint:#FFE7AE}
+:root[data-theme="light"][data-sub="por"]{--t-acc:#1579E6;--t-tint:#EAF6FF}
+:root[data-theme="light"][data-sub="eco"]{--t-acc:#B52D50;--t-tint:#F9D5DE}
+:root[data-theme="light"][data-sub="fil"]{--t-acc:#8246C6;--t-tint:#EBDDFA}
+:root[data-theme="dark"][data-sub="mat"]{--t-acc:#5EBE97;--t-tint:#0E3B2E}
+:root[data-theme="dark"][data-sub="geo"]{--t-acc:#FFB13B;--t-tint:#542300}
+:root[data-theme="dark"][data-sub="por"]{--t-acc:#5BAFF9;--t-tint:#0D3E7C}
+:root[data-theme="dark"][data-sub="eco"]{--t-acc:#E87991;--t-tint:#4A1020}
+:root[data-theme="dark"][data-sub="fil"]{--t-acc:#B88BE8;--t-tint:#30164D}
+
+/* ---------- 3. Ligar os tokens às variáveis de cada família ---------- */
+/* fichas (o --bg aqui é a cor dos cartões) */
+:root[data-fam="tpl"][data-theme]{
+  --g:var(--t-acc); --g2:var(--t-tint); --txt:var(--t-ink); --dim:var(--t-mut); --line:var(--t-line);
+  --bg:var(--t-card); --page:var(--t-page); --note:var(--t-note);
+  --trap:var(--t-trap); --trapbg:var(--t-trapbg); --star:var(--t-star); --starbg:var(--t-starbg);
+  --ok:var(--t-ok); --okbg:var(--t-okbg); --no:var(--t-no); --nobg:var(--t-nobg);
+}
+/* treinos (o --bg aqui é a cor da página) */
+:root[data-fam="app"][data-theme],:root[data-fam="tabs"][data-theme]{
+  --bg:var(--t-page); --card:var(--t-card); --ink:var(--t-ink); --mut:var(--t-mut); --line:var(--t-line);
+  --soft:var(--t-tint); --acc:var(--t-acc); --acc2:var(--t-acc); --acc-ink:var(--t-onacc);
+  --head:var(--t-card); --head-ink:var(--t-ink); --grid:transparent;
+  --ok:var(--t-ok); --okb:var(--t-okbg); --bad:var(--t-no); --badb:var(--t-nobg);
+  --warn:var(--t-star); --warnb:var(--t-starbg); --alvo:var(--t-star);
+  --f-display:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+/* ---------- 4. Base comum ---------- */
+html[data-theme] body{background:var(--t-page);color:var(--t-ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-theme] a{color:var(--t-acc)}
+html[data-theme] .katex{color:inherit}
+
+/* botão claro/escuro (posto no canto do cabeçalho pelo tema.js) */
+.tema-btn{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;color:var(--t-ink);isolation:isolate;
+  display:grid;place-items:center;cursor:pointer;padding:0;z-index:3;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.55) 55%,rgba(255,255,255,.7));
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 1px rgba(0,0,0,.07),0 6px 18px rgba(0,0,0,.10);
+  transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
+.tema-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 1.5px 0 0 rgba(168,85,247,.28),inset -1.5px 0 0 rgba(251,146,60,.28)}
+.tema-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.45),transparent 45%,transparent 72%,rgba(255,255,255,.15));mix-blend-mode:screen}
+:root[data-theme="dark"] .tema-btn{color:#f5f5f7;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.13),0 8px 22px rgba(0,0,0,.35)}
+.tema-btn:hover{transform:scale(1.06)}
+.tema-btn:active{transform:scale(.9)}
+.tema-btn svg{position:relative;z-index:1}
+.tema-btn svg{width:18px;height:18px}
+.tema-btn .sun{display:none}
+:root[data-theme="dark"] .tema-btn .sun{display:block}
+:root[data-theme="dark"] .tema-btn .moon{display:none}
+.themebtn{display:none!important}
+
+/* ---------- 5. Fichas (família tpl): só o que tinha cores fixas ---------- */
+:root[data-fam="tpl"] header.cover{position:relative;padding-right:60px}
+:root[data-fam="tpl"] nav.toc{background:var(--t-glass)}
+:root[data-fam="tpl"] .ans{background:var(--t-ansbg);border-color:var(--t-ansbd)}
+:root[data-fam="tpl"] .mc ol.ch button,:root[data-fam="tpl"] .qbar button,:root[data-fam="tpl"] .kpis div,:root[data-fam="tpl"] .chain span,
+:root[data-fam="tpl"] .rule .cond,:root[data-fam="tpl"] .rule .res,:root[data-fam="tpl"] .btn,:root[data-fam="tpl"] .badge{background:var(--t-card);color:var(--t-ink)}
+:root[data-fam="tpl"] .qbar button.on{background:var(--t-acc);color:var(--t-onacc)}
+:root[data-fam="tpl"] .btn{color:var(--t-acc)}
+:root[data-fam="tpl"] .qbar{background:var(--t-bar)}
+:root[data-fam="tpl"] .tags span,:root[data-fam="tpl"] .chip,:root[data-fam="tpl"] table.map td.k{background:var(--t-head)}
+:root[data-fam="tpl"] code{background:var(--t-head)}
+:root[data-fam="tpl"] .m{border-left-color:var(--t-line)}
+:root[data-fam="tpl"] .pts{color:var(--t-acc)}
+:root[data-fam="tpl"] textarea,:root[data-fam="tpl"] input{background:var(--t-card);color:var(--t-ink)}
+:root[data-theme="dark"][data-fam="tpl"] .lvl{background:#3a2e10;color:#f0c75e;border-color:#6b5a22}
+:root[data-theme="dark"][data-fam="tpl"] .lvl.hard{background:#3a1715;color:#ff8a80;border-color:#6e2a26}
+/* secções com outras cores passam a usar a cor da disciplina */
+:root[data-fam="tpl"][data-theme] section.blue,:root[data-fam="tpl"][data-theme] section.teal,:root[data-fam="tpl"][data-theme] section.dark{--g:var(--t-acc);--g2:var(--t-tint)}
+:root[data-fam="tpl"] .badge{background:var(--t-acc);color:var(--t-onacc)}
+/* figuras e gráficos: fundo branco no escuro para continuarem legíveis */
+:root[data-theme="dark"] .fig img,:root[data-theme="dark"] .figc img,:root[data-theme="dark"] .graph img,:root[data-theme="dark"] main img{background:#fff;border-radius:6px}
+
+/* ---------- 6. Treinos (famílias app e tabs): mesma estrutura visual das fichas ---------- */
+/* cabeçalho = cartão com a barra da cor da disciplina, como nas fichas */
+:root[data-fam="app"] header.top{background:transparent;color:var(--t-ink);padding:28px 18px 0;border:0;box-shadow:none;background-image:none}
+:root[data-fam="app"] .top-in{position:relative;max-width:860px;margin:0 auto;background:var(--t-card);border:1px solid var(--t-line);border-top:6px solid var(--t-acc);border-radius:8px;padding:16px 60px 14px 18px}
+:root[data-fam="tabs"] body>header{position:relative;max-width:860px;margin:28px auto 0;width:calc(100% - 36px);background:var(--t-card);color:var(--t-ink);border:1px solid var(--t-line);border-top:6px solid var(--t-acc);border-radius:8px;padding:16px 60px 14px 18px}
+:root[data-fam="app"] header.top h1,:root[data-fam="tabs"] body>header h1{color:var(--t-ink);font-family:inherit;font-size:clamp(26px,5.5vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+:root[data-fam="app"] header.top p,:root[data-fam="tabs"] body>header p{color:var(--t-mut);opacity:1;font-size:16px;margin:0 0 12px}
+/* separadores = cápsulas, como o menu das fichas */
+:root[data-fam="app"] nav#nav,:root[data-fam="tabs"] body>header nav{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:10px 0 2px;margin:0;border-top:1px solid var(--t-line);background:transparent;-webkit-overflow-scrolling:touch}
+:root[data-fam="app"] nav#nav button,:root[data-fam="tabs"] body>header nav button{background:var(--t-tint);color:var(--t-acc);opacity:1;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;margin:0}
+:root[data-fam="app"] nav#nav button:hover,:root[data-fam="tabs"] body>header nav button:hover{filter:brightness(.97)}
+:root[data-fam="app"] nav#nav button.on,:root[data-fam="tabs"] body>header nav button.on{background:var(--t-acc);color:var(--t-onacc)}
+/* barra de progresso da checklist */
+:root[data-fam="app"] .prog{color:var(--t-mut)}
+:root[data-fam="app"] .prog .bar{background:var(--t-line)}
+:root[data-fam="app"] .prog .bar div{background:var(--t-acc)}
+/* conteúdo */
+:root[data-fam="app"] main,:root[data-fam="tabs"] main{max-width:860px;margin:0 auto;padding:14px 18px 120px}
+:root[data-fam="app"] .card,:root[data-fam="tabs"] .card{background:var(--t-card);border:1px solid var(--t-line);border-radius:8px;box-shadow:none}
+:root[data-fam="app"] h1,:root[data-fam="app"] h2,:root[data-fam="app"] h3,:root[data-fam="app"] h4,
+:root[data-fam="tabs"] h2,:root[data-fam="tabs"] h3,:root[data-fam="tabs"] h4{font-family:inherit;letter-spacing:-.01em}
+:root[data-fam="app"] h2,:root[data-fam="tabs"] h2{color:var(--t-acc);font-size:clamp(20px,4vw,24px)}
+:root[data-fam="app"] h3,:root[data-fam="tabs"] h3{color:var(--t-acc)}
+:root[data-fam="app"] h4,:root[data-fam="tabs"] h4{color:var(--t-ink)}
+:root[data-fam="app"] .small,:root[data-fam="tabs"] .small,:root[data-fam="app"] .lead{color:var(--t-mut)}
+/* tabelas */
+:root[data-fam="app"] table,:root[data-fam="tabs"] table{background:var(--t-card)}
+:root[data-fam="app"] th,:root[data-fam="tabs"] th{background:var(--t-tint);color:var(--t-ink)}
+:root[data-fam="app"] td,:root[data-fam="app"] th,:root[data-fam="tabs"] td,:root[data-fam="tabs"] th{border-color:var(--t-line)}
+/* caixas: dica (amarelo), rasteira (laranja), certo (verde), nota (cinzento) */
+:root[data-fam="app"] .gold,:root[data-fam="tabs"] .gold,:root[data-fam="tabs"] .star{background:var(--t-starbg);border-left:4px solid var(--t-star);color:var(--t-ink);border-radius:2px}
+:root[data-fam="app"] .trap,:root[data-fam="tabs"] .trap{background:var(--t-trapbg);border-left:4px solid var(--t-trap);color:var(--t-ink);border-radius:2px}
+:root[data-fam="app"] .good,:root[data-fam="tabs"] .good{background:var(--t-okbg);border-left:4px solid var(--t-ok);color:var(--t-ink);border-radius:2px}
+:root[data-fam="app"] .why,:root[data-fam="app"] .rule,:root[data-fam="tabs"] .note{background:var(--t-note);border-left:4px solid #8a959c;color:var(--t-ink);border-radius:2px}
+/* botões em cápsula, como nas fichas */
+:root[data-fam="app"] .btn,:root[data-fam="tabs"] .btn{background:var(--t-acc);color:var(--t-onacc);border:1px solid var(--t-acc);border-radius:999px;font-weight:600}
+:root[data-fam="app"] .btn.sec,:root[data-fam="app"] .btn.ghost,:root[data-fam="tabs"] .btn.sec,:root[data-fam="tabs"] .btn.blue{background:var(--t-card);color:var(--t-ink);border:1px solid var(--t-line)}
+:root[data-fam="app"] .btn.on{background:var(--t-acc);color:var(--t-onacc)}
+/* opções de escolha múltipla, iguais às dos quizzes das fichas */
+:root[data-fam="app"] .opt,:root[data-fam="tabs"] .opt,:root[data-fam="tabs"] .mcopt{background:var(--t-card);color:var(--t-ink);border:1px solid var(--t-line);border-radius:8px}
+:root[data-fam="app"] .opt:hover:not(:disabled),:root[data-fam="tabs"] .opt:hover{border-color:var(--t-acc);background:var(--t-tint)}
+:root[data-fam="app"] .opt.ok,:root[data-fam="tabs"] .opt.ok{border-color:var(--t-ok);background:var(--t-okbg);color:var(--t-ink)}
+:root[data-fam="app"] .opt.bad,:root[data-fam="tabs"] .opt.bad{border-color:var(--t-no);background:var(--t-nobg);color:var(--t-ink)}
+:root[data-fam="app"] .opt.sel{border-color:var(--t-acc)}
+:root[data-fam="app"] .fb,:root[data-fam="tabs"] .fb{background:var(--t-note);color:var(--t-ink);border-radius:6px}
+:root[data-fam="app"] .fb.ok,:root[data-fam="tabs"] .fb.ok{background:var(--t-okbg)}
+:root[data-fam="app"] .fb.bad,:root[data-fam="tabs"] .fb.bad{background:var(--t-nobg)}
+/* cápsulas, barras e checklist */
+:root[data-fam="app"] .pill,:root[data-fam="tabs"] .pill,:root[data-fam="tabs"] .pill.rel,:root[data-fam="tabs"] .flow span{background:var(--t-tint);color:var(--t-acc);border-radius:999px}
+:root[data-fam="app"] .bar,:root[data-fam="tabs"] .bar{background:var(--t-line)}
+:root[data-fam="app"] .bar div,:root[data-fam="tabs"] .bar div{background:var(--t-acc)}
+:root[data-fam="app"] .chk .auto{background:var(--t-card)}
+:root[data-fam="app"] .chk .auto.done{background:var(--t-ok);border-color:var(--t-ok);color:var(--t-onacc)}
+/* blocos de texto e modelos (Português e Filosofia) */
+:root[data-fam="tabs"] .ex,:root[data-fam="tabs"] .txt,:root[data-fam="tabs"] .reveal{background:var(--t-head);color:var(--t-ink)}
+:root[data-fam="tabs"] .model{background:var(--t-card);color:var(--t-ink)}
+:root[data-fam="tabs"] .hl{background:var(--t-ansbg);color:var(--t-ink)}
+:root[data-fam="tabs"] .ln span:first-child{color:var(--t-mut)}
+/* campos de escrita */
+:root[data-fam="app"] input,:root[data-fam="app"] textarea,:root[data-fam="app"] select,
+:root[data-fam="tabs"] input,:root[data-fam="tabs"] textarea,:root[data-fam="tabs"] select{background:var(--t-card);color:var(--t-ink);border-color:var(--t-line)}
+:root[data-fam="app"] input[type=checkbox],:root[data-fam="tabs"] input[type=checkbox],:root[data-fam="app"] input[type=radio],:root[data-fam="tabs"] input[type=radio]{accent-color:var(--t-acc)}
+
+@media (max-width:620px){
+  :root[data-fam="app"] header.top{padding:18px 12px 0}
+  :root[data-fam="tabs"] body>header{margin-top:18px;width:calc(100% - 24px)}
+  :root[data-fam="app"] main,:root[data-fam="tabs"] main{padding:12px 12px 110px}
+}
+@media print{.tema-btn{display:none}}
