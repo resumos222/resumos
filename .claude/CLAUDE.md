@@ -88,7 +88,11 @@ Site estático em GitHub Pages: conta `resumos222`, repositório `resumos`, dom�
 
 O dono fez uma auditoria; confirmámos no código. Ordem combinada:
 
-**v1.0.1 — correções**
+**v1.0.1 — correções** — feitas no branch `v1.0.1` (4 dez 2026), por juntar ao main quando o dono confirmar. Notas:
+- Simulados: tentativa guardada nos 7 resumos (`sim_t.py`). Pesquisa: mesmo algoritmo no painel e no `busca.py`, comparado resumo a resumo (`rx_t.py` verifica). Fórmulas: `tex_t.js`. Calculadora: `media_t.py`.
+- Fontes: a Atkinson e a Bricolage **não eram usadas** (o `tema.css` impõe a Inter), por isso o link ao Google Fonts foi retirado em vez de alojar as fontes. `fonts_t.py` verifica que nenhuma página pede nada a outros servidores (só GoatCounter; Office Online no `doc/`).
+- Por fazer: num resumo-app, o resultado da pesquisa abre o separador inicial e não salta para o texto (o hash do app substitui o text fragment).
+
 1. **Simulados perdem a tentativa ao recarregar** (`SM` só em memória) em: `geografia-pac-subsolo`, `matematica-trigonometria`, `portugues-cronica-sermao`, `portugues-gramatica`, `filosofia-descartes`, `economia-contabilidade` (verifica também `economia-teste-modelo`). Guardar no localStorage a cada resposta/5 s (início, respostas, ordem das opções, texto escrito); ao reabrir: «Retomar (faltam N min)» / «Recomeçar»; se o tempo acabou fora, ir para a correção. Um ficheiro de cada vez — cada um é diferente.
 2. **Pesquisa cega nos módulos grandes**: ex. «autoaprovisionamento» aparece 14× em `geografia-pac-subsolo` mas o índice desse resumo só tem ~6000 caracteres. Causa: o conteúdo vive em strings do JS e o extrator (`.claude/tools/busca.py` e `sectionsHTML` no `painel.js`) só lê o HTML base + 6000 caracteres de strings curtas, cortando secções a 1500. Correção: tratar strings do JS que contêm HTML como HTML (títulos + texto), dividir secções longas em vez de cortar, teto ~80 KB por resumo; mesmo algoritmo nos dois sítios. Testar com termos reais (autoaprovisionamento, Agenda 2000, grau de cobertura…) e depois regenerar o `busca.json` (`python .claude/tools/busca.py .`).
 3. **Fórmulas achatadas nos excertos**: `texPlain` falha com chavetas aninhadas (`\frac{\sqrt{3}}{2}` → «√(3)2»). Converter de dentro para fora em ciclo até estabilizar.
@@ -117,6 +121,10 @@ python sr_t.py      # pesquisa da página inicial + lupa dentro do resumo
 python xss_t3.py    # injeções em nomes, links, índice e privados (tudo deve dar pwn: None)
 python ed_t.py      # editor clássico
 python rx_t.py      # reconstruir índice
+python sim_t.py     # simulados: retomar / tempo esgotado (7 resumos)
+python media_t.py   # calculadora: tabela / cartões no telemóvel
+python fonts_t.py   # nenhuma página pede nada a outros servidores
+node tex_t.js ../../index.html   # fórmulas nos excertos
 ```
 Screenshots vão para `.claude/tests/u/`. Em `pn2_t.py` o «mob draft saved encrypted» falha por um artefacto do próprio teste (o desktop já publicou o mesmo endereço) — ignorar.
 
