@@ -48,4 +48,7 @@ export async function renderPdf(bytes, title, host) {
     if (e.isIntersecting) { const p = pages.find(x => x.box === e.target); if (p) draw(p); }
   }), { rootMargin: "1200px 0px" });
   pages.forEach(p => io.observe(p.box));
+  // vindo da pesquisa dentro dos resumos: salta para a página certa (#page=N)
+  const m = /page=(\d+)/.exec(location.hash), n = m ? +m[1] : 0;
+  if (n > 1 && pages[n - 1]) requestAnimationFrame(() => pages[n - 1].box.scrollIntoView({ block: "start" }));
 }

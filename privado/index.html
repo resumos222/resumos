@@ -75,7 +75,27 @@
       const s = document.createElement("script"); s.src = "/nav.js"; document.body.appendChild(s);
       return;
     }
+    if (/^(docx?|pptx?|xlsx?)$/.test(o.t || "")) return showDownload(plain, o.t);
     showSandboxed(dec.decode(plain));
+  }
+  // Word / PowerPoint / Excel privados: não podem ir ao visualizador do Office (o ficheiro está cifrado), por isso descarregam-se
+  function showDownload(bytes, ext) {
+    let title = "Documento";
+    try { const l = JSON.parse(sessionStorage.getItem("go-ptitles") || "{}"); title = l[id] || title; } catch (e) {}
+    document.title = title;
+    const mime = { doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ppt: "application/vnd.ms-powerpoint",
+      pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }[ext];
+    const url = URL.createObjectURL(new Blob([bytes], { type: mime || "application/octet-stream" }));
+    $("loading").classList.add("hidden"); $("login").classList.add("hidden");
+    const box = document.createElement("div");
+    box.style.cssText = "max-width:420px;margin:0 auto;padding:calc(18vh + env(safe-area-inset-top)) 24px 0;text-align:center";
+    box.innerHTML = '<p style="font-size:13px;color:#a1a1a6;margin:0 0 6px">' + ext.toUpperCase() + ' privado</p><h1 style="font-size:22px;margin:0 0 20px;letter-spacing:-.01em"></h1>' +
+      '<a id="pdl" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;background:#f5f5f7;color:#1c1c1e;font-weight:600;text-decoration:none">Descarregar</a>' +
+      '<p style="font-size:12px;color:#8a8a8f;margin:16px 0 0">Os ficheiros privados não abrem no visualizador do Office porque estão cifrados.</p>';
+    box.querySelector("h1").textContent = title;
+    const a = box.querySelector("#pdl"); a.href = url; a.download = title + "." + ext;
+    document.body.appendChild(box);
+    const s = document.createElement("script"); s.src = "/nav.js"; document.body.appendChild(s);
   }
   // O resumo privado abre numa "caixa" isolada (iframe sandbox, sem acesso ao token nem à chave deste site).
   // O progresso que o resumo guarda continua a ser guardado, mas só no espaço dele ("pv:<id>").

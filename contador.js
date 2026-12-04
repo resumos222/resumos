@@ -7,7 +7,7 @@
     if (localStorage.getItem("skipgc") === "t") return;          // o teu aparelho
     if (p === "/" && (q.get("q") || q.get("nf"))) return;       // só um salto de pesquisa/atalho
     if (window.top !== window.self) return;
-    var path = p === "/pdf/" ? "/pdf/" + (q.get("f") || "") : p.replace(/\/?$/, "/");
+    var path = p === "/pdf/" ? "/pdf/" + (q.get("f") || "") : p === "/doc/" ? "/doc/" + (q.get("f") || "") : p.replace(/\/?$/, "/");
     var go = function (code) {
       if (!/^[a-z0-9][a-z0-9-]{1,49}$/.test(code || "")) return;
       if (localStorage.getItem("skipgc") === "t") return;

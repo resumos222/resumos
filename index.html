@@ -138,6 +138,37 @@
   #dest:empty { opacity:0; }
   #cont { transition:opacity .25s var(--ease), transform .3s var(--ease); }
   #cont.away { opacity:0; transform:translateY(-6px); pointer-events:none; }
+
+  /* ---------- resultados da pesquisa: fichas primeiro, depois o que está escrito dentro delas ---------- */
+  #goWrap { position:relative; z-index:5; }
+  #sr { position:absolute; left:0; right:0; top:calc(100% + 10px); z-index:25; border-radius:22px; max-height:min(560px, calc(100vh - 220px)); max-height:min(560px, calc(100dvh - 220px));
+        overflow:auto; overscroll-behavior:contain; text-align:left;
+        background:rgba(28,28,30,.88); -webkit-backdrop-filter:blur(30px) saturate(180%); backdrop-filter:blur(30px) saturate(180%);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.55);
+        opacity:0; visibility:hidden; transform:translateY(-8px) scale(.98); transform-origin:50% 0;
+        transition:opacity .2s var(--ease), transform .4s var(--spring), visibility 0s .2s; }
+  #sr.on { opacity:1; visibility:visible; transform:none; transition:opacity .2s var(--ease), transform .4s var(--spring); }
+  .srg { padding:6px; }
+  .srg + .srg { box-shadow:0 -1px 0 rgba(255,255,255,.07); }
+  .srh { padding:10px 12px 4px; font-size:12px; font-weight:500; color:var(--text-3); }
+  .sri { display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:14px; color:inherit; text-decoration:none; }
+  .sri.sel { background:rgba(255,255,255,.09); }
+  @media (hover:hover) { .sri:hover { background:rgba(255,255,255,.09); } }
+  .sric { flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:rgba(255,255,255,.08); color:rgba(245,245,247,.9);
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.1); }
+  .sri.c .sric { background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); color:rgba(245,245,247,.7); }
+  .srtx { flex:1; min-width:0; }
+  .srtx b { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:500; color:#f5f5f7; }
+  .srtx b span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .srtx b em { flex:none; font-style:normal; font-size:10px; font-weight:600; color:var(--text-3); border:1px solid rgba(255,255,255,.14); border-radius:4px; padding:0 4px; line-height:16px; }
+  .srtx > span { display:flex; align-items:center; gap:6px; margin-top:2px; font-size:13px; color:var(--text-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .srtx > span i { width:7px; height:7px; border-radius:50%; flex:none; }
+  .sri.c .srtx b { font-size:13px; font-weight:500; color:var(--text-3); }
+  .sri.c .sn { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; white-space:normal; font-size:14px; line-height:20px; color:#c7c7cc; overflow-wrap:anywhere; }
+  .sn mark { background:none; color:#fff; font-weight:600; }
+  .sri .chev { flex:none; color:var(--text-3); }
+  .srmsg { padding:18px 20px; font-size:14px; line-height:20px; color:var(--text-3); text-align:center; }
+  @media (prefers-reduced-motion:reduce) { #sr { transition:none !important; } }
   .links a.show { animation:rowIn .28s var(--ease) both; }
   .col.show { animation:rowIn .3s var(--ease) both; }
   @keyframes rowIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
@@ -331,7 +362,6 @@ const CONFIG = {
   owner:  "resumos222",                      // o teu username do GitHub (muda aqui se mudares o nome da conta)
   repo:   "resumos",                         // o nome do repositório
   branch: "main",
-  fallback: "https://www.google.com/search?q=%s",
 };
 // ============================================================================================
 
@@ -371,7 +401,7 @@ function allItems() {
   const out = [];
   data.categorias.forEach((c, ci) => c.links.forEach((l, li) =>
     out.push({ l, id: ci + "-" + li, hay: fold([l.nome, l.atalho, c.nome].join(" ")) })));
-  (privList || []).forEach((p, i) => out.push({ l: { nome: p.nome, url: "/privado/?r=" + p.id }, id: "p-" + i, hay: fold(p.nome + " " + p.cat + " pessoal privado meus") }));
+  (privList || []).forEach((p, i) => !p.rascunho && out.push({ l: { nome: p.nome, url: "/privado/?r=" + p.id }, id: "p-" + i, hay: fold(p.nome + " " + p.cat + " pessoal privado meus") }));
   return out;
 }
 
@@ -392,9 +422,7 @@ function resolve(input) {
   // 2) primeiro resultado da pesquisa por palavras
   const hits = search(q);
   if (hits && hits.length) return hits[0].l.url;
-  // 3) parece um site / pesquisa no Google
-  if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q)) return "https://" + q;
-  return CONFIG.fallback.replace("%s", encodeURIComponent(q));
+  return null;                                                     // nada fora do site
 }
 
 document.addEventListener("click", e => { const a = e.target.closest(".links a, #cont a"); if (a && !draft) markSeen(a.getAttribute("href")); }, true);
@@ -433,6 +461,7 @@ function linkKey(url) {
   try { const u = new URL(url, location.href); if (u.origin !== location.origin) return u.href;
         if (u.pathname === "/privado/") return "/privado/?r=" + u.searchParams.get("r");
         if (u.pathname === "/pdf/") return "/pdf/?f=" + u.searchParams.get("f");
+        if (u.pathname === "/doc/") return "/doc/?f=" + u.searchParams.get("f");
         return u.pathname.replace(/\/?$/, "/"); } catch { return url; }
 }
 const seenSet = () => { try { return new Set(JSON.parse(localStorage.getItem("go-seen") || "[]")); } catch { return new Set(); } };
@@ -460,11 +489,11 @@ function renderView() {
       <div class="glassRow">
         <div class="glass sbar">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="8.6" r="6.1"/><path d="m13.2 13.2 4.6 4.6"/></svg>
-          <input id="q" type="search" inputmode="search" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Pesquisar" aria-label="Pesquisar resumos">
+          <input id="q" type="search" inputmode="search" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Pesquisar fichas e matéria" aria-label="Pesquisar fichas e o que está dentro delas" role="combobox" aria-controls="sr" aria-expanded="false">
           <button class="xbtn off" id="qx" type="button" aria-label="Limpar pesquisa" tabindex="-1"><span><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="#1c1c1e" stroke-width="2.4" stroke-linecap="round"><path d="M2 2l7 7M9 2 2 9"/></svg></span></button>
         </div>
       </div>
-      <div id="dest"></div>
+      <div id="sr" role="listbox" aria-label="Resultados"></div>
     </div>
     ${contHTML()}
     <div id="privWrap"></div>
@@ -474,11 +503,10 @@ function renderView() {
         <div class="col">
           <div class="box${c.links.some(l => isNew(l, l.url)) ? " hasnew" : ""}">${esc(c.nome)}</div>
           <div class="links">
-            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(safeUrl(l.url))}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${ownPdf(l.url) ? '<em class="pdf">PDF</em>' : ""}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
+            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(safeUrl(l.url))}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${typeTag(l.url) ? `<em class="pdf">${typeTag(l.url)}</em>` : ""}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
               : `<span class="empty">—</span>`}
           </div>
         </div>`).join("")}
-      <div id="noRes" class="empty hidden">Nada encontrado — Enter pesquisa no Google</div>
     </div>
     <footer class="foot"><a href="/privacidade/">Privacidade</a><a href="#" id="admLink">Admin</a></footer>`;
   $("admLink").onclick = e => { e.preventDefault(); openAdmin(); };
@@ -490,44 +518,138 @@ function renderView() {
   let pending = 0, lastIds = null;
   const update = () => {
     pending = 0;
-    const v = q.value.trim();
     $("qx").classList.toggle("off", !q.value);
-    const cont = $("cont"); if (cont) cont.classList.toggle("away", !!v);
-    const sec = document.querySelector(".sec:not(.psec)"); if (sec) sec.textContent = v ? "Resultados" : "Disciplinas";
-    document.querySelectorAll(".psec, .punlock").forEach(x => x.classList.toggle("hidden", !!v));
-    const hits = search(q.value);
-    const ids = hits ? new Set(hits.map(h => h.id)) : null;
-    const firstId = hits && hits.length ? hits[0].id : null;
-    document.querySelectorAll(".links a").forEach(a => {
-      const hide = !!ids && !ids.has(a.dataset.id);
-      const was = a.classList.contains("hidden");
-      a.classList.toggle("hidden", hide);
-      if (was && !hide) { a.classList.remove("show"); void a.offsetWidth; a.classList.add("show"); }   // aparece suave
-      a.classList.toggle("first", !!ids && a.dataset.id === firstId && hits.length > 1);
-    });
-    document.querySelectorAll(".col").forEach(col => {
-      const hide = !!ids && !col.querySelector(".links a:not(.hidden)");
-      const was = col.classList.contains("hidden");
-      col.classList.toggle("hidden", hide);
-      if (was && !hide) { col.classList.remove("show"); void col.offsetWidth; col.classList.add("show"); }
-    });
-    document.querySelectorAll(".links").forEach(box => { box.querySelectorAll("a").forEach(x => x.classList.remove("lastv")); const vis = box.querySelectorAll("a:not(.hidden)"); if (vis.length) vis[vis.length - 1].classList.add("lastv"); });
-    $("noRes").classList.toggle("hidden", !(hits && hits.length === 0));
-    const url = resolve(q.value);
-    $("dest").textContent = !url ? "" : hits && hits.length ? `${hits.length} resultado${hits.length > 1 ? "s" : ""} · Enter abre o primeiro` : "Enter → pesquisar no Google";
+    const cont = $("cont"); if (cont) cont.classList.toggle("away", !!q.value.trim());
+    srRender(q.value);
   };
   // o campo responde logo; o resto atualiza no frame seguinte (não bloqueia o teclado, ex.: apagar com o botão)
   q.addEventListener("input", () => { if (!pending) pending = requestAnimationFrame(update); });
+  q.addEventListener("focus", () => { fsLoad(); if (q.value.trim()) srRender(q.value); });
   q.addEventListener("keydown", e => {
-    if (e.key === "Enter") { e.preventDefault(); const url = resolve(q.value); if (url && safeUrl(url) !== "#") { q.blur(); markSeen(url); location.href = url; } }
-    if (e.key === "Escape") { q.value = ""; update(); }
+    if (e.key === "ArrowDown") { e.preventDefault(); srMove(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); srMove(-1); }
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      const a = document.querySelectorAll("#sr .sri")[Math.max(0, SR.sel)];
+      if (a) { q.blur(); a.click(); return; }
+      const url = resolve(q.value); if (url && safeUrl(url) !== "#") { q.blur(); markSeen(url); location.href = url; }   // atalho teu (ex.: "yt")
+    }
+    else if (e.key === "Escape") { q.value = ""; update(); }
   });
 }
+
+// ---------- pesquisa dentro dos resumos (resultados por baixo da barra principal) ----------
+// O índice (busca.json) tem o texto de cada resumo público dividido por secções; o painel atualiza-o a cada publicação.
+const SUBJ = [[/mat/, "#3ecf8e"], [/geo/, "#ffb13b"], [/port/, "#5bafF9"], [/econ/, "#ff6b8a"], [/filo/, "#b88be8"]];
+const subjColor = n => { const f = fold(n); for (const [r, c] of SUBJ) if (r.test(f)) return c; return "#8e8e93"; };
+const FS = { idx: null, loading: null };
+document.addEventListener("pointerdown", e => { const w = $("goWrap"); if (w && !w.contains(e.target)) srHide(); });
+// texto do índice limpo para ler: sem restos de HTML e com as fórmulas LaTeX em texto simples ($\frac{a}{b}$ → (a)/(b))
+const texPlain = x => x.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)").replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
+  .replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/\\pi\b/g, "π").replace(/\\alpha\b/g, "α").replace(/\\beta\b/g, "β").replace(/\\theta\b/g, "θ")
+  .replace(/\\(cdot|times)\b/g, "·").replace(/\\(leq?|leqslant)\b/g, "≤").replace(/\\(geq?|geqslant)\b/g, "≥").replace(/\\neq?\b/g, "≠").replace(/\\(pm)\b/g, "±").replace(/\\in\b/g, "∈")
+  .replace(/\\(sen|cos|tg|tan|sin|log|ln)\b/g, "$1").replace(/\\(left|right|,|;|!|quad)/g, " ").replace(/\\[a-zA-Z]+/g, "").replace(/[{}\\]/g, "");
+const tidy = t => String(t || "").replace(/<[^<>]*(>|$)/g, " ").replace(/\b[a-z-]+=["'][^"']*["']?/gi, " ").replace(/(^|\s)[·>]\s*>/g, " ")
+  .replace(/\$\$?([^$]{1,240})\$\$?/g, (m, x) => texPlain(x)).replace(/\\[()\[\]]/g, "").replace(/\s+/g, " ").trim();
+function fsLoad() {
+  return FS.loading ||= fetch("/busca.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { r: [] }).then(j => {
+    FS.idx = (j.r || []).map(e => ({ ...e, fn: fold(e.n), s: (e.s || []).map(([h, t]) => { h = tidy(h); t = tidy(t); return { h, t, fh: fold(h), ft: fold(t) }; }) }));
+    return FS.idx;
+  }).catch(() => { FS.loading = null; return null; });
+}
+function fsSearch(input) {
+  const q = fold(input).replace(/\s+/g, " ").trim(), terms = q.split(" ").filter(w => w.length >= 2);
+  if (!terms.length || !FS.idx) return [];
+  const out = [], live = new Set();
+  data.categorias.forEach(c => c.links.forEach(l => live.add(linkKey(l.url))));
+  for (const e of FS.idx) {
+    if (!live.has(linkKey(e.u))) continue;   // um resumo apagado pode ainda estar no índice antigo
+    const secs = [];
+    e.s.forEach((s, k) => {
+      const hay = s.fh + " " + s.ft;
+      if (!terms.every(w => hay.includes(w) || e.fn.includes(w)) || !terms.some(w => hay.includes(w))) return;
+      let sc = 0;
+      for (const w of terms) { if (s.fh.includes(w)) sc += 6; let i = -1, c = 0; while (c < 8 && (i = s.ft.indexOf(w, i + 1)) >= 0) c++; sc += c; }
+      if (terms.length > 1 && hay.includes(q)) sc += 12;
+      secs.push({ s, sc });
+    });
+    if (!secs.length) continue;
+    secs.sort((a, b) => b.sc - a.sc);
+    out.push({ e, secs: secs.slice(0, 3), sc: secs[0].sc + Math.min(secs.length, 6) + (terms.every(w => e.fn.includes(w)) ? 10 : 0) });
+  }
+  return out.sort((a, b) => b.sc - a.sc).slice(0, 12);
+}
+// excerto à volta da primeira ocorrência, com os termos realçados
+function fsSnippet(s, q, terms) {
+  const t = s.t, ft = s.ft, same = t.length === ft.length;
+  let pos = ft.indexOf(q); if (pos < 0) for (const w of terms) { pos = ft.indexOf(w); if (pos >= 0) break; }
+  if (pos < 0 || !same) return { html: esc(t.slice(0, 160)), word: "", phrase: "" };
+  let a = Math.max(0, pos - 50); if (a > 0) { const sp = t.indexOf(" ", a); if (sp > 0 && sp < pos) a = sp + 1; }
+  let b = Math.min(t.length, pos + 150); if (b < t.length) { const sp = t.lastIndexOf(" ", b); if (sp > pos) b = sp; }
+  const mark = new Array(b - a).fill(false);
+  for (const w of terms) { let i = ft.indexOf(w, a); while (i >= 0 && i < b) { for (let k = i; k < Math.min(b, i + w.length); k++) mark[k - a] = true; i = ft.indexOf(w, i + 1); } }
+  let html = "", on = false;
+  for (let k = 0; k < mark.length; k++) { if (mark[k] !== on) { html += on ? "</mark>" : "<mark>"; on = mark[k]; } html += esc(t[a + k]); }
+  if (on) html += "</mark>";
+  // palavra encontrada e as seguintes, tal como estão escritas no resumo (para saltar para lá)
+  let ws = pos; while (ws > 0 && /\S/.test(t[ws - 1])) ws--;
+  const rest = t.slice(ws).split(/\s+/).slice(0, 4).join(" ").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+  const word = (t.slice(ws).split(/\s+/)[0] || "").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+  return { html: (a > 0 ? "…" : "") + html + (b < t.length ? "…" : ""), word, phrase: rest };
+}
+function fsHref(e, s, sn) {
+  const u = safeUrl(e.u);
+  if (e.t === "pdf") { const m = /^Página (\d+)/.exec(s.h); return m ? u + "#page=" + m[1] : u; }
+  if (e.t && e.t !== "html") return u;
+  const enc = x => encodeURIComponent(x).replace(/-/g, "%2D").replace(/,/g, "%2C").replace(/&/g, "%26");
+  const dirs = [sn.phrase, sn.word].filter((x, i, arr) => x && arr.indexOf(x) === i).map(x => "text=" + enc(x));
+  return dirs.length ? u + "#:~:" + dirs.join("&") : u;
+}
+const ICON_FICHA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.75h7l4.75 4.75V19a2.25 2.25 0 0 1-2.25 2.25h-9.5A2.25 2.25 0 0 1 4.25 19V5A2.25 2.25 0 0 1 6.5 2.75z"/><path d="M13.25 2.75V7.5h5M8 12.25h8M8 15.75h5.5"/></svg>';
+const ICON_LUPA = '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="8.6" r="6.1"/><path d="m13.2 13.2 4.6 4.6"/></svg>';
+const CHEV = '<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SR = { sel: -1 };
+const nice = s => { s = String(s || ""); return s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s; };
+const catOfLink = url => { for (const c of data.categorias) for (const l of c.links) if (l.url === url) return c.nome; const p = (privList || []).find(x => "/privado/?r=" + x.id === url); return p ? p.cat || "" : ""; };
+function srRender(v) {
+  const box = $("sr"); if (!box) return;
+  const q = fold(v).replace(/\s+/g, " ").trim(), terms = q.split(" ").filter(w => w.length >= 2);
+  SR.sel = -1;
+  if (!q) return srHide(true);
+  if (!FS.idx && !FS.waiting) { FS.waiting = true; fsLoad().then(() => { FS.waiting = false; const qq = $("q"); if (qq && qq.value.trim() && document.activeElement === qq) srRender(qq.value); }); }
+  // 1) fichas (título, atalho, disciplina) — vêm sempre primeiro
+  const fichas = (search(v) || []).slice(0, 6);
+  // 2) dentro dos resumos: as melhores secções, no máximo 2 por resumo
+  const inside = [];
+  if (FS.idx && terms.length) for (const h of fsSearch(v)) for (const { s } of h.secs.slice(0, 2)) { if (inside.length < 8) inside.push({ e: h.e, s }); }
+  let n = 0, html = "";
+  if (fichas.length) html += `<div class="srg"><div class="srh">Fichas</div>${fichas.map(it => { const url = it.l.url, cat = catOfLink(url), tag = typeTag(url) || (it.l.tipo ? String(it.l.tipo).toUpperCase() : "");
+    return `<a class="sri" role="option" data-i="${n++}" href="${esc(safeUrl(url))}"><span class="sric">${ICON_FICHA}</span><span class="srtx"><b><span>${esc(it.l.nome || host(url))}</span>${tag ? `<em>${esc(tag)}</em>` : ""}</b>${cat ? `<span><i style="background:${subjColor(cat)}"></i>${esc(nice(cat))}${url.startsWith("/privado/") ? " · só tu vês" : ""}</span>` : ""}</span>${CHEV}</a>`; }).join("")}</div>`;
+  if (inside.length) html += `<div class="srg"><div class="srh">Dentro dos resumos</div>${inside.map(({ e, s }) => { const sn = fsSnippet(s, q, terms);
+    return `<a class="sri c" role="option" data-i="${n++}" href="${esc(fsHref(e, s, sn))}" data-u="${esc(e.u)}" data-w="${esc(sn.word)}" data-p="${esc(sn.phrase)}"><span class="sric">${ICON_LUPA}</span><span class="srtx"><b><span>${esc(e.n)}${s.h ? " · " + esc(s.h) : ""}</span></b><span class="sn">${sn.html}</span></span></a>`; }).join("")}</div>`;
+  if (!n) html = `<div class="srmsg">${FS.loading && !FS.idx ? "A procurar" : "Nada encontrado nas fichas nem dentro delas"}</div>`;
+  else if (FS.loading && !FS.idx) html += `<div class="srmsg">A procurar dentro dos resumos</div>`;
+  box.innerHTML = html; box.classList.add("on"); $("q").setAttribute("aria-expanded", "true");
+}
+function srHide(clear) { const box = $("sr"); if (!box) return; box.classList.remove("on"); if (clear) box.innerHTML = ""; $("q")?.setAttribute("aria-expanded", "false"); SR.sel = -1; }
+function srMove(d) {
+  const items = [...document.querySelectorAll("#sr .sri")]; if (!items.length) return;
+  SR.sel = (SR.sel + d + items.length) % items.length;
+  items.forEach((a, k) => a.classList.toggle("sel", k === SR.sel));
+  items[SR.sel].scrollIntoView({ block: "nearest" });
+}
+// clicar num resultado: marca como visto e, se for dentro de um resumo, guarda o que procuraste (o nav.js salta para lá)
+document.addEventListener("click", e => {
+  const a = e.target.closest("#sr .sri"); if (!a || draft) return;
+  markSeen(a.dataset.u || a.getAttribute("href"));
+  if (a.dataset.u) try { sessionStorage.setItem("rz-find", JSON.stringify({ p: new URL(a.dataset.u, location.href).pathname, w: a.dataset.w, ph: a.dataset.p, t: Date.now() })); } catch {}
+});
 
 // ---------- Liquid Glass: mapa de deslocamento (refração nas bordas) ----------
 // Só no Chromium (Chrome/Edge/Brave) o backdrop-filter aceita filtros SVG; nos outros fica vidro simples.
 const LG_OK = !!window.chrome && /Chrome|Chromium|Edg/.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent);
-function glassMap(w, h, r, rim) {
+function glassMap(w, h, r, rim) { return glassCanvas(w, h, r, rim).toDataURL(); }
+function glassCanvas(w, h, r, rim) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   const ctx = c.getContext("2d"), img = ctx.createImageData(w, h), d = img.data;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -548,7 +670,7 @@ function glassMap(w, h, r, rim) {
     d[i + 2] = 128; d[i + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
-  return c.toDataURL();
+  return c;
 }
 function setupGlass() {
   if (!LG_OK) return setupLens();
@@ -628,56 +750,6 @@ function setupLens() {
 }
 
 // ---------- vista de edição ----------
-function renderEdit() {
-  document.body.classList.add("editing");
-  $("adminBtn").classList.add("hidden");
-  const cats = draft.categorias;
-  $("app").innerHTML = `
-    <div class="bar">
-      <button class="primary" data-act="save">Guardar</button>
-      <button data-act="cancel">Cancelar</button>
-      <span class="grow" id="editMsg">A editar — clica em qualquer texto para mudar</span>
-      <button data-act="upload">⬆ Carregar resumo</button>
-      <button class="mini" data-act="logout" title="Volta ao ecrã normal (continuas com sessão iniciada)">Sair</button>
-    </div>
-    <input class="e title" data-f="titulo" value="${esc(draft.titulo)}" placeholder="Título">
-    <label class="gcset">Contador de visitas · código do GoatCounter <input class="e" data-f="contador" value="${esc(draft.contador || "")}" placeholder="ex.: resumos" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
-    <div class="cols" style="margin-top:44px">
-      ${cats.map((c, ci) => `
-        <div>
-          <div class="box"><input class="e" data-c="${ci}" data-f="nome" value="${esc(c.nome)}" placeholder="Categoria"></div>
-          <div class="ctrl">
-            <button class="mini" data-act="cat-left" data-c="${ci}" title="Mover para a esquerda">←</button>
-            <button class="mini" data-act="cat-right" data-c="${ci}" title="Mover para a direita">→</button>
-            <button class="mini del" data-act="cat-del" data-c="${ci}" title="Apagar categoria">✕</button>
-          </div>
-          <div class="links edit">
-            ${c.links.map((l, li) => `
-              <div class="item">
-                <input class="e" data-c="${ci}" data-l="${li}" data-f="nome" value="${esc(l.nome)}" placeholder="Texto">
-                <input class="e url" data-c="${ci}" data-l="${li}" data-f="url" value="${esc(l.url)}" placeholder="https://…">
-                <div class="row">
-                  <input class="e key" data-c="${ci}" data-l="${li}" data-f="atalho" value="${esc(l.atalho)}" placeholder="atalho">
-                  ${ownPath(l.url) || ownPdf(l.url) ? `<button class="mini" data-act="replace" data-c="${ci}" data-l="${li}" title="Substituir o ficheiro deste resumo por uma versão nova">↻</button>` : ""}
-                  ${l.url ? novoBtn(novoOn(l, !savedKeys().has(linkKey(l.url))), `data-act="link-novo" data-c="${ci}" data-l="${li}"`) : ""}
-                  <button class="mini" data-act="link-up" data-c="${ci}" data-l="${li}">↑</button>
-                  <button class="mini" data-act="link-down" data-c="${ci}" data-l="${li}">↓</button>
-                  <button class="mini del" data-act="link-del" data-c="${ci}" data-l="${li}">✕</button>
-                </div>
-              </div>`).join("")}
-            <button class="add" data-act="link-add" data-c="${ci}">+ link</button>
-          </div>
-        </div>`).join("")}
-      <div><button class="newcat" data-act="cat-add">+ categoria</button></div>
-    </div>
-    ${privDraft && privDraft.length ? `<div class="pedit"><h3>${ICON_LOCK_S} Os meus resumos privados <span>só tu vês · cifrados</span></h3>
-      ${privDraft.map((p, i) => `<div class="prow">
-        <input class="e" data-p="${i}" data-pf="nome" value="${esc(p.nome)}" placeholder="Título">
-        <select class="e" data-p="${i}" data-pf="cat">${[...new Set([...draft.categorias.map(c => c.nome), p.cat, "OUTROS"])].map(c => `<option ${c === p.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
-        ${novoBtn(novoOn(p, false), `data-act="p-novo" data-p="${i}"`)}
-        <button class="mini del" data-act="p-del" data-p="${i}" title="Apagar">✕</button></div>`).join("")}</div>` : ""}`;
-}
-
 const novoOn = (item, isDraftOnly) => item.novo !== false && (!!item.adicionado || isDraftOnly);
 const novoBtn = (on, attrs) => `<button class="mini novo${on ? " on" : ""}" ${attrs} title="${on ? "Aparece «Novo» a quem ainda não abriu. Clica para não mostrar." : "Não aparece «Novo». Clica para mostrar."}">Novo</button>`;
 function toggleNovo(item) {
@@ -686,50 +758,6 @@ function toggleNovo(item) {
 }
 const savedKeys = () => { const k = new Set(); (data?.categorias || []).forEach(c => c.links.forEach(l => k.add(linkKey(l.url)))); return k; };
 function swap(arr, i, j) { if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
-
-$("app").addEventListener("input", e => {
-  const t = e.target;
-  if (t.dataset.pf && privDraft) { privDraft[+t.dataset.p][t.dataset.pf] = t.value; return; }
-  if (!t.dataset.f || !draft) return;
-  t.classList.remove("bad");
-  if (t.dataset.f === "titulo") { draft.titulo = t.value; return; }
-  if (t.dataset.f === "contador") {   // aceita o código ou o link inteiro (https://codigo.goatcounter.com)
-    const v = t.value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "").replace(/\/.*$/, "");
-    if (v) draft.contador = v; else delete draft.contador;
-    t.classList.toggle("bad", !!v && !/^[a-z0-9][a-z0-9-]{1,49}$/.test(v)); return;
-  }
-  const c = draft.categorias[+t.dataset.c];
-  if (t.dataset.l === undefined) c[t.dataset.f] = t.value;
-  else c.links[+t.dataset.l][t.dataset.f] = t.dataset.f === "atalho" ? t.value.trim() : t.value;
-});
-
-$("app").addEventListener("click", e => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  const act = b.dataset.act, ci = +b.dataset.c, li = +b.dataset.l, cats = draft?.categorias;
-  switch (act) {
-    case "cat-add":   cats.push({ nome: "Categoria", links: [] }); break;
-    case "cat-left":  swap(cats, ci, ci - 1); break;
-    case "cat-right": swap(cats, ci, ci + 1); break;
-    case "cat-del":   if (!cats[ci].links.length || confirm(`Apagar "${cats[ci].nome}" e os ${cats[ci].links.length} links lá dentro?`)) cats.splice(ci, 1); break;
-    case "link-add":  cats[ci].links.push({ nome: "", url: "", atalho: "" }); break;
-    case "link-up":   swap(cats[ci].links, li, li - 1); break;
-    case "link-down": swap(cats[ci].links, li, li + 1); break;
-    case "link-del":  cats[ci].links.splice(li, 1); break;
-    case "link-novo": toggleNovo(cats[ci].links[li]); break;
-    case "p-novo": toggleNovo(privDraft[+b.dataset.p]); renderEdit(); return;
-    case "cancel": draft = null; renderView(); return;
-    case "logout":   // sai da edição sem terminar a sessão
-      if ((JSON.stringify(draft) !== JSON.stringify(data) || (privDraft && JSON.stringify(privDraft) !== JSON.stringify(privList))) && !confirm("Tens alterações por guardar. Sair sem guardar?")) return;
-      draft = null; privDraft = null; renderView(); return;
-    case "save": save(); return;
-    case "upload": showUpload(); return;
-    case "p-del": if (confirm(`Apagar "${privDraft[+b.dataset.p].nome}"? (só fica apagado de vez quando carregares em Guardar)`)) { privDraft.splice(+b.dataset.p, 1); renderEdit(); } return;
-    case "replace": showUpload({ ci, li }); return;
-  }
-  renderEdit();
-  if (act === "link-add") { const ins = document.querySelectorAll(`input[data-c="${ci}"][data-f="nome"][data-l]`); ins[ins.length - 1]?.focus(); }
-  if (act === "cat-add") { const ins = document.querySelectorAll(`.box input`); ins[ins.length - 1]?.select(); }
-});
 
 function validate() {
   const seen = {}, problems = [];
@@ -787,6 +815,15 @@ function ownPath(url) {
 function ownPdf(url) {
   try { const u = new URL(url, location.href); return u.origin === location.origin && u.pathname === "/pdf/" ? u.searchParams.get("f") : null; } catch { return null; }
 }
+// Word / PowerPoint / Excel: devolve "economia-x.pptx" se o link for o visualizador do site (/doc/?f=…)
+function ownDoc(url) {
+  try { const u = new URL(url, location.href); const f = u.searchParams.get("f"); return u.origin === location.origin && u.pathname === "/doc/" && /^[a-z0-9-]{1,90}\.(docx?|pptx?|xlsx?)$/.test(f || "") ? f : null; } catch { return null; }
+}
+const OFFICE_RE = /\.(docx?|pptx?|xlsx?)$/i;
+const isOfficeFile = f => OFFICE_RE.test(f.name);
+const officeExt = f => (f.name.match(OFFICE_RE) || [, ""])[1].toLowerCase();
+// etiqueta que aparece ao lado do nome (PDF, DOCX, PPTX, XLSX)
+const typeTag = url => { const p = ownPdf(url); if (p) return "PDF"; const d = ownDoc(url); return d ? d.slice(d.lastIndexOf(".") + 1).toUpperCase() : ""; };
 // lista das páginas públicas para o Google (atualizada sozinha sempre que guardas)
 function buildSitemap(d) {
   const base = "https://resumos.eu", seen = new Set(), rows = [];
@@ -794,13 +831,14 @@ function buildSitemap(d) {
   add(base + "/"); add(base + "/media/"); add(base + "/privacidade/");
   d.categorias.forEach(c => c.links.forEach(l => {
     const mod = /^\d{4}-\d{2}-\d{2}$/.test(l.atualizado || l.adicionado || "") ? (l.atualizado || l.adicionado) : "";
-    const pdf = ownPdf(l.url), p = ownPath(l.url);
-    if (pdf) add(`${base}/pdfs/${pdf}.pdf`, mod); else if (p) add(`${base}/${p}/`, mod);
+    const pdf = ownPdf(l.url), p = ownPath(l.url), doc = ownDoc(l.url);
+    if (pdf) add(`${base}/pdfs/${pdf}.pdf`, mod); else if (doc) add(`${base}/doc/?f=${doc}`, mod); else if (p) add(`${base}/${p}/`, mod);
   }));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join("\n")}\n</urlset>\n`;
 }
 function fileOf(url) {
   const pdf = ownPdf(url); if (pdf) return `pdfs/${pdf}.pdf`;
+  const doc = ownDoc(url); if (doc) return `docs/${doc}`;
   const p = ownPath(url); return p ? `${p}/index.html` : null;
 }
 // segurança: procura num HTML sinais de código que possa roubar a sessão do admin ou enviar dados para fora
@@ -816,11 +854,13 @@ function riskyHTML(h) {
 }
 const isPdfFile = f => /\.pdf$/i.test(f.name) || f.type === "application/pdf";
 const MAX_MB = 40;
-const RESERVED = new Set(["pdf", "pdfs", "privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static", "robots", "sitemap", "contador", "gc", "media"]);
+const RESERVED = new Set(["doc", "docs", "katex", "lib", "editor", "painel", "busca", "pdf", "pdfs", "privado", "privacidade", "fonts", "index", "links", "admin", "404", "nav", "sw", "manifest", "og", "favicon", "icon", "apple-touch-icon", "cname", "readme", "api", "assets", "static", "robots", "sitemap", "contador", "gc", "media"]);
 const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? u : "#"; } catch { return "#"; } };
 const slugify = t => fold(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "resumo";
 const NAV_TAG = '<script src="/nav.js" defer><\/script>';
 function prepareHTML(html) {
+  // sem <meta charset> os acentos podem aparecer trocados (ex.: "LÃ³gica") nalguns browsers
+  if (!/<meta[^>]+charset/i.test(html.slice(0, 4000))) html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + '\n<meta charset="utf-8">') : '<meta charset="utf-8">\n' + html;
   if (html.includes('src="/nav.js"')) return html;
   const i = html.toLowerCase().lastIndexOf("</body>");
   return i >= 0 ? html.slice(0, i) + NAV_TAG + "\n" + html.slice(i) : html + "\n" + NAV_TAG + "\n";
@@ -858,7 +898,7 @@ function guessMeta(html) {
   return { nome: t ? t.charAt(0).toUpperCase() + t.slice(1) : "Resumo", cat };
 }
 function guessMetaName(fname) {
-  let t = fname.replace(/\.pdf$/i, "").replace(/[_]+/g, " ").replace(/\s*-\s*/g, " — ").replace(/\s+/g, " ").trim();
+  let t = fname.replace(/\.(pdf|docx?|pptx?|xlsx?)$/i, "").replace(/[_]+/g, " ").replace(/\s*-\s*/g, " — ").replace(/\s+/g, " ").trim();
   const ft = fold(t);
   const ci = data.categorias.findIndex(c => ft.includes(fold(c.nome)));
   const cat = ci >= 0 ? data.categorias[ci].nome : "OUTROS";
@@ -869,185 +909,6 @@ function guessMetaName(fname) {
   }
   return { nome: t ? t.charAt(0).toUpperCase() + t.slice(1) : "PDF", cat };
 }
-async function uploadPrivate(files, novo = true) {
-  if (!files.length) return setMsg("Escolhe pelo menos um ficheiro.");
-  $("upGo").disabled = true;
-  try {
-    setMsg("A preparar a chave…", "");
-    await ensureMK();
-    // askPassword pode ter substituído a janela: reabre o estado
-    if (!$("upGo")) { $("modal").innerHTML = `<div class="boxm"><h3 class="hico">${ICON_PAD_CLOSED}A guardar…</h3><div id="msg"></div></div>`; $("modal").classList.remove("hidden"); }
-    setMsg("A ler a tua lista…", "");
-    const list = clone((await loadPrivate()) || []);                  // versão mais recente, direto do GitHub
-    const out = []; let n = 0;
-    for (const f of files) {
-      n++; setMsg(`A cifrar ${n} de ${files.length}: ${f.name}`, "");
-      if (f.size / 1048576 > MAX_MB) throw new Error(`“${f.name}” tem mais de ${MAX_MB} MB. Comprime-o primeiro.`);
-      const id = b64e(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g, c => ({ "+": "a", "/": "b", "=": "" }[c]));
-      const today = new Date().toISOString().slice(0, 10);
-      if (isPdfFile(f)) {
-        const meta = guessMetaName(f.name);
-        out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(new Uint8Array(await f.arrayBuffer()), "pdf")) + "\n" });
-        list.push({ id, nome: meta.nome, cat: meta.cat, tipo: "pdf", adicionado: today, ...(novo ? {} : { novo: false }) });
-      } else {
-        const raw = prepareHTML(await f.text());
-        const meta = guessMeta(raw);
-        out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(raw)) + "\n" });
-        list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: today, ...(novo ? {} : { novo: false }) });
-      }
-    }
-    setMsg(`A enviar ${files.length} ficheiro${files.length > 1 ? "s" : ""}…`, "");
-    out.push(await privListFile(list));
-    await commitFiles(out, "Atualizar");
-    privListSaved(list);
-    closeModal();
-    if (draft) { privDraft = clone(list); renderEdit(); } else renderView();
-    toast(`🔒 ${files.length} resumo${files.length > 1 ? "s" : ""} privado${files.length > 1 ? "s" : ""} guardado${files.length > 1 ? "s" : ""}`);
-  } catch (err) {
-    if ($("upGo")) $("upGo").disabled = false;
-    if (err.message !== "cancelado") { if ($("msg")) setMsg(err.message); else toast(err.message); }
-  }
-}
-
-function showUpload(target) {
-  const replacing = !!target;
-  const link = replacing ? draft.categorias[target.ci].links[target.li] : null;
-  const cats = draft.categorias.map((c, i) => `<option value="${i}">${esc(c.nome)}</option>`).join("");
-  $("modal").innerHTML = `<form class="boxm" style="max-width:460px">
-    <h3>${replacing ? "↻ Substituir resumo" : "⬆ Carregar resumo"}</h3>
-    <p>${replacing ? `Escolhe a versão nova de <b>${esc(link.nome)}</b>. O endereço e o progresso guardado ficam iguais.` : "Escolhe o ficheiro HTML ou PDF. O resto é preenchido sozinho — confirma e publica."}</p>
-    ${replacing ? "" : `<div class="seg"><button type="button" class="on" id="segPub">🌍 Público</button><button type="button" id="segPriv">🔒 Só para mim</button></div>`}
-    <label id="upFileLbl">Ficheiro HTML ou PDF</label>
-    <input type="file" id="upFile" accept=".html,.htm,text/html,.pdf,application/pdf">
-    ${replacing ? "" : `<div id="pubFields">
-    <label>Título</label>
-    <input id="upTitle" placeholder="Ex.: Inflação e taxas de juro">
-    <label>Disciplina</label>
-    <select id="upCat">${cats}<option value="new">+ Nova disciplina…</option></select>
-    <input id="upNewCat" class="hidden" placeholder="Nome da nova disciplina" style="margin-top:6px">
-    <label>Endereço</label>
-    <div class="slug"><span>${esc(location.host)}/</span><input id="upSlug" placeholder="economia-inflacao"></div></div>`}
-    ${replacing ? "" : `<label class="rem"><input type="checkbox" id="upNovo" checked> Mostrar «Novo» a quem ainda não abriu</label>`}
-    <div id="upNote" class="note"></div>
-    <div id="msg"></div>
-    <div class="actions">
-      <button type="button" id="x">Cancelar</button>
-      <button class="primary" id="upGo">Publicar</button>
-    </div></form>`;
-  $("modal").classList.remove("hidden");
-  $("x").onclick = closeModal;
-  let html = "", pdf = null, slugTouched = false, keyFix = null, priv = false, risky = [];
-  if (!replacing) {
-    const setMode = p => {
-      priv = p;
-      $("segPub").classList.toggle("on", !p); $("segPriv").classList.toggle("on", p);
-      $("pubFields").classList.toggle("hidden", p);
-      $("upFile").multiple = p;
-      $("upFileLbl").textContent = p ? "Ficheiros HTML ou PDF (podes escolher vários de uma vez)" : "Ficheiro HTML ou PDF";
-      $("upNote").innerHTML = p ? "🔒 Ficam <b>cifrados com a tua password</b>: no GitHub só há texto ilegível e só aparecem a ti, depois de entrares. O título e a disciplina são lidos de cada ficheiro." : "";
-      $("upGo").textContent = p ? "Guardar privado" : "Publicar";
-    };
-    $("segPub").onclick = () => setMode(false);
-    $("segPriv").onclick = () => setMode(true);
-  }
-  const taken = new Set(); draft.categorias.forEach(c => c.links.forEach(l => { const sl = ownPath(l.url) || ownPdf(l.url); if (sl) taken.add(sl); }));
-  if (!replacing) {
-    $("upCat").onchange = () => $("upNewCat").classList.toggle("hidden", $("upCat").value !== "new");
-    $("upSlug").oninput = () => { slugTouched = true; };
-    $("upTitle").oninput = () => { if (!slugTouched) $("upSlug").value = slugify(($("upCat").value !== "new" ? draft.categorias[+$("upCat").value].nome + " " : "") + $("upTitle").value); };
-    $("upCat").addEventListener("change", () => $("upTitle").oninput());
-  }
-  $("upFile").onchange = async () => {
-    if (priv) { const n = $("upFile").files.length; setMsg(n ? `${n} ficheiro${n > 1 ? "s" : ""} escolhido${n > 1 ? "s" : ""}.` : "", ""); return; }
-    const f = $("upFile").files[0]; if (!f) return;
-    html = ""; pdf = null;
-    if (isPdfFile(f)) {
-      const mb = f.size / 1048576;
-      if (mb > MAX_MB) { $("upNote").innerHTML = `<span class="warn">⚠ Este PDF tem ${mb.toFixed(0)} MB — o máximo é ${MAX_MB} MB. Comprime-o primeiro (ex.: ilovepdf.com → Comprimir).</span>`; return; }
-      if (replacing && !ownPdf(link.url)) { $("upNote").innerHTML = '<span class="warn">⚠ Este item é um HTML; escolhe um ficheiro HTML.</span>'; return; }
-      pdf = new Uint8Array(await f.arrayBuffer());
-      const notes = [];
-      if (mb > 15) notes.push(`<span class="warn">⚠ ${mb.toFixed(1)} MB é grande — vai demorar a abrir no telemóvel. Se der, comprime-o.</span>`);
-      if (!replacing) {
-        const meta = guessMetaName(f.name);
-        if (!$("upTitle").value) $("upTitle").value = meta.nome;
-        const gi = data.categorias.findIndex(c => c.nome === meta.cat); if (gi >= 0) $("upCat").value = String(gi);
-        $("upTitle").oninput();
-      }
-      notes.push("✓ PDF: abre no leitor do site, com o botão “← Resumos”.");
-      $("upNote").innerHTML = notes.join("<br>");
-      return;
-    }
-    if (replacing && ownPdf(link.url)) { $("upNote").innerHTML = '<span class="warn">⚠ Este item é um PDF; escolhe um ficheiro PDF.</span>'; return; }
-    html = await f.text();
-    const notes = [];
-    risky = riskyHTML(html);
-    if (risky.length) notes.push(`<span class="warn" style="color:var(--red)">⚠ Cuidado: este ficheiro ${risky.map(esc).join("; ")}. Um HTML corre com os mesmos acessos que tu no site. Só o carregues se souberes exatamente de onde vem.</span><label class="rem"><input type="checkbox" id="upRisk"> Sei de onde vem este ficheiro e quero carregá-lo</label>`);
-    if (!/<html|<body|<!doctype/i.test(html)) notes.push('<span class="warn">⚠ Isto não parece um ficheiro HTML completo.</span>');
-    if (!replacing) {
-      let t = titleFromHTML(html);
-      // tenta adivinhar a disciplina pelo título ("Economia — Inflação…" → Economia)
-      const ft = fold(t);
-      const guess = draft.categorias.findIndex(c => ft.includes(fold(c.nome)));
-      if (guess >= 0) {
-        $("upCat").value = String(guess);
-        // tira a disciplina do início do título (já aparece na caixa)
-        const parts = t.split(/\s+[—–-]\s+/);
-        if (parts.length > 1 && fold(parts[0]).includes(fold(draft.categorias[guess].nome))) t = parts.slice(1).join(" — ");
-      }
-      if (t && !$("upTitle").value) { $("upTitle").value = t.charAt(0).toUpperCase() + t.slice(1); }
-      $("upTitle").oninput();
-    }
-    // progresso com o mesmo nome de outro resumo? (misturava o progresso dos dois)
-    const mine = storageKeys(html);
-    keyFix = null;
-    if (mine.size) {
-      setMsg("A verificar…", "");
-      const others = await existingKeys(replacing ? ownPath(link.url) : null);
-      setMsg("", "");
-      const clash = [...mine].filter(k => others.has(k));
-      if (clash.length) {
-        keyFix = clash;
-        notes.push(`<span class="warn">⚠ Este resumo guarda o progresso com o mesmo nome que “${esc(others.get(clash[0]))}”. Vou mudar esse nome automaticamente para não se misturarem.</span>`);
-      }
-    }
-    notes.push(`✓ O botão “← Resumos” e o “Continuar onde paraste” são acrescentados automaticamente.`);
-    $("upNote").innerHTML = notes.join("<br>");
-  };
-  $("modal").querySelector("form").onsubmit = async e => {
-    e.preventDefault();
-    if (priv) return uploadPrivate([...$("upFile").files], $("upNovo").checked);
-    if (!html && !pdf) return setMsg("Escolhe o ficheiro HTML ou PDF.");
-    if (html && risky.length && !($("upRisk") && $("upRisk").checked)) return setMsg("Este ficheiro tem código suspeito. Confirma que sabes de onde vem, ou não o carregues.");
-    let slug, ci;
-    if (replacing) { slug = ownPath(link.url) || ownPdf(link.url); }
-    else {
-      const title = $("upTitle").value.trim();
-      if (!title) return setMsg("Falta o título.");
-      if ($("upCat").value === "new") {
-        const n = $("upNewCat").value.trim(); if (!n) return setMsg("Falta o nome da nova disciplina.");
-        draft.categorias.push({ nome: n.toUpperCase(), links: [] }); ci = draft.categorias.length - 1;
-      } else ci = +$("upCat").value;
-      slug = slugify($("upSlug").value || title);
-      if (taken.has(slug) || RESERVED.has(slug)) return setMsg(`O endereço /${slug} já está a ser usado. Escolhe outro.`);
-    }
-    let out = pdf || prepareHTML(html);
-    if (keyFix && !pdf) for (const k of keyFix) out = out.split(`"${k}"`).join(`"${k}-${slug}"`).split(`'${k}'`).join(`'${k}-${slug}'`).split("`" + k + "`").join("`" + k + "-" + slug + "`");
-    $("upGo").disabled = true;
-    try {
-      setMsg("A enviar…", "");
-      if (!replacing) draft.categorias[ci].links.push(pdf
-        ? { nome: $("upTitle").value.trim(), url: `${location.origin}/pdf/?f=${slug}`, atalho: "", tipo: "pdf", adicionado: new Date().toISOString().slice(0, 10), ...($("upNovo").checked ? {} : { novo: false }) }
-        : { nome: $("upTitle").value.trim(), url: `${location.origin}/${slug}/`, atalho: "", adicionado: new Date().toISOString().slice(0, 10), ...($("upNovo").checked ? {} : { novo: false }) });
-      else link.atualizado = new Date().toISOString().slice(0, 10);
-      closeModal();
-      await save([{ path: pdf ? `pdfs/${slug}.pdf` : `${slug}/index.html`, content: out }], (replacing ? "Atualizar " : "Novo ") + slug);
-      if (draft) { toast("Não foi possível guardar — vê a mensagem em cima"); return; }
-      toast(replacing ? "Resumo atualizado. Aparece daqui a 1 minuto" : `Publicado em ${location.host}/${slug}. Aparece daqui a 1 minuto`);
-    } catch (err) { $("upGo").disabled = false; setMsg(err.message); }
-  };
-}
-
 // ---------- área privada (cifrada) ----------
 // privado/chave.json  = chave aleatória, cifrada com a tua password (PBKDF2 + AES-GCM)
 // privado/lista.json  = lista dos teus resumos privados, cifrada com essa chave
@@ -1170,13 +1031,13 @@ async function renderPrivate() {
   await loadPrivate();
   if (!$("privWrap")) return;
   const list = privList || [];
-  if (!list.length) { w.innerHTML = ""; return; }
+  if (!list.some(p => !p.rascunho)) { w.innerHTML = ""; return; }
   const groups = {};
-  list.forEach((p, i) => (groups[p.cat || "OUTROS"] ||= []).push([p, i]));
+  list.forEach((p, i) => { if (!p.rascunho) (groups[p.cat || "OUTROS"] ||= []).push([p, i]); });   // rascunhos só aparecem no painel
   w.innerHTML = `<h2 class="sec psec">${ICON_LOCK_S}<span>Os meus resumos</span><button class="plogout" id="plogout" title="Esconder os resumos privados (continuas com sessão)">Bloquear</button></h2>
     <div class="cols pcols">${Object.entries(groups).map(([cat, its]) => `
       <div class="col"><div class="box pbox${its.some(([p]) => isNew(p, "/privado/?r=" + p.id)) ? " hasnew" : ""}">${esc(cat)}</div><div class="links">
-        ${its.map(([p, i]) => `<a href="/privado/?r=${esc(p.id)}" data-id="p-${i}"><span class="t">${esc(p.nome)}${p.tipo === "pdf" ? '<em class="pdf">PDF</em>' : ""}${isNew(p, "/privado/?r=" + p.id) ? '<em class="new">Novo</em>' : ""}</span><svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
+        ${its.map(([p, i]) => `<a href="/privado/?r=${esc(p.id)}" data-id="p-${i}"><span class="t">${esc(p.nome)}${p.tipo ? `<em class="pdf">${esc(String(p.tipo).toUpperCase())}</em>` : ""}${isNew(p, "/privado/?r=" + p.id) ? '<em class="new">Novo</em>' : ""}</span><svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
       </div></div>`).join("")}</div>`;
   $("plogout").onclick = () => { setPLock(true); renderView(); toast("Bloqueado"); };
   // "Continuar" pode ser um resumo privado
@@ -1277,6 +1138,13 @@ function toast(t) { const el = $("toast"); el.textContent = t; el.classList.remo
 function closeModal() { $("modal").classList.add("hidden"); $("modal").innerHTML = ""; }
 function setMsg(t, cls = "err") { $("msg").innerHTML = `<span class="${cls}">${esc(t)}</span>`; }
 $("modal").addEventListener("mousedown", e => { if (e.target.id === "modal") closeModal(); });
+// o editor clássico vive em /editor.js (só é descarregado por quem o abre)
+let edLoad = null;
+function loadEditor() {
+  if (window.renderEdit) return Promise.resolve(true);
+  edLoad ||= new Promise(res => { const sc = document.createElement("script"); sc.src = "/editor.js?v=1"; sc.onload = () => res(true); sc.onerror = () => { edLoad = null; toast("Sem ligação — tenta outra vez"); res(false); }; document.head.appendChild(sc); });
+  return edLoad;
+}
 async function startEdit() {
   closeModal();
   if (token) {
@@ -1286,7 +1154,9 @@ async function startEdit() {
     } catch {}
     if (await mkFromStorage()) { try { await loadPrivate(); } catch {} }
   }
-  draft = clone(data); privDraft = privList ? clone(privList) : null; renderEdit();
+  draft = clone(data); privDraft = privList ? clone(privList) : null;
+  if (!await loadEditor()) { draft = null; privDraft = null; return; }
+  renderEdit();
 }
 
 // Admin (link no rodapé): sem sessão pede a password; com sessão mostra «Editar» e «Terminar sessão»
@@ -1296,8 +1166,8 @@ async function openPanel(from) {
   const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
   if (!window.Painel) {
     pnLoad ||= Promise.all([
-      new Promise((res, rej) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/painel.css?v=6"; l.onload = res; l.onerror = rej; document.head.appendChild(l); }),
-      new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/painel.js?v=6"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }),
+      new Promise((res, rej) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/painel.css?v=7"; l.onload = res; l.onerror = rej; document.head.appendChild(l); }),
+      new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/painel.js?v=7"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }),
     ]);
     try { await pnLoad; } catch { pnLoad = null; toast("Sem ligação — tenta outra vez"); return; }
   }

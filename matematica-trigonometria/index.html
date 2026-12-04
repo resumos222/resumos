@@ -215,8 +215,8 @@ svg .w3{stroke-width:3.2} svg .w4{stroke-width:4.5}
 <body>
 <header class="top"><div class="top-in"><h1>Matemática — Trigonometria: funções, reduções e equações</h1><p>Trigonometria: reduções, funções seno, cosseno e tangente, translações, equações e a matéria anterior. Primeiro perceber, depois resolver.</p><div class="prog" id="prog"></div><nav id="nav" aria-label="Separadores"></nav></div></header>
 <main id="main"></main>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+<script src="/katex/katex.min.js"></script>
+<script src="/katex/contrib/auto-render.min.js"></script>
 <script>
 /* ==== core.js ==== */
 'use strict';
@@ -2418,8 +2418,8 @@ VIEWS.simulado=function(){
   // se o KaTeX não carregou do primeiro CDN, tenta o segundo e volta a desenhar
   if(!(window.katex&&window.renderMathInElement)){
     const again=()=>{if(window.katex&&window.renderMathInElement)go(CUR,true)};
-    const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
-    s.onload=()=>{const a=document.createElement('script');a.src='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js';a.onload=again;document.head.appendChild(a)};
+    const s=document.createElement('script');s.src='/katex/katex.min.js';
+    s.onload=()=>{const a=document.createElement('script');a.src='/katex/contrib/auto-render.min.js';a.onload=again;document.head.appendChild(a)};
     document.head.appendChild(s);
   }
 })();

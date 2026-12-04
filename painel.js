@@ -29,7 +29,11 @@
     swap: sv('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.6M20 4v4.6h-4.6M20 12a8 8 0 0 1-13.7 5.6L4 15.4M4 20v-4.6h4.6"/>'),
     open: sv('<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'),
     trash: sv('<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>'),
-    up: sv('<path d="M12 19V5M6 11l6-6 6 6"/>', 2.2), down: sv('<path d="M12 5v14M6 13l6 6 6-6"/>', 2.2),
+    up: sv('<path d="M12 19V5M6 11l6-6 6 6"/>', 2.2),
+    drafts: sv('<path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9L14 3.5z"/><path d="M14 3.5V9h5.5M8.5 13.5h7M8.5 17h4"/>'),
+    stats: sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    eye: sv('<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'),
+    send: sv('<path d="M5 12h14M13 6l6 6-6 6"/>'), down: sv('<path d="M12 5v14M6 13l6 6 6-6"/>', 2.2),
   };
   const DOC = `<svg viewBox="0 0 36 44"><path d="M4 2h20l10 10v28a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#f5f5f7"/><path d="M24 2v8a2 2 0 0 0 2 2h8" fill="#d2d2d7"/><rect x="7" y="17" width="16" height="2.2" rx="1.1" fill="#c7c7cc"/><rect x="7" y="22" width="20" height="2.2" rx="1.1" fill="#c7c7cc"/><rect x="0" y="29" width="17" height="9" rx="2.5" fill="#fa2d48"/><text x="8.5" y="35.8" font-size="6.2" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter,Arial">PDF</text></svg>`;
 
@@ -56,7 +60,7 @@
     root.innerHTML = `
       <nav class="pn-side" aria-label="Admin">
         <div class="pn-logo" id="pnLogo" title="Admin">${LOCK(true)}</div>
-        ${nav("home", I.home, "Painel")}${nav("list", I.list, "Resumos")}${nav("cal", I.cal, "Calendário")}${nav("set", I.gear, "Definições")}
+        ${nav("home", I.home, "Painel")}${nav("list", I.list, "Resumos")}${nav("drafts", I.drafts, "Rascunhos")}${nav("stats", I.stats, "Estatísticas")}${nav("cal", I.cal, "Calendário")}${nav("set", I.gear, "Definições")}
         <div class="pn-sp"></div>
         <button class="pn-nav" data-go="site" aria-label="Ver site">${I.site}<i class="tip">Ver site</i></button>
         <button class="pn-nav" data-go="out" aria-label="Terminar sessão">${I.out}<i class="tip">Terminar sessão</i></button>
@@ -140,6 +144,7 @@
       if (k === "save") return doSave();
       if (k === "upload") return openUpload(null);
       if (k === "classic") { if (!leaveFor()) return; return startEdit(); }
+      if (k === "reindex") return reindex(g);
     });
     // arrastar ficheiros para qualquer sítio do painel
     let dc = 0;
@@ -157,7 +162,12 @@
       } else openUpload(null, fs);
     });
   }
-  const typeOf = f => isPdfFile(f) ? "PDF" : "HTML";
+  const kindOf = f => isPdfFile(f) ? "pdf" : isOfficeFile(f) ? officeExt(f) : "html";   // pdf · html · docx · pptx · xlsx · doc · ppt · xls
+  const typeOf = f => kindOf(f).toUpperCase();
+  const kindOfUrl = url => ownPdf(url) ? "pdf" : ownDoc(url) ? ownDoc(url).split(".").pop() : ownPath(url) ? "html" : "";
+  const slugOfUrl = url => ownPath(url) || ownPdf(url) || (ownDoc(url) || "").replace(/\.[a-z]+$/, "") || null;
+  const relOf = url => { try { const u = new URL(url, location.href); return u.pathname === "/pdf/" || u.pathname === "/doc/" ? u.pathname + u.search : u.pathname; } catch { return ""; } };
+  const ACCEPT_ALL = ".html,.htm,text/html,.pdf,application/pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls";
   let homePill = null;
   const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
   function leaveFor() {   // fecha o painel para abrir o editor clássico
@@ -167,10 +177,12 @@
     return true;
   }
 
-  async function doSave(extra, msg) {
+  async function doSave(extra, msg, entry) {
     const b = Q("#pnSave", root); if (!extra) b.classList.add("on");
     const snapP = privDraft;
-    await save(extra || [], msg || "Atualizar resumos");
+    const files = [...(extra || [])];
+    try { const sf = await searchFile(entry || null); if (sf) files.push(sf); } catch {}
+    await save(files, msg || "Atualizar resumos");
     if (!draft) {           // guardou
       Q("#editMsg", root).textContent = "Alterações por guardar";
       draft = clone(data); privDraft = privList ? clone(privList) : (snapP ? null : null);
@@ -179,6 +191,110 @@
       return true;
     }
     return false;           // a mensagem de erro fica na barra
+  }
+
+  // ---------- índice de pesquisa (busca.json): o que está escrito dentro de cada resumo ----------
+  // Mesmo algoritmo do gerador inicial (tools/busca.py): secções por títulos h1–h4, texto limpo, perguntas que vivem no JavaScript.
+  function sectionsHTML(src) {
+    const docx = new DOMParser().parseFromString(src, "text/html");
+    const jsTxt = [...docx.querySelectorAll("script:not([src])")].map(s => s.textContent).join(" ");
+    docx.querySelectorAll("script,style,noscript,svg,template,button,select,option,textarea").forEach(n => n.remove());
+    const secs = [["", ""]], BLOCK = /^(P|LI|DIV|TR|TD|TH|SECTION|ARTICLE|UL|OL|TABLE|DD|DT|BLOCKQUOTE|SUMMARY|BR)$/;
+    const walk = n => {
+      for (const c of n.childNodes) {
+        if (c.nodeType === 3) secs[secs.length - 1][1] += c.textContent;
+        else if (c.nodeType === 1) {
+          if (/^H[1-4]$/.test(c.tagName)) { const h = c.textContent.replace(/\s+/g, " ").trim(); if (h) secs.push([h, ""]); continue; }
+          if (BLOCK.test(c.tagName)) secs[secs.length - 1][1] += " ";
+          walk(c);
+          if (BLOCK.test(c.tagName)) secs[secs.length - 1][1] += " ";
+        }
+      }
+    };
+    if (docx.body) walk(docx.body);
+    const out = []; let parent = "";
+    for (let [h, t] of secs) {
+      t = t.replace(/\s+/g, " ").trim();
+      if (h.length >= 4) parent = h; else if (h && parent) h = parent + " · " + h;
+      if (t.length < 3 && !h) continue;
+      out.push([h.slice(0, 120), t.slice(0, 1500)]);
+    }
+    const re = /"((?:[^"\\\n]|\\.){25,400})"|'((?:[^'\\\n]|\\.){25,400})'|`([^`]{25,400})`/g, seen = new Set(), js = [];
+    for (const m of jsTxt.matchAll(re)) {
+      let v = m[1] ?? m[2] ?? m[3];
+      if (/<[^>]+>/.test(v)) v = v.replace(/<[^>]+>/g, " ");
+      v = v.replace(/\\n/g, " ").replace(/\\"/g, '"').replace(/\\'/g, "'").trim();
+      if ((v.match(/[A-Za-zÀ-ÿ]{3,}/g) || []).length >= 4 && !/(function|=>|document\.|localStorage|querySelector|\{|\}|;)/.test(v) && !seen.has(v)) { seen.add(v); js.push(v); }
+    }
+    const blob = js.join(" · ");
+    for (let i = 0; i < Math.min(blob.length, 6000); i += 1500) out.push(["Perguntas e exercícios", blob.slice(i, i + 1500)]);
+    return out.slice(0, 70);
+  }
+  async function sectionsPDF(bytes) {
+    const pdfjs = await import("/pdf/lib/pdf.min.js");
+    pdfjs.GlobalWorkerOptions.workerSrc = "/pdf/lib/pdf.worker.min.js";
+    const doc = await pdfjs.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise, out = [];
+    for (let i = 1; i <= Math.min(doc.numPages, 60); i++) {
+      const tc = await (await doc.getPage(i)).getTextContent();
+      const t = tc.items.map(x => x.str).join(" ").replace(/\s+/g, " ").trim();
+      if (t) out.push([`Página ${i}`, t.slice(0, 1500)]);
+    }
+    return out;
+  }
+  // lê um .docx/.pptx/.xlsx (são ficheiros zip) sem bibliotecas: diretório central + DecompressionStream
+  async function unzip(bytes, want) {
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), files = {};
+    let e = bytes.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) return files;
+    let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true);
+    for (let k = 0; k < n; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      const name = dec.decode(bytes.subarray(p + 46, p + 46 + nl));
+      p += 46 + nl + xl + cl;
+      if (!want(name)) continue;
+      const lnl = dv.getUint16(off + 26, true), lxl = dv.getUint16(off + 28, true), start = off + 30 + lnl + lxl, raw = bytes.subarray(start, start + csize);
+      if (method === 0) files[name] = dec.decode(raw);
+      else if (method === 8 && window.DecompressionStream) files[name] = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    }
+    return files;
+  }
+  async function sectionsOffice(bytes, kind) {
+    if (!/x$/.test(kind)) return [];
+    const xmlText = (x, tag) => [...x.matchAll(new RegExp(`<${tag}[^>]*>([^<]*)</${tag}>`, "g"))].map(m => m[1]).join(" ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/\s+/g, " ").trim();
+    if (kind === "docx") {
+      const f = await unzip(bytes, n => n === "word/document.xml"); const x = f["word/document.xml"] || "";
+      const paras = x.split(/<\/w:p>/).map(p => xmlText(p, "w:t")).filter(Boolean), out = [];
+      let cur = ["", ""];
+      for (const t of paras) { if (t.length < 80 && !/[.:;]$/.test(t) && (cur[1].length > 200 || (!cur[0] && !cur[1].trim()))) { out.push(cur); cur = [t, ""]; } else cur[1] += " " + t; }
+      out.push(cur);
+      return out.map(([h, t]) => [h.slice(0, 120), t.trim().slice(0, 1500)]).filter(s => s[0] || s[1]).slice(0, 70);
+    }
+    if (kind === "pptx") {
+      const f = await unzip(bytes, n => /^ppt\/slides\/slide\d+\.xml$/.test(n));
+      return Object.keys(f).sort((a, b) => +a.match(/\d+/)[0] - +b.match(/\d+/)[0]).map(k => {
+        const parts = f[k].split(/<\/a:p>/).map(p => xmlText(p, "a:t")).filter(Boolean);
+        return [`Diapositivo ${k.match(/\d+/)[0]}${parts[0] ? " · " + parts[0].slice(0, 80) : ""}`, parts.slice(1).join(" · ").slice(0, 1500)];
+      }).slice(0, 70);
+    }
+    const f = await unzip(bytes, n => n === "xl/sharedStrings.xml");
+    const t = xmlText(f["xl/sharedStrings.xml"] || "", "t");
+    return t ? [["Folha de cálculo", t.slice(0, 3000)]] : [];
+  }
+  async function indexEntry(kind, src, url, nome, cat) {
+    const s = kind === "html" ? sectionsHTML(src) : kind === "pdf" ? await sectionsPDF(src) : await sectionsOffice(src, kind);
+    return { u: relOf(url), n: nome, c: cat, t: kind, s };
+  }
+  // busca.json atualizado: tira o que já não existe, acerta nomes/disciplinas e junta o resumo novo
+  async function searchFile(entry) {
+    let idx = null;
+    try { const txt = await ghRead("busca.json"); idx = txt ? JSON.parse(txt) : { v: 1, r: [] }; } catch { return null; }
+    if (!idx || !Array.isArray(idx.r)) idx = { v: 1, r: [] };
+    const live = new Map(); draft.categorias.forEach(c => c.links.forEach(l => { const r = relOf(l.url); if (r && slugOfUrl(l.url)) live.set(r, { n: l.nome, c: c.nome }); }));
+    let r = idx.r.filter(e => live.has(e.u)).map(e => ({ ...e, n: live.get(e.u).n, c: live.get(e.u).c }));
+    if (entry) { r = r.filter(e => e.u !== entry.u); r.push(entry); }
+    const out = JSON.stringify({ v: 1, r }) + "\n";
+    return { path: "busca.json", content: out };
   }
 
   // ---------- secções ----------
@@ -201,6 +317,8 @@
         <section class="pn-card g-list" style="--i:4" id="pnList"></section></div>`;
     else if (sec === "list") main.innerHTML = head() + `<section class="pn-card" style="--i:0" id="pnList"></section>`;
     else if (sec === "cal") main.innerHTML = head() + `<section class="pn-card" style="--i:0;max-width:760px" id="pnCal"></section>`;
+    else if (sec === "drafts") main.innerHTML = head() + `<section class="pn-card" style="--i:0" id="pnDrafts"></section>`;
+    else if (sec === "stats") main.innerHTML = head() + `<div id="pnStatsTab"></div>`;
     else main.innerHTML = head() + setCard();
     QA("[data-roll]", main).forEach(roll);
     if (Q("#pnCal", main)) drawCal();
@@ -208,6 +326,8 @@
     if (sec === "home") { wireUp(); requestAnimationFrame(() => growBars()); loadViews(); }
     if (sec === "list") loadViews();
     if (sec === "set") wireSet();
+    if (sec === "drafts") drawDrafts();
+    if (sec === "stats") drawStatsTab();
     if (swap) { root.classList.remove("pn-swap"); void root.offsetWidth; root.classList.add("pn-swap"); setTimeout(() => root && root.classList.remove("pn-swap"), 1400); }
     updSave();
   }
@@ -219,17 +339,18 @@
 
   function head() {
     const day = new Date().toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
-    const T2 = { home: "Painel", list: "Resumos", cal: "Testes", set: "Definições" }[sec];
+    const T2 = { home: "Painel", list: "Resumos", drafts: "Rascunhos", stats: "Estatísticas", cal: "Testes", set: "Definições" }[sec];
     const sub = { home: day.charAt(0).toUpperCase() + day.slice(1), list: "As alterações só vão para o site quando carregas em Guardar",
+      drafts: "Guardados cifrados e invisíveis no site até os publicares", stats: "Visitas dos últimos 30 dias, por dia, disciplina e dia da semana",
       cal: "Guardados cifrados, só tu os vês", set: "Título, contador de visitas e sessão" }[sec];
     return `<header class="pn-head"><div class="tl"><div class="pn-logoM" id="pnLogoM">${LOCK(true)}</div><div><h1>${T2}</h1><p>${esc(sub)}</p></div></div>
       <div class="r"><button class="pn-btn" data-go="site">${I.site}<span>Ver site</span></button>${sec !== "set" ? `<button class="pn-btn pri" data-go="upload">${I.plus}<span>Carregar resumo</span></button>` : ""}</div></header>`;
   }
 
   // ---------- cartão carregar ----------
-  const upCard = () => `<div class="pn-ct"><h3>Carregar resumo</h3><span class="pn-sub">HTML ou PDF</span></div>
+  const upCard = () => `<div class="pn-ct"><h3>Carregar resumo</h3><span class="pn-sub">HTML, PDF, Word, PowerPoint, Excel</span></div>
     <div class="up-zone"><div id="upHome"></div></div>
-    <div class="up-hint">${matchMedia("(hover:none)").matches ? "HTML ou PDF, até " + MAX_MB + " MB" : "Ou larga em qualquer sítio do painel"}</div>`;
+    <div class="up-hint">${matchMedia("(hover:none)").matches ? "HTML, PDF ou Office, até " + MAX_MB + " MB" : "Ou larga em qualquer sítio do painel"}</div>`;
   function wireUp() {
     const h = Q("#upHome", main); homePill = null; if (!h) return;
     homePill = UpPill(h, { idle: matchMedia("(hover:none)").matches ? "Toca para escolher" : "Larga o ficheiro aqui" });
@@ -276,9 +397,10 @@
   function ownItems() {
     const out = [];
     (data.categorias || []).forEach(c => c.links.forEach(l => {
-      const s = ownPath(l.url), p = ownPdf(l.url);
+      const s = ownPath(l.url), p = ownPdf(l.url), d = ownDoc(l.url);
       if (s) out.push({ nome: l.nome, cat: c.nome, path: "/" + s + "/", url: l.url });
       else if (p) out.push({ nome: l.nome, cat: c.nome, path: "/pdf/" + p, url: l.url });
+      else if (d) out.push({ nome: l.nome, cat: c.nome, path: "/doc/" + d, url: l.url });
     }));
     return out;
   }
@@ -316,6 +438,82 @@
     if (s) { s.innerHTML = statsCard(); QA("[data-roll]", s).forEach(roll); }
     if (c) { c.innerHTML = chartCard(); growBars(); }
     QA(".ls-row[data-path]", main).forEach(r => { const v = V && V.per[r.dataset.path]; const el = Q(".vw", r); if (el) el.textContent = v ? fmtN(v.d30) + " visitas" : ""; });
+  }
+
+  // ---------- estatísticas ----------
+  let DAILY = null, dLoading = null, discMode = "30";
+  async function loadDaily() {
+    const code = data.contador; if (!code) return null;
+    const key = "pn-daily-" + code;
+    if (!DAILY) { try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && Date.now() - c.t < 30 * 60e3) DAILY = c.d; } catch {} }
+    if (DAILY) return DAILY;
+    if (dLoading) return dLoading;
+    dLoading = (async () => {
+      // o contador só sabe "visitas desde o dia X": as visitas de cada dia são a diferença entre dois dias seguidos
+      const days = [], now = new Date();
+      for (let k = 30; k >= 0; k--) days.push(isoOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() - k)));
+      const cum = {};
+      let i = 0;
+      const worker = async () => { while (i < days.length) { const d = days[i++];
+        try { const r = await fetch(`https://${code}.goatcounter.com/counter/TOTAL.json?start=${d}`, { cache: "no-store" }); cum[d] = r.ok ? +String((await r.json()).count ?? 0).replace(/\D/g, "") || 0 : null; } catch { cum[d] = null; } } };
+      await Promise.all(Array.from({ length: 5 }, worker));
+      if (days.every(d => cum[d] == null)) { dLoading = null; return null; }
+      const out = days.map((d, k) => ({ d, n: Math.max(0, (cum[d] || 0) - (k + 1 < days.length ? (cum[days[k + 1]] || 0) : 0)) }));
+      DAILY = out; dLoading = null;
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: out })); } catch {}
+      return out;
+    })();
+    return dLoading;
+  }
+  async function drawStatsTab() {
+    const box = Q("#pnStatsTab", main); if (!box) return;
+    if (!data.contador) { box.innerHTML = `<section class="pn-card">${statsCard()}</section>`; return; }
+    box.innerHTML = `<div class="sx-grid">
+      <section class="pn-card sx-nums" style="--i:0" id="sxNums"><div class="cal-empty">A contar as visitas</div></section>
+      <section class="pn-card sx-daily" style="--i:1" id="sxDaily"><div class="pn-ct"><h3>Visitas por dia</h3><span class="pn-sub">Últimos 30 dias · os pontos são os teus testes</span></div><div class="chart-msg">A contar</div></section>
+      <section class="pn-card sx-disc" style="--i:2" id="sxDisc"></section>
+      <section class="pn-card sx-week" style="--i:3" id="sxWeek"><div class="pn-ct"><h3>Por dia da semana</h3><span class="pn-sub">Últimas 4 semanas</span></div><div class="chart-msg">A contar</div></section></div>`;
+    await loadViews();
+    const [daily] = await Promise.all([loadDaily(), loadTests().catch(() => null)]);
+    if (!Q("#pnStatsTab", main)) return;
+    if ((V && V.err) || !daily) { box.innerHTML = `<section class="pn-card">${statsCard()}</section>`; return; }
+    // números do topo
+    const sum30 = daily.slice(1).reduce((a, x) => a + x.n, 0), best = daily.reduce((a, x) => x.n > a.n ? x : a, daily[0]);
+    const fmtD = iso => parseIso(iso).toLocaleDateString("pt-PT", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+    Q("#sxNums", box).innerHTML = `<div class="sx-row">
+      <div class="st-box"><span class="l">Visitas no total</span><b>${fmtN(V.total)}</b><span class="s">Desde que o contador existe</span></div>
+      <div class="st-box"><span class="l">Últimos 30 dias</span><b>${fmtN(sum30)}</b><span class="s">${fmtN(Math.round(sum30 / 30))} por dia, em média</span></div>
+      <div class="st-box"><span class="l">Melhor dia</span><b>${fmtN(best.n)}</b><span class="s">${esc(fmtD(best.d))}</span></div>
+      <div class="st-box"><span class="l">Hoje</span><b>${fmtN(daily[daily.length - 1].n)}</b><span class="s">Pode chegar com até 4 h de atraso</span></div></div>`;
+    // visitas por dia, com os testes marcados
+    const tests = {}; (T || []).forEach(t => (tests[t.data] ||= []).push(t));
+    const max = Math.max(1, ...daily.map(x => x.n));
+    Q("#sxDaily", box).innerHTML = `<div class="pn-ct"><h3>Visitas por dia</h3><span class="pn-sub">Últimos 30 dias${T && T.length ? " · os pontos são os teus testes" : ""}</span></div>
+      <div class="sx-days">${daily.slice(1).map(x => { const ts = tests[x.d] || [], dt = parseIso(x.d), wk = dt.getDay();
+        return `<button class="sx-d${ts.length ? " test" : ""}${x.d === todayIso() ? " today" : ""}" title="${esc(fmtD(x.d))} · ${fmtN(x.n)} visitas${ts.map(t => " · teste de " + t.disc).join("")}">
+          <span class="sx-t">${ts.map(t => `<i style="background:${colorOf(t.disc)}"></i>`).join("")}</span>
+          <span class="sx-b"><span class="sx-f" data-h="${Math.round(x.n / max * 100)}"></span></span>
+          <span class="sx-l">${wk === 1 || x.d === todayIso() ? dt.getDate() : ""}</span></button>`; }).join("")}</div>
+      <div class="ch-cap" id="sxCap"><span>Passa o rato ou toca num dia para ver as visitas</span></div>`;
+    QA(".sx-d", box).forEach(b => { const show = () => { QA(".sx-d.sel", box).forEach(x => x.classList.remove("sel")); b.classList.add("sel"); Q("#sxCap", box).innerHTML = `<b>${esc(b.title.split(" · ")[0])}</b><span>${esc(b.title.split(" · ").slice(1).join(" · "))}</span>`; }; b.onmouseenter = show; b.onclick = show; b.onfocus = show; });
+    // por dia da semana (últimas 4 semanas)
+    const wd = [0, 0, 0, 0, 0, 0, 0], names = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+    daily.slice(-28).forEach(x => { wd[(parseIso(x.d).getDay() + 6) % 7] += x.n; });
+    const wmax = Math.max(1, ...wd), wtop = wd.indexOf(Math.max(...wd));
+    Q("#sxWeek", box).innerHTML = `<div class="pn-ct"><h3>Por dia da semana</h3><span class="pn-sub">Últimas 4 semanas</span></div>
+      <div class="sx-week-bars">${wd.map((n, k) => `<div class="cbar${k === wtop && n ? " top sel" : ""}"><span class="trk"><span class="f" data-h="${Math.max(3, Math.round(n / wmax * 100))}"><span class="v">${fmtN(n)}</span></span></span><span class="lb">${names[k]}</span></div>`).join("")}</div>`;
+    drawDisc();
+    requestAnimationFrame(() => setTimeout(() => QA("#pnStatsTab [data-h]", main).forEach((f, k) => setTimeout(() => f.style.height = f.dataset.h + "%", RM() ? 0 : k * 18)), 60));
+  }
+  function drawDisc() {
+    const box = Q("#sxDisc", main); if (!box || !V || V.err) return;
+    const k = discMode === "30" ? "d30" : "all", by = {};
+    Object.values(V.per).forEach(r => { by[r.cat] = (by[r.cat] || 0) + r[k]; });
+    const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), max = Math.max(1, ...rows.map(r => r[1])), tot = rows.reduce((a, r) => a + r[1], 0) || 1;
+    box.innerHTML = `<div class="pn-ct"><h3>Por disciplina</h3><div class="seg2"><button data-dm="30" class="${discMode === "30" ? "on" : ""}">30 dias</button><button data-dm="all" class="${discMode === "all" ? "on" : ""}">Sempre</button></div></div>
+      <div class="sx-disc-list">${rows.map(([c, n]) => `<div class="sx-dr"><span class="dot" style="background:${colorOf(c)}"></span><span class="nm">${esc(nice(c))}</span>
+        <span class="bar"><span style="width:${Math.round(n / max * 100)}%;background:${colorOf(c)}"></span></span><span class="n">${fmtN(n)}</span><span class="p">${Math.round(n / tot * 100)}%</span></div>`).join("") || `<div class="cal-empty">Ainda sem visitas</div>`}</div>`;
+    QA("[data-dm]", box).forEach(b => b.onclick = () => { discMode = b.dataset.dm; drawDisc(); });
   }
 
   // ---------- calendário de testes ----------
@@ -450,17 +648,17 @@
       body = cats.map((c, ci) => {
         const rows = c.links.map((l, li) => {
           if (!hit(l.nome) && !hit(c.nome)) return "";
-          const own = ownPath(l.url), pdf = ownPdf(l.url), path = own ? "/" + own + "/" : pdf ? "/pdf/" + pdf : "";
+          const own = ownPath(l.url), pdf = ownPdf(l.url), doc = ownDoc(l.url), path = own ? "/" + own + "/" : pdf ? "/pdf/" + pdf : doc ? "/doc/" + doc : "";
           const v = V && V.per && V.per[path];
           return `<div class="ls-row" data-c="${ci}" data-l="${li}" ${path ? `data-path="${esc(path)}"` : ""}>
             <input class="nm" data-k="nome" value="${esc(l.nome)}" placeholder="Nome" aria-label="Nome">
-            ${!own && !pdf ? `<input class="pn-in url" data-k="url" value="${esc(l.url)}" placeholder="https://…" aria-label="Link">` : ""}
-            ${pdf ? '<span class="tag">PDF</span>' : ""}
+            ${!own && !pdf && !doc ? `<input class="pn-in url" data-k="url" value="${esc(l.url)}" placeholder="https://…" aria-label="Link">` : ""}
+            ${typeTag(l.url) ? `<span class="tag">${typeTag(l.url)}</span>` : ""}
             <span class="vw" title="Visitas nos últimos 30 dias">${v ? fmtN(v.d30) + " visitas" : ""}</span>
             <select class="pn-in mv" data-k="cat" aria-label="Disciplina">${opts(ci)}</select>
             ${l.url ? `<button class="nv${novoOn(l, !savedKeys().has(linkKey(l.url))) ? " on" : ""}" data-a="novo" title="Etiqueta «Novo» para quem ainda não abriu">Novo</button>` : ""}
             <button class="ib" data-a="up" title="Subir">${I.up}</button><button class="ib" data-a="down" title="Descer">${I.down}</button>
-            ${own || pdf ? `<button class="ib" data-a="rep" title="Substituir o ficheiro">${I.swap}</button>` : ""}
+            ${own || pdf || doc ? `<button class="ib" data-a="rep" title="Substituir o ficheiro">${I.swap}</button>` : ""}
             ${l.url ? `<a class="ib" href="${esc(l.url)}" target="_blank" rel="noopener" title="Abrir">${I.open}</a>` : ""}
             <button class="ib dl" data-a="del" title="Apagar">${I.trash}</button></div>`;
         }).join("");
@@ -476,8 +674,8 @@
       if (!privDraft) body = `<div class="ls-empty">Os teus resumos privados estão cifrados.<br><br><button class="pn-btn pri" data-a="p-unlock">Desbloquear</button></div>`;
       else {
         const cs = [...new Set([...draft.categorias.map(c => c.nome), ...privDraft.map(p => p.cat || "OUTROS"), "OUTROS"])];
-        body = privDraft.map((p, i) => hit(p.nome) ? `<div class="ls-row" data-p="${i}"><span class="sw" style="width:8px;height:8px;border-radius:50%;flex:none;background:${colorOf(p.cat)}"></span>
-          <input class="nm" data-k="p-nome" value="${esc(p.nome)}" aria-label="Nome">${p.tipo === "pdf" ? '<span class="tag">PDF</span>' : ""}
+        body = privDraft.map((p, i) => !p.rascunho && hit(p.nome) ? `<div class="ls-row" data-p="${i}"><span class="sw" style="width:8px;height:8px;border-radius:50%;flex:none;background:${colorOf(p.cat)}"></span>
+          <input class="nm" data-k="p-nome" value="${esc(p.nome)}" aria-label="Nome">${p.tipo ? `<span class="tag">${esc(String(p.tipo).toUpperCase())}</span>` : ""}
           <select class="pn-in mv" data-k="p-cat">${cs.map(c => `<option ${c === (p.cat || "OUTROS") ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
           <button class="nv${novoOn(p, false) ? " on" : ""}" data-a="p-novo">Novo</button>
           <a class="ib" href="/privado/?r=${esc(p.id)}" target="_blank" rel="noopener" title="Abrir">${I.open}</a>
@@ -528,6 +726,27 @@
     };
   }
 
+  async function reindex(btn) {
+    const msg = t => { const m = Q("#rxMsg", main); if (m) m.textContent = t; };
+    const items = []; data.categorias.forEach(c => c.links.forEach(l => { if (slugOfUrl(l.url)) items.push({ l, cat: c.nome }); }));
+    btn.disabled = true; const r = [], fail = [];
+    for (let i = 0; i < items.length; i++) {
+      const { l, cat } = items[i], kind = kindOfUrl(l.url), u = new URL(l.url, location.href);
+      msg(`A ler ${i + 1} de ${items.length}: ${l.nome}`);
+      try {
+        const src = kind === "html" ? u.pathname : kind === "pdf" ? `/pdfs/${ownPdf(l.url)}.pdf` : `/docs/${ownDoc(l.url)}`;
+        const res = await fetch(src, { cache: "no-store" }); if (!res.ok) throw 0;
+        const body = kind === "html" ? await res.text() : new Uint8Array(await res.arrayBuffer());
+        r.push(await indexEntry(kind, body, l.url, l.nome, cat));
+      } catch { fail.push(l.nome); }
+    }
+    msg("A guardar");
+    try {
+      await commitFiles([{ path: "busca.json", content: JSON.stringify({ v: 1, r }) + "\n" }], "Atualizar pesquisa");
+      msg(`${r.length} resumos na pesquisa.${fail.length ? ` Não consegui ler: ${fail.join(", ")}.` : ""} Fica ativo daqui a 1 minuto.`);
+    } catch (e) { msg(e.message); }
+    btn.disabled = false;
+  }
   // ---------- definições ----------
   function setCard() {
     return `<div class="set-g">
@@ -540,7 +759,10 @@
         <button class="pn-btn" data-go="out">${I.out} Terminar sessão neste aparelho</button></section>
       <section class="pn-card" style="--i:2"><div class="pn-ct"><h3>Editor clássico</h3></div>
         <p>O editor antigo, com atalhos e links tal como aparecem na página inicial.</p>
-        <button class="pn-btn" data-go="classic">Abrir editor clássico</button></section></div>`;
+        <button class="pn-btn" data-go="classic">Abrir editor clássico</button></section>
+      <section class="pn-card" style="--i:3"><div class="pn-ct"><h3>Pesquisa dentro dos resumos</h3></div>
+        <p>A barra de pesquisa da página inicial também procura no texto de cada resumo público. Atualiza sozinha quando publicas pelo painel. Se carregaste resumos por outro lado, reconstrói o índice.</p>
+        <button class="pn-btn" data-go="reindex">Reconstruir índice</button><p class="cal-msg" id="rxMsg" style="margin-top:10px"></p></section></div>`;
   }
   function wireSet() {
     const t = Q("#stT", main), c = Q("#stC", main);
@@ -556,15 +778,15 @@
   function openUpload(target, files, pick) {
     QA(".pn-sheet").forEach(s => s.remove());
     const rep = target ? draft.categorias[target.ci].links[target.li] : null;
-    U = { target, rep, html: "", pdf: null, risky: [], keyFix: null, priv: false, files: [], slugTouched: false };
+    U = { target, rep, repKind: rep ? kindOfUrl(rep.url) : "", mode: "pub", html: "", bytes: null, kind: "", risky: [], keyFix: null, files: [], slugTouched: false };
     const sh = document.createElement("div"); sh.className = "pn-sheet"; sh.dataset.up = "1";
     const cats = draft.categorias.map((c, i) => `<option value="${i}">${esc(nice(c.nome))}</option>`).join("");
     sh.innerHTML = `<div class="shbox" role="dialog" aria-modal="true">
       <div class="hd"><h3>${rep ? "Substituir resumo" : "Carregar resumo"}</h3><button class="x" id="uX" aria-label="Fechar">${I.x}</button></div>
       <div class="up-zone"><div id="uPillHost"></div></div>
       <div class="fields">
-        ${rep ? `<p class="pn-sub" style="text-align:center;margin:0">Nova versão de <b>${esc(rep.nome)}</b> — o endereço e o progresso ficam iguais.</p>` :
-          `<div class="seg3"><button class="on" id="uPub">Público</button><button id="uPriv">Só para mim</button></div>
+        ${rep ? `<p class="pn-sub" style="text-align:center;margin:0">Nova versão de <b>${esc(rep.nome)}</b>. O endereço e o progresso ficam iguais.</p>` :
+          `<div class="seg3"><button class="on" data-m="pub">Público</button><button data-m="draft">Rascunho</button><button data-m="priv">Só para mim</button></div>
           <div id="uPubF"><label class="f">Título</label><input class="pn-in" id="uTitle" placeholder="Ex.: Inflação e taxas de juro">
           <label class="f">Disciplina</label><select class="pn-in" id="uCat">${cats}<option value="new">+ Nova disciplina…</option></select>
           <input class="pn-in hidden" id="uNewCat" placeholder="Nome da nova disciplina" style="margin-top:6px">
@@ -572,31 +794,40 @@
           <label class="chk"><input type="checkbox" id="uNovo" checked> Mostrar «Novo» a quem ainda não abriu</label>`}
         <div class="note" id="uNote"></div></div>
       <div class="msg" id="uMsg"></div>
-      <div class="act"><button class="pn-btn ghost" id="uC">Cancelar</button><button class="pn-btn pri" id="uGo">${rep ? "Substituir" : "Publicar"}</button></div></div>`;
+      <div class="act"><button class="pn-btn ghost" id="uPrev" disabled style="margin-right:auto">${I.eye} Pré-visualizar</button><button class="pn-btn ghost" id="uC">Cancelar</button><button class="pn-btn pri" id="uGo">${rep ? "Substituir" : "Publicar"}</button></div></div>`;
     root.appendChild(sh);
     const fi = Q("#pnFile", root);
     const closeSh = () => { if (U && U.busy) return; sh.remove(); U = null; };
     Q("#uX", sh).onclick = closeSh; Q("#uC", sh).onclick = closeSh;
     sh.addEventListener("click", e => { if (e.target === sh) closeSh(); });
-    sh.addEventListener("keydown", e => { if (e.key === "Escape") closeSh(); });
+    sh.addEventListener("keydown", e => { if (e.key === "Escape" && !Q(".pn-prev")) closeSh(); });
     U.pill = UpPill(Q("#uPillHost", sh), { idle: matchMedia("(hover:none)").matches ? "Toca para escolher" : "Larga o ficheiro aqui" });
-    U.pill.onPick(() => { if (U.busy || U.done) return; fi.multiple = U.priv; fi.accept = rep ? (ownPdf(rep.url) ? ".pdf,application/pdf" : ".html,.htm,text/html") : ".html,.htm,text/html,.pdf,application/pdf"; fi.value = ""; fi.click(); });
+    U.pill.onPick(() => {
+      if (U.busy || U.done) return;
+      fi.multiple = U.mode === "priv";
+      fi.accept = rep ? ({ html: ".html,.htm,text/html", pdf: ".pdf,application/pdf" }[U.repKind] || "." + U.repKind) : ACCEPT_ALL;
+      fi.value = ""; fi.click();
+    });
     fi.onchange = () => { if (fi.files.length) upFiles([...fi.files]); };
     if (!rep) {
-      const setMode = p => {
-        U.priv = p; Q("#uPub", sh).classList.toggle("on", !p); Q("#uPriv", sh).classList.toggle("on", p);
-        Q("#uPubF", sh).classList.toggle("hidden", p); Q("#uGo", sh).textContent = p ? "Guardar privado" : "Publicar";
-        Q("#uNote", sh).innerHTML = p ? "Ficam cifrados com a tua password. No GitHub só há texto ilegível e só tu os vês. Podes escolher vários ficheiros de uma vez." : "";
-        if (U.files.length) upFiles(U.files);
+      const setMode = m => {
+        U.mode = m;
+        QA(".seg3 [data-m]", sh).forEach(b => b.classList.toggle("on", b.dataset.m === m));
+        Q("#uPubF", sh).classList.toggle("hidden", m === "priv");
+        Q("#uNovo", sh).closest(".chk").classList.toggle("hidden", m === "priv");
+        Q("#uGo", sh).textContent = { pub: "Publicar", draft: "Guardar rascunho", priv: "Guardar privado" }[m];
+        if (U.files.length) upFiles(m === "priv" ? U.files : U.files.slice(0, 1));
+        else Q("#uNote", sh).innerHTML = { pub: "", draft: "Fica guardado cifrado, sem aparecer no site. Publicas quando quiseres, no separador Rascunhos.", priv: "Ficam cifrados com a tua password. No GitHub só há texto ilegível e só tu os vês. Podes escolher vários ficheiros de uma vez." }[m];
       };
-      Q("#uPub", sh).onclick = () => setMode(false); Q("#uPriv", sh).onclick = () => setMode(true);
+      QA(".seg3 [data-m]", sh).forEach(b => b.onclick = () => setMode(b.dataset.m));
       Q("#uCat", sh).onchange = () => { Q("#uNewCat", sh).classList.toggle("hidden", Q("#uCat", sh).value !== "new"); autoSlug(); };
       Q("#uSlug", sh).oninput = () => { U.slugTouched = true; };
       Q("#uTitle", sh).oninput = autoSlug;
     }
     Q("#uGo", sh).onclick = publish;
+    Q("#uPrev", sh).onclick = preview;
     if (files && files.length) upFiles(files);
-    else if (pick) { fi.multiple = false; fi.value = ""; fi.click(); }
+    else if (pick) { fi.multiple = false; fi.accept = ACCEPT_ALL; fi.value = ""; fi.click(); }
   }
   function autoSlug() {
     if (U.slugTouched) return;
@@ -605,35 +836,41 @@
   }
   const uMsg = (t, ok) => { const m = Q("#uMsg"); if (m) { m.textContent = t || ""; m.classList.toggle("ok", !!ok); } };
   function pillFile(name, chip) { if (U && U.pill) U.pill.file(name, chip || "HTML"); }
+  const OFFICE_NAME = { doc: "Word", docx: "Word", ppt: "PowerPoint", pptx: "PowerPoint", xls: "Excel", xlsx: "Excel" };
   async function upFiles(fs) {
     if (!U || U.busy) return;
-    U.files = fs; U.html = ""; U.pdf = null; U.risky = []; U.keyFix = null; uMsg("");
-    const note = Q("#uNote"), rep = U.rep;
-    if (U.priv) {
+    U.files = fs; U.html = ""; U.bytes = null; U.kind = ""; U.risky = []; U.keyFix = null; uMsg("");
+    const note = Q("#uNote"), rep = U.rep, prev = Q("#uPrev"); if (prev) prev.disabled = true;
+    if (U.mode === "priv") {
       const big = fs.find(f => f.size / 1048576 > MAX_MB);
       pillFile(fs.length > 1 ? `${fs.length} ficheiros` : fs[0].name, typeOf(fs[0]));
       note.innerHTML = big ? `<span class="bad">“${esc(big.name)}” tem mais de ${MAX_MB} MB. Comprime-o primeiro.</span>` : "Vão ficar cifrados com a tua password. O título e a disciplina são lidos de cada ficheiro.";
       return;
     }
-    const f = fs[0];
-    pillFile(f.name, isPdfFile(f) ? "PDF" : "HTML");
+    const f = fs[0], kind = kindOf(f), mb = f.size / 1048576;
+    pillFile(f.name, typeOf(f));
+    if (mb > MAX_MB) { note.innerHTML = `<span class="bad">Este ficheiro tem ${mb.toFixed(0)} MB. O máximo é ${MAX_MB} MB, por isso comprime-o primeiro.</span>`; return; }
+    if (rep && kind !== U.repKind) { note.innerHTML = `<span class="bad">Este item é ${U.repKind.toUpperCase()}. Escolhe um ficheiro ${U.repKind.toUpperCase()} para o substituir.</span>`; return; }
+    U.kind = kind;
     const notes = [];
-    if (isPdfFile(f)) {
-      const mb = f.size / 1048576;
-      if (mb > MAX_MB) { note.innerHTML = `<span class="bad">Este PDF tem ${mb.toFixed(0)} MB — o máximo é ${MAX_MB} MB. Comprime-o primeiro (ex.: ilovepdf.com → Comprimir).</span>`; return; }
-      if (rep && !ownPdf(rep.url)) { note.innerHTML = '<span class="bad">Este item é um HTML; escolhe um ficheiro HTML.</span>'; return; }
-      U.pdf = new Uint8Array(await f.arrayBuffer());
-      if (mb > 15) notes.push(`<span class="warn">${mb.toFixed(1)} MB é grande — vai demorar a abrir no telemóvel.</span>`);
+    if (kind !== "html") {
+      U.bytes = new Uint8Array(await f.arrayBuffer());
+      if (mb > 15) notes.push(`<span class="warn">${mb.toFixed(1)} MB é grande e vai demorar a abrir no telemóvel.</span>`);
       if (!rep) {
         const meta = guessMetaName(f.name);
         if (!Q("#uTitle").value) Q("#uTitle").value = meta.nome;
         const gi = draft.categorias.findIndex(c => c.nome === meta.cat); if (gi >= 0) Q("#uCat").value = String(gi);
         autoSlug();
       }
-      notes.push("Abre no leitor de PDF do site, com o botão “Resumos” para voltar.");
-      note.innerHTML = notes.join("<br>"); return;
+      if (kind === "pdf") notes.push("Abre no leitor de PDF do site, com o botão “Resumos” para voltar.");
+      else {
+        notes.push(`Abre no visualizador do Office online (${OFFICE_NAME[kind]}), com um botão para descarregar. A Microsoft vai buscar o ficheiro ao site para o mostrar.`);
+        if (/^(doc|ppt|xls)$/.test(kind)) notes.push(`<span class="warn">Os ficheiros .${kind} antigos não entram na pesquisa dentro dos resumos. Se puderes, guarda como .${kind}x.</span>`);
+      }
+      note.innerHTML = notes.join("<br>");
+      if (prev) prev.disabled = false;
+      return;
     }
-    if (rep && ownPdf(rep.url)) { note.innerHTML = '<span class="bad">Este item é um PDF; escolhe um ficheiro PDF.</span>'; return; }
     const html = await f.text(); U.html = html;
     U.risky = riskyHTML(html);
     if (U.risky.length) notes.push(`<span class="bad">Cuidado: este ficheiro ${U.risky.map(esc).join("; ")}. Um HTML corre com os mesmos acessos que tu no site. Só o carregues se souberes exatamente de onde vem.</span><label class="chk"><input type="checkbox" id="upRisk"> Sei de onde vem este ficheiro e quero carregá-lo</label>`);
@@ -659,9 +896,37 @@
     }
     notes.push("O botão “Resumos” e o “Continuar onde paraste” são acrescentados sozinhos.");
     note.innerHTML = notes.join("<br>");
+    if (prev) prev.disabled = false;
   }
 
-  // progresso real (commitFiles chama window.pnProgress) + animação suave
+  // ---------- pré-visualizar antes de publicar ----------
+  async function preview() {
+    if (!U || !U.kind) return;
+    const name = U.files[0]?.name || "Pré-visualização";
+    const pv = document.createElement("div"); pv.className = "pn-prev";
+    pv.innerHTML = `<div class="pv-bar"><b></b><span class="pn-sub">Pré-visualização · ainda não está no site</span><button class="x" aria-label="Fechar">${I.x}</button></div><div class="pv-body"></div>`;
+    Q("b", pv).textContent = name;
+    root.appendChild(pv);
+    const close = () => { pv.remove(); if (pv._url) URL.revokeObjectURL(pv._url); };
+    Q(".x", pv).onclick = close;
+    pv.tabIndex = -1; pv.focus(); pv.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); close(); } });
+    const body = Q(".pv-body", pv);
+    if (U.kind === "html") {
+      // caixa isolada: sem acesso ao site nem à tua sessão
+      const fr = document.createElement("iframe");
+      fr.setAttribute("sandbox", "allow-scripts allow-forms allow-modals");
+      fr.title = name; fr.srcdoc = U.html.replace(/<script[^>]+src=["']?\/nav\.js[^>]*><\/script>/gi, "");
+      body.appendChild(fr);
+    } else if (U.kind === "pdf") {
+      body.classList.add("pv-pdf");
+      try { const { renderPdf } = await import("/pdf/viewer.js"); await renderPdf(U.bytes.slice(), name.replace(/\.pdf$/i, ""), body); }
+      catch { body.innerHTML = `<p class="pv-msg">Não foi possível mostrar este PDF.</p>`; }
+    } else {
+      body.innerHTML = `<p class="pv-msg">O ${OFFICE_NAME[U.kind]} só se consegue ver no site depois de publicado: o visualizador do Office precisa do ficheiro online.<br><br>
+        Se quiseres ver primeiro, guarda-o como <b>Rascunho</b> e descarrega-o a partir do separador Rascunhos.</p>`;
+    }
+  }
+
   // progresso suave como no vídeo: anda sempre de forma contínua (mín. ~2 s), segue o envio real e abranda perto do fim
   function startProgress() {
     const pill = U.pill;
@@ -683,42 +948,61 @@
       fail: () => { cancelAnimationFrame(raf); window.pnProgress = null; const f = U.files[0]; pill.idle(); if (f) pill.file(U.files.length > 1 ? `${U.files.length} ficheiros` : f.name, typeOf(f)); },
     };
   }
+  // ficheiro final + endereço para cada tipo
+  function outFor(kind, slug, html, bytes, keyFix) {
+    if (kind === "html") {
+      let out = prepareHTML(html);
+      if (keyFix) for (const k of keyFix) out = out.split(`"${k}"`).join(`"${k}-${slug}"`).split(`'${k}'`).join(`'${k}-${slug}'`).split("`" + k + "`").join("`" + k + "-" + slug + "`");
+      return { path: `${slug}/index.html`, content: out, url: `${location.origin}/${slug}/` };
+    }
+    if (kind === "pdf") return { path: `pdfs/${slug}.pdf`, content: bytes, url: `${location.origin}/pdf/?f=${slug}`, tipo: "pdf" };
+    return { path: `docs/${slug}.${kind}`, content: bytes, url: `${location.origin}/doc/?f=${slug}.${kind}`, tipo: kind };
+  }
+  // título / disciplina / endereço do formulário (para publicar ou guardar rascunho)
+  function formMeta() {
+    const title = Q("#uTitle").value.trim(); if (!title) return { err: "Falta o título." };
+    let catName;
+    if (Q("#uCat").value === "new") { const n = Q("#uNewCat").value.trim(); if (!n) return { err: "Falta o nome da nova disciplina." }; catName = n.toUpperCase(); }
+    else catName = draft.categorias[+Q("#uCat").value].nome;
+    const slug = slugify(Q("#uSlug").value || title);
+    if (slugTaken(slug)) return { err: `O endereço /${slug} já está a ser usado. Escolhe outro.` };
+    return { title, catName, slug, novo: Q("#uNovo").checked };
+  }
+  function slugTaken(slug, exceptDraftId) {
+    if (RESERVED.has(slug)) return true;
+    for (const c of draft.categorias) for (const l of c.links) if (slugOfUrl(l.url) === slug) return true;
+    return (privList || []).some(p => p.rascunho && p.id !== exceptDraftId && p.rascunho.slug === slug);
+  }
+  const catIndex = name => { let i = draft.categorias.findIndex(c => c.nome === name); if (i < 0) { draft.categorias.push({ nome: name, links: [] }); i = draft.categorias.length - 1; } return i; };
   async function publish() {
     if (!U || U.busy) return;
-    const sh = Q(".pn-sheet[data-up]"), rep = U.rep;
     if (!U.files.length) return uMsg("Escolhe o ficheiro primeiro.");
-    if (U.priv) return publishPrivate();
-    if (!U.html && !U.pdf) return uMsg("Este ficheiro não pode ser usado — vê o aviso em cima.");
+    if (U.mode === "priv") return publishPrivate();
+    if (!U.kind) return uMsg("Este ficheiro não pode ser usado. Vê o aviso em cima.");
     if (U.html && U.risky.length && !(Q("#upRisk") && Q("#upRisk").checked)) return uMsg("Este ficheiro tem código suspeito. Confirma que sabes de onde vem, ou não o carregues.");
-    const taken = new Set(); draft.categorias.forEach(c => c.links.forEach(l => { const s = ownPath(l.url) || ownPdf(l.url); if (s) taken.add(s); }));
-    const snap = clone(draft);
-    let slug, ci, title;
-    if (rep) slug = ownPath(rep.url) || ownPdf(rep.url);
-    else {
-      title = Q("#uTitle").value.trim(); if (!title) return uMsg("Falta o título.");
-      if (Q("#uCat").value === "new") { const n = Q("#uNewCat").value.trim(); if (!n) return uMsg("Falta o nome da nova disciplina."); draft.categorias.push({ nome: n.toUpperCase(), links: [] }); ci = draft.categorias.length - 1; }
-      else ci = +Q("#uCat").value;
-      slug = slugify(Q("#uSlug").value || title);
-      if (taken.has(slug) || RESERVED.has(slug)) { draft = snap; return uMsg(`O endereço /${slug} já está a ser usado. Escolhe outro.`); }
-    }
-    let out = U.pdf || prepareHTML(U.html);
-    if (U.keyFix && !U.pdf) for (const k of U.keyFix) out = out.split(`"${k}"`).join(`"${k}-${slug}"`).split(`'${k}'`).join(`'${k}-${slug}'`).split("`" + k + "`").join("`" + k + "-" + slug + "`");
+    if (U.mode === "draft") return saveDraft();
+    const sh = Q(".pn-sheet[data-up]"), rep = U.rep, snap = clone(draft);
+    let slug, title, catName, novo = true;
+    if (rep) { slug = slugOfUrl(rep.url); title = rep.nome; catName = draft.categorias[U.target.ci].nome; }
+    else { const m = formMeta(); if (m.err) return uMsg(m.err); ({ title, catName, slug, novo } = m); }
+    const o = outFor(U.kind, slug, U.html, U.bytes, U.keyFix);
     const today = new Date().toISOString().slice(0, 10);
-    if (!rep) draft.categorias[ci].links.push(U.pdf
-      ? { nome: title, url: `${location.origin}/pdf/?f=${slug}`, atalho: "", tipo: "pdf", adicionado: today, ...(Q("#uNovo").checked ? {} : { novo: false }) }
-      : { nome: title, url: `${location.origin}/${slug}/`, atalho: "", adicionado: today, ...(Q("#uNovo").checked ? {} : { novo: false }) });
-    else { const L = draft.categorias[U.target.ci].links[U.target.li]; L.atualizado = today; }
+    if (!rep) draft.categorias[catIndex(catName)].links.push({ nome: title, url: o.url, atalho: "", ...(o.tipo ? { tipo: o.tipo } : {}), adicionado: today, ...(novo ? {} : { novo: false }) });
+    else draft.categorias[U.target.ci].links[U.target.li].atualizado = today;
     U.busy = true; sh.classList.add("busy"); uMsg(""); QA(".act button", sh).forEach(b => b.disabled = true);
     const pr = startProgress();
-    const ok = await doSave([{ path: U.pdf ? `pdfs/${slug}.pdf` : `${slug}/index.html`, content: out }], (rep ? "Atualizar " : "Novo ") + slug);
+    let entry = null; try { entry = await indexEntry(U.kind, U.html || U.bytes, o.url, title, catName); } catch {}
+    const ok = await doSave([{ path: o.path, content: o.content }], (rep ? "Atualizar " : "Novo ") + slug, entry);
     if (!ok) {
       pr.fail(); U.busy = false; sh.classList.remove("busy"); QA(".act button", sh).forEach(b => b.disabled = false);
       draft = snap; render(false); updSave();
       uMsg(Q("#editMsg").textContent || "Não foi possível publicar."); return;
     }
     await pr.finish(rep ? "Atualizado" : "Publicado"); window.pnProgress = null;
-    success( rep ? "Resumo atualizado. Aparece no site daqui a 1 minuto" : `Publicado em ${location.host}/${slug}. Aparece daqui a 1 minuto`);
+    success(rep ? "Resumo atualizado. Aparece no site daqui a 1 minuto" : `Publicado em ${location.host}/${slug}. Aparece daqui a 1 minuto`);
   }
+  const newId = () => b64e(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g, c => ({ "+": "a", "/": "b", "=": "" }[c]));
+  async function encFile(kind, html, bytes) { return JSON.stringify(kind === "html" ? await encMK(html) : await encMK(bytes, kind)) + "\n"; }
   async function publishPrivate() {
     const sh = Q(".pn-sheet[data-up]"), fs = U.files;
     if (fs.some(f => f.size / 1048576 > MAX_MB)) return uMsg(`Há um ficheiro com mais de ${MAX_MB} MB.`);
@@ -727,36 +1011,119 @@
     sh.classList.add("busy"); uMsg("");
     const pr = startProgress();
     try {
-      const list = clone((await loadPrivate()) || []), out = [], today = new Date().toISOString().slice(0, 10), novo = Q("#uNovo").checked;
+      const list = clone((await loadPrivate()) || []), out = [], today = new Date().toISOString().slice(0, 10);
       for (const f of fs) {
-        const id = b64e(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g, c => ({ "+": "a", "/": "b", "=": "" }[c]));
-        if (isPdfFile(f)) {
-          const meta = guessMetaName(f.name);
-          out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(new Uint8Array(await f.arrayBuffer()), "pdf")) + "\n" });
-          list.push({ id, nome: meta.nome, cat: meta.cat, tipo: "pdf", adicionado: today, ...(novo ? {} : { novo: false }) });
-        } else {
+        const id = newId(), kind = kindOf(f);
+        if (kind === "html") {
           const raw = prepareHTML(await f.text()), meta = guessMeta(raw);
-          out.push({ path: `privado/${id}.json`, content: JSON.stringify(await encMK(raw)) + "\n" });
-          list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: today, ...(novo ? {} : { novo: false }) });
+          out.push({ path: `privado/${id}.json`, content: await encFile("html", raw) });
+          list.push({ id, nome: meta.nome, cat: meta.cat, adicionado: today });
+        } else {
+          const meta = guessMetaName(f.name);
+          out.push({ path: `privado/${id}.json`, content: await encFile(kind, null, new Uint8Array(await f.arrayBuffer())) });
+          list.push({ id, nome: meta.nome, cat: meta.cat, tipo: kind, adicionado: today });
         }
       }
       out.push(await privListFile(list));
       await commitFiles(out, "Atualizar");
-      const hadEdits = privDraft && privList && JSON.stringify(privDraft) !== JSON.stringify(privList);
-      privListSaved(list);
-      if (!hadEdits) privDraft = clone(list); else privDraft.push(...list.filter(x => !privDraft.some(y => y.id === x.id)));
+      mergePrivate(list);
       await pr.finish("Guardado"); window.pnProgress = null;
-      success( `${fs.length} resumo${fs.length > 1 ? "s" : ""} privado${fs.length > 1 ? "s" : ""} guardado${fs.length > 1 ? "s" : ""}`);
+      success(`${fs.length} resumo${fs.length > 1 ? "s" : ""} privado${fs.length > 1 ? "s" : ""} guardado${fs.length > 1 ? "s" : ""}`);
       if (sec === "list") drawList();
     } catch (err) {
       pr.fail(); U.busy = false; sh.classList.remove("busy"); QA(".act button", sh).forEach(b => b.disabled = false); uMsg(err.message);
     }
+  }
+  function mergePrivate(list) {   // a lista privada mudou no GitHub: junta com o que estás a editar
+    const hadEdits = privDraft && privList && JSON.stringify(privDraft) !== JSON.stringify(privList);
+    privListSaved(list);
+    if (!hadEdits || !privDraft) privDraft = clone(list);
+    else { privDraft = privDraft.filter(x => list.some(y => y.id === x.id)); privDraft.push(...clone(list.filter(x => !privDraft.some(y => y.id === x.id)))); }
+  }
+  // ---------- rascunhos ----------
+  async function saveDraft() {
+    const sh = Q(".pn-sheet[data-up]"), m = formMeta(); if (m.err) return uMsg(m.err);
+    U.busy = true; QA(".act button", sh).forEach(b => b.disabled = true);
+    try { await ensureMK(); closeModal(); } catch (e) { U.busy = false; QA(".act button", sh).forEach(b => b.disabled = false); return uMsg(e.message === "cancelado" ? "" : e.message); }
+    sh.classList.add("busy"); uMsg("");
+    const pr = startProgress();
+    try {
+      const list = clone((await loadPrivate()) || []), id = newId(), today = new Date().toISOString().slice(0, 10);
+      const html = U.kind === "html" ? outFor("html", m.slug, U.html, null, U.keyFix).content : null;
+      list.push({ id, nome: m.title, cat: m.catName, ...(U.kind !== "html" ? { tipo: U.kind } : {}), adicionado: today, rascunho: { slug: m.slug, novo: m.novo } });
+      await commitFiles([{ path: `privado/${id}.json`, content: await encFile(U.kind, html, U.bytes) }, await privListFile(list)], "Rascunho");
+      mergePrivate(list);
+      await pr.finish("Guardado"); window.pnProgress = null;
+      success("Rascunho guardado. Publicas no separador Rascunhos");
+      if (sec === "drafts") drawDrafts();
+    } catch (err) {
+      pr.fail(); U.busy = false; sh.classList.remove("busy"); QA(".act button", sh).forEach(b => b.disabled = false); uMsg(err.message);
+    }
+  }
+  function drawDrafts() {
+    const box = Q("#pnDrafts", main); if (!box) return;
+    const nDr = privList ? privList.filter(p => p.rascunho).length : 0;
+    const top = `<div class="pn-ct"><h3>${privList ? (nDr ? `${nDr} por publicar` : "Nenhum rascunho") : "Rascunhos"}</h3><button class="pn-btn" data-go="upload">${I.plus}<span>Novo rascunho</span></button></div>`;
+    if (!privList && !authGet("go-mk") && !MK) {
+      box.innerHTML = top + `<div class="ls-empty">Os rascunhos estão cifrados com a tua password.<br><br><button class="pn-btn pri" id="drUnlock">Desbloquear</button></div>`;
+      Q("#drUnlock", box).onclick = async () => { try { await ensureMK(); closeModal(); await loadPrivate(); privDraft = privList ? clone(privList) : []; drawDrafts(); } catch {} };
+      return;
+    }
+    if (!privList) { box.innerHTML = top + `<div class="ls-empty">A abrir</div>`; loadPrivate().then(() => { if (!privDraft && privList) privDraft = clone(privList); drawDrafts(); }).catch(() => {}); return; }
+    const ds = privList.filter(p => p.rascunho);
+    box.innerHTML = top + (ds.length ? ds.map(p => `<div class="dr-row" data-id="${esc(p.id)}">
+        <span class="dot" style="background:${colorOf(p.cat)}"></span>
+        <div class="dr-tx"><b>${esc(p.nome)}</b><span>${esc(nice(p.cat))} · ${esc(location.host)}/${esc(p.rascunho.slug)} · ${esc(p.adicionado || "")}</span></div>
+        <span class="tag">${esc((p.tipo || "html").toUpperCase())}</span>
+        <a class="pn-btn ghost" href="/privado/?r=${esc(p.id)}" target="_blank" rel="noopener">${/^(docx?|pptx?|xlsx?)$/.test(p.tipo || "") ? "Descarregar" : "Pré-visualizar"}</a>
+        <button class="pn-btn pri" data-dr="pub">${I.send}<span>Publicar</span></button>
+        <button class="ib dl" data-dr="del" title="Apagar rascunho">${I.trash}</button></div>`).join("")
+      : `<div class="ls-empty">Não tens rascunhos. Ao carregar um resumo, escolhe «Rascunho» para o guardares sem aparecer no site.</div>`) +
+      `<div class="cal-msg" id="drMsg" style="margin-top:12px"></div>`;
+    try { const m = {}; privList.forEach(x => m[x.id] = x.nome); sessionStorage.setItem("go-ptitles", JSON.stringify(m)); } catch {}
+    QA("[data-dr]", box).forEach(b => b.onclick = () => { const p = privList.find(x => x.id === b.closest(".dr-row").dataset.id); if (b.dataset.dr === "pub") publishDraft(p, b); else deleteDraft(p, b); });
+  }
+  const drMsg = t => { const m = Q("#drMsg", main); if (m) m.textContent = t || ""; };
+  async function publishDraft(p, btn) {
+    if (dirty()) { drMsg("Tens alterações por guardar nos resumos. Guarda ou descarta primeiro."); return; }
+    if (slugTaken(p.rascunho.slug, p.id)) { drMsg(`O endereço /${p.rascunho.slug} já está a ser usado por outro resumo.`); return; }
+    if (!confirm(`Publicar “${p.nome}” em ${location.host}/${p.rascunho.slug}?`)) return;
+    QA("[data-dr]", main).forEach(b => b.disabled = true); drMsg("A publicar…");
+    const before = privList;
+    try {
+      await mkFromStorage();
+      const enc = JSON.parse(await ghRead(`privado/${p.id}.json`) || "null"); if (!enc) throw new Error("O rascunho já não existe no GitHub.");
+      const bytes = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(enc.iv) }, MK, b64d(enc.ct)));
+      const kind = enc.t || "html", html = kind === "html" ? dec.decode(bytes) : null;
+      const o = outFor(kind, p.rascunho.slug, html, bytes, null);
+      draft.categorias[catIndex(p.cat)].links.push({ nome: p.nome, url: o.url, atalho: "", ...(o.tipo ? { tipo: o.tipo } : {}), adicionado: new Date().toISOString().slice(0, 10), ...(p.rascunho.novo === false ? { novo: false } : {}) });
+      const rest = privList.filter(x => x.id !== p.id);
+      privList = rest; privDraft = clone(rest);   // o save() não volta a perguntar pelo ficheiro privado: tiramo-lo aqui
+      let entry = null; try { entry = await indexEntry(kind, html || bytes, o.url, p.nome, p.cat); } catch {}
+      const ok = await doSave([{ path: o.path, content: o.content }, { path: `privado/${p.id}.json`, remove: true }, await privListFile(rest)], "Publicar " + p.rascunho.slug, entry);
+      if (!ok) throw new Error(Q("#editMsg").textContent || "Não foi possível publicar.");
+      toast(`Publicado em ${location.host}/${p.rascunho.slug}. Aparece daqui a 1 minuto`);
+    } catch (err) {
+      privList = before; privDraft = clone(before); draft = clone(data); updSave();
+      drawDrafts(); drMsg(err.message);
+    }
+  }
+  async function deleteDraft(p) {
+    if (!confirm(`Apagar o rascunho “${p.nome}”? Não dá para desfazer.`)) return;
+    QA("[data-dr]", main).forEach(b => b.disabled = true); drMsg("A apagar…");
+    try {
+      await mkFromStorage();
+      const rest = privList.filter(x => x.id !== p.id);
+      await commitFiles([{ path: `privado/${p.id}.json`, remove: true }, await privListFile(rest)], "Apagar rascunho");
+      mergePrivate(rest); drawDrafts(); toast("Rascunho apagado");
+    } catch (err) { drawDrafts(); drMsg(err.message); }
   }
   function success(msg) {
     QA(".pn-sheet .act button").forEach(b => b.disabled = true);
     toast(msg);
     setTimeout(() => { Q(".pn-sheet[data-up]")?.remove(); U = null; }, 1700);
   }
+
 
   // ---------- animação de entrada (cópia da "Dashboard V22") ----------
   // 1) ecrã escuro com o cadeado ao centro e o nome por baixo  2) o cadeado abre-se
@@ -853,13 +1220,16 @@
   const ICON_CLOUD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 18.2A4.6 4.6 0 0 1 6.6 9a6 6 0 0 1 11.3 1.5 3.9 3.9 0 0 1-.6 7.7"/><path d="M12 12.4v8.2M9 15.2l3-3 3 3"/></svg>';
   // ícone do ficheiro: PDF (linhas de texto + etiqueta vermelha) ou HTML (</> + etiqueta azul)
   const fileSvg = t => {
-    const html = t === "HTML";
+    t = String(t || "PDF").toUpperCase();
     const paper = `<path d="M5 1.5h21l12.5 12.5v33.5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-43a3 3 0 0 1 3-3z" fill="var(--upg-doc)" stroke="var(--upg-docline)"/><path d="M26 1.5v9.5a3 3 0 0 0 3 3h9.5" fill="var(--upg-docfold)"/>`;
-    const body = html
-      ? `<path d="M15.5 15.5l-5.5 5.5 5.5 5.5M24.5 15.5l5.5 5.5-5.5 5.5M22 13.5l-4 15" fill="none" stroke="var(--upg-docbar)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-         <rect x="5.5" y="36" width="26" height="10" rx="2.6" fill="var(--upg-tag-html)"/><text x="18.5" y="43.3" font-size="6.1" font-weight="800" text-anchor="middle" fill="#fff" font-family="-apple-system,Inter,Arial">HTML</text>`
-      : `<rect x="8" y="12" width="15" height="2.6" rx="1.3" fill="var(--upg-docbar)"/><rect x="8" y="18" width="20" height="2.6" rx="1.3" fill="var(--upg-docbar)"/><rect x="8" y="24" width="17" height="2.6" rx="1.3" fill="var(--upg-docbar)"/>
-         <rect x="8" y="36" width="19" height="10" rx="2.6" fill="var(--upg-tag-pdf)"/><text x="17.5" y="43.3" font-size="6.6" font-weight="800" text-anchor="middle" fill="#fff" font-family="-apple-system,Inter,Arial">PDF</text>`;
+    const tag = (label, color) => { const w = label.length > 3 ? 27 : 20; return `<rect x="${19 - w / 2}" y="36" width="${w}" height="10" rx="2.6" fill="${color}"/><text x="19" y="43.3" font-size="${label.length > 3 ? 6 : 6.6}" font-weight="800" text-anchor="middle" fill="#fff" font-family="-apple-system,Inter,Arial">${label}</text>`; };
+    const lines = `<rect x="8" y="12" width="15" height="2.6" rx="1.3" fill="var(--upg-docbar)"/><rect x="8" y="18" width="20" height="2.6" rx="1.3" fill="var(--upg-docbar)"/><rect x="8" y="24" width="17" height="2.6" rx="1.3" fill="var(--upg-docbar)"/>`;
+    let body;
+    if (t === "HTML") body = `<path d="M15.5 15.5l-5.5 5.5 5.5 5.5M24.5 15.5l5.5 5.5-5.5 5.5M22 13.5l-4 15" fill="none" stroke="var(--upg-docbar)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` + tag("HTML", "var(--upg-tag-html)");
+    else if (/^PPT/.test(t)) body = `<rect x="7.5" y="12" width="23" height="15" rx="2" fill="none" stroke="var(--upg-docbar)" stroke-width="2.2"/><rect x="11" y="16" width="9" height="2.4" rx="1.2" fill="var(--upg-docbar)"/><rect x="11" y="21" width="13" height="2.4" rx="1.2" fill="var(--upg-docbar)"/>` + tag(t, "var(--upg-tag-ppt)");
+    else if (/^XLS/.test(t)) body = `<path d="M7.5 12.5h23v15h-23zM7.5 17.5h23M7.5 22.5h23M15 12.5v15M22.5 12.5v15" fill="none" stroke="var(--upg-docbar)" stroke-width="1.8"/>` + tag(t, "var(--upg-tag-xls)");
+    else if (/^DOC/.test(t)) body = lines + `<rect x="8" y="30" width="12" height="2.6" rx="1.3" fill="var(--upg-docbar)"/>`.slice(0, 0) + tag(t, "var(--upg-tag-doc)");
+    else body = lines + tag("PDF", "var(--upg-tag-pdf)");
     return `<svg viewBox="0 0 40 52">${paper}${body}</svg>`;
   };
   const H = 60, R = H / 2, SEG = 60, RB = 18;   // altura, raio, segmento da nuvem, raio da "gota" que estica
