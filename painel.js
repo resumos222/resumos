@@ -194,8 +194,14 @@
   }
 
   // ---------- índice de pesquisa (busca.json): o que está escrito dentro de cada resumo ----------
-  // Mesmo algoritmo do gerador inicial (tools/busca.py): secções por títulos h1–h4, texto limpo, perguntas que vivem no JavaScript.
-  function sectionsHTML(src) {
+  // Mesmo algoritmo de .claude/tools/busca.py (se mudares um, muda o outro):
+  // 1) HTML da página, secções pelos títulos h1–h4; 2) strings do JavaScript (a matéria dos resumos-app vive aí):
+  //    as que têm HTML são lidas como HTML, com o título da lição; as outras vão para «Perguntas e exercícios»;
+  // 3) secções longas divididas em pedaços de 1500 caracteres, teto de ~80 KB por resumo.
+  const IX = { CHUNK: 1500, CAP: 80000, NEAR: 2000, TITLES: new Set(["t", "title", "titulo", "nome", "name"]),
+    CODE: /\bfunction\b|=>|document\.|localStorage|querySelector|getElementById|innerHTML|\$\{/, CSS: /[a-z-]+:\s*[^;:]+;|\d+px\b/,
+    TAG: /<[a-zA-Z/!][^>]*>/, WORD: /[A-Za-zÀ-ÿ]{3,}/g };
+  function htmlSecs(src) {
     const docx = new DOMParser().parseFromString(src, "text/html");
     const jsTxt = [...docx.querySelectorAll("script:not([src])")].map(s => s.textContent).join(" ");
     docx.querySelectorAll("script,style,noscript,svg,template,button,select,option,textarea").forEach(n => n.remove());
@@ -212,23 +218,96 @@
       }
     };
     if (docx.body) walk(docx.body);
-    const out = []; let parent = "";
-    for (let [h, t] of secs) {
-      t = t.replace(/\s+/g, " ").trim();
+    return [secs.map(([h, t]) => [h.replace(/\s+/g, " ").trim(), t.replace(/\s+/g, " ").trim()]), jsTxt];
+  }
+  // strings literais do JavaScript: [posição, chave antes da string, valor, template com etiqueta]; nos templates, ${...} é saltado
+  function jsStrings(js) {
+    const out = [], n = js.length;
+    const keyAt = i => { const m = /([A-Za-z_$][\w$]*)\s*:\s*$/.exec(js.slice(Math.max(0, i - 40), i)); return m ? m[1] : ""; };
+    const readQuoted = (i, q) => {
+      let j = i + 1, buf = "";
+      while (j < n) {
+        const c = js[j];
+        if (c === "\\" && j + 1 < n) { buf += js.slice(j, j + 2); j += 2; continue; }
+        if (c === "\n") return [null, i + 1];
+        if (c === q) return [buf, j + 1];
+        buf += c; j++;
+      }
+      return [null, i + 1];
+    };
+    const readTemplate = i => {
+      let j = i + 1, buf = "";
+      while (j < n) {
+        const c = js[j];
+        if (c === "\\" && j + 1 < n) { buf += js.slice(j, j + 2); j += 2; continue; }
+        if (c === "`") return [buf, j + 1];
+        if (c === "$" && j + 1 < n && js[j + 1] === "{") { j = scan(j + 2, true); buf += " "; continue; }
+        buf += c; j++;
+      }
+      return [buf, n];
+    };
+    const scan = (i, inexpr) => {
+      let depth = 0;
+      while (i < n) {
+        const c = js[i];
+        if (c === "/" && js[i + 1] === "/") { const k = js.indexOf("\n", i); i = k < 0 ? n : k; continue; }
+        if (c === "/" && js[i + 1] === "*") { const k = js.indexOf("*/", i + 2); i = k < 0 ? n : k + 2; continue; }
+        if (c === "'" || c === '"') { const [v, e] = readQuoted(i, c); if (v !== null) out.push([i, keyAt(i), v, false]); i = e; continue; }
+        if (c === "`") { const tagged = i > 0 && /[\w$]/.test(js[i - 1]), k = keyAt(i), [v, e] = readTemplate(i); out.push([i, k, v, tagged]); i = e; continue; }
+        if (inexpr) { if (c === "{") depth++; else if (c === "}") { if (depth === 0) return i + 1; depth--; } }
+        i++;
+      }
+      return i;
+    };
+    scan(0, false);
+    return out;
+  }
+  const unesc = v => v.replace(/\\(.)/g, (m, c) => "ntr".includes(c) ? " " : c);
+  function chunks(t, n = IX.CHUNK) {
+    const out = [];
+    while (t.length > n) { let k = t.lastIndexOf(" ", n - 1); if (k < Math.floor(n / 2)) k = n; out.push(t.slice(0, k)); t = t.slice(k).trimStart(); }
+    out.push(t); return out;
+  }
+  const nWords = t => (t.match(IX.WORD) || []).length;
+  function sectionsHTML(src) {
+    const [base, js] = htmlSecs(src), secs = [];
+    let parent = "";
+    for (let [h, t] of base) {
       if (h.length >= 4) parent = h; else if (h && parent) h = parent + " · " + h;
       if (t.length < 3 && !h) continue;
-      out.push([h.slice(0, 120), t.slice(0, 1500)]);
+      secs.push([h, t]);
     }
-    const re = /"((?:[^"\\\n]|\\.){25,400})"|'((?:[^'\\\n]|\\.){25,400})'|`([^`]{25,400})`/g, seen = new Set(), js = [];
-    for (const m of jsTxt.matchAll(re)) {
-      let v = m[1] ?? m[2] ?? m[3];
-      if (/<[^>]+>/.test(v)) v = v.replace(/<[^>]+>/g, " ");
-      v = v.replace(/\\n/g, " ").replace(/\\"/g, '"').replace(/\\'/g, "'").trim();
-      if ((v.match(/[A-Za-zÀ-ÿ]{3,}/g) || []).length >= 4 && !/(function|=>|document\.|localStorage|querySelector|\{|\}|;)/.test(v) && !seen.has(v)) { seen.add(v); js.push(v); }
+    let title = "", tpos = -1; const inner = [], qs = [];
+    for (let [pos, k, v, tagged] of jsStrings(js)) {
+      if (!tagged) v = unesc(v);
+      v = v.trim();
+      if (IX.TAG.test(v)) {
+        const ttl = pos - tpos <= IX.NEAR ? title : "";   // o título só vale para a matéria logo a seguir
+        for (let [h, t] of htmlSecs(v)[0]) {
+          if (nWords(t) < 6 || IX.CODE.test(t) || IX.CSS.test(t)) continue;
+          h = ttl && h && h !== ttl ? ttl + " · " + h : h || ttl;
+          inner.push([h, t]);
+        }
+      } else {
+        v = v.replace(/\s+/g, " ");
+        if (IX.TITLES.has(k) && v.length >= 3 && v.length <= 120) { title = v; tpos = pos; }
+        if (v.length >= 25 && nWords(v) >= 4 && !IX.CODE.test(v) && !IX.CSS.test(v)) qs.push(v);
+      }
     }
-    const blob = js.join(" · ");
-    for (let i = 0; i < Math.min(blob.length, 6000); i += 1500) out.push(["Perguntas e exercícios", blob.slice(i, i + 1500)]);
-    return out.slice(0, 70);
+    const uq = [...new Set(qs)];
+    if (uq.length) inner.push(["Perguntas e exercícios", uq.join(" · ")]);
+    const out = [], seen = new Set(); let size = 0;
+    for (let [h, t] of [...secs, ...inner]) {
+      h = h.slice(0, 120);
+      for (const c of chunks(t)) {
+        if (!c && !h) continue;
+        if (c && seen.has(c)) continue;
+        seen.add(c);
+        if (size + h.length + c.length > IX.CAP) return out;
+        size += h.length + c.length; out.push([h, c]);
+      }
+    }
+    return out;
   }
   async function sectionsPDF(bytes) {
     const pdfjs = await import("/pdf/lib/pdf.min.js");
