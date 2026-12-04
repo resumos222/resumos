@@ -32,7 +32,7 @@ Formato `vMAJOR.MINOR.PATCH`, numa linha do `index.html`: `const SITE_VERSION = 
 | Funcionalidade nova | v1.0.3 → v1.1.0 | algo novo (patch volta a 0) |
 | Reformulação | v1.4.2 → v2.0.0 | mudança grande da plataforma |
 
-Estado atual publicado: **v1.0.1** (4 dez 2026); v1.1.0 no branch `v1.1.0`, por juntar ao main. Documento com o resumo da v1 e o roadmap (atualizado com o estado das versões): https://claude.ai/artifact/XfVTEj8VbcpWwF9hD8hKvi
+Estado atual publicado: **v1.1.0** (4 dez 2026). Documento com o resumo da v1 e o roadmap (atualizado com o estado das versões): https://claude.ai/artifact/XfVTEj8VbcpWwF9hD8hKvi
 
 ## Design (regras do dono)
 
@@ -100,7 +100,7 @@ O dono fez uma auditoria; confirmámos no código. Ordem combinada:
 5. **Privacidade**: alojar as fontes Atkinson Hyperlegible e Bricolage Grotesque (ainda vêm do Google Fonts em 7 resumos: economia-formulas, economia-pib, economia-contabilidade, economia-multiplas, economia-teste-modelo, geografia-pac-subsolo, matematica-trigonometria) e reescrever `privacidade/` sem «não recolhe dados pessoais» absoluto e sem a menção ao cdnjs (já não é usado).
 6. Opcional: testes automáticos de acessibilidade (axe) e rede lenta.
 
-**v1.1.0 — percurso de estudo** — feito no branch `v1.1.0` (4 dez 2026). O dono pediu **ícones** (não texto): pequenos, só traço, cinzentos.
+**v1.1.0 — percurso de estudo** — publicada a 4 dez 2026. O dono pediu **ícones** (não texto): pequenos, só traço, cinzentos.
 - Campo `estudo` em cada link do `links.json`: `["a","p","s"]` (Aprender = livro, Praticar = lápis, Simular = cronómetro). `ETAPAS`, `etapasHTML`, `etapasLegend` no `index.html`; um módulo com os três fica um pouco mais claro (`.et.full`) e diz «Módulo completo» no `aria-label`. Legenda discreta ao lado de «Disciplinas».
 - Painel: três botões com ícone em cada linha da lista (`etapaBtns`, `toggleEtapa`) e no formulário de carregar (`#uEt`); passa pelos rascunhos (`rascunho.estudo`). A classificação inicial das 21 fichas foi um palpite a partir do nome/conteúdo — o dono ajusta no painel.
 - Pesquisa tolerante a gralhas: `fixQuery` troca uma palavra que não existe em lado nenhum pela mais parecida do vocabulário (títulos + `busca.json`), 1 erro até 6 letras, 2 a partir de 7, também no início da palavra; mostra «A mostrar resultados para …». Só a barra grande; a lupa dentro do resumo não tem.
