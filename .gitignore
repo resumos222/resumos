@@ -1,0 +1,19 @@
+# cópias locais da configuração do Claude Code
+claude-code-setup.zip
+claude-code-setup/
+
+# resultados dos testes (screenshots, vídeos) e cache do Python
+.claude/tests/u/
+__pycache__/
+*.pyc
+
+# definições locais do Claude Code (podem ter permissões/caminhos da máquina)
+.claude/settings.local.json
+
+# ficheiros temporários do sistema / editores
+*.tmp
+*.log
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

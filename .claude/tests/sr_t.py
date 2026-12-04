@@ -1,0 +1,36 @@
+import os
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"adm_base.py"),encoding="utf-8").read())
+import json
+R={}
+def ok(k,v): R[k]=v; print(("PASS " if v else "FAIL ")+k)
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    for name,vp,mob in ([("desk",{"width":1440,"height":900},False),("mob",{"width":390,"height":844},True)]):
+        ctx=b.new_context(viewport=vp,is_mobile=mob,has_touch=mob,service_workers="block",device_scale_factor=2)
+        ctx.route("**/*",lambda r: r.fulfill(status=200,body="{}") if "goatcounter" in r.request.url else g.handle(r))
+        pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:150]))
+        pg.goto("https://resumos.eu/"); pg.wait_for_selector("#q"); pg.wait_for_timeout(500)
+        ok(f"{name} no corner lupa", pg.locator("#fs").count()==0)
+        pg.click("#q"); pg.keyboard.type("seno"); pg.wait_for_timeout(900)
+        ok(f"{name} fichas first", pg.locator("#sr .srg").first.inner_text().startswith("Fichas"))
+        ok(f"{name} inside results", pg.locator("#sr .sri.c").count()>0)
+        pg.screenshot(path=f"u/sr_{name}_seno.png")
+        pg.fill("#q","inflação deflação"); pg.wait_for_timeout(700); pg.screenshot(path=f"u/sr_{name}_infl.png")
+        pg.fill("#q","xyzqwe"); pg.wait_for_timeout(500)
+        ok(f"{name} nothing found no google", "Nada encontrado" in pg.inner_text("#sr") and "google.com/search" not in pg.content())
+        pg.keyboard.press("Enter"); pg.wait_for_timeout(500); ok(f"{name} enter stays", pg.url.startswith("https://resumos.eu/"))
+        pg.fill("#q","pib"); pg.wait_for_timeout(600); pg.keyboard.press("ArrowDown"); pg.keyboard.press("Enter"); pg.wait_for_timeout(1500)
+        ok(f"{name} enter opens ficha", "pib" in pg.url)
+        # procurar dentro do resumo
+        pg.wait_for_selector("#rz-find .rz-fb"); pg.screenshot(path=f"u/sr_{name}_rz0.png")
+        pg.click("#rz-find .rz-fb"); pg.wait_for_timeout(700); pg.keyboard.type("despesa"); pg.wait_for_timeout(600)
+        c=pg.inner_text("#rz-find .rz-fc"); print(name,"count:",c)
+        ok(f"{name} find count", " de " in c)
+        pg.keyboard.press("Enter"); pg.wait_for_timeout(600); print(pg.inner_text("#rz-find .rz-fc"))
+        pg.screenshot(path=f"u/sr_{name}_rz1.png")
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
+        ok(f"{name} cleared", pg.locator("mark.rz-m").count()==0 and "open" not in (pg.get_attribute("#rz-find","class") or ""))
+        pg.goto("https://resumos.eu/pdf/?f=x"); pg.wait_for_timeout(500); ok(f"{name} no find on pdf", pg.locator("#rz-find").count()==0)
+        print(name,"errs",errs); ctx.close()
+    b.close()
+print("FAILS",[k for k,v in R.items() if not v])
