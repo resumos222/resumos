@@ -560,11 +560,25 @@ const SUBJ = [[/mat/, "#3ecf8e"], [/geo/, "#ffb13b"], [/port/, "#5bafF9"], [/eco
 const subjColor = n => { const f = fold(n); for (const [r, c] of SUBJ) if (r.test(f)) return c; return "#8e8e93"; };
 const FS = { idx: null, loading: null };
 document.addEventListener("pointerdown", e => { const w = $("goWrap"); if (w && !w.contains(e.target)) srHide(); });
-// texto do índice limpo para ler: sem restos de HTML e com as fórmulas LaTeX em texto simples ($\frac{a}{b}$ → (a)/(b))
-const texPlain = x => x.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)").replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
-  .replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/\\pi\b/g, "π").replace(/\\alpha\b/g, "α").replace(/\\beta\b/g, "β").replace(/\\theta\b/g, "θ")
-  .replace(/\\(cdot|times)\b/g, "·").replace(/\\(leq?|leqslant)\b/g, "≤").replace(/\\(geq?|geqslant)\b/g, "≥").replace(/\\neq?\b/g, "≠").replace(/\\(pm)\b/g, "±").replace(/\\in\b/g, "∈")
-  .replace(/\\(sen|cos|tg|tan|sin|log|ln)\b/g, "$1").replace(/\\(left|right|,|;|!|quad)/g, " ").replace(/\\[a-zA-Z]+/g, "").replace(/[{}\\]/g, "");
+// texto do índice limpo para ler: sem restos de HTML e com as fórmulas LaTeX em texto simples.
+// As fórmulas convertem-se de dentro para fora, em ciclo até estabilizar: \frac{\sqrt{3}}{2} → √3/2, \frac{5\pi}{6} → 5π/6
+const texAtom = s => /^[\p{L}\p{N}.,°²³√π]+$/u.test(s) ? s : "(" + s + ")";
+const texPlain = x => {
+  x = x.replace(/\\([dt]?frac)\s*(\d)\s*(\d)/g, "\\$1{$2}{$3}")
+    .replace(/\\pi\b/g, "π").replace(/\\alpha\b/g, "α").replace(/\\beta\b/g, "β").replace(/\\theta\b/g, "θ")
+    .replace(/\\(cdot|times)\b/g, "·").replace(/\\(leq?|leqslant)\b/g, "≤").replace(/\\(geq?|geqslant)\b/g, "≥").replace(/\\neq?\b/g, "≠").replace(/\\(pm)\b/g, "±").replace(/\\in\b/g, "∈")
+    .replace(/\\(left|right)\b/g, "").replace(/\\(,|;|!|quad)/g, " ")
+    .replace(/\\(sen|cos|tg|tan|sin|log|ln)\b\s*(?=[\\\w])/g, "$1 ").replace(/\\(sen|cos|tg|tan|sin|log|ln)\b/g, "$1");
+  for (let p = ""; p !== x;) {
+    p = x;
+    x = x.replace(/\\(?:text|textrm|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, "$1")
+      .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (m, a, b) => texAtom(a.trim()) + "/" + texAtom(b.trim()))
+      .replace(/\\sqrt\{([^{}]*)\}/g, (m, a) => "√" + texAtom(a.trim()))
+      .replace(/\^\{([^{}]*)\}/g, (m, a) => a === "2" ? "²" : a === "3" ? "³" : "^" + texAtom(a.trim()))
+      .replace(/(^|[^a-zA-Z}^_\\])\{([^{}]*)\}/g, "$1$2");   // chavetas soltas (não são argumento de um comando)
+  }
+  return x.replace(/\^2/g, "²").replace(/\^3/g, "³").replace(/\\[a-zA-Z]+/g, "").replace(/[{}\\]/g, "");
+};
 const tidy = t => String(t || "").replace(/<[^<>]*(>|$)/g, " ").replace(/\b[a-z-]+=["'][^"']*["']?/gi, " ").replace(/(^|\s)[·>]\s*>/g, " ")
   .replace(/\$\$?([^$]{1,240})\$\$?/g, (m, x) => texPlain(x)).replace(/\\[()\[\]]/g, "").replace(/\s+/g, " ").trim();
 function fsLoad() {
