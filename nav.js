@@ -68,33 +68,40 @@
   if (document.getElementById("rz-back")) return;
   var css = document.createElement("style");
   css.textContent =
-    /* Liquid Glass: vidro translúcido, reflexo em cima, brilho suave e orla com um toque roxo/laranja */
-    "#rz-back,#rz-top{position:fixed;z-index:2147483000;isolation:isolate;-webkit-tap-highlight-color:transparent;" +
-    "color:#f5f5f7;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));" +
-    "-webkit-backdrop-filter:blur(16px) saturate(180%) brightness(1.06);backdrop-filter:blur(16px) saturate(180%) brightness(1.06);" +
-    "box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 1px 0 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.22);" +
-    "transition:transform .35s cubic-bezier(.34,1.4,.64,1),opacity .25s,background .2s}" +
-    "#rz-back::after,#rz-top::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;" +
-    "background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,0) 42%,rgba(255,255,255,0) 72%,rgba(255,255,255,.12));mix-blend-mode:screen}" +
-    "#rz-back::before,#rz-top::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;" +
-    "box-shadow:inset 1.5px 0 0 rgba(168,85,247,.32),inset -1.5px 0 0 rgba(251,146,60,.32),inset 0 1.5px 0 rgba(255,255,255,.12)}" +
-    /* nos resumos em modo claro o vidro fica claro e o texto escuro, para se ler bem */
-    "html[data-theme=light] #rz-back,html[data-theme=light] #rz-top{color:#1b1d1c;background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.52) 55%,rgba(255,255,255,.66));" +
-    "box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 1px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.12)}" +
-    "html[data-theme=light] #rz-back svg path,html[data-theme=light] #rz-top svg path{stroke:#1b1d1c}" +
+    /* Liquid Glass (como no iOS 26): vidro translúcido "regular" — desfoca e satura o que está atrás,
+       reflexo especular em cima, orla fina mais escura por fora, sombra suave. Sem cores na orla. */
+    "#rz-back,#rz-top{position:fixed;z-index:2147483000;isolation:isolate;overflow:hidden;-webkit-tap-highlight-color:transparent;color:#f5f5f7;" +
+    "background:rgba(28,28,30,.62);-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.05);backdrop-filter:blur(22px) saturate(180%) brightness(1.05);" +
+    "box-shadow:inset 0 1px .5px rgba(255,255,255,.42),inset 0 -1px .5px rgba(255,255,255,.1),inset 0 0 0 .5px rgba(255,255,255,.2),0 0 0 .5px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.22);" +
+    "transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s,background-color .2s}" +
+    /* reflexo: luz de cima-esquerda e um brilho fraco em baixo (a luz que atravessa o vidro) */
+    "#rz-back::before,#rz-top::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;" +
+    "background:radial-gradient(120% 85% at 25% -10%,rgba(255,255,255,.24),rgba(255,255,255,0) 58%),linear-gradient(to top,rgba(255,255,255,.07),rgba(255,255,255,0) 45%);transition:opacity .2s}" +
+    /* ao tocar, o vidro acende um pouco (como o .interactive() do iOS) */
+    "#rz-back::after,#rz-top::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;" +
+    "background:radial-gradient(90% 120% at 50% 50%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);transition:opacity .25s}" +
+    "#rz-back:active::after,#rz-top.on:active::after{opacity:1}" +
+    /* resumos em modo claro: vidro claro e texto escuro */
+    "html[data-theme=light] #rz-back,html[data-theme=light] #rz-top{color:#1d1d1f;background:rgba(255,255,255,.7);" +
+    "-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.03);backdrop-filter:blur(22px) saturate(180%) brightness(1.03);" +
+    "box-shadow:inset 0 1px .5px rgba(255,255,255,.95),inset 0 -1px .5px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.65),0 0 0 .5px rgba(0,0,0,.1),0 1px 3px rgba(0,0,0,.07),0 8px 24px rgba(0,0,0,.12)}" +
+    "html[data-theme=light] #rz-back::before,html[data-theme=light] #rz-top::before{background:radial-gradient(120% 85% at 25% -10%,rgba(255,255,255,.55),rgba(255,255,255,0) 58%),linear-gradient(to top,rgba(255,255,255,.25),rgba(255,255,255,0) 45%)}" +
+    "html[data-theme=light] #rz-back::after,html[data-theme=light] #rz-top::after{background:radial-gradient(90% 120% at 50% 50%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%)}" +
     "#rz-back{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;height:42px;padding:0 16px 0 13px;border-radius:999px;text-decoration:none;" +
     "font:600 14px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',system-ui,sans-serif;letter-spacing:-.01em}" +
-    "#rz-back svg,#rz-top svg{position:relative;z-index:1;flex-shrink:0}" +
-    "@media (hover:hover){#rz-back:hover{transform:translateY(-1px) scale(1.02)}#rz-top.on:hover{transform:translateY(-1px) scale(1.04)}}" +
-    "#rz-back:active{transform:scale(.95)}" +
+    "#rz-back svg,#rz-top svg{position:relative;z-index:1;flex-shrink:0}#rz-back span{position:relative;z-index:1}" +
+    "@media (hover:hover){#rz-back:hover,#rz-top.on:hover{background-color:rgba(44,44,46,.7)}html[data-theme=light] #rz-back:hover,html[data-theme=light] #rz-top.on:hover{background-color:rgba(255,255,255,.8)}}" +
+    "#rz-back:active{transform:scale(1.06)}" +
     "#rz-back.rz-hide{opacity:0;pointer-events:none}" +
     "#rz-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;" +
     "opacity:0;pointer-events:none;transform:translateY(8px)}" +
     "#rz-top.on{opacity:1;pointer-events:auto;transform:none}" +
-    "#rz-top.on:active{transform:scale(.9)}" +
+    "#rz-top.on:active{transform:scale(1.1)}" +
     "#rz-top.rz-hide{opacity:0;pointer-events:none}" +
     "#rz-top.rz-raise{bottom:calc(72px + env(safe-area-inset-bottom))}" +
-    "@media (prefers-reduced-transparency:reduce){#rz-back,#rz-top{background:rgba(44,44,46,.95)}html[data-theme=light] #rz-back,html[data-theme=light] #rz-top{background:rgba(255,255,255,.97)}}" +
+    "@media (prefers-reduced-transparency:reduce){#rz-back,#rz-top{background:rgb(44,44,46)}html[data-theme=light] #rz-back,html[data-theme=light] #rz-top{background:rgb(250,250,252)}}" +
+    "@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#rz-back,#rz-top{background:rgba(44,44,46,.94)}html[data-theme=light] #rz-back,html[data-theme=light] #rz-top{background:rgba(255,255,255,.94)}}" +
+    "@media (prefers-contrast:more){#rz-back,#rz-top{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 2px 8px rgba(0,0,0,.3)}html[data-theme=light] #rz-back,html[data-theme=light] #rz-top{box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.15)}}" +
     "@media print{#rz-back,#rz-top{display:none}}";
   document.head.appendChild(css);
 
@@ -103,7 +110,7 @@
   a.href = "/";
   if (privBox) a.target = "_top";
   a.setAttribute("aria-label", "Voltar aos resumos");
-  a.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>Resumos';
+  a.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><span>Resumos</span>';
   document.body.appendChild(a);
 
   // ---------- botão "↑" voltar ao topo ----------
@@ -112,7 +119,7 @@
   up.type = "button";
   up.setAttribute("aria-label", "Voltar ao topo da página");
   up.title = "Voltar ao topo";
-  up.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l5-5 5 5"/></svg>';
+  up.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l5-5 5 5"/></svg>';
   up.onclick = function () {
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     try { window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, 0); }
