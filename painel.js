@@ -13,7 +13,9 @@
 
   // ---------- ícones ----------
   const sv = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const LOCK = open => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="shk" d="M8 11V7.5a4 4 0 0 1 8 0V11"${open ? ' transform="translate(0 -1.5) rotate(-24 8 11)"' : ""}/><rect x="4.5" y="11" width="15" height="10.5" rx="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="1.6" fill="rgba(0,0,0,.55)" stroke="none"/></svg>`;
+  // «R» do ícone da app a fazer de cadeado: abre como uma dobradiça. O canto de cima (onde o topo encontra a haste)
+  // fica sempre colado (articulação redonda); a barriga e a perna (.shk) rodam à volta dela e abre-se só uma fresta em baixo.
+  const LOCK = open => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="4.4" height="18" rx=".5" fill="currentColor"/><g class="shk"${open ? ' transform="rotate(-18 9.2 4.9)"' : ""}><circle cx="9.2" cy="4.9" r="1.9" fill="currentColor"/><path d="M9.2 4.9H13a4.15 4.15 0 0 1 0 8.3H9.2" stroke="currentColor" stroke-width="3.8" stroke-linejoin="miter"/><path d="M11.4 14.2h4.4l3.6 6.8h-4.6z" fill="currentColor"/></g></svg>`;
   const I = {
     home: sv('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
     list: sv('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/>'),
@@ -1250,7 +1252,7 @@
 
 
   // ---------- animação de entrada (cópia da "Dashboard V22") ----------
-  // 1) ecrã escuro com o cadeado ao centro e o nome por baixo  2) o cadeado abre-se
+  // 1) ecrã escuro com o «R» ao centro e o nome por baixo  2) o R abre-se como um cadeado
   // 3) o nome apaga-se e o cadeado voa para o canto da barra  4) um círculo abre o painel a partir do canto
   // 5) lá dentro: o título escreve-se letra a letra, os números rolam e as barras crescem
   function intro(from) {
@@ -1277,8 +1279,11 @@
         { duration: 620, easing: "ease-out", fill: "forwards" });
       cap.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 160, easing: E, fill: "forwards" });
       const wait = ms => new Promise(r2 => setTimeout(r2, ms));
-      wait(640).then(() => shk.animate([{ transform: "none" }, { transform: "translateY(-2.6px)", offset: .45 }, { transform: "translateY(-1.5px) rotate(-24deg)" }],
-          { duration: 420, easing: "cubic-bezier(.34,1.4,.64,1)", fill: "forwards" }).finished)
+      // 2 — o R abre a acelerar (curva exponencial: começa devagar e vai cada vez mais depressa) e dá um clique ao trancar
+      wait(600).then(() => shk.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(-18deg)" }],
+          { duration: 520, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" }).finished)
+        .then(() => shk.animate([{ transform: "rotate(-18deg)" }, { transform: "rotate(-16.4deg)", offset: .3 }, { transform: "rotate(-18deg)" }],
+          { duration: 160, easing: "cubic-bezier(.3,0,.2,1)", fill: "forwards" }).finished)
         .then(() => wait(220))
         .then(() => {   // 3 — o nome apaga-se e o cadeado voa para o canto
           cap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });

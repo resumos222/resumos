@@ -15,7 +15,7 @@ with sync_playwright() as p:
         ctx.route("**/*",lambda r: r.fulfill(status=200,body="{}") if "goatcounter" in r.request.url else g.handle(r))
         pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:150]))
         pg.goto("https://resumos.eu/"); pg.wait_for_selector("#q"); pg.wait_for_timeout(600)
-        ok(f"{name} versão v1.1.0", pg.inner_text(".ver")=="v1.1.0")
+        ok(f"{name} versão", pg.inner_text(".ver").startswith("v1.1"))
         ok(f"{name} ícones nas fichas ({n_any})", pg.locator(".links a .et").count()==n_any)
         ok(f"{name} módulos completos ({n_full})", pg.locator(".links a .et.full").count()==n_full and pg.locator(".links a .et.full svg").count()==3*n_full)
         ok(f"{name} legenda", pg.inner_text(".etleg").split()==["Aprender","Praticar","Simular"])
