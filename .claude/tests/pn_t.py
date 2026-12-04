@@ -6,9 +6,10 @@ random.seed(3)
 COUNTS={}
 def gc(route):
     u=route.request.url
-    m=re.search(r"/counter/(.+?)\.json(\?start=.*)?$",u)
-    if not m: return route.fulfill(status=404,body="{}")
-    p=m.group(1); s=bool(m.group(2))
+    # o painel tem de mandar sempre start e end (o end muda para fugir à cache do GoatCounter); start=2020-01-01 = desde sempre
+    m=re.search(r"/counter/(.+?)\.json\?start=(\d{4}-\d\d-\d\d)&end=\d{4}-\d\d-\d\d$",u)
+    if not m: return route.fulfill(status=500,body="sem start/end")
+    p=m.group(1); s=m.group(2)!="2020-01-01"
     if p=="TOTAL": n=1873 if not s else 412
     else:
         k=p; COUNTS.setdefault(k,random.randint(0,260)); n=COUNTS[k]//(3 if s else 1)

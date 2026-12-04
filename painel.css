@@ -441,3 +441,16 @@ body.pn-on #toast { z-index:13; top:calc(16px + env(safe-area-inset-top)); botto
   .sx-days { gap:2px; height:200px; }
   .sx-dr { grid-template-columns:8px 1fr 1fr 44px 36px; gap:8px; }
 }
+
+/* percurso de estudo: Aprender / Praticar / Simular (só ícone; ligado = claro, desligado = quase apagado) */
+.etg { display:inline-flex; gap:2px; flex:none; }
+.etb { width:28px; height:28px; display:grid; place-items:center; border-radius:6px; color:var(--dim); opacity:.55; transition:color .15s var(--ease), opacity .15s var(--ease), box-shadow .15s var(--ease); }
+.etb.on { color:var(--ink); opacity:1; box-shadow:inset 0 0 0 1px var(--line2); }
+@media (hover:hover) { .etb:hover { opacity:1; background:var(--raised); } }
+.etrow { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; font-size:13px; color:var(--mut); }
+.etrow .etb { width:36px; height:36px; }
+
+/* visitas: aviso pequeno quando só alguns números falharam */
+.st-miss { margin:12px 0 0; font-size:12px; line-height:16px; color:var(--dim); }
+.st-miss button { font:inherit; color:var(--mut); text-decoration:underline; text-underline-offset:2px; padding:0; }
+@media (hover:hover) { .st-miss button:hover { color:var(--ink); } }

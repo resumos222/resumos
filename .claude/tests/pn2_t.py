@@ -16,9 +16,10 @@ _mk()
 today=datetime.date.today()
 def gc(route):
     u=route.request.url
-    m=re.search(r"/counter/(.+?)\.json(?:\?start=(\d{4}-\d\d-\d\d))?$",u)
-    if not m: return route.fulfill(status=404,body="{}")
+    m=re.search(r"/counter/(.+?)\.json\?start=(\d{4}-\d\d-\d\d)&end=\d{4}-\d\d-\d\d$",u)
+    if not m: return route.fulfill(status=500,body="sem start/end")
     p,s=m.group(1),m.group(2)
+    if s=="2020-01-01": s=None
     if p=="TOTAL":
         if s: d=(today-datetime.date.fromisoformat(s)).days; n=sum(20+ (k*7)%30 for k in range(d+1))
         else: n=4321

@@ -177,6 +177,8 @@
   .sri.c .sn { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; white-space:normal; font-size:14px; line-height:20px; color:#c7c7cc; overflow-wrap:anywhere; }
   .sn mark { background:none; color:#fff; font-weight:600; }
   .sri .chev { flex:none; color:var(--text-3); }
+  .srfix { padding:10px 12px 2px; font-size:13px; line-height:18px; color:var(--text-3); }
+  .srfix b { font-weight:500; color:var(--text-2); }
   .srmsg { padding:18px 20px; font-size:14px; line-height:20px; color:var(--text-3); text-align:center; }
   @media (prefers-reduced-motion:reduce) { #sr { transition:none !important; } }
   .links a.show { animation:rowIn .28s var(--ease) both; }
@@ -239,6 +241,14 @@
   .links a.first { background:rgba(250,45,72,.14); box-shadow:none; color:var(--text); border-radius:8px; }
   .links a.first .chev { color:var(--accent); }
   .links a small { margin-left:0; }
+  /* percurso de estudo: ícones pequenos, só traço, sem cor */
+  .sechd { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin:0 0 16px 2px; }
+  .sechd .sec { margin:0; }
+  .etleg { display:flex; gap:12px; font-size:12px; line-height:16px; color:var(--text-3); }
+  .etleg span { display:inline-flex; align-items:center; gap:4px; }
+  .et { display:inline-flex; gap:4px; flex-shrink:0; color:var(--text-3); }
+  .et.full { color:var(--text-2); }
+  .srtx b .et { overflow:visible; }
   .pdf { display:inline-block; font-style:normal; font-size:10px; font-weight:700; letter-spacing:.04em; color:var(--text-2); border:1px solid var(--text-3);
          border-radius:5px; padding:1px 5px; margin-left:7px; vertical-align:2px; }
   .new { display:inline-block; font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:#fff; background:var(--accent);
@@ -372,7 +382,7 @@
 //   patch  v1.0.1 → correções e pequenos ajustes visuais
 //   minor  v1.1.0 → funcionalidade nova (volta o patch a 0)
 //   major  v2.0.0 → reformulação grande da plataforma (volta tudo a 0)
-const SITE_VERSION = "v1.0.1";
+const SITE_VERSION = "v1.1.0";
 const CONFIG = {
   owner:  "resumos222",                      // o teu username do GitHub (muda aqui se mudares o nome da conta)
   repo:   "resumos",                         // o nome do repositório
@@ -411,11 +421,29 @@ async function loadData() {
 // ignora acentos e maiúsculas: "Português" = "portugues"
 const fold = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-// todos os links, pela ordem em que aparecem, com o texto onde se pesquisa (título + atalho + disciplina)
+// ---------- percurso de estudo ----------
+// Cada ficha pode dizer para que serve: campo "estudo" do links.json, ex.: ["a","p","s"]. Um módulo completo tem os três.
+const ETAPAS = [
+  ["a", "Aprender", '<path d="M12 6.6C10.2 5.3 7.9 4.8 4 4.8v13.4c3.9 0 6.2.5 8 1.8 1.8-1.3 4.1-1.8 8-1.8V4.8c-3.9 0-6.2.5-8 1.8z"/><path d="M12 6.6V20"/>'],
+  ["p", "Praticar", '<path d="M15.6 4.6a2.1 2.1 0 0 1 3 0l.8.8a2.1 2.1 0 0 1 0 3L8.6 19.2 4 20l.8-4.6z"/><path d="M13.6 6.6l3.8 3.8"/>'],
+  ["s", "Simular", '<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.8M9.8 3h4.4M17.6 7.9l1.4-1.4"/>'],
+];
+const etapaSvg = (d, s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const etapasOf = l => ETAPAS.filter(([k]) => Array.isArray(l.estudo) && l.estudo.includes(k));
+function etapasHTML(l) {
+  const on = etapasOf(l); if (!on.length) return "";
+  const full = on.length === ETAPAS.length;
+  const lbl = full ? "Módulo completo: aprender, praticar e simular" : on.map(e => e[1]).join(" e ");
+  return `<span class="et${full ? " full" : ""}" role="img" title="${lbl}" aria-label="${lbl}">${on.map(e => etapaSvg(e[2])).join("")}</span>`;
+}
+const etapasLegend = () => data.categorias.some(c => c.links.some(l => etapasOf(l).length))
+  ? `<div class="etleg" aria-hidden="true">${ETAPAS.map(([, n, d]) => `<span>${etapaSvg(d, 13)}${n}</span>`).join("")}</div>` : "";
+
+// todos os links, pela ordem em que aparecem, com o texto onde se pesquisa (título + atalho + disciplina + etapas)
 function allItems() {
   const out = [];
   data.categorias.forEach((c, ci) => c.links.forEach((l, li) =>
-    out.push({ l, id: ci + "-" + li, hay: fold([l.nome, l.atalho, c.nome].join(" ")) })));
+    out.push({ l, id: ci + "-" + li, hay: fold([l.nome, l.atalho, c.nome, ...etapasOf(l).map(e => e[1])].join(" ")) })));
   (privList || []).forEach((p, i) => !p.rascunho && out.push({ l: { nome: p.nome, url: "/privado/?r=" + p.id }, id: "p-" + i, hay: fold(p.nome + " " + p.cat + " pessoal privado meus") }));
   return out;
 }
@@ -473,7 +501,7 @@ const ICON_EDIT = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" s
 // etiqueta "Novo": fica até ESTA pessoa abrir o resumo; depois desaparece e não volta.
 // Quem chega pela primeira vez só vê "Novo" no que foi acrescentado nos 14 dias antes de chegar.
 function linkKey(url) {
-  try { const u = new URL(url, location.href); if (u.origin !== location.origin) return u.href;
+  try { const u = new URL(url, location.href); if (u.origin !== location.origin && u.hostname !== "resumos.eu") return u.href;   // resumos.eu conta como o próprio site (também em pré-visualização local)
         if (u.pathname === "/privado/") return "/privado/?r=" + u.searchParams.get("r");
         if (u.pathname === "/pdf/") return "/pdf/?f=" + u.searchParams.get("f");
         if (u.pathname === "/doc/") return "/doc/?f=" + u.searchParams.get("f");
@@ -513,13 +541,13 @@ function renderView() {
     </div>
     ${contHTML()}
     <div id="privWrap"></div>
-    <h2 class="sec">Disciplinas</h2>
+    <div class="sechd"><h2 class="sec">Disciplinas</h2>${etapasLegend()}</div>
     <div class="cols">
       ${data.categorias.map((c, ci) => `
         <div class="col">
           <div class="box${c.links.some(l => isNew(l, l.url)) ? " hasnew" : ""}">${esc(c.nome)}</div>
           <div class="links">
-            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(safeUrl(l.url))}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${typeTag(l.url) ? `<em class="pdf">${typeTag(l.url)}</em>` : ""}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
+            ${c.links.length ? c.links.map((l, li) => `<a href="${esc(safeUrl(l.url))}" data-id="${ci}-${li}"><span class="t">${esc(l.nome || host(l.url))}${typeTag(l.url) ? `<em class="pdf">${typeTag(l.url)}</em>` : ""}${isNew(l, l.url) ? '<em class="new">Novo</em>' : ""}</span>${l.atalho ? `<small>${esc(l.atalho)}</small>` : ""}${etapasHTML(l)}<svg class="chev" width="7" height="12" viewBox="0 0 7 12"><path d="M1.2 1.2 5.8 6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")
               : `<span class="empty">—</span>`}
           </div>
         </div>`).join("")}
@@ -609,6 +637,60 @@ function fsSearch(input) {
   }
   return out.sort((a, b) => b.sc - a.sc).slice(0, 12);
 }
+// ---------- tolerância a gralhas ----------
+// Uma palavra que não aparece em lado nenhum (títulos nem índice) é trocada pela mais parecida que aparece:
+// 1 erro até 6 letras, 2 a partir de 7 (letra trocada, a mais, a menos, ou duas letras ao contrário).
+// Compara com a palavra inteira e com o início dela, para funcionar enquanto ainda se está a escrever.
+function editDist(a, b, max) {
+  const n = a.length, m = b.length; if (Math.abs(n - m) > max) return max + 1;
+  let pp = null, p = Array.from({ length: m + 1 }, (_, j) => j);
+  for (let i = 1; i <= n; i++) {
+    const c = [i]; let low = i;
+    for (let j = 1; j <= m; j++) {
+      let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, pp[j - 2] + 1);
+      c[j] = v; if (v < low) low = v;
+    }
+    if (low > max) return max + 1;
+    pp = p; p = c;
+  }
+  return p[m];
+}
+function vocab() {
+  if (FS.vocab && FS.vocabIdx === FS.idx && FS.vocabData === data && FS.vocabPriv === privList) return FS.vocab;
+  const f = new Map(), add = t => { for (const w of t.split(/[^a-z0-9]+/)) if (w.length >= 3) f.set(w, (f.get(w) || 0) + 1); };
+  allItems().forEach(it => add(it.hay));
+  (FS.idx || []).forEach(e => { add(e.fn); e.s.forEach(s => { add(s.fh); add(s.ft); }); });
+  FS.vocab = [...f]; FS.vocabTxt = "\n" + FS.vocab.map(x => x[0]).join("\n");
+  FS.vocabIdx = FS.idx; FS.vocabData = data; FS.vocabPriv = privList;
+  return FS.vocab;
+}
+function fixQuery(input) {
+  const words = fold(input).replace(/[-_/]+/g, " ").split(/\s+/).filter(Boolean);
+  if (!words.length) return null;
+  const V = vocab(); let changed = false;
+  const out = words.map(w => {
+    if (w.length < 4 || /\d/.test(w) || FS.vocabTxt.includes(w)) return w;
+    const max = w.length >= 7 ? 2 : 1;
+    let best = null, bd = max + 1, bf = 0;
+    for (const [v, fq] of V) {
+      if (v.length < w.length - max) continue;
+      const full = editDist(w, v, max), pre = v.length > w.length ? editDist(w, v.slice(0, w.length), max) : max + 1;
+      const d = Math.min(full, pre), cand = full <= pre ? v : v.slice(0, w.length);
+      if (d <= max && (d < bd || (d === bd && fq > bf))) { bd = d; best = cand; bf = fq; }
+    }
+    if (best) { changed = true; return best; }
+    return w;
+  });
+  return changed ? out.join(" ") : null;
+}
+// a palavra corrigida tal como está escrita nos resumos (com acentos), só para mostrar
+function prettyWord(w) {
+  for (const it of allItems()) { const i = it.hay.indexOf(w); if (i >= 0 && (i === 0 || !/[a-z0-9]/.test(it.hay[i - 1]))) { const raw = [it.l.nome, it.l.atalho, ""].join(" "); const f = fold(raw), k = f.indexOf(w); if (k >= 0) return raw.slice(k, k + w.length); } }
+  for (const e of FS.idx || []) for (const s of e.s) { const k = s.ft.indexOf(w); if (k >= 0 && s.t.length === s.ft.length) return s.t.slice(k, k + w.length); }
+  return w;
+}
+
 // excerto à volta da primeira ocorrência, com os termos realçados
 function fsSnippet(s, q, terms) {
   const t = s.t, ft = s.ft, same = t.length === ft.length;
@@ -643,10 +725,12 @@ const nice = s => { s = String(s || ""); return s === s.toUpperCase() ? s.charAt
 const catOfLink = url => { for (const c of data.categorias) for (const l of c.links) if (l.url === url) return c.nome; const p = (privList || []).find(x => "/privado/?r=" + x.id === url); return p ? p.cat || "" : ""; };
 function srRender(v) {
   const box = $("sr"); if (!box) return;
-  const q = fold(v).replace(/\s+/g, " ").trim(), terms = q.split(" ").filter(w => w.length >= 2);
   SR.sel = -1;
-  if (!q) return srHide(true);
+  if (!fold(v).trim()) return srHide(true);
   if (!FS.idx && !FS.waiting) { FS.waiting = true; fsLoad().then(() => { FS.waiting = false; const qq = $("q"); if (qq && qq.value.trim() && document.activeElement === qq) srRender(qq.value); }); }
+  // gralhas: só depois de o índice chegar (antes disso não se sabe que palavras existem)
+  const fixed = FS.idx ? fixQuery(v) : null; if (fixed) v = fixed;
+  const q = fold(v).replace(/\s+/g, " ").trim(), terms = q.split(" ").filter(w => w.length >= 2);
   // 1) fichas (título, atalho, disciplina) — vêm sempre primeiro
   const fichas = (search(v) || []).slice(0, 6);
   // 2) dentro dos resumos: as melhores secções, no máximo 2 por resumo
@@ -654,9 +738,10 @@ function srRender(v) {
   if (FS.idx && terms.length) for (const h of fsSearch(v)) for (const { s } of h.secs.slice(0, 2)) { if (inside.length < 8) inside.push({ e: h.e, s }); }
   let n = 0, html = "";
   if (fichas.length) html += `<div class="srg"><div class="srh">Fichas</div>${fichas.map(it => { const url = it.l.url, cat = catOfLink(url), tag = typeTag(url) || (it.l.tipo ? String(it.l.tipo).toUpperCase() : "");
-    return `<a class="sri" role="option" data-i="${n++}" href="${esc(safeUrl(url))}"><span class="sric">${ICON_FICHA}</span><span class="srtx"><b><span>${esc(it.l.nome || host(url))}</span>${tag ? `<em>${esc(tag)}</em>` : ""}</b>${cat ? `<span><i style="background:${subjColor(cat)}"></i>${esc(nice(cat))}${url.startsWith("/privado/") ? " · só tu vês" : ""}</span>` : ""}</span>${CHEV}</a>`; }).join("")}</div>`;
+    return `<a class="sri" role="option" data-i="${n++}" href="${esc(safeUrl(url))}"><span class="sric">${ICON_FICHA}</span><span class="srtx"><b><span>${esc(it.l.nome || host(url))}</span>${tag ? `<em>${esc(tag)}</em>` : ""}${etapasHTML(it.l)}</b>${cat ? `<span><i style="background:${subjColor(cat)}"></i>${esc(nice(cat))}${url.startsWith("/privado/") ? " · só tu vês" : ""}</span>` : ""}</span>${CHEV}</a>`; }).join("")}</div>`;
   if (inside.length) html += `<div class="srg"><div class="srh">Dentro dos resumos</div>${inside.map(({ e, s }) => { const sn = fsSnippet(s, q, terms);
     return `<a class="sri c" role="option" data-i="${n++}" href="${esc(fsHref(e, s, sn))}" data-u="${esc(e.u)}" data-w="${esc(sn.word)}" data-p="${esc(sn.phrase)}"><span class="sric">${ICON_LUPA}</span><span class="srtx"><b><span>${esc(e.n)}${s.h ? " · " + esc(s.h) : ""}</span></b><span class="sn">${sn.html}</span></span></a>`; }).join("")}</div>`;
+  if (fixed && n) html = `<div class="srfix">A mostrar resultados para <b>${esc(fixed.split(" ").map(prettyWord).join(" "))}</b></div>` + html;
   if (!n) html = `<div class="srmsg">${FS.loading && !FS.idx ? "A procurar" : "Nada encontrado nas fichas nem dentro delas"}</div>`;
   else if (FS.loading && !FS.idx) html += `<div class="srmsg">A procurar dentro dos resumos</div>`;
   box.innerHTML = html; box.classList.add("on"); $("q").setAttribute("aria-expanded", "true");
@@ -1196,8 +1281,8 @@ async function openPanel(from) {
   const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
   if (!window.Painel) {
     pnLoad ||= Promise.all([
-      new Promise((res, rej) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/painel.css?v=7"; l.onload = res; l.onerror = rej; document.head.appendChild(l); }),
-      new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/painel.js?v=8"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }),
+      new Promise((res, rej) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/painel.css?v=8"; l.onload = res; l.onerror = rej; document.head.appendChild(l); }),
+      new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/painel.js?v=9"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }),
     ]);
     try { await pnLoad; } catch { pnLoad = null; toast("Sem ligação — tenta outra vez"); return; }
   }

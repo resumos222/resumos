@@ -9,26 +9,40 @@
           "url": "https://resumos.eu/matematica-reducoes-radianos/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "p"
+          ]
         },
         {
           "nome": "Ficha B: funções seno e cosseno",
           "url": "https://resumos.eu/matematica-seno-cosseno/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "p"
+          ]
         },
         {
           "nome": "Ficha C: geometria, áreas e identidades trigonométricas",
           "url": "https://resumos.eu/matematica-geometria-identidades/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "p"
+          ]
         },
         {
           "nome": "Trigonometria: funções, reduções e equações",
           "url": "https://resumos.eu/matematica-trigonometria/#inicio",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "a",
+            "p",
+            "s"
+          ]
         }
       ]
     },
@@ -40,19 +54,32 @@
           "url": "https://resumos.eu/portugues-gramatica-grupo-ii/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "p"
+          ]
         },
         {
           "nome": "Gramática: coesão, funções sintáticas, orações, «que» e modalidade",
           "url": "https://resumos.eu/portugues-gramatica/#inicio",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "a",
+            "p",
+            "s"
+          ]
         },
         {
           "nome": "Crónica de D. João I e Sermão de Santo António",
           "url": "https://resumos.eu/portugues-cronica-sermao/#inicio",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "a",
+            "p",
+            "s"
+          ]
         }
       ]
     },
@@ -62,7 +89,12 @@
         {
           "nome": "Descartes e o problema do conhecimento",
           "url": "https://resumos.eu/filosofia-descartes/#inicio",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "a",
+            "p",
+            "s"
+          ]
         }
       ]
     },
@@ -74,40 +106,61 @@
           "url": "https://resumos.eu/geografia-modulo-inicial/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "a"
+          ]
         },
         {
           "nome": "Áreas rurais e população: esquema + banco de perguntas",
           "url": "https://resumos.eu/geografia-areas-rurais-populacao/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "a",
+            "p"
+          ]
         },
         {
           "nome": "Regiões agrárias de Portugal",
           "url": "https://resumos.eu/geografia-regioes-agrarias/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "a"
+          ]
         },
         {
           "nome": "Teste de simulação: posição de Portugal, população e áreas rurais",
           "url": "https://resumos.eu/geografia-simulacao-posicao-populacao/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "s"
+          ]
         },
         {
           "nome": "Agricultura, PAC, espaço rural e recursos do subsolo",
           "url": "https://resumos.eu/geografia-pac-subsolo/",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "a",
+            "p",
+            "s"
+          ]
         },
         {
           "nome": "A PAC em Portugal",
           "url": "https://resumos.eu/geografia-a-pac-em-portugal/",
           "atalho": "",
           "adicionado": "2026-12-02",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "a"
+          ]
         }
       ]
     },
@@ -119,39 +172,63 @@
           "url": "https://resumos.eu/economia-atividade-consumo-cn/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "a",
+            "p"
+          ]
         },
         {
           "nome": "100 escolhas múltiplas (Temas 1, 2, 8 e 9)",
           "url": "https://resumos.eu/economia-100-multiplas/",
           "atalho": "",
           "adicionado": "2026-12-01",
-          "novo": false
+          "novo": false,
+          "estudo": [
+            "p"
+          ]
         },
         {
           "nome": "As 3 óticas do PIB",
           "url": "https://resumos.eu/economia-pib/",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "a"
+          ]
         },
         {
           "nome": "Fórmulas da Contabilidade Nacional",
           "url": "https://resumos.eu/economia-formulas/",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "a"
+          ]
         },
         {
           "nome": "Teste-modelo: Contabilidade Nacional",
           "url": "https://resumos.eu/economia-teste-modelo/",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "s"
+          ]
         },
         {
           "nome": "Contabilidade Nacional, circuito e produção",
           "url": "https://resumos.eu/economia-contabilidade/#inicio",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "a",
+            "p",
+            "s"
+          ]
         },
         {
           "nome": "Múltiplas de exame (2020–2026)",
           "url": "https://resumos.eu/economia-multiplas/",
-          "atalho": ""
+          "atalho": "",
+          "estudo": [
+            "p"
+          ]
         }
       ]
     }

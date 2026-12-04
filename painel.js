@@ -437,21 +437,44 @@
   }
 
   // ---------- visitas ----------
+  // O GoatCounter serve os contadores através de uma cache que guarda cada endereço durante horas (até ao dia seguinte)
+  // e ignora parâmetros inventados: só "start" e "end" mudam a resposta. Sem isto, o painel mostrava números congelados
+  // (ex.: 54 visitas no total quando já eram 77) e um resumo sem visitas ficava a 0 o dia inteiro.
+  // Um "end" no futuro, diferente a cada 10 minutos, devolve o mesmo número mas sempre acabado de contar.
+  // (Só leitura: a recolha de visitas, no contador.js/gc.js, não muda.)
+  const gcEnd = () => new Date(Date.UTC(2040, 0, 1) + (Math.floor(Date.now() / 6e5) % 20000) * 864e5).toISOString().slice(0, 10);
+  const gcUrl = (code, path, start) => `https://${code}.goatcounter.com/counter/${path === "TOTAL" ? "TOTAL" : encodeURIComponent(path)}.json?start=${start || "2020-01-01"}&end=${gcEnd()}`;
+  async function gcCount(code, path, start) {
+    let r; const ac = new AbortController(), to = setTimeout(() => ac.abort(), 10000);   // nunca fica «A contar» para sempre
+    try { r = await fetch(gcUrl(code, path, start), { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: ac.signal }); }
+    catch { const e = new Error("blocked"); e.kind = ac.signal.aborted ? "timeout" : "blocked"; throw e; }   // travado (sem internet, bloqueador) ou lento
+    finally { clearTimeout(to); }
+    if (r.status === 404) return 0;                                        // página ainda sem visitas
+    if (!r.ok) { const e = new Error(r.status); e.kind = r.status === 403 ? "off" : "http"; e.status = r.status; throw e; }
+    const j = await r.json(); return +String(j.count ?? 0).replace(/\D/g, "") || 0;
+  }
+  const vErrText = e => e === "blocked" ? "O browser não deixou o painel falar com o GoatCounter. Costuma ser um bloqueador de anúncios ou a proteção contra rastreio: abre uma exceção para resumos.eu ou usa outro browser. As visitas continuam a ser contadas."
+    : e === "off" ? "O GoatCounter recusou o pedido. Em Settings, liga «Allow adding visitor counts on your website»."
+    : e === "timeout" ? "O GoatCounter está a demorar demasiado a responder. Tenta outra vez daqui a pouco."
+    : "O GoatCounter não respondeu. Tenta outra vez daqui a pouco.";
+  // aviso pequeno quando só alguns números falharam (os outros continuam a aparecer)
+  const missNote = () => `<p class="st-miss">Alguns números não chegaram. <button type="button" data-vretry>Tentar outra vez</button></p>`;
   function statsCard() {
     if (!data.contador) return `<div class="pn-ct"><h3>Visitas</h3></div><p class="st-off">O contador de visitas não está ligado. Põe o código do GoatCounter em Definições.</p>`;
-    if (V && V.err) return `<div class="pn-ct"><h3>Visitas</h3></div><p class="st-off">Não foi possível ler as visitas. No GoatCounter, em Settings, liga «Allow adding visitor counts on your website». Os números chegam com até 4 horas de atraso.
+    if (V && V.err) return `<div class="pn-ct"><h3>Visitas</h3><button class="pn-btn" data-vretry>Tentar outra vez</button></div><p class="st-off">${vErrText(V.err)}
       <a href="https://${esc(data.contador)}.goatcounter.com" target="_blank" rel="noopener">Abrir o GoatCounter</a></p>`;
-    const best = V && Object.values(V.per).sort((a, b) => b.all - a.all)[0];
+    const best = V && Object.values(V.per).sort((a, b) => (b.all || 0) - (a.all || 0))[0];
     return `<div class="st">
-      <div class="st-box"><span class="l">Visitas</span><b ${V ? `data-roll="${fmtN(V.total)}"` : ""}>${V ? fmtN(V.total) : "—"}</b><span class="s">${V ? "+" + fmtN(V.total30) + " nos últimos 30 dias" : "A contar"}</span></div>
+      <div class="st-box"><span class="l">Visitas</span><b ${V && V.total != null ? `data-roll="${fmtN(V.total)}"` : ""}>${V ? fmtN(V.total) : "—"}</b><span class="s">${V ? (V.total30 != null ? "+" + fmtN(V.total30) + " nos últimos 30 dias" : "") : "A contar"}</span></div>
       <div class="st-box"><span class="l">Mais visto de sempre</span>
         <div class="nm">${best && best.all ? `<span class="dot" style="background:${colorOf(best.cat)}"></span><span class="t">${esc(best.nome)}</span>` : (V ? "Ainda sem visitas" : "—")}</div>
-        <span class="s">${best && best.all ? fmtN(best.all) + " visitas" : ""}</span></div></div>`;
+        <span class="s">${best && best.all ? fmtN(best.all) + " visitas" : ""}</span></div></div>${V && V.miss ? missNote() : ""}`;
   }
   function chartCard() {
     const head = `<div class="pn-ct"><h3>Mais vistos</h3>
       <div class="seg2"><button data-cm="30" class="${chartMode === "30" ? "on" : ""}">30 dias</button><button data-cm="all" class="${chartMode === "all" ? "on" : ""}">Sempre</button></div></div>`;
-    if (!data.contador || (V && V.err)) return head + `<div class="chart-msg">O gráfico aparece quando o contador de visitas estiver ligado.</div>`;
+    if (!data.contador) return head + `<div class="chart-msg">O gráfico aparece quando o contador de visitas estiver ligado.</div>`;
+    if (V && V.err) return head + `<div class="chart-msg">Sem números do contador neste momento.</div>`;
     if (!V) return head + `<div class="chart-msg">A contar as visitas</div>`;
     const k = chartMode === "30" ? "d30" : "all";
     const rows = Object.values(V.per).filter(r => r[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, matchMedia("(max-width:760px)").matches ? 6 : 8);
@@ -485,28 +508,23 @@
   }
   async function loadViews(force) {
     const code = data.contador; if (!code) return;
-    const key = "pn-views-" + code;
+    const key = "pn-views2-" + code;
     if (!V && !force) { try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && Date.now() - c.t < 30 * 60e3) { V = c.v; paintViews(); } } catch {} }
     if (V && !force) return;
     if (vLoading) return vLoading;
     vLoading = (async () => {
       const start = isoOf(new Date(Date.now() - 30 * 864e5));
-      const url = (p, s) => `https://${code}.goatcounter.com/counter/${p === "TOTAL" ? "TOTAL" : encodeURIComponent(p)}.json` + (s ? "?start=" + s : "");
-      const get = async (p, s) => {
-        const r = await fetch(url(p, s), { cache: "no-store" });
-        if (r.status === 404) return 0;
-        if (!r.ok) throw new Error(r.status);
-        const j = await r.json(); return +String(j.count ?? 0).replace(/\D/g, "") || 0;
-      };
-      try {
-        const total = await get("TOTAL"), total30 = await get("TOTAL", start);
-        const items = ownItems(), per = {};
-        let i = 0;
-        const worker = async () => { while (i < items.length) { const it = items[i++]; let all = 0, d30 = 0; try { [all, d30] = await Promise.all([get(it.path), get(it.path, start)]); } catch {} per[it.path] = { ...it, all, d30 }; } };
-        await Promise.all(Array.from({ length: 5 }, worker));
-        V = { total, total30, per };
-        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: V })); } catch {}
-      } catch { V = { err: true, per: {} }; }
+      // cada número é pedido à parte: se um falhar fica «—» e os outros aparecem na mesma
+      // (antes, uma falha no total escondia tudo, incluindo o separador Estatísticas)
+      const errs = [], get = (p, s) => gcCount(code, p, s).catch(e => { errs.push(e.kind || "http"); return null; });
+      const [total, total30] = await Promise.all([get("TOTAL"), get("TOTAL", start)]);
+      const items = ownItems(), per = {};
+      let i = 0;
+      const worker = async () => { while (i < items.length) { const it = items[i++]; const [all, d30] = await Promise.all([get(it.path), get(it.path, start)]); per[it.path] = { ...it, all, d30 }; } };
+      await Promise.all(Array.from({ length: 5 }, worker));
+      const got = total != null || total30 != null || Object.values(per).some(r => r.all != null || r.d30 != null);
+      V = got ? { total, total30, per, miss: errs[0] || null } : { err: errs[0] || "http", per: {} };
+      if (!errs.length) try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: V })); } catch {}
       vLoading = null; paintViews();
     })();
     return vLoading;
@@ -515,15 +533,16 @@
     if (!root) return;
     const s = Q("#pnStats", main), c = Q("#pnChart", main);
     if (s) { s.innerHTML = statsCard(); QA("[data-roll]", s).forEach(roll); }
+    QA("[data-vretry]", main).forEach(b => b.onclick = () => { b.disabled = true; V = null; DAILY = null; try { sessionStorage.removeItem("pn-views2-" + data.contador); sessionStorage.removeItem("pn-daily2-" + data.contador); } catch {} if (Q("#pnStatsTab", main)) drawStatsTab(); else loadViews(true); });
     if (c) { c.innerHTML = chartCard(); growBars(); }
-    QA(".ls-row[data-path]", main).forEach(r => { const v = V && V.per[r.dataset.path]; const el = Q(".vw", r); if (el) el.textContent = v ? fmtN(v.d30) + " visitas" : ""; });
+    QA(".ls-row[data-path]", main).forEach(r => { const v = V && V.per[r.dataset.path]; const el = Q(".vw", r); if (el) el.textContent = v && v.d30 != null ? fmtN(v.d30) + " visitas" : ""; });
   }
 
   // ---------- estatísticas ----------
   let DAILY = null, dLoading = null, discMode = "30";
   async function loadDaily() {
     const code = data.contador; if (!code) return null;
-    const key = "pn-daily-" + code;
+    const key = "pn-daily2-" + code;
     if (!DAILY) { try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && Date.now() - c.t < 30 * 60e3) DAILY = c.d; } catch {} }
     if (DAILY) return DAILY;
     if (dLoading) return dLoading;
@@ -534,12 +553,13 @@
       const cum = {};
       let i = 0;
       const worker = async () => { while (i < days.length) { const d = days[i++];
-        try { const r = await fetch(`https://${code}.goatcounter.com/counter/TOTAL.json?start=${d}`, { cache: "no-store" }); cum[d] = r.ok ? +String((await r.json()).count ?? 0).replace(/\D/g, "") || 0 : null; } catch { cum[d] = null; } } };
+        try { cum[d] = await gcCount(code, "TOTAL", d); } catch { cum[d] = null; } } };
       await Promise.all(Array.from({ length: 5 }, worker));
       if (days.every(d => cum[d] == null)) { dLoading = null; return null; }
-      const out = days.map((d, k) => ({ d, n: Math.max(0, (cum[d] || 0) - (k + 1 < days.length ? (cum[days[k + 1]] || 0) : 0)) }));
-      DAILY = out; dLoading = null;
-      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: out })); } catch {}
+      const next = k => k + 1 < days.length ? cum[days[k + 1]] : 0;
+      const out = days.map((d, k) => ({ d, n: cum[d] == null || next(k) == null ? null : Math.max(0, cum[d] - next(k)) }));
+      dLoading = null;
+      if (out.every(x => x.n != null)) { DAILY = out; try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: out })); } catch {} }
       return out;
     })();
     return dLoading;
@@ -555,29 +575,37 @@
     await loadViews();
     const [daily] = await Promise.all([loadDaily(), loadTests().catch(() => null)]);
     if (!Q("#pnStatsTab", main)) return;
-    if ((V && V.err) || !daily) { box.innerHTML = `<section class="pn-card">${statsCard()}</section>`; return; }
+    const vOk = V && !V.err;
+    // só quando nada chegou é que aparece o cartão de erro sozinho
+    if (!vOk && !daily) { box.innerHTML = `<section class="pn-card">${statsCard()}</section>`; paintViews(); return; }
+    const partial = !vOk || !daily || V.miss || daily.some(x => x.n == null);
     // números do topo
-    const sum30 = daily.slice(1).reduce((a, x) => a + x.n, 0), best = daily.reduce((a, x) => x.n > a.n ? x : a, daily[0]);
+    const known = daily ? daily.slice(1).filter(x => x.n != null) : [];
+    const sum30 = known.length ? known.reduce((a, x) => a + x.n, 0) : vOk ? V.total30 : null;
+    const best = known.length ? known.reduce((a, x) => x.n > a.n ? x : a, known[0]) : null, today = daily ? daily[daily.length - 1].n : null;
     const fmtD = iso => parseIso(iso).toLocaleDateString("pt-PT", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
     Q("#sxNums", box).innerHTML = `<div class="sx-row">
-      <div class="st-box"><span class="l">Visitas no total</span><b>${fmtN(V.total)}</b><span class="s">Desde que o contador existe</span></div>
-      <div class="st-box"><span class="l">Últimos 30 dias</span><b>${fmtN(sum30)}</b><span class="s">${fmtN(Math.round(sum30 / 30))} por dia, em média</span></div>
-      <div class="st-box"><span class="l">Melhor dia</span><b>${fmtN(best.n)}</b><span class="s">${esc(fmtD(best.d))}</span></div>
-      <div class="st-box"><span class="l">Hoje</span><b>${fmtN(daily[daily.length - 1].n)}</b><span class="s">Pode chegar com até 4 h de atraso</span></div></div>`;
+      <div class="st-box"><span class="l">Visitas no total</span><b>${fmtN(vOk ? V.total : null)}</b><span class="s">Desde que o contador existe</span></div>
+      <div class="st-box"><span class="l">Últimos 30 dias</span><b>${fmtN(sum30)}</b><span class="s">${sum30 != null ? fmtN(Math.round(sum30 / 30)) + " por dia, em média" : ""}</span></div>
+      <div class="st-box"><span class="l">Melhor dia</span><b>${fmtN(best ? best.n : null)}</b><span class="s">${best ? esc(fmtD(best.d)) : ""}</span></div>
+      <div class="st-box"><span class="l">Hoje</span><b>${fmtN(today)}</b><span class="s">Atualiza a cada 10 minutos</span></div></div>${partial ? missNote() : ""}`;
+    QA("[data-vretry]", box).forEach(b => b.onclick = () => { b.disabled = true; V = null; DAILY = null; try { sessionStorage.removeItem("pn-views2-" + data.contador); sessionStorage.removeItem("pn-daily2-" + data.contador); } catch {} drawStatsTab(); });
+    const noDaily = h => `<div class="pn-ct"><h3>${h}</h3></div><div class="chart-msg">Não foi possível ler as visitas por dia.</div>`;
+    if (!daily) { Q("#sxDaily", box).innerHTML = noDaily("Visitas por dia"); Q("#sxWeek", box).innerHTML = noDaily("Por dia da semana"); drawDisc(); return; }
     // visitas por dia, com os testes marcados
     const tests = {}; (T || []).forEach(t => (tests[t.data] ||= []).push(t));
-    const max = Math.max(1, ...daily.map(x => x.n));
+    const max = Math.max(1, ...daily.map(x => x.n || 0));
     Q("#sxDaily", box).innerHTML = `<div class="pn-ct"><h3>Visitas por dia</h3><span class="pn-sub">Últimos 30 dias${T && T.length ? " · os pontos são os teus testes" : ""}</span></div>
       <div class="sx-days">${daily.slice(1).map(x => { const ts = tests[x.d] || [], dt = parseIso(x.d), wk = dt.getDay();
-        return `<button class="sx-d${ts.length ? " test" : ""}${x.d === todayIso() ? " today" : ""}" title="${esc(fmtD(x.d))} · ${fmtN(x.n)} visitas${ts.map(t => " · teste de " + t.disc).join("")}">
+        return `<button class="sx-d${ts.length ? " test" : ""}${x.d === todayIso() ? " today" : ""}" title="${esc(fmtD(x.d))} · ${x.n == null ? "sem dados" : fmtN(x.n) + " visitas"}${ts.map(t => " · teste de " + t.disc).join("")}">
           <span class="sx-t">${ts.map(t => `<i style="background:${colorOf(t.disc)}"></i>`).join("")}</span>
-          <span class="sx-b"><span class="sx-f" data-h="${Math.round(x.n / max * 100)}"></span></span>
+          <span class="sx-b"><span class="sx-f" data-h="${Math.round((x.n || 0) / max * 100)}"></span></span>
           <span class="sx-l">${wk === 1 || x.d === todayIso() ? dt.getDate() : ""}</span></button>`; }).join("")}</div>
       <div class="ch-cap" id="sxCap"><span>Passa o rato ou toca num dia para ver as visitas</span></div>`;
     QA(".sx-d", box).forEach(b => { const show = () => { QA(".sx-d.sel", box).forEach(x => x.classList.remove("sel")); b.classList.add("sel"); Q("#sxCap", box).innerHTML = `<b>${esc(b.title.split(" · ")[0])}</b><span>${esc(b.title.split(" · ").slice(1).join(" · "))}</span>`; }; b.onmouseenter = show; b.onclick = show; b.onfocus = show; });
     // por dia da semana (últimas 4 semanas)
     const wd = [0, 0, 0, 0, 0, 0, 0], names = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
-    daily.slice(-28).forEach(x => { wd[(parseIso(x.d).getDay() + 6) % 7] += x.n; });
+    daily.slice(-28).forEach(x => { wd[(parseIso(x.d).getDay() + 6) % 7] += x.n || 0; });
     const wmax = Math.max(1, ...wd), wtop = wd.indexOf(Math.max(...wd));
     Q("#sxWeek", box).innerHTML = `<div class="pn-ct"><h3>Por dia da semana</h3><span class="pn-sub">Últimas 4 semanas</span></div>
       <div class="sx-week-bars">${wd.map((n, k) => `<div class="cbar${k === wtop && n ? " top sel" : ""}"><span class="trk"><span class="f" data-h="${Math.max(3, Math.round(n / wmax * 100))}"><span class="v">${fmtN(n)}</span></span></span><span class="lb">${names[k]}</span></div>`).join("")}</div>`;
@@ -585,9 +613,10 @@
     requestAnimationFrame(() => setTimeout(() => QA("#pnStatsTab [data-h]", main).forEach((f, k) => setTimeout(() => f.style.height = f.dataset.h + "%", RM() ? 0 : k * 18)), 60));
   }
   function drawDisc() {
-    const box = Q("#sxDisc", main); if (!box || !V || V.err) return;
+    const box = Q("#sxDisc", main); if (!box) return;
+    if (!V || V.err) { box.innerHTML = `<div class="pn-ct"><h3>Por disciplina</h3></div><div class="chart-msg">Não foi possível ler as visitas por resumo.</div>`; return; }
     const k = discMode === "30" ? "d30" : "all", by = {};
-    Object.values(V.per).forEach(r => { by[r.cat] = (by[r.cat] || 0) + r[k]; });
+    Object.values(V.per).forEach(r => { by[r.cat] = (by[r.cat] || 0) + (r[k] || 0); });
     const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), max = Math.max(1, ...rows.map(r => r[1])), tot = rows.reduce((a, r) => a + r[1], 0) || 1;
     box.innerHTML = `<div class="pn-ct"><h3>Por disciplina</h3><div class="seg2"><button data-dm="30" class="${discMode === "30" ? "on" : ""}">30 dias</button><button data-dm="all" class="${discMode === "all" ? "on" : ""}">Sempre</button></div></div>
       <div class="sx-disc-list">${rows.map(([c, n]) => `<div class="sx-dr"><span class="dot" style="background:${colorOf(c)}"></span><span class="nm">${esc(nice(c))}</span>
@@ -713,6 +742,16 @@
     };
   }
 
+  // ---------- percurso de estudo (Aprender / Praticar / Simular) ----------
+  // botões pequenos só com o ícone; ligados ficam claros, desligados quase apagados
+  function etapaBtns(sel, attr) {
+    sel = Array.isArray(sel) ? sel : [];
+    return `<span class="etg" role="group" aria-label="Para que serve">${ETAPAS.map(([k, n, d]) =>
+      `<button type="button" class="etb${sel.includes(k) ? " on" : ""}" ${attr} data-e="${k}" title="${n}" aria-label="${n}" aria-pressed="${sel.includes(k)}">${etapaSvg(d, 15)}</button>`).join("")}</span>`;
+  }
+  const etapaToggle = (sel, k) => { const s = new Set(Array.isArray(sel) ? sel : []); s.has(k) ? s.delete(k) : s.add(k); return ETAPAS.map(e => e[0]).filter(x => s.has(x)); };
+  function toggleEtapa(l, k) { const a = etapaToggle(l.estudo, k); if (a.length) l.estudo = a; else delete l.estudo; }
+
   // ---------- lista de resumos ----------
   function drawList() {
     const box = Q("#pnList", main); if (!box) return;
@@ -733,6 +772,7 @@
             <input class="nm" data-k="nome" value="${esc(l.nome)}" placeholder="Nome" aria-label="Nome">
             ${!own && !pdf && !doc ? `<input class="pn-in url" data-k="url" value="${esc(l.url)}" placeholder="https://…" aria-label="Link">` : ""}
             ${typeTag(l.url) ? `<span class="tag">${typeTag(l.url)}</span>` : ""}
+            ${etapaBtns(l.estudo, `data-a="et"`)}
             <span class="vw" title="Visitas nos últimos 30 dias">${v ? fmtN(v.d30) + " visitas" : ""}</span>
             <select class="pn-in mv" data-k="cat" aria-label="Disciplina">${opts(ci)}</select>
             ${l.url ? `<button class="nv${novoOn(l, !savedKeys().has(linkKey(l.url))) ? " on" : ""}" data-a="novo" title="Etiqueta «Novo» para quem ainda não abriu">Novo</button>` : ""}
@@ -786,6 +826,7 @@
       const ci = r ? +r.dataset.c : cat ? +cat.dataset.c : -1, li = r ? +r.dataset.l : -1, cats = draft.categorias;
       switch (a) {
         case "novo": toggleNovo(cats[ci].links[li]); break;
+        case "et": toggleEtapa(cats[ci].links[li], b.dataset.e); break;
         case "up": swap(cats[ci].links, li, li - 1); break;
         case "down": swap(cats[ci].links, li, li + 1); break;
         case "del": if (!confirm(`Tirar “${cats[ci].links[li].nome}” do site?\n(Só fica apagado quando carregares em Guardar.)`)) return; cats[ci].links.splice(li, 1); break;
@@ -870,7 +911,8 @@
           <label class="f">Disciplina</label><select class="pn-in" id="uCat">${cats}<option value="new">+ Nova disciplina…</option></select>
           <input class="pn-in hidden" id="uNewCat" placeholder="Nome da nova disciplina" style="margin-top:6px">
           <label class="f">Endereço</label><div class="slug"><span>${esc(location.host)}/</span><input id="uSlug" placeholder="economia-inflacao" autocapitalize="off" spellcheck="false"></div></div>
-          <label class="chk"><input type="checkbox" id="uNovo" checked> Mostrar «Novo» a quem ainda não abriu</label>`}
+          <label class="chk"><input type="checkbox" id="uNovo" checked> Mostrar «Novo» a quem ainda não abriu</label>
+          <div class="etrow" id="uEt"><span>Para que serve</span>${etapaBtns([], `data-ue="1"`)}</div>`}
         <div class="note" id="uNote"></div></div>
       <div class="msg" id="uMsg"></div>
       <div class="act"><button class="pn-btn ghost" id="uPrev" disabled style="margin-right:auto">${I.eye} Pré-visualizar</button><button class="pn-btn ghost" id="uC">Cancelar</button><button class="pn-btn pri" id="uGo">${rep ? "Substituir" : "Publicar"}</button></div></div>`;
@@ -894,6 +936,7 @@
         QA(".seg3 [data-m]", sh).forEach(b => b.classList.toggle("on", b.dataset.m === m));
         Q("#uPubF", sh).classList.toggle("hidden", m === "priv");
         Q("#uNovo", sh).closest(".chk").classList.toggle("hidden", m === "priv");
+        Q("#uEt", sh).classList.toggle("hidden", m === "priv");
         Q("#uGo", sh).textContent = { pub: "Publicar", draft: "Guardar rascunho", priv: "Guardar privado" }[m];
         if (U.files.length) upFiles(m === "priv" ? U.files : U.files.slice(0, 1));
         else Q("#uNote", sh).innerHTML = { pub: "", draft: "Fica guardado cifrado, sem aparecer no site. Publicas quando quiseres, no separador Rascunhos.", priv: "Ficam cifrados com a tua password. No GitHub só há texto ilegível e só tu os vês. Podes escolher vários ficheiros de uma vez." }[m];
@@ -902,6 +945,7 @@
       Q("#uCat", sh).onchange = () => { Q("#uNewCat", sh).classList.toggle("hidden", Q("#uCat", sh).value !== "new"); autoSlug(); };
       Q("#uSlug", sh).oninput = () => { U.slugTouched = true; };
       Q("#uTitle", sh).oninput = autoSlug;
+      Q("#uEt", sh).onclick = e => { const b = e.target.closest(".etb"); if (!b) return; b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); };
     }
     Q("#uGo", sh).onclick = publish;
     Q("#uPrev", sh).onclick = preview;
@@ -1045,7 +1089,8 @@
     else catName = draft.categorias[+Q("#uCat").value].nome;
     const slug = slugify(Q("#uSlug").value || title);
     if (slugTaken(slug)) return { err: `O endereço /${slug} já está a ser usado. Escolhe outro.` };
-    return { title, catName, slug, novo: Q("#uNovo").checked };
+    const estudo = QA("#uEt .etb.on").map(b => b.dataset.e);
+    return { title, catName, slug, novo: Q("#uNovo").checked, estudo };
   }
   function slugTaken(slug, exceptDraftId) {
     if (RESERVED.has(slug)) return true;
@@ -1061,12 +1106,12 @@
     if (U.html && U.risky.length && !(Q("#upRisk") && Q("#upRisk").checked)) return uMsg("Este ficheiro tem código suspeito. Confirma que sabes de onde vem, ou não o carregues.");
     if (U.mode === "draft") return saveDraft();
     const sh = Q(".pn-sheet[data-up]"), rep = U.rep, snap = clone(draft);
-    let slug, title, catName, novo = true;
+    let slug, title, catName, novo = true, estudo = [];
     if (rep) { slug = slugOfUrl(rep.url); title = rep.nome; catName = draft.categorias[U.target.ci].nome; }
-    else { const m = formMeta(); if (m.err) return uMsg(m.err); ({ title, catName, slug, novo } = m); }
+    else { const m = formMeta(); if (m.err) return uMsg(m.err); ({ title, catName, slug, novo, estudo } = m); }
     const o = outFor(U.kind, slug, U.html, U.bytes, U.keyFix);
     const today = new Date().toISOString().slice(0, 10);
-    if (!rep) draft.categorias[catIndex(catName)].links.push({ nome: title, url: o.url, atalho: "", ...(o.tipo ? { tipo: o.tipo } : {}), adicionado: today, ...(novo ? {} : { novo: false }) });
+    if (!rep) draft.categorias[catIndex(catName)].links.push({ nome: title, url: o.url, atalho: "", ...(o.tipo ? { tipo: o.tipo } : {}), ...(estudo.length ? { estudo } : {}), adicionado: today, ...(novo ? {} : { novo: false }) });
     else draft.categorias[U.target.ci].links[U.target.li].atualizado = today;
     U.busy = true; sh.classList.add("busy"); uMsg(""); QA(".act button", sh).forEach(b => b.disabled = true);
     const pr = startProgress();
@@ -1129,7 +1174,7 @@
     try {
       const list = clone((await loadPrivate()) || []), id = newId(), today = new Date().toISOString().slice(0, 10);
       const html = U.kind === "html" ? outFor("html", m.slug, U.html, null, U.keyFix).content : null;
-      list.push({ id, nome: m.title, cat: m.catName, ...(U.kind !== "html" ? { tipo: U.kind } : {}), adicionado: today, rascunho: { slug: m.slug, novo: m.novo } });
+      list.push({ id, nome: m.title, cat: m.catName, ...(U.kind !== "html" ? { tipo: U.kind } : {}), adicionado: today, rascunho: { slug: m.slug, novo: m.novo, ...(m.estudo.length ? { estudo: m.estudo } : {}) } });
       await commitFiles([{ path: `privado/${id}.json`, content: await encFile(U.kind, html, U.bytes) }, await privListFile(list)], "Rascunho");
       mergePrivate(list);
       await pr.finish("Guardado"); window.pnProgress = null;
@@ -1175,7 +1220,7 @@
       const bytes = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(enc.iv) }, MK, b64d(enc.ct)));
       const kind = enc.t || "html", html = kind === "html" ? dec.decode(bytes) : null;
       const o = outFor(kind, p.rascunho.slug, html, bytes, null);
-      draft.categorias[catIndex(p.cat)].links.push({ nome: p.nome, url: o.url, atalho: "", ...(o.tipo ? { tipo: o.tipo } : {}), adicionado: new Date().toISOString().slice(0, 10), ...(p.rascunho.novo === false ? { novo: false } : {}) });
+      draft.categorias[catIndex(p.cat)].links.push({ nome: p.nome, url: o.url, atalho: "", ...(o.tipo ? { tipo: o.tipo } : {}), ...(Array.isArray(p.rascunho.estudo) && p.rascunho.estudo.length ? { estudo: p.rascunho.estudo } : {}), adicionado: new Date().toISOString().slice(0, 10), ...(p.rascunho.novo === false ? { novo: false } : {}) });
       const rest = privList.filter(x => x.id !== p.id);
       privList = rest; privDraft = clone(rest);   // o save() não volta a perguntar pelo ficheiro privado: tiramo-lo aqui
       let entry = null; try { entry = await indexEntry(kind, html || bytes, o.url, p.nome, p.cat); } catch {}

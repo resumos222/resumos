@@ -32,7 +32,7 @@ Formato `vMAJOR.MINOR.PATCH`, numa linha do `index.html`: `const SITE_VERSION = 
 | Funcionalidade nova | v1.0.3 → v1.1.0 | algo novo (patch volta a 0) |
 | Reformulação | v1.4.2 → v2.0.0 | mudança grande da plataforma |
 
-Estado atual publicado: **v1.0.0** (4 dez 2026). Documento com o resumo da v1 e o roadmap: https://claude.ai/artifact/XfVTEj8VbcpWwF9hD8hKvi
+Estado atual publicado: **v1.0.1** (4 dez 2026); v1.1.0 no branch `v1.1.0`, por juntar ao main. Documento com o resumo da v1 e o roadmap (atualizado com o estado das versões): https://claude.ai/artifact/XfVTEj8VbcpWwF9hD8hKvi
 
 ## Design (regras do dono)
 
@@ -88,7 +88,7 @@ Site estático em GitHub Pages: conta `resumos222`, repositório `resumos`, dom�
 
 O dono fez uma auditoria; confirmámos no código. Ordem combinada:
 
-**v1.0.1 — correções** — feitas no branch `v1.0.1` (4 dez 2026), por juntar ao main quando o dono confirmar. Notas:
+**v1.0.1 — correções** — publicada a 4 dez 2026. Notas:
 - Simulados: tentativa guardada nos 7 resumos (`sim_t.py`). Pesquisa: mesmo algoritmo no painel e no `busca.py`, comparado resumo a resumo (`rx_t.py` verifica). Fórmulas: `tex_t.js`. Calculadora: `media_t.py`.
 - Fontes: a Atkinson e a Bricolage **não eram usadas** (o `tema.css` impõe a Inter), por isso o link ao Google Fonts foi retirado em vez de alojar as fontes. `fonts_t.py` verifica que nenhuma página pede nada a outros servidores (só GoatCounter; Office Online no `doc/`).
 - Por fazer: num resumo-app, o resultado da pesquisa abre o separador inicial e não salta para o texto (o hash do app substitui o text fragment).
@@ -100,7 +100,11 @@ O dono fez uma auditoria; confirmámos no código. Ordem combinada:
 5. **Privacidade**: alojar as fontes Atkinson Hyperlegible e Bricolage Grotesque (ainda vêm do Google Fonts em 7 resumos: economia-formulas, economia-pib, economia-contabilidade, economia-multiplas, economia-teste-modelo, geografia-pac-subsolo, matematica-trigonometria) e reescrever `privacidade/` sem «não recolhe dados pessoais» absoluto e sem a menção ao cdnjs (já não é usado).
 6. Opcional: testes automáticos de acessibilidade (axe) e rede lenta.
 
-**v1.1.0 — percurso de estudo**: no painel, cada ficha pode ter um tipo **Aprender / Praticar / Simular**; na página inicial aparece **minimalista**: texto pequeno cinzento ao lado do título, sem cores, ícones ou caixas; sem etiqueta quando é óbvio; módulos completos podem mostrar os três.
+**v1.1.0 — percurso de estudo** — feito no branch `v1.1.0` (4 dez 2026). O dono pediu **ícones** (não texto): pequenos, só traço, cinzentos.
+- Campo `estudo` em cada link do `links.json`: `["a","p","s"]` (Aprender = livro, Praticar = lápis, Simular = cronómetro). `ETAPAS`, `etapasHTML`, `etapasLegend` no `index.html`; um módulo com os três fica um pouco mais claro (`.et.full`) e diz «Módulo completo» no `aria-label`. Legenda discreta ao lado de «Disciplinas».
+- Painel: três botões com ícone em cada linha da lista (`etapaBtns`, `toggleEtapa`) e no formulário de carregar (`#uEt`); passa pelos rascunhos (`rascunho.estudo`). A classificação inicial das 21 fichas foi um palpite a partir do nome/conteúdo — o dono ajusta no painel.
+- Pesquisa tolerante a gralhas: `fixQuery` troca uma palavra que não existe em lado nenhum pela mais parecida do vocabulário (títulos + `busca.json`), 1 erro até 6 letras, 2 a partir de 7, também no início da palavra; mostra «A mostrar resultados para …». Só a barra grande; a lupa dentro do resumo não tem.
+- Estatísticas do painel (o dono via o painel **sem nenhum número**): na v1.0.1 uma falha num dos 2 pedidos do total (ou o GoatCounter bloqueado por um bloqueador de anúncios/proteção contra rastreio) trocava o cartão inteiro, o gráfico e todo o separador Estatísticas por uma mensagem errada («liga Allow adding visitor counts»); um pedido pendurado deixava «A contar» para sempre. Agora cada número é pedido à parte (`gcCount`, limite de 10 s), o que falhar fica «—» e aparece «Alguns números não chegaram · Tentar outra vez»; só quando tudo falha aparece o motivo real (bloqueado / recusado / lento). Também passou a fugir à cache do GoatCounter (ver «Armadilhas»). `gc_fail_t.py` compara v1.0.1 e atual em 5 cenários; `gc_real_t.py` lê o GoatCounter verdadeiro.
 
 **Conteúdo (só com o dono, tema a tema)**: metas de nota → «objetivo de treino»; alinhar definições/datas entre resumo curto e módulo grande (ex.: Agenda 2000 na PAC).
 
@@ -124,11 +128,16 @@ python rx_t.py      # reconstruir índice
 python sim_t.py     # simulados: retomar / tempo esgotado (7 resumos)
 python media_t.py   # calculadora: tabela / cartões no telemóvel
 python fonts_t.py   # nenhuma página pede nada a outros servidores
+python v11_t.py     # ícones Aprender/Praticar/Simular, painel, gralhas na pesquisa
+python gc_real_t.py # painel local contra o GoatCounter verdadeiro (só leitura; precisa de internet)
+python gc_fail_t.py # estatísticas quando o GoatCounter falha: bloqueado, total falha, um dia falha, pendurado
 node tex_t.js ../../index.html   # fórmulas nos excertos
 ```
 Screenshots vão para `.claude/tests/u/`. Em `pn2_t.py` o «mob draft saved encrypted» falha por um artefacto do próprio teste (o desktop já publicou o mesmo endereço) — ignorar.
 
 ## Armadilhas já conhecidas
+
+- **GoatCounter guarda as respostas do `/counter/…json` numa cache durante horas** (até ao dia seguinte) e ignora parâmetros inventados; só `start` e `end` (datas `AAAA-MM-DD`, sem hora) entram na chave. Sem `start`, o TOTAL nem sequer é o total. O painel pede sempre `?start=…&end=<data futura que muda a cada 10 min>` (`gcUrl` no `painel.js`). Não mexer no `contador.js`/`gc.js` (a recolha funciona).
 
 - **Entrega incompleta**: já aconteceu faltar o `painel.css` e o browser mostrar a versão antiga → cápsula preta. Com git isto deixa de existir, mas lembra-te do `?v=` e do `VERSION` do `sw.js`.
 - Colisões de CSS com o `index.html`: `.bar` (renomeado `.cbar`), `.box` (renomeado `.shbox`); no painel usa `:where(.pn) button` para não sobrepor estilos.
