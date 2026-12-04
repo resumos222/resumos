@@ -16,11 +16,10 @@
   // «R» do ícone da app a fazer de cadeado: abre como uma dobradiça. O canto de cima (onde o topo encontra a haste)
   // fica sempre colado (é o ponto de rotação); a barriga e a perna (.shk) rodam à volta dela. As barras continuam por dentro
   // da haste (escondidas com o R fechado), por isso, aberto, a barriga continua presa à haste e não fica uma ponta solta.
-  // Efeito «venom» (como a cápsula de upload): desfoque + limiar no canal alfa arredonda os cantos e, ao abrir,
-  // o encaixe estica como líquido (o desfoque sobe durante a abertura e volta a assentar no clique).
+  // O R é vetor puro (cantos arredondados no próprio desenho: nítido em qualquer tamanho, sem pixéis).
+  // O efeito «venom» (desfoque + limiar no alfa, como a cápsula de upload) só entra durante a abertura e depois sai.
   let lockN = 0;
-  const GOO = .45;
-  const LOCK = open => { const id = "rgoo" + (++lockN); return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${GOO}"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter></defs><g filter="url(#${id})"><rect x="5" y="3" width="4.4" height="18" fill="currentColor"/><g class="shk"${open ? ' transform="rotate(-18 9.4 3)"' : ""}><path d="M6.2 4.9H13a4.15 4.15 0 0 1 0 8.3H5.1" stroke="currentColor" stroke-width="3.8" stroke-linejoin="miter"/><path d="M11.4 14.2h4.4l3.6 6.8h-4.6z" fill="currentColor"/></g></g></svg>`; };
+  const LOCK = open => { const id = "rgoo" + (++lockN); return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><filter id="${id}" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".2"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter></defs><g class="goo" data-f="url(#${id})"><path d="M6 3h3.4v17a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="currentColor"/><g class="shk"${open ? ' transform="rotate(-18 9.4 3)"' : ""}><path d="M6.2 4.9H13a4.15 4.15 0 0 1 0 8.3H5.1" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round"/><path d="M11.8 14.6h3.7l3.25 6h-3.8z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/></g></g></svg>`; };
   const I = {
     home: sv('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
     list: sv('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/>'),
@@ -1285,16 +1284,20 @@
       cap.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 160, easing: E, fill: "forwards" });
       const wait = ms => new Promise(r2 => setTimeout(r2, ms));
       // 2 — o R abre a acelerar (curva exponencial: começa devagar e vai cada vez mais depressa) e dá um clique ao trancar
-      // o «venom»: enquanto abre, o desfoque do filtro cresce (o encaixe estica como líquido); no clique volta a assentar
-      const blur = Q("feGaussianBlur", lk);
+      // o «venom»: só enquanto abre — o desfoque do filtro cresce (o encaixe estica como líquido) e, ao trancar, volta
+      // a assentar e o filtro sai (fica o R em vetor, sem pixéis)
+      const gw = Q(".goo", lk), blur = Q("feGaussianBlur", lk);
       const goo = (from, to, ms, ease) => new Promise(done => { const t0 = performance.now(); const step = now => {
         const k = Math.min(1, (now - t0) / ms); blur.setAttribute("stdDeviation", (from + (to - from) * ease(k)).toFixed(3));
         if (k < 1) requestAnimationFrame(step); else done(); }; requestAnimationFrame(step); });
       const expoIn = k => k === 0 ? 0 : Math.pow(2, 10 * k - 10), outCubic = k => 1 - Math.pow(1 - k, 3);
-      wait(600).then(() => Promise.all([shk.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(-18deg)" }],
-          { duration: 520, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" }).finished, goo(GOO, 1.15, 520, expoIn)]))
-        .then(() => Promise.all([shk.animate([{ transform: "rotate(-18deg)" }, { transform: "rotate(-16.4deg)", offset: .3 }, { transform: "rotate(-18deg)" }],
-          { duration: 160, easing: "cubic-bezier(.3,0,.2,1)", fill: "forwards" }).finished, goo(1.15, GOO, 260, outCubic)]))
+      // abre a acelerar (exponencial) e tranca de repente: um solavanco curto e seco no fim
+      wait(600).then(() => { gw.setAttribute("filter", gw.dataset.f);
+          return Promise.all([shk.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(-18deg)" }],
+            { duration: 360, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" }).finished, goo(.2, 1.1, 360, expoIn)]); })
+        .then(() => Promise.all([shk.animate([{ transform: "rotate(-18deg)" }, { transform: "rotate(-19.6deg)", offset: .3 }, { transform: "rotate(-18deg)" }],
+          { duration: 110, easing: "cubic-bezier(.2,0,0,1)", fill: "forwards" }).finished, goo(1.1, .2, 150, outCubic)]))
+        .then(() => gw.removeAttribute("filter"))
         .then(() => wait(220))
         .then(() => {   // 3 — o nome apaga-se e o cadeado voa para o canto
           cap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
