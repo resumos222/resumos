@@ -310,13 +310,13 @@ body.pn-on #toast { z-index:13; top:calc(16px + env(safe-area-inset-top)); botto
 .upg-defs { position:absolute; width:0; height:0; }
 
 /* forma parada / a chegar (desenhada em SVG para o contorno picotado e a "mão" que estica) */
-.upg-svg { position:absolute; left:-12px; top:-60px; overflow:visible; pointer-events:none; transition:opacity .18s ease; }
-.upg-p-rim { fill:var(--upg-rim); }
-.upg-p-fill { fill:var(--upg-bg); transition:fill .25s ease; }
+.upg-svg { position:absolute; left:-80px; top:-80px; overflow:visible; pointer-events:none; transition:opacity .18s ease; }
+.upg-g-rim path { fill:var(--upg-rim); }
+.upg-g-fill path, .upg-g-cover path { fill:var(--upg-bg); transition:fill .25s ease; }
 .upg-p-div { fill:var(--upg-rim); transition:opacity .2s ease; }
-.upg-p-dash { fill:none; stroke:var(--upg-dash); stroke-width:1.6; stroke-dasharray:5 4; stroke-linecap:round; opacity:0; transition:opacity .2s ease; }
-.upg[data-s=near] .upg-p-fill { fill:var(--upg-near); }
-.upg[data-s=near] .upg-p-dash { opacity:.9; }
+.upg-g-dash path { fill:none; stroke:var(--upg-dash); stroke-width:1.6; stroke-dasharray:5 4; stroke-linecap:round; opacity:0; transition:opacity .2s ease; }
+.upg[data-s=near] .upg-g-fill path, .upg[data-s=near] .upg-g-cover path { fill:var(--upg-near); }
+.upg[data-s=near] .upg-g-dash path { opacity:.9; }
 
 /* forma com a bolha (depois de largar), em "goo" */
 .upg-goo { position:absolute; inset:0; opacity:0; transition:opacity .18s ease; pointer-events:none; }
@@ -331,7 +331,7 @@ body.pn-on #toast { z-index:13; top:calc(16px + env(safe-area-inset-top)); botto
 .upg-bump-rim { left:calc(var(--x) - 5px); top:-20px; width:78px; height:100px; border-radius:27px; background:var(--upg-rim); }
 
 /* o documento */
-.upg-file { position:absolute; left:calc(var(--x) + 9px); top:-3px; width:50px; height:65px; z-index:0; pointer-events:none; opacity:0;
+.upg-file { position:absolute; left:calc(var(--x) + 9px); top:-7px; width:50px; height:65px; z-index:0; pointer-events:none; opacity:0;
   transition:left .35s var(--ease), opacity .25s ease, transform .5s cubic-bezier(.34,1.45,.64,1); transform:translateY(-38px) rotate(-8deg) scale(1.06); }
 .upg-file svg { width:50px; height:65px; display:block; filter:drop-shadow(0 3px 5px rgba(0,0,0,.2)); }
 
@@ -383,6 +383,7 @@ body.pn-on #toast { z-index:13; top:calc(16px + env(safe-area-inset-top)); botto
 .upg[data-s=done] .upg-t2 { opacity:1; transform:translateY(-50%); left:16px; color:var(--upg-onacc); font-weight:600; }
 .upg[data-s=done] .upg-fill { background:var(--upg-acc); }
 @media (prefers-reduced-motion:reduce) { .upg *, .upg { transition-duration:0s !important; } }
+
 
 /* durante o envio a janela fica só com a cápsula, ao centro */
 .pn-sheet.busy .up-zone { padding:88px 0 64px; }
