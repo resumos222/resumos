@@ -14,8 +14,9 @@
   // ---------- ícones ----------
   const sv = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   // «R» do ícone da app a fazer de cadeado: abre como uma dobradiça. O canto de cima (onde o topo encontra a haste)
-  // fica sempre colado (articulação redonda); a barriga e a perna (.shk) rodam à volta dela e abre-se só uma fresta em baixo.
-  const LOCK = open => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="4.4" height="18" rx=".5" fill="currentColor"/><g class="shk"${open ? ' transform="rotate(-18 9.2 4.9)"' : ""}><circle cx="9.2" cy="4.9" r="1.9" fill="currentColor"/><path d="M9.2 4.9H13a4.15 4.15 0 0 1 0 8.3H9.2" stroke="currentColor" stroke-width="3.8" stroke-linejoin="miter"/><path d="M11.4 14.2h4.4l3.6 6.8h-4.6z" fill="currentColor"/></g></svg>`;
+  // fica sempre colado (é o ponto de rotação); a barriga e a perna (.shk) rodam à volta dela. As barras continuam por dentro
+  // da haste (escondidas com o R fechado), por isso, aberto, a barriga continua presa à haste e não fica uma ponta solta.
+  const LOCK = open => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="4.4" height="18" fill="currentColor"/><g class="shk"${open ? ' transform="rotate(-18 9.4 3)"' : ""}><path d="M6.2 4.9H13a4.15 4.15 0 0 1 0 8.3H5.1" stroke="currentColor" stroke-width="3.8" stroke-linejoin="miter"/><path d="M11.4 14.2h4.4l3.6 6.8h-4.6z" fill="currentColor"/></g></svg>`;
   const I = {
     home: sv('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
     list: sv('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/>'),
