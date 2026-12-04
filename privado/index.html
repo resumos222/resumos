@@ -75,9 +75,49 @@
       const s = document.createElement("script"); s.src = "/nav.js"; document.body.appendChild(s);
       return;
     }
-    const html = dec.decode(plain);
-    // substitui esta página pelo resumo (mantém o endereço, o progresso guardado e o botão "← Resumos")
-    document.open(); document.write(html); document.close();
+    showSandboxed(dec.decode(plain));
+  }
+  // O resumo privado abre numa "caixa" isolada (iframe sandbox, sem acesso ao token nem à chave deste site).
+  // O progresso que o resumo guarda continua a ser guardado, mas só no espaço dele ("pv:<id>").
+  function showSandboxed(html) {
+    const KEY = "pv:" + id;
+    let store = { l: {}, s: {} };
+    try { store.l = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    try { store.s = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) {}
+    try { const t = localStorage.getItem("tema"); if (t) store.l.tema = t; } catch (e) {}
+    const shim = '<script>(function(){var D=' + JSON.stringify(store).replace(/</g, "\\u003c") + ',P=parent;' +
+      'function S(n){var m=new Map(Object.entries(D[n]||{}));function post(o){o.pv=1;o.n=n;try{P.postMessage(o,"*")}catch(e){}}' +
+      'return{getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){k=String(k);v=String(v);m.set(k,v);post({k:k,v:v})},' +
+      'removeItem:function(k){k=String(k);m.delete(k);post({k:k,del:1})},clear:function(){m.clear();post({clear:1})},key:function(i){return Array.from(m.keys())[i]||null},get length(){return m.size}}}' +
+      'try{Object.defineProperty(window,"localStorage",{value:S("l"),configurable:true});Object.defineProperty(window,"sessionStorage",{value:S("s"),configurable:true})}catch(e){}})();<\/script>';
+    // o botão "← Resumos" e o "↑" (nav.js) também funcionam dentro da caixa
+    if (!/\/nav\.js/.test(html)) html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, '<script src="' + location.origin + '/nav.js"><\/script></body>') : html + '<script src="' + location.origin + '/nav.js"><\/script>';
+    let doc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + shim) : shim + html;
+    const t = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1];
+    document.title = t ? t.replace(/<[^>]+>/g, "").trim() : "Resumo";
+    const fr = document.createElement("iframe");
+    fr.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads allow-top-navigation-by-user-activation");
+    fr.setAttribute("title", document.title);
+    fr.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff";
+    addEventListener("message", e => {
+      const d = e.data;
+      if (e.source !== fr.contentWindow || !d || d.pv !== 1) return;
+      const st = d.n === "s" ? sessionStorage : localStorage, cur = d.n === "s" ? store.s : store.l;
+      if (d.clear) { for (const k in cur) delete cur[k]; } else if (d.del) delete cur[d.k]; else if (typeof d.k === "string" && d.k.length < 200 && typeof d.v === "string" && d.v.length < 500000) cur[d.k] = d.v;
+      if (d.n !== "s" && d.k === "tema" && !d.del) { try { localStorage.setItem("tema", d.v); } catch (e) {} }
+      const copy = Object.assign({}, cur); if (d.n !== "s") delete copy.tema;
+      try { st.setItem(KEY, JSON.stringify(copy)); } catch (e) {}
+    });
+    // "Continuar onde paraste" e a etiqueta "Novo" (antes eram feitos pelo nav.js dentro do resumo)
+    try {
+      localStorage.setItem("go-last", JSON.stringify({ path: "/privado/", search: location.search, hash: "", title: document.title.split("·")[0].trim(), t: Date.now() }));
+      const sk = "/privado/?r=" + id, seen = JSON.parse(localStorage.getItem("go-seen") || "[]");
+      if (seen.indexOf(sk) < 0) { seen.push(sk); localStorage.setItem("go-seen", JSON.stringify(seen.slice(-800))); }
+    } catch (e) {}
+    $("loading").classList.add("hidden"); $("login").classList.add("hidden");
+    document.body.style.overflow = "hidden";
+    fr.srcdoc = doc;
+    document.body.appendChild(fr);
   }
   // com sessão iniciada vai buscar diretamente ao GitHub (abre logo, mesmo antes de o site ser republicado)
   const REPO = "resumos222/resumos", BRANCH = "main";     // igual ao CONFIG da página principal
