@@ -32,7 +32,7 @@ Formato `vMAJOR.MINOR.PATCH`, numa linha do `index.html`: `const SITE_VERSION = 
 | Funcionalidade nova | v1.0.3 → v1.1.0 | algo novo (patch volta a 0) |
 | Reformulação | v1.4.2 → v2.0.0 | mudança grande da plataforma |
 
-Estado atual publicado: **v1.1.0** (4 dez 2026). Documento com o resumo da v1 e o roadmap (atualizado com o estado das versões): https://claude.ai/artifact/XfVTEj8VbcpWwF9hD8hKvi
+Estado atual publicado: **v1.1.1** (4 dez 2026). Documento com o resumo da v1 e o roadmap (atualizado com o estado das versões): https://claude.ai/artifact/XfVTEj8VbcpWwF9hD8hKvi
 
 ## Design (regras do dono)
 
@@ -69,6 +69,7 @@ Site estático em GitHub Pages: conta `resumos222`, repositório `resumos`, dom�
 
 ### Painel — pontos importantes
 - Carregar: modos **Público / Rascunho / Só para mim**; tipos html, pdf, docx, pptx, xlsx (+ antigos doc/ppt/xls); pré-visualizar (HTML em iframe sandbox, PDF com `renderPdf`); aviso de HTML suspeito (`riskyHTML`); evita colisão de chaves de localStorage entre resumos (`storageKeys`/`keyFix`).
+- Entrada no painel: o «R» do ícone faz de cadeado (`LOCK` no `painel.js`, vetor puro). Abre como dobradiça no canto de cima da haste (barras continuam por dentro da haste para nunca parecer solto), a acelerar (exponencial, 0,36 s) e tranca de repente; o efeito venom (filtro) só existe durante a abertura. O dono afinou isto — não mexer sem pedido.
 - Cápsula de upload `UpPill` (SVG com metaball, efeito «venom» ao aproximar um ficheiro, ícone do tipo de ficheiro). O dono afinou isto muito — não mexer sem pedido.
 - `doSave(extra, msg, entry)` junta sempre o `busca.json` atualizado (`searchFile`), sem bloquear a gravação se falhar. `indexEntry()` extrai secções de HTML/PDF/Office (unzip próprio com `DecompressionStream`).
 - Rascunhos: guardados cifrados em `privado/` com `rascunho:{slug, novo}`; «Publicar» decifra, publica e apaga o privado.
