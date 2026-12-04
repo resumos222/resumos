@@ -862,19 +862,29 @@
          <rect x="8" y="36" width="19" height="10" rx="2.6" fill="var(--upg-tag-pdf)"/><text x="17.5" y="43.3" font-size="6.6" font-weight="800" text-anchor="middle" fill="#fff" font-family="-apple-system,Inter,Arial">PDF</text>`;
     return `<svg viewBox="0 0 40 52">${paper}${body}</svg>`;
   };
-  const H = 60, R = H / 2, TW = 62, SEG = 60;   // altura, raio, largura da "mão" que estica, largura do segmento da nuvem
-  // contorno da cápsula com a "mão" a subir (bh = altura acima da cápsula, tx = posição da mão)
-  function shape(W, i, bh, tx) {
-    const r = R - i, top = i - bh, x1 = tx + TW - i, x0 = tx + i;
-    if (bh <= .5) return `M${R},${H - i} H${W - R} A${r},${r} 0 0 0 ${W - R},${i} H${R} A${r},${r} 0 0 0 ${R},${H - i} Z`;
-    const k = Math.min(1, bh / 12);
-    const f = Math.min(12, bh * .5), rc = Math.min(15, bh * .5);   // concordância com o topo e cantos da "mão"
-    const right = `M${R},${H - i} H${W - R} A${r},${r} 0 0 0 ${W - R},${i} H${x1 + f} Q${x1},${i} ${x1},${i - f} V${top + rc} Q${x1},${top} ${x1 - rc},${top}`;
-    if (tx < R + 13) {   // mão encostada à esquerda: o lado esquerdo sobe direito até ao documento
-      const rl = r - (r - Math.max(4, 18 - i)) * k;
-      return right + ` H${i + rl} A${rl},${rl} 0 0 0 ${i},${top + rl} V${H / 2} A${r},${r} 0 0 0 ${R},${H - i} Z`;
+  const H = 60, R = H / 2, SEG = 60, RB = 18;   // altura, raio, segmento da nuvem, raio da "gota" que estica
+  const f2 = n => Math.round(n * 100) / 100;
+  // cápsula (com margem i: negativa = maior, positiva = mais pequena)
+  const pillPath = (W, i) => { const r = R - i; return `M${R},${H - i} H${W - R} A${r},${r} 0 0 0 ${W - R},${i} H${R} A${r},${r} 0 0 0 ${R},${H - i} Z`; };
+  const circlePath = (c, r) => r <= .3 ? "" : `M${f2(c.x - r)},${f2(c.y)} a${f2(r)},${f2(r)} 0 1,0 ${f2(2 * r)},0 a${f2(r)},${f2(r)} 0 1,0 ${f2(-2 * r)},0 Z`;
+  // "pescoço" entre a cápsula e a gota — curva de metaball (as duas formas parecem líquido a puxar uma pela outra)
+  function neckPath(r1, r2, c1, c2, v = .95, handle = 3) {
+    const d = Math.hypot(c2.x - c1.x, c2.y - c1.y);
+    if (r1 <= 0 || r2 <= .3 || d > r1 + r2 * 2.6 || d <= Math.abs(r1 - r2)) return "";
+    let u1 = 0, u2 = 0;
+    if (d < r1 + r2) {
+      u1 = Math.acos(Math.max(-1, Math.min(1, (r1 * r1 + d * d - r2 * r2) / (2 * r1 * d))));
+      u2 = Math.acos(Math.max(-1, Math.min(1, (r2 * r2 + d * d - r1 * r1) / (2 * r2 * d))));
     }
-    return right + ` H${x0 + rc} Q${x0},${top} ${x0},${top + rc} V${i - f} Q${x0},${i} ${x0 - f},${i} H${R} A${r},${r} 0 0 0 ${R},${H - i} Z`;
+    const a = Math.atan2(c2.y - c1.y, c2.x - c1.x), spread = Math.acos(Math.max(-1, Math.min(1, (r1 - r2) / d)));
+    const a1 = a + u1 + (spread - u1) * v, a2 = a - u1 - (spread - u1) * v;
+    const a3 = a + Math.PI - u2 - (Math.PI - u2 - spread) * v, a4 = a - Math.PI + u2 + (Math.PI - u2 - spread) * v;
+    const P = (c, ang, r) => ({ x: c.x + r * Math.cos(ang), y: c.y + r * Math.sin(ang) });
+    const p1 = P(c1, a1, r1), p2 = P(c1, a2, r1), p3 = P(c2, a3, r2), p4 = P(c2, a4, r2);
+    const k = Math.min(v * handle, Math.hypot(p3.x - p1.x, p3.y - p1.y) / (r1 + r2)) * Math.min(1, d * 2 / (r1 + r2));
+    const h1 = P(p1, a1 - Math.PI / 2, r1 * k), h2 = P(p2, a2 + Math.PI / 2, r1 * k), h3 = P(p3, a3 + Math.PI / 2, r2 * k), h4 = P(p4, a4 - Math.PI / 2, r2 * k);
+    const q = p => `${f2(p.x)},${f2(p.y)}`;
+    return `M${q(p1)} C${q(h1)} ${q(h3)} ${q(p3)} L${q(p4)} C${q(h4)} ${q(h2)} ${q(p2)} Z`;
   }
   let gooId = 0;
 
@@ -886,7 +896,7 @@
         <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
         <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="g"/>
         <feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
-      <svg class="upg-svg" aria-hidden="true"><path class="upg-p-rim"/><path class="upg-p-fill"/><rect class="upg-p-div" rx="2"/><path class="upg-p-dash"/></svg>
+      <svg class="upg-svg" aria-hidden="true"><g class="upg-g-rim"><path/><path/><path/></g><g class="upg-g-fill"><path/><path/><path/></g><g class="upg-g-dash"><path/><path/><path/></g><g class="upg-g-cover"><path/><path/><path/></g><rect class="upg-p-div" rx="2"/></svg>
       <span class="upg-pct" aria-hidden="true">0%</span>
       <div class="upg-goo">
         <div class="upg-shape" style="filter:url(#${id})"><span class="upg-rim"></span><span class="upg-bump upg-bump-rim"></span></div>
@@ -898,28 +908,38 @@
         <span class="upg-txt"><span class="upg-t1">${opts.idle || "Larga o ficheiro aqui"}</span><span class="upg-t2"></span></span>
       </button>`;
     const $ = s => host.querySelector(s);
-    const svg = $(".upg-svg"), pRim = $(".upg-p-rim"), pFill = $(".upg-p-fill"), pDash = $(".upg-p-dash"), pDiv = $(".upg-p-div");
+    const svg = $(".upg-svg"), pDiv = $(".upg-p-div");
+    const groups = ["rim", "fill", "dash", "cover"].map(k => [...host.querySelectorAll(`.upg-g-${k} path`)]);
+    const INSET = [-5, 0, 3.5, 4.45];   // orla · cor · picotado · tapa o picotado que fica por dentro da forma
     let state = "idle", W = 0;
-    // mão que estica: valores atuais e alvo (mola)
-    let bh = 0, tx = 0, gbh = 0, gtx = 0, vbh = 0, vtx = 0, raf = 0;
+    // gota que estica para o documento: posição e raio atuais e alvo (mola)
+    let bx = R, by = R, br = 0, gx = R, gy = R, gr = 0, vx = 0, vy = 0, vr = 0, raf = 0;
     const measure = () => { W = Math.round(host.getBoundingClientRect().width) || host.clientWidth || 340; };
     const draw = () => {
       measure();
-      svg.setAttribute("viewBox", `-12 -60 ${W + 24} ${H + 72}`);
-      svg.style.width = (W + 24) + "px"; svg.style.height = (H + 72) + "px";
-      pRim.setAttribute("d", shape(W, -5, bh, tx));
-      pFill.setAttribute("d", shape(W, 0, bh, tx));
-      pDash.setAttribute("d", shape(W, 3.5, bh, tx));
+      const M = 80;
+      svg.setAttribute("viewBox", `${-M} ${-M} ${W + 2 * M} ${H + 2 * M}`);
+      svg.style.width = (W + 2 * M) + "px"; svg.style.height = (H + 2 * M) + "px";
+      const S = { x: Math.max(R, Math.min(W - R, bx)), y: R };   // ponto da cápsula mais perto da gota
+      const B = { x: bx, y: by };
+      groups.forEach((ps, gi) => {
+        const i = INSET[gi];
+        ps[0].setAttribute("d", pillPath(W, i));
+        ps[1].setAttribute("d", circlePath(B, br - i));
+        ps[2].setAttribute("d", br - i > .5 ? neckPath(R - i, br - i, S, B) : "");
+      });
       pDiv.setAttribute("x", SEG - 2); pDiv.setAttribute("y", 7); pDiv.setAttribute("width", 4); pDiv.setAttribute("height", H - 14);
     };
-    const spring = () => {   // segue o documento com uma mola (como no vídeo)
-      const k = .16, d = .72;
-      vbh = (vbh + (gbh - bh) * k) * d; vtx = (vtx + (gtx - tx) * k) * d;
-      bh += vbh; tx += vtx;
-      if (Math.abs(gbh - bh) < .1 && Math.abs(vbh) < .05 && Math.abs(gtx - tx) < .1 && Math.abs(vtx) < .05) { bh = gbh; tx = gtx; raf = 0; draw(); return; }
+    const spring = () => {   // segue o documento com uma mola, como uma gota de líquido
+      const k = .2, d = .68;
+      vx = (vx + (gx - bx) * k) * d; vy = (vy + (gy - by) * k) * d; vr = (vr + (gr - br) * k) * d;
+      bx += vx; by += vy; br += vr; if (br < 0) br = 0;
+      const still = Math.abs(gx - bx) < .1 && Math.abs(gy - by) < .1 && Math.abs(gr - br) < .1 && Math.abs(vx) + Math.abs(vy) + Math.abs(vr) < .08;
+      if (still) { bx = gx; by = gy; br = gr; raf = 0; draw(); return; }
       draw(); raf = requestAnimationFrame(spring);
     };
-    const aim = (h, x) => { gbh = h; gtx = x; if (!raf) raf = requestAnimationFrame(spring); };
+    const aim = (x, y, r) => { gx = x; gy = y; gr = r; if (!raf) raf = requestAnimationFrame(spring); };
+    const retract = () => { const S = { x: Math.max(R, Math.min(W - R, bx)), y: R }; aim(S.x, S.y, 0); };
     const setX = p => {   // posição da bolha com o ficheiro (0 = esquerda, 1 = direita)
       measure();
       const bw = 68, pad = 2, x = pad + p * Math.max(0, W - bw - pad * 2);
@@ -931,7 +951,7 @@
       el: host,
       get state() { return state; },
       idle(text) {
-        setState("idle"); setX(0); aim(0, 0);
+        setState("idle"); setX(0); retract();
         if (text) opts.idle = text;
         $(".upg-t1").textContent = idleText();
         $(".upg-pct").textContent = "0%"; host.style.setProperty("--fw", "0%");
@@ -940,24 +960,25 @@
       // ficheiro a ser arrastado: x, y = posição do rato no ecrã (ou null quando sai)
       drag(x, y) {
         if (state !== "idle" && state !== "near") return;
-        if (x == null) { if (state === "near") { setState("idle"); $(".upg-t1").textContent = idleText(); aim(0, gtx); } return; }
+        const leave = () => { if (state === "near") { setState("idle"); $(".upg-t1").textContent = idleText(); } retract(); };
+        if (x == null) return leave();
         const r = host.getBoundingClientRect();
-        const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom);
-        const near = Math.hypot(dx, dy) < 150;
-        if (!near) { if (state === "near") { setState("idle"); $(".upg-t1").textContent = idleText(); aim(0, gtx); } return; }
+        const px = x - r.left, py = y - r.top;
+        const S = { x: Math.max(R, Math.min(W - R, px)), y: R };          // ponto mais perto na "espinha" da cápsula
+        const vx0 = px - S.x, vy0 = py - S.y, D = Math.hypot(vx0, vy0);
+        if (D - R > 160) return leave();                                  // longe: a cápsula volta ao normal
         if (state !== "near") { setState("near"); $(".upg-t1").textContent = opts.over || "Larga para carregar"; }
-        // a mão sobe até perto do fundo do documento (o documento fica uns 30px abaixo do rato)
-        const above = r.top - (y + 30);
-        const h = Math.max(10, Math.min(46, above + 8));
-        const cx = Math.max(0, Math.min(W - TW - R - 14, x - r.left - TW / 2));
-        aim(h, cx < R + 14 ? 0 : cx);
+        const ux = D > 1 ? vx0 / D : 0, uy = D > 1 ? vy0 / D : -1;
+        // a gota estica na direção do documento (em qualquer direção) até ~34px fora da cápsula
+        const dc = Math.max(R - 6, Math.min(R + 16, D - 44));
+        aim(S.x + ux * dc, S.y + uy * dc, RB);
       },
       file(name, type) {   // o ficheiro cai na bolha e o nome aparece
-        const startX = Math.max(2, Math.min(W - 70, tx));
+        const startX = Math.max(2, Math.min(W - 70, bx - 34));
         host.style.setProperty("--x", startX + "px");
         $(".upg-file").innerHTML = fileSvg(type || "PDF");
         $(".upg-t2").textContent = name;
-        setState("drop"); aim(0, tx);
+        setState("drop"); retract();
         requestAnimationFrame(() => requestAnimationFrame(() => setX(0)));
         clearTimeout(api._t); api._t = setTimeout(() => state === "drop" && setState("file"), 460);
       },
