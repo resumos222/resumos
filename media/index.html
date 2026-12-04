@@ -140,6 +140,32 @@ details.how p{margin:10px 0}
   .seg{padding:0 16px;font-size:11px}.seg span{font-size:18px}
   .split{height:54px}
 }
+/* telemóvel: um cartão por disciplina em vez da tabela (sem scroll para o lado) */
+.cards{display:none}
+@media (max-width:620px){
+  .board{display:none}
+  .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+}
+.ctools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 4px;color:var(--dim);font-size:14px}
+.ctools .step{display:flex;align-items:center;gap:8px;color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+.cd{border:1.5px solid var(--edge);border-radius:24px;background:#0a0a0a;padding:12px 16px 16px}
+.cd-h{display:flex;align-items:center;gap:8px;min-height:44px}
+.cd-h input{flex:1;min-width:0;width:0;background:transparent;border:none;outline:none;color:var(--txt);font:inherit;font-size:17px;font-weight:600;letter-spacing:-.01em;padding:4px 0}
+.cd-h input::placeholder{color:var(--dim2)}
+.cd-f{min-width:56px;text-align:right}
+.cd-f .fin{font-size:28px}
+.cd-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:8px}
+.cd-g label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--dim)}
+.cd-g .g,.cd-g .g.x{width:100%}
+.cd-g label.tx{grid-column:span 2}
+.cd-m{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--hair);font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.cd-m b{color:var(--txt);font-weight:600}
+.cadd{font:inherit;font-size:15px;font-weight:600;color:var(--txt);background:transparent;border:1.5px dashed var(--hair);border-radius:24px;height:56px;cursor:pointer;transition:background .2s}
+.cadd:active{background:rgba(255,255,255,.07)}
+.csum{border:1.5px solid var(--edge);border-radius:24px;padding:12px 16px}
+.csum div{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.csum div+div{border-top:1px solid var(--hair)}
+.csum b{color:var(--txt);font-weight:600}
 @media (prefers-reduced-motion:reduce){.bg-glow{animation:none}*{transition:none!important}}
 @media print{.bg,.fine,.del,.ib,.addTr,.bottom .chip,details.how{display:none!important}html,body{background:#fff!important;color:#000}.board{background:#fff}.dc,.fc,tfoot .dc,tfoot .fc{background:#fff}.g{background:#fff;color:#000}}
 </style>
@@ -169,6 +195,7 @@ details.how p{margin:10px 0}
 </table>
 </div>
 </div>
+<div class="cards" id="cards"></div>
 
 <div class="bottom">
   <span class="note">Fica guardado só neste aparelho.</span>
@@ -198,7 +225,14 @@ details.how p{margin:10px 0}
   function fmt(x,d){return r3(x).toFixed(d).replace(".",",")}
   function mean(a){return a.length?a.reduce(function(s,v){return s+v},0)/a.length:null}
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
-  var $=function(id){return document.getElementById(id)},thead=$("thead"),tbody=$("tbody"),tfoot=$("tfoot");
+  var $=function(id){return document.getElementById(id)},thead=$("thead"),tbody=$("tbody"),tfoot=$("tfoot"),cards=$("cards");
+  var MQ=window.matchMedia("(max-width:620px)");   // telemóvel: cartões em vez da tabela
+  function addTest(){S.nt++;S.rows.forEach(function(r){r.t.push("")});save();render()}
+  function rmTest(){
+    var l=S.nt-1;if(S.rows.some(function(r){return String(r.t[l]||"").trim()!==""})&&!confirm("O teste "+S.nt+" tem notas. Apagar essa coluna?"))return;
+    S.nt--;S.rows.forEach(function(r){r.t.length=S.nt});save();render();
+  }
+  function addRow(){var t=[];for(var j=0;j<S.nt;j++)t.push("");S.rows.push({n:"",t:t,x:""});save();render();var a=document.querySelectorAll('[data-i] input[data-k="n"]');a[a.length-1].focus()}
 
   function calc(r){
     var ts=r.t.map(num).filter(ok),x=num(r.x),m=mean(ts),f=null,only=false;
@@ -212,11 +246,19 @@ details.how p{margin:10px 0}
     for(var i=0;i<S.nt;i++)h+='<th class="hs'+(i===0?" st":"")+'">'+(i+1)+'</th>';
     h+='<th class="hs en"><span class="mlab">média</span><button type="button" class="ib mi" id="rmT" aria-label="Tirar um teste"'+(S.nt<=1?" disabled":"")+'>−</button><button type="button" class="ib" id="addT" aria-label="Mais um teste"'+(S.nt>=MAXT?" disabled":"")+'>+</button></th>';
     thead.innerHTML=h+'<th><span class="pill">Transversais</span></th><th class="fc"><span class="pill">Final</span></th></tr>';
-    $("addT").onclick=function(){S.nt++;S.rows.forEach(function(r){r.t.push("")});save();render()};
-    $("rmT").onclick=function(){
-      var l=S.nt-1;if(S.rows.some(function(r){return String(r.t[l]||"").trim()!==""})&&!confirm("O teste "+S.nt+" tem notas. Apagar essa coluna?"))return;
-      S.nt--;S.rows.forEach(function(r){r.t.length=S.nt});save();render();
-    };
+    $("addT").onclick=addTest;$("rmT").onclick=rmTest;
+  }
+  function cardHTML(r,i){
+    var h='<article class="cd" data-i="'+i+'"><div class="cd-h"><input type="text" data-k="n" value="'+esc(r.n)+'" placeholder="Disciplina" aria-label="Nome da disciplina"><button type="button" class="del" aria-label="Apagar '+esc(r.n||"disciplina")+'">×</button><div class="cd-f" data-o="f"></div></div><div class="cd-g">';
+    for(var j=0;j<S.nt;j++)h+='<label>Teste '+(j+1)+'<input class="g" type="text" inputmode="decimal" data-k="t" data-j="'+j+'" value="'+esc(r.t[j]||"")+'" aria-label="'+esc(r.n)+', teste '+(j+1)+'"></label>';
+    return h+'<label class="tx">Transversais<input class="g x" type="text" inputmode="decimal" data-k="x" value="'+esc(r.x||"")+'" aria-label="'+esc(r.n)+', transversais"></label></div><div class="cd-m">Média dos testes <b data-o="m"></b></div></article>';
+  }
+  function cardsBody(){
+    thead.innerHTML=tbody.innerHTML=tfoot.innerHTML="";
+    cards.innerHTML='<div class="ctools">Testes por disciplina<span class="step"><button type="button" class="ib mi" id="rmT" aria-label="Tirar um teste"'+(S.nt<=1?" disabled":"")+'>−</button>'+S.nt+'<button type="button" class="ib" id="addT" aria-label="Mais um teste"'+(S.nt>=MAXT?" disabled":"")+'>+</button></span></div>'
+      +S.rows.map(cardHTML).join("")+'<button type="button" class="cadd" id="addR">+ Disciplina</button><div class="csum" id="csum"></div>';
+    $("addT").onclick=addTest;$("rmT").onclick=rmTest;$("addR").onclick=addRow;
+    cards.querySelectorAll("input").forEach(mark);
   }
   function rowHTML(r,i){
     var h='<tr data-i="'+i+'"><td class="dc"><div class="nm"><input type="text" data-k="n" value="'+esc(r.n)+'" placeholder="Disciplina" aria-label="Nome da disciplina"><button type="button" class="del" aria-label="Apagar '+esc(r.n||"disciplina")+'">×</button></div></td>';
@@ -224,14 +266,16 @@ details.how p{margin:10px 0}
     return h+'<td data-o="m" class="avg"></td><td class="vt"><input class="g x" type="text" inputmode="decimal" data-k="x" value="'+esc(r.x||"")+'" aria-label="'+esc(r.n)+', transversais"></td><td class="fc vt" data-o="f"></td></tr>';
   }
   function body(){
+    cards.innerHTML="";
     tbody.innerHTML=S.rows.map(rowHTML).join("")+'<tr class="addTr"><td class="dc"><button type="button" class="add" id="addR" aria-label="Adicionar disciplina">+</button></td><td class="vt" colspan="'+(S.nt+1)+'"></td><td class="vt"></td><td class="fc vt"></td></tr>';
     tbody.querySelectorAll("input").forEach(mark);
-    $("addR").onclick=function(){var t=[];for(var j=0;j<S.nt;j++)t.push("");S.rows.push({n:"",t:t,x:""});save();render();var a=tbody.querySelectorAll('input[data-k="n"]');a[a.length-1].focus()};
+    $("addR").onclick=addRow;
   }
   function mark(inp){if(inp.dataset.k==="n")return;var v=num(inp.value);inp.classList.toggle("bad",v!==null&&!ok(v))}
   function outputs(){
     var cols=[],ms=[],xs=[],fs=[];for(var j=0;j<S.nt;j++)cols.push([]);
-    tbody.querySelectorAll("tr[data-i]").forEach(function(tr){
+    var card=MQ.matches;
+    (card?cards:tbody).querySelectorAll("[data-i]").forEach(function(tr){
       var r=S.rows[+tr.dataset.i],c=calc(r);
       r.t.slice(0,S.nt).forEach(function(v,j){v=num(v);if(ok(v))cols[j].push(v)});
       tr.querySelector('[data-o="m"]').innerHTML=c.m===null?'<span class="none">—</span>':fmt(c.m,1);
@@ -240,25 +284,36 @@ details.how p{margin:10px 0}
       if(c.f===null)fo.innerHTML='<span class="none">—</span>';
       else{var n=units(c.f);fs.push(n);fo.innerHTML='<span class="fin'+(n<10?" lo":"")+'">'+n+(c.only?"*":"")+'</span><span class="dec">'+fmt(c.f,2)+'</span>'}
     });
+    if(card){
+      var sv=function(v){return v===null?'<span class="none">—</span>':fmt(v,1)},sm=$("csum");
+      if(sm)sm.innerHTML='<div>Média dos testes<b>'+sv(mean(ms))+'</b></div><div>Média das transversais<b>'+sv(mean(xs))+'</b></div><div>Média das notas finais<b>'+sv(mean(fs))+'</b></div>';
+      return;
+    }
     function cell(v,cls){return'<td class="'+(cls||"mid")+'"><div class="foot">'+(v===null?'<span class="none">—</span>':fmt(v,1))+'</div></td>'}
     var h='<tr><td class="dc"><div class="foot">Média</div></td>';
     cols.forEach(function(c){h+=cell(mean(c))});
     h+=cell(mean(ms))+cell(mean(xs))+cell(mean(fs),"fc");
     tfoot.innerHTML=h+"</tr>";
   }
-  tbody.addEventListener("input",function(e){
-    var inp=e.target,tr=inp.closest("tr[data-i]");if(!tr)return;var r=S.rows[+tr.dataset.i];
-    if(inp.dataset.k==="n")r.n=inp.value;else if(inp.dataset.k==="x")r.x=inp.value;else r.t[+inp.dataset.j]=inp.value;
-    mark(inp);save();outputs();
-  });
-  tbody.addEventListener("click",function(e){
-    var b=e.target.closest(".del");if(!b)return;var i=+b.closest("tr").dataset.i,r=S.rows[i];
-    if((r.t.some(function(v){return String(v).trim()!==""})||String(r.x).trim()!=="")&&!confirm("Apagar "+(r.n||"esta disciplina")+" e as suas notas?"))return;
-    S.rows.splice(i,1);save();render();
+  [tbody,cards].forEach(function(box){
+    box.addEventListener("input",function(e){
+      var inp=e.target,tr=inp.closest("[data-i]");if(!tr)return;var r=S.rows[+tr.dataset.i];
+      if(inp.dataset.k==="n")r.n=inp.value;else if(inp.dataset.k==="x")r.x=inp.value;else r.t[+inp.dataset.j]=inp.value;
+      mark(inp);save();outputs();
+    });
+    box.addEventListener("click",function(e){
+      var b=e.target.closest(".del");if(!b)return;var i=+b.closest("[data-i]").dataset.i,r=S.rows[i];
+      if((r.t.some(function(v){return String(v).trim()!==""})||String(r.x).trim()!=="")&&!confirm("Apagar "+(r.n||"esta disciplina")+" e as suas notas?"))return;
+      S.rows.splice(i,1);save();render();
+    });
   });
   tbody.addEventListener("keydown",function(e){
     if(e.key!=="Enter")return;e.preventDefault();var td=e.target.closest("td"),tr=td.parentElement,k=[].indexOf.call(tr.children,td),nx=tr.nextElementSibling;
     var t=nx&&nx.dataset.i!=null&&nx.children[k]&&nx.children[k].querySelector("input");if(t){t.focus();t.select()}else e.target.blur();
+  });
+  cards.addEventListener("keydown",function(e){   // Enter: campo seguinte
+    if(e.key!=="Enter"||!e.target.matches("input"))return;e.preventDefault();
+    var all=[].slice.call(cards.querySelectorAll("input")),t=all[all.indexOf(e.target)+1];if(t){t.focus();t.select()}else e.target.blur();
   });
 
   var rng=$("rng");
@@ -274,7 +329,8 @@ details.how p{margin:10px 0}
   }
   rng.addEventListener("input",function(){setPct(+rng.value)});
   $("clear").onclick=function(){if(!confirm("Apagar todas as notas? As disciplinas e a percentagem ficam."))return;S.rows.forEach(function(r){r.t=r.t.map(function(){return""});r.x=""});save();render()};
-  function render(){head();body();setPct(S.pct)}
+  function render(){if(MQ.matches)cardsBody();else{head();body()}setPct(S.pct)}
+  if(MQ.addEventListener)MQ.addEventListener("change",render);else if(MQ.addListener)MQ.addListener(render);
   render();
 })();
 </script>
