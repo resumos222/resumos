@@ -1161,19 +1161,28 @@ VIEWS.fichas=function(){
 const SIMT=105*60;
 let SIMIV=null;
 function simSt(){if(!S.sim.ph)S.sim={ph:'intro'};return S.sim}
+// tentativa a meio vinda de outra visita: pergunta «Retomar» / «Recomeçar» antes de mostrar o enunciado
+let SIMGO=false;
 VIEWS.simulado=function(){
   const st=simSt();if(SIMIV){clearInterval(SIMIV);SIMIV=null}
+  if(st.ph==='run'&&!SIMGO){const left=SIMT-(Date.now()-st.t0)/1000;
+    if(left<=0){st.out=true;ACT.simEnd();return}
+    const n=Math.ceil(left/60),k=Object.keys(st.picks||{}).length;
+    setMain(`<div class="card"><h2>Simulado a meio</h2><p>Tens uma tentativa por acabar (seleção: ${k}/${SIM_MC.length} respondidas). O cronómetro continuou a contar enquanto estiveste fora.</p>
+    <button type="button" class="btn" data-a="simResume">Retomar (falta${n===1?'':'m'} ${n} min)</button> <button type="button" class="btn sec" data-a="simRestart">Recomeçar</button></div>`);return}
   if(st.ph==='intro'){setMain(`<div class="card"><h2>Simulado final</h2><p>Formato habitual: <b>14 itens de seleção</b> (10 pontos cada) e <b>6 de construção</b> (10 pontos cada), <b>105 minutos</b>. Escolha múltipla aqui; construção no papel. Itens no estilo dos exames nacionais.</p><p><b>18 valores ou mais = pronto.</b></p><button type="button" class="btn" data-a="simGo">Começar (o cronómetro arranca)</button>${S.best.sim!=null?`<p class="small">Melhor resultado: ${(S.best.sim/10).toFixed(1).replace('.',',')} valores.</p>`:''}</div>`);return}
   const ord=st.ord,run=st.ph==='run';
   const mc=SIM_MC.map((q,i)=>{const o=ord[i];const pick=st.picks[i];return `<div class="ex"><div class="ex-h"><span class="ex-n">${i+1}.</span><span class="pill">10 pts</span></div><div class="q">${q.q}</div>${o.map((oi,j)=>{let cls='';if(run){if(pick===j)cls='sel'}else{if(q.a===oi)cls='ok';else if(pick===j)cls='bad'}return `<button type="button" class="opt ${cls}" data-a="simPick" data-i="${i}" data-j="${j}" ${run?'':'disabled'}><b>(${L4[j]})</b> ${q.o[oi]}</button>`}).join('')}${run?'':`<div class="fb ${q.a===o[pick]?'ok':'bad'}">${q.a===o[pick]?'<b>Certo.</b>':'<b>Errado.</b>'} ${q.e}</div>`}</div>`}).join('');
   const con=SIM_CON.map((c,i)=>`<div class="ex"><div class="ex-h"><span class="ex-n">${15+i}.</span><span class="pill">10 pts</span><span class="pill">no papel</span></div><div class="q">${c.q}</div>${run?'':`<div class="model"><span class="ans">Modelo:</span> ${c.model}</div><div class="steps">${c.grid.map((g,j)=>`<label class="step"><input type="checkbox" data-c="simchk" data-i="${i}" data-j="${j}" ${(st.g[i]||[]).indexOf(j)>=0?'checked':''}><div>${g[0]}</div><span class="pt">${g[1]} pts</span></label>`).join('')}</div>`}</div>`).join('');
   setMain(`<div class="sticky">${run?`<span class="clock" id="simclock"></span><button type="button" class="btn" data-a="simEnd">Terminar e corrigir</button>`:`<span id="simres"></span><button type="button" class="btn sec" data-a="simReset">Fazer de novo</button>`}</div>
-  <div class="card"><h2>Grupo I · Seleção</h2>${mc}</div><div class="card"><h2>Grupo II · Construção</h2><p class="small">${run?'Responde no papel, com fórmulas, cálculos e unidades.':'Marca, em cada grelha, só o que a tua resposta no papel tem. A nota atualiza-se.'}</p>${con}</div>
+  ${!run&&st.out?'<div class="card"><p>O tempo acabou enquanto estavas fora; a tentativa foi fechada com as respostas que deste.</p></div>':''}<div class="card"><h2>Grupo I · Seleção</h2>${mc}</div><div class="card"><h2>Grupo II · Construção</h2><p class="small">${run?'Responde no papel, com fórmulas, cálculos e unidades.':'Marca, em cada grelha, só o que a tua resposta no papel tem. A nota atualiza-se.'}</p>${con}</div>
   ${run?'<div class="card"><button type="button" class="btn" data-a="simEnd">Terminar e corrigir</button></div>':''}`);
   if(run){const tick=()=>{const left=SIMT-(Date.now()-st.t0)/1000,el=$('#simclock');if(!el){clearInterval(SIMIV);return}const l=Math.max(0,Math.round(left));el.textContent='⏱ '+String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');el.classList.toggle('over',left<=0)};tick();SIMIV=setInterval(tick,1000)}
   else simScore();
 };
-ACT.simGo=()=>{S.sim={ph:'run',t0:Date.now(),ord:SIM_MC.map(q=>shuffle(q.o.map((_,i)=>i))),picks:{},g:{}};save();go('simulado')};
+ACT.simResume=()=>{SIMGO=true;go('simulado')};
+ACT.simRestart=()=>{if(confirm('Recomeçar apaga as respostas desta tentativa. Continuar?'))ACT.simGo()};
+ACT.simGo=()=>{SIMGO=true;S.sim={ph:'run',t0:Date.now(),ord:SIM_MC.map(q=>shuffle(q.o.map((_,i)=>i))),picks:{},g:{}};save();go('simulado')};
 ACT.simPick=el=>{const st=simSt();if(st.ph!=='run')return;st.picks[+el.dataset.i]=+el.dataset.j;save();$$(`[data-a=simPick][data-i="${el.dataset.i}"]`).forEach(b=>b.classList.toggle('sel',b===el))};
 ACT.simEnd=()=>{const st=simSt();st.ph='done';S.misc.simAt=Date.now();save();go('simulado')};
 ACT.simReset=()=>{S.sim={ph:'intro'};save();go('simulado')};
@@ -1254,6 +1263,6 @@ ${T.map(row).join('')}</div>
 
 /* ===================== ARRANQUE ===================== */
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
-go(VIEWS[h0]?h0:'inicio',true);
+go(VIEWS[h0]?h0:(S.sim&&S.sim.ph==='run'?'simulado':'inicio'),true);
 </script><script src="/nav.js" defer></script>
 </body></html>

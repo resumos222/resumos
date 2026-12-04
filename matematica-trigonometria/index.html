@@ -2382,13 +2382,22 @@ function simResHTML(){const st=simSt(),g=st.saved;if(g==null)return '';
   ${lost.length?`<table class="tbl"><tr><th>Item</th><th>Pontos</th><th>Onde rever</th></tr>${lost.map(x=>`<tr><td>${x.n}</td><td>${x.g}/${x.t}</td><td>${x.e.rev}</td></tr>`).join('')}</table>`:'<p>Não perdeste pontos em nenhum item.</p>'}
   <p>A tua autocorreção não apanha erros de notação («=» com valores arredondados, «⟺» mal usado, falta de justificação do sinal). Revê-os tu, com atenção.</p>
   <button type="button" class="btn sec" data-a="simStart">Repetir o simulado do zero</button>`}
-ACT.simStart=()=>{SIM.ex.forEach(e=>e.parts.forEach((_,i)=>{delete S.ex[pkey(e,i)]}));S.misc.sim={ph:'run',t0:Date.now()};save();go('simulado')};
+// tentativa a meio vinda de outra visita: pergunta «Retomar» / «Recomeçar» antes de mostrar o enunciado
+let SIMGO=false;
+ACT.simStart=()=>{SIMGO=true;SIM.ex.forEach(e=>e.parts.forEach((_,i)=>{delete S.ex[pkey(e,i)]}));S.misc.sim={ph:'run',t0:Date.now()};save();go('simulado')};
+ACT.simResume=()=>{SIMGO=true;go('simulado')};
+ACT.simRestart=()=>{if(confirm('Recomeçar apaga as respostas desta tentativa. Continuar?'))ACT.simStart()};
 ACT.simEnd=()=>{const st=simSt();st.used=Math.round((Date.now()-st.t0)/1000);st.ph='corr';
   SIM.ex.forEach(e=>e.parts.forEach((p,i)=>{const k=pkey(e,i);if(p.mc){if(!S.ex[k])S.ex[k]={a:-1,ok:false}}else S.ex[k]={r:p.steps.length,c:[]}}));S.misc.sim=st;save();go('simulado')};
 ACT.simSave=()=>{const st=simSt(),g=simGot();st.saved=g;S.misc.sim=st;S.best.sim=Math.max(S.best.sim||0,g);save();const el=$('#simres');if(el){el.innerHTML=simResHTML();typeset(el)}refreshProg()};
 ACT.simCancel=()=>{delete S.misc.sim;save();go('simulado')};
 VIEWS.simulado=function(){
   const st=simSt();
+  if(st.ph==='run'&&!SIMGO){const left=SIMT-(Date.now()-st.t0)/1000;
+    if(left<=0){ACT.simEnd();S.misc.sim.used=SIMT;S.misc.sim.out=true;save();go('simulado');return}
+    const n=Math.ceil(left/60),k=SIM.ex.filter(e=>e.parts[0].mc&&S.ex[pkey(e,0)]).length;
+    setMain(`<div class="card"><h2>Simulado a meio</h2><p>Tens uma tentativa por acabar (escolha múltipla: ${k}/5 marcadas). O relógio continuou a contar enquanto estiveste fora.</p>
+    <button type="button" class="btn" data-a="simResume">Retomar (falta${n===1?'':'m'} ${n} min)</button><button type="button" class="btn ghost" data-a="simRestart">Recomeçar</button></div>`);return}
   if(st.ph==='run'){
     setMain(`<div class="sticky"><b>Simulado</b><span id="simclock" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"></span><button type="button" class="btn mini" data-a="simEnd" style="margin-left:auto">Terminei: corrigir</button></div>
     <div class="card"><p>Resolve tudo <b>no papel</b>. Na escolha múltipla, marca aqui a opção (podes mudar até terminares). Calculadora gráfica só no item 11. Não abras outros separadores: o relógio continua a contar.</p></div>
@@ -2397,7 +2406,7 @@ VIEWS.simulado=function(){
     simClock();TIMERS.push(setInterval(simClock,1000));return}
   if(st.ph==='corr'){
     setMain(`<div class="sticky" id="simbar"></div>
-    <div class="card"><h2>Correção do simulado</h2><p>A escolha múltipla já está corrigida. Nos itens abertos, compara a tua folha com cada passo e marca <b>só os passos que tens escritos e certos</b>: resultado certo sem justificação não leva os pontos da justificação. Sê exigente. No fim, carrega em «Guardar a nota».</p></div>
+    <div class="card"><h2>Correção do simulado</h2>${st.out?'<p><b>O tempo acabou enquanto estavas fora.</b> A tentativa foi fechada com o que tinhas marcado.</p>':''}<p>A escolha múltipla já está corrigida. Nos itens abertos, compara a tua folha com cada passo e marca <b>só os passos que tens escritos e certos</b>: resultado certo sem justificação não leva os pontos da justificação. Sê exigente. No fim, carrega em «Guardar a nota».</p></div>
     <div class="card">${SIM.ex.map((e,n)=>exHTML(e,n+1,false)).join('')}</div>
     <div class="card"><button type="button" class="btn" data-a="simSave">Guardar a nota</button><div id="simres">${simResHTML()}</div></div>`);
     simScore();return}
@@ -2414,6 +2423,7 @@ VIEWS.simulado=function(){
 (function(){
   TABS.forEach(t=>{if(!VIEWS[t[0]])VIEWS[t[0]]=stubView(t[1])});
   let start='inicio';try{const h=location.hash.slice(1);if(VIEWS[h])start=h}catch(e){}
+  if(start==='inicio'&&simSt().ph==='run')start='simulado';
   go(start);
   // se o KaTeX não carregou do primeiro CDN, tenta o segundo e volta a desenhar
   if(!(window.katex&&window.renderMathInElement)){

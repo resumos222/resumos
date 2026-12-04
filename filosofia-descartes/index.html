@@ -371,7 +371,7 @@ const L="ABCD";
 const TABS=[["inicio","Início"],["materia","Matéria"],["termos","Termos"],["treino","Treino"],["ficha","Ficha resolvida"],["escrita","Escrita"],["simulado","Simulado"]];
 let timerInt=null;
 function nav(cur){$("#nav").innerHTML=TABS.map(([k,n])=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${n}</button>`).join("")}
-function go(k){clearInterval(timerInt);nav(k);window.scrollTo(0,0);({inicio:home,materia:materia,termos:termos,treino:treino,ficha:ficha,escrita:escrita,simulado:simIntro})[k]();try{location.hash=k}catch(e){}}
+function go(k){clearInterval(timerInt);if(typeof sim!=="undefined"&&sim){if(sim.fin)smClear();sim=null;}nav(k);window.scrollTo(0,0);({inicio:home,materia:materia,termos:termos,treino:treino,ficha:ficha,escrita:escrita,simulado:simIntro})[k]();try{location.hash=k}catch(e){}}
 
 /* ===================== INÍCIO ===================== */
 function home(){
@@ -564,37 +564,56 @@ function escrita(){
 
 /* ===================== SIMULADO ===================== */
 let sim=null;
+// tentativa guardada: sobrevive a recarregar / fechar a página. {perm, ans, t0?, fin?, out?}
+const SMK="treinoFIL2-sim",SIMS=45*60;
+function smSave(){try{localStorage.setItem(SMK,JSON.stringify(sim))}catch(e){}}
+function smClear(){try{localStorage.removeItem(SMK)}catch(e){}}
+function smLoad(){try{const x=JSON.parse(localStorage.getItem(SMK)||"null");if(x&&x.perm&&x.ans&&SMC.every((_,i)=>Array.isArray(x.perm[i])))return x}catch(e){}return null}
+const smLeft=x=>SIMS-Math.floor((Date.now()-x.t0)/1000);
+document.addEventListener("change",e=>{const n=e.target.name;if(sim&&!sim.fin&&n&&/^s[mv]\d+$/.test(n)){sim.ans[n]=e.target.value;smSave()}});
+function simResume(){const x=smLoad();if(!x)return simIntro();openSim(x);if(x.t0)startTimer();}
+function simRestart(){if(confirm("Recomeçar apaga as respostas desta tentativa. Continuar?")){smClear();openSim();}}
 function simIntro(){
+ const x=smLoad();
+ if(x&&!x.fin){const k=Object.keys(x.ans).length,n=x.t0?Math.ceil(smLeft(x)/60):0;
+  $("#main").innerHTML=`<div class="card"><h2>Simulado a meio</h2><p>Tens uma tentativa por acabar: ${k} de ${SMC.length+SVF.length} respostas do Grupo I marcadas.${x.t0?' O cronómetro continuou a contar enquanto estiveste fora.':''}</p>
+ <button class="btn" onclick="simResume()">Retomar${x.t0?` (falta${n===1?'':'m'} ${n} min)`:''}</button><button class="btn sec" onclick="simRestart()">Recomeçar</button></div>`;return;}
  $("#main").innerHTML=`<div class="card"><h2>Simulado (meio teste, 45 min)</h2>
  <p><b>Grupo I:</b> 12 de escolha múltipla e 8 de V/F, a 5 pontos cada (100 pts), respondidas aqui. <b>Grupo II:</b> 2 perguntas no papel (25 + 50 pts).</p>
  <p>Faz sem olhar para a folha de termos. Atenção à última pergunta: lê bem o que te pedem.</p>
  <button class="btn" onclick="openSim()">Começar</button></div>`;}
-function openSim(){
- sim={perm:{}};
+function openSim(rs){
+ sim=rs||{perm:{},ans:{}};const chk=(n,v)=>sim.ans[n]===String(v)?'checked':'';
  let h=`<div class="card"><h2>Simulado</h2><p>Tempo: <span class="timer" id="tm">45:00</span> <button class="btn sec" onclick="startTimer()">Iniciar cronómetro</button></p></div>
  <div class="card"><h2>Grupo I</h2><p class="small">1. Selecione a opção correta.</p>`;
- SMC.forEach((q,i)=>{const p=shuffle([0,1,2,3]);sim.perm[i]=p;h+=`<div class="item"><b>1.${i+1}.</b> ${q[0]}${p.map((oi,pos)=>`<label><input type="radio" name="sm${i}" value="${oi}"> ${L[pos]}. ${q[1][oi]}</label>`).join("")}<div id="smc${i}"></div></div>`;});
+ SMC.forEach((q,i)=>{const p=sim.perm[i]||shuffle([0,1,2,3]);sim.perm[i]=p;h+=`<div class="item"><b>1.${i+1}.</b> ${q[0]}${p.map((oi,pos)=>`<label><input type="radio" name="sm${i}" value="${oi}" ${chk("sm"+i,oi)}> ${L[pos]}. ${q[1][oi]}</label>`).join("")}<div id="smc${i}"></div></div>`;});
  h+=`<p class="small" style="margin-top:14px">2. Indique as verdadeiras (V) e as falsas (F).</p>`;
- SVF.forEach((q,i)=>{h+=`<div class="item"><b>2.${i+1}.</b> ${q[0]}<label style="display:inline;margin-left:10px"><input type="radio" name="sv${i}" value="1"> V</label><label style="display:inline;margin-left:10px"><input type="radio" name="sv${i}" value="0"> F</label><div id="svf${i}"></div></div>`;});
+ SVF.forEach((q,i)=>{h+=`<div class="item"><b>2.${i+1}.</b> ${q[0]}<label style="display:inline;margin-left:10px"><input type="radio" name="sv${i}" value="1" ${chk("sv"+i,1)}> V</label><label style="display:inline;margin-left:10px"><input type="radio" name="sv${i}" value="0" ${chk("sv"+i,0)}> F</label><div id="svf${i}"></div></div>`;});
  h+=`</div><div class="card"><h2>Grupo II — no papel</h2>${SDEV.map(d=>`<div class="item"><div class="txt">${d.tx}</div><div class="q">${d.q} <span class="pill">${d.pts} pts</span></div><div id="sd_${d.id}"></div></div>`).join("")}</div>
  <div class="card"><button class="btn" onclick="corrigirSim()">Terminei — corrigir</button><button class="btn sec" onclick="go('simulado')">Sair</button></div>`;
- $("#main").innerHTML=h;}
-function startTimer(){clearInterval(timerInt);let t=45*60;timerInt=setInterval(()=>{t--;const el=document.getElementById("tm");if(!el){clearInterval(timerInt);return}
- el.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");if(t<=0){clearInterval(timerInt);el.textContent="Tempo!"}},1000)}
-function corrigirSim(){
- clearInterval(timerInt);let r=0;
+ $("#main").innerHTML=h;smSave();}
+function startTimer(){clearInterval(timerInt);if(!sim)return;if(!sim.t0){sim.t0=Date.now();smSave();}
+ const tk=()=>{const el=document.getElementById("tm");if(!el||!sim||sim.fin){clearInterval(timerInt);return}const t=smLeft(sim);
+  if(t<=0){clearInterval(timerInt);el.textContent="Tempo!";return}el.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+ tk();timerInt=setInterval(tk,1000)}
+function corrigirSim(out){
+ clearInterval(timerInt);sim.fin=true;if(out)sim.out=true;smSave();let r=0;
  SMC.forEach((q,i)=>{const s=document.querySelector(`input[name="sm${i}"]:checked`);const ok=s&&+s.value===q[2];if(ok)r++;
   document.getElementById("smc"+i).innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Certo.':'Errado.'} Resposta: <b>${L[sim.perm[i].indexOf(q[2])]}</b>. ${q[1][q[2]]}</div>`;});
  SVF.forEach((q,i)=>{const s=document.querySelector(`input[name="sv${i}"]:checked`);const ok=s&&(s.value==="1")===q[1];if(ok)r++;
   document.getElementById("svf"+i).innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Certo.':'Errado.'} Resposta: <b>${q[1]?'V':'F'}</b>.</div>`;});
  SDEV.forEach(d=>{document.getElementById("sd_"+d.id).innerHTML=`<div class="reveal"><b>Partes:</b><ul class="list">${d.partes.map(p=>`<li>${p}</li>`).join("")}</ul>${gradeHTML(d)}</div>`;});
  const pts=r*5;store.best.sim=Math.max(store.best.sim||0,pts);save();window.scrollTo(0,0);
- $("#main").insertAdjacentHTML("afterbegin",`<div class="card"><h2>Correção</h2><p>Grupo I: <b>${pts}/100</b> (${r}/20 certas). Para o Grupo II, abre a grelha de cada pergunta, compara com o modelo e marca o que fizeste.</p>
+ $("#main").insertAdjacentHTML("afterbegin",`<div class="card"><h2>Correção</h2><p>${sim.out?'O tempo acabou enquanto estavas fora; a tentativa foi fechada com o que tinhas marcado. ':''}Grupo I: <b>${pts}/100</b> (${r}/20 certas). Para o Grupo II, abre a grelha de cada pergunta, compara com o modelo e marca o que fizeste.</p>
  <p>${pts>=90?'Grupo I ao nível que precisas.':'Volta aos termos e ao Treino nas partes onde erraste.'}</p></div>`);}
 
 /* ===================== ARRANQUE ===================== */
 let start="inicio";try{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))start=h}catch(e){}
-go(start);
+const SMP=smLoad();
+if(SMP&&(start==="inicio"||start==="simulado")){go("simulado");
+ // já corrigido, ou o tempo acabou fora: abre logo a correção
+ if(SMP.fin||(SMP.t0&&smLeft(SMP)<=0)){openSim(SMP);corrigirSim(!SMP.fin);}}
+else go(start);
 </script>
 <script src="/nav.js" defer></script>
 </body>

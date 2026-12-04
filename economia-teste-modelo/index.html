@@ -618,12 +618,17 @@ function tick(){clearInterval(TI);const f=()=>{const el=$('#clock');if(!el){clea
   if(left<=0){el.innerHTML='<b>Tempo terminado.</b> Pousa a caneta e carrega em «Entregar».';el.classList.add('over');return}
   const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);el.innerHTML=`⏱ <b>${m}:${String(s).padStart(2,'0')}</b> restantes${m<10?' — começa a fechar as respostas':''}`;el.classList.toggle('warn',m<10)};f();TI=setInterval(f,1000)}
 
+/* ---------- tentativa a meio (vinda de outra visita) ---------- */
+function retomar(){const n=Math.ceil((S.start+DUR-Date.now())/60000),k=MC.filter((x,i)=>S.ans[i]!=null).length;
+ setMain(`<div class="card"><h2>Teste a meio</h2><p>Tens uma tentativa por acabar (escolhas múltiplas: ${k}/14 respondidas). O relógio continuou a contar enquanto estiveste fora.</p>
+ <button type="button" class="btn" data-a="resume">Retomar (falta${n===1?'':'m'} ${n} min)</button> <button type="button" class="btn sec" data-a="restart">Recomeçar</button></div>`)}
+
 /* ---------- correção ---------- */
 function correcao(){const mt=mcTotal(),ct=conTotal(),used=Math.round(((S.end||Date.now())-S.start)/60000),allLv=CON.every(c=>S.lv[c.n]!=null);
  const tot=mt+ct;
  setMain(`<div class="card"><h2>Correção</h2>
  <div class="tiles"><div class="tile"><div class="small">Escolhas múltiplas</div><div class="score">${mt}/140</div></div><div class="tile"><div class="small">Construção (autoavaliação)</div><div class="score">${allLv?ct:'—'}/60</div></div><div class="tile"><div class="small">Total</div><div class="score">${allLv?tot:'—'}/200</div><div class="small">${allLv?'≈ '+(tot/10).toFixed(1).replace('.',',')+' valores':'classifica os itens 15–20 em baixo'}</div></div></div>
- <p class="small">Tempo usado: ${Math.min(used,999)} min de 80.</p>
+ ${S.out?'<p>O tempo acabou enquanto estavas fora; o teste foi entregue com as respostas que tinhas dado.</p>':''}<p class="small">Tempo usado: ${Math.min(used,999)} min de 80.</p>
  ${mt<120?'<p><b>Abaixo de 12 certas nas escolhas múltiplas.</b> Vê com atenção as explicações das que erraste: os erros repetem-se nos testes.</p>':'<p><b>Escolhas múltiplas em nível de 18 ou mais.</b> O resto da nota está na escrita.</p>'}</div>
  <div class="card"><h3>Grupo I — Escolhas múltiplas</h3></div>
  ${MC.map((x,i)=>{const p=mcPts(x,i),a=S.ans[i];let body='';
@@ -643,6 +648,8 @@ function correcao(){const mt=mcTotal(),ct=conTotal(),used=Math.round(((S.end||Da
 /* ---------- ações ---------- */
 const ACT={};
 ACT.start=()=>{S={start:Date.now(),ans:{},txt:{},done:0,lv:{},end:0};save();prova();window.scrollTo(0,0)};
+ACT.resume=()=>{prova();window.scrollTo(0,0)};
+ACT.restart=()=>{if(confirm('Recomeçar apaga as respostas desta tentativa. Continuar?'))ACT.start()};
 ACT.mc=el=>{const i=+el.dataset.i;S.ans[i]=+el.dataset.j;save();$$(`[data-a="mc"][data-i="${i}"]`).forEach(b=>b.classList.toggle('on',b===el));stat()};
 ACT.gs=el=>{const i=+el.dataset.i,g=+el.dataset.g;const a=S.ans[i]||[];a[g]=+el.dataset.o;S.ans[i]=a;save();$$(`[data-a="gs"][data-i="${i}"][data-g="${g}"]`).forEach(b=>b.classList.toggle('on',b===el));stat()};
 ACT.end=el=>{const miss=14-MC.filter((x,i)=>x.g?(S.ans[i]&&S.ans[i].filter(v=>v!=null).length===x.g.length):S.ans[i]!=null).length;
@@ -652,6 +659,8 @@ ACT.lv=el=>{S.lv[el.dataset.n]=+el.dataset.v;save();const y=window.scrollY;corre
 ACT.redo=el=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Carrega outra vez para apagar tudo e recomeçar';return}S={start:0,ans:{},txt:{},done:0,lv:{},end:0};save();capa();window.scrollTo(0,0)};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(f)f(el,e)});
 document.addEventListener('input',e=>{if(e.target.dataset.c){S.txt[e.target.dataset.c]=e.target.value;save()}});
-if(S.done)correcao();else if(S.start)prova();else capa();
+if(S.done)correcao();
+else if(S.start){if(Date.now()>=S.start+DUR){S.done=1;S.end=S.start+DUR;S.out=1;save();correcao();}else retomar();}
+else capa();
 </script><script src="/nav.js" defer></script>
 </body></html>

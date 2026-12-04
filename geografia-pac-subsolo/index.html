@@ -1464,30 +1464,42 @@ function calcGive(id){CV[id].res='bad';S.calc[id]=0;save();render();}
 
 // ===================== SIMULADO =====================
 let SM=null,SMT=null;
-function vSim(m){if(SM&&SM.on){drawSim(m);return;}
+// tentativa guardada: sobrevive a recarregar / fechar a página
+const SMK=KEY+'-sim';
+function smSave(){try{if(SM)localStorage.setItem(SMK,JSON.stringify(SM));else localStorage.removeItem(SMK);}catch(e){}}
+function smLoad(){try{const s=JSON.parse(localStorage.getItem(SMK)||'null');if(s&&(s.on||s.fin)&&s.t0&&s.ans&&s.order&&SIM.items.every(it=>it.tipo!=='mc'||Array.isArray(s.order[it.n])))return s;}catch(e){}return null;}
+let SMP=smLoad();
+function smLeft(x){return SIM.min*60-Math.floor((Date.now()-x.t0)/1000);}
+function simResume(){SM=SMP;SMP=null;clearInterval(SMT);SMT=setInterval(tick,1000);render();}
+function simRestart(){if(!confirm('Recomeçar apaga as respostas desta tentativa. Continuar?'))return;SMP=null;simStart();}
+function vSim(m){if(!SM&&SMP){if(SMP.fin){SM=SMP;SMP=null;}
+  else if(smLeft(SMP)<=0){SM=SMP;SMP=null;SM.on=false;SM.fin=true;SM.el=SIM.min;SM.out=true;smSave();}
+  else{const n=Math.ceil(smLeft(SMP)/60),k=Object.keys(SMP.ans).length;m.innerHTML=`<div class="card"><h2>Simulado a meio</h2><p>Tens uma tentativa por acabar: ${k} escolha${k===1?'':'s'} múltipla${k===1?'':'s'} respondida${k===1?'':'s'}. O cronómetro continuou a contar enquanto estiveste fora.</p><button class="btn" onclick="simResume()">Retomar (falta${n===1?'':'m'} ${n} min)</button> <button class="btn sec" onclick="simRestart()">Recomeçar</button></div>`;return;}}
+ if(SM&&SM.on){drawSim(m);return;}
  if(SM&&SM.fin){drawSimRes(m);return;}
  m.innerHTML=`<div class="card"><h2>Simulado final</h2><p>Formato habitual: 30 itens, 200 pontos, <b>105 minutos</b>. Matéria toda, com o peso do mapa. Escolhas múltiplas na página (sem correção até ao fim); respostas escritas no papel, numeradas.</p>
 <p>Faz numa sessão sem interrupções. 18 ou mais = pronto.</p>${S.sim.score!=null?`<div class="fb ${S.sim.score>=18?'ok':'neu'}">Último resultado: <b>${S.sim.score} valores</b> (${S.sim.pts}/200).</div>`:''}
 <button class="btn" onclick="simStart()">Começar (cronómetro de 105 min)</button></div>`;}
-function simStart(){SM={on:true,t0:Date.now(),ans:{},order:{}};SIM.items.forEach(it=>{if(it.tipo==='mc')SM.order[it.n]=shuffle(it.o.map((_,k)=>k));});clearInterval(SMT);SMT=setInterval(tick,1000);render();}
+function simStart(){SM={on:true,t0:Date.now(),ans:{},order:{}};SIM.items.forEach(it=>{if(it.tipo==='mc')SM.order[it.n]=shuffle(it.o.map((_,k)=>k));});smSave();clearInterval(SMT);SMT=setInterval(tick,1000);render();}
 function tick(){const el=$('clk');if(!el||!SM||!SM.on){clearInterval(SMT);return;}const left=SIM.min*60-Math.floor((Date.now()-SM.t0)/1000);const a=Math.abs(left);el.textContent=(left<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');el.classList.toggle('over',left<0);}
 function drawSim(m){let h=`<div class="sticky"><span class="clock" id="clk">105:00</span><span>Escolha múltipla: ${Object.keys(SM.ans).length}/${SIM.items.filter(i=>i.tipo==='mc').length}</span><button class="btn mini" onclick="if(confirm('Terminar e corrigir?'))simEnd()">Terminar e corrigir</button></div><div class="card">`;
  SIM.items.forEach(it=>{if(it.grp)h+=`<h3>${esc(it.grp)}</h3>`;h+=`<div class="item"><div class="ex-h"><span class="ex-n">${it.n}.</span><span class="pill">${it.pts} pts</span>${it.tipo==='esc'?'<span class="pill">responde no papel</span>':''}</div><div class="q">${esc(it.q)}</div>`;
-  if(it.tipo==='mc')SM.order[it.n].forEach((k,j)=>{h+=`<button class="opt ${SM.ans[it.n]===k?'sel':''}" onclick="SM.ans[${it.n}]=${k};render()">(${'ABCD'[j]}) ${esc(it.o[k])}</button>`;});
+  if(it.tipo==='mc')SM.order[it.n].forEach((k,j)=>{h+=`<button class="opt ${SM.ans[it.n]===k?'sel':''}" onclick="SM.ans[${it.n}]=${k};smSave();render()">(${'ABCD'[j]}) ${esc(it.o[k])}</button>`;});
   h+='</div>';});
  h+='</div>';m.innerHTML=h;tick();}
-function simEnd(){SM.on=false;SM.fin=true;SM.el=Math.round((Date.now()-SM.t0)/60000);clearInterval(SMT);render();window.scrollTo(0,0);}
+function simEnd(){SM.on=false;SM.fin=true;SM.el=Math.round((Date.now()-SM.t0)/60000);smSave();clearInterval(SMT);render();window.scrollTo(0,0);}
 function drawSimRes(m){let mcPts=0,mcTot=0;SIM.items.filter(i=>i.tipo==='mc').forEach(it=>{mcTot+=it.pts;if(SM.ans[it.n]===it.a)mcPts+=it.pts;});
- let h=`<div class="card"><h2>Correção</h2><p>Tempo: ${SM.el} min. Escolha múltipla: <b>${mcPts}/${mcTot}</b>. Agora corrige as escritas com a grelha e carrega em «Calcular nota final».</p></div><div class="card">`;
+ let h=`<div class="card"><h2>Correção</h2><p>${SM.out?'O tempo acabou enquanto estavas fora; a tentativa foi fechada com as respostas que deste. ':''}Tempo: ${SM.el} min. Escolha múltipla: <b>${mcPts}/${mcTot}</b>. Agora corrige as escritas com a grelha e carrega em «Calcular nota final».</p></div><div class="card">`;
  SIM.items.forEach(it=>{if(it.grp)h+=`<h3>${esc(it.grp)}</h3>`;h+=`<div class="item"><div class="ex-h"><span class="ex-n">${it.n}.</span><span class="pill">${it.pts} pts</span></div><div class="q">${esc(it.q)}</div>`;
   if(it.tipo==='mc'){const a=SM.ans[it.n];SM.order[it.n].forEach((k,j)=>{let cls='';if(k===it.a)cls='ok';else if(k===a)cls='bad';h+=`<button class="opt ${cls}" disabled>(${'ABCD'[j]}) ${esc(it.o[k])}${(k===it.a||k===a)&&it.ex[k]?`<span class="ex">${esc(it.ex[k])}</span>`:''}</button>`;});if(a==null)h+='<span class="pill bad">sem resposta</span>';}
   else h+=`<div class="model">${nl2p(it.model)}</div><div class="grid-g">${it.g.map((g,k)=>`<label><input type="checkbox" id="sg_${it.n}_${k}"> ${esc(g[0])}<span class="pt">${g[1]} pt</span></label>`).join('')}</div>`;
   h+='</div>';});
  h+=`<button class="btn" onclick="simFinal(${mcPts})">Calcular nota final</button><div id="simres"></div></div>`;m.innerHTML=h;}
 function simFinal(mc){let e=0;SIM.items.filter(i=>i.tipo==='esc').forEach(it=>{it.g.forEach((g,k)=>{if($(`sg_${it.n}_${k}`).checked)e+=g[1];});});const pts=Math.round((mc+e)*10)/10;const sc=Math.round(pts/10*10)/10;S.sim={score:sc,pts:pts,date:today()};save();renderNav();
- $('simres').innerHTML=`<div class="fb ${sc>=18?'ok':'bad'}"><div class="score">${sc} valores</div>${pts}/200. ${sc>=18?'Pronto para 18–20.':'Abaixo de 18: refaz os erros das escolhas múltiplas (Treino → Refazer só os erros) e reescreve as escritas que falharam a grelha.'}</div><button class="btn sec" onclick="SM=null;render()">Voltar</button>`;}
+ $('simres').innerHTML=`<div class="fb ${sc>=18?'ok':'bad'}"><div class="score">${sc} valores</div>${pts}/200. ${sc>=18?'Pronto para 18–20.':'Abaixo de 18: refaz os erros das escolhas múltiplas (Treino → Refazer só os erros) e reescreve as escritas que falharam a grelha.'}</div><button class="btn sec" onclick="SM=null;smSave();render()">Voltar</button>`;}
 
 // ===================== ARRANQUE =====================
+if(SMP)TAB='sim';
 render();
 
 </script>

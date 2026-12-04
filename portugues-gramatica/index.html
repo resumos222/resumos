@@ -327,8 +327,9 @@ function startQuiz(k,onlyIdx){
 function showQ(){
  const {list,pos}=quiz; if(pos>=list.length)return endQuiz();
  const {q}=list[pos];
- const opts=shuffle(q[2].map((t,i)=>({t,ok:i===q[3]})));
- quiz.cur=opts;
+ const ord=quiz.ord||shuffle(q[2].map((_,i)=>i));quiz.ord=null;quiz.curIdx=ord;
+ const opts=ord.map(i=>({t:q[2][i],ok:i===q[3]}));
+ quiz.cur=opts;if(quiz.sim)smSave();
  const title=quiz.sim?"Simulador":MODS[quiz.k].nome;
  $("#main").innerHTML=`<div class="card"><div class="small">${title} — pergunta ${pos+1} de ${list.length}</div>
  <div class="bar"><div style="width:${pos/list.length*100}%"></div></div>
@@ -349,6 +350,7 @@ function endQuiz(){
  const tot=quiz.list.length, r=quiz.right;
  let html;
  if(quiz.sim){
+  smClear();
   if(!quiz.retry){ store.best.sim=Math.max(store.best.sim||0,r); save(); }
   const wrongs=quiz.wrong.map(i=>Q[i]);
   html=`<div class="card"><h2>Resultado do simulador</h2><div class="score">${r}/${tot}</div>
@@ -369,7 +371,18 @@ function endQuiz(){
 function retryWrong(){ const w=quiz.wrong.slice(), k=quiz.k; startQuiz(k,w); quiz.retry=true; }
 
 /* ---------- SIMULADOR ---------- */
+// tentativa guardada: sobrevive a recarregar / fechar a página
+const SMK="treinoPT2-sim";
+function smSave(){try{localStorage.setItem(SMK,JSON.stringify({idx:quiz.list.map(o=>o.i),pos:quiz.pos,right:quiz.right,wrong:quiz.wrong,ord:quiz.curIdx}))}catch(e){}}
+function smClear(){try{localStorage.removeItem(SMK)}catch(e){}}
+function smLoad(){try{const x=JSON.parse(localStorage.getItem(SMK)||"null");if(x&&Array.isArray(x.idx)&&x.idx.every(i=>Q[i])&&x.pos<x.idx.length)return x}catch(e){}return null}
+function simResume(){const x=smLoad();if(!x)return simIntro();
+ quiz={k:"sim",list:x.idx.map(i=>({q:Q[i],i})),pos:x.pos,right:x.right,wrong:x.wrong||[],sim:true,ord:x.ord};showQ();}
+function simRestart(){if(confirm("Recomeçar apaga as respostas desta tentativa. Continuar?"))simStart();}
 function simIntro(){
+ const x=smLoad();
+ if(x){$("#main").innerHTML=`<div class="card"><h2>Simulador a meio</h2><p>Tens uma tentativa por acabar: respondeste a ${x.pos} de ${x.idx.length} perguntas.</p>
+ <button class="btn" onclick="simResume()">Retomar (pergunta ${x.pos+1} de ${x.idx.length})</button><button class="btn sec" onclick="simRestart()">Recomeçar</button></div>`;return;}
  $("#main").innerHTML=`<div class="card"><h2>Simulador de teste</h2>
  <p><b>14 perguntas</b> misturadas de todos os módulos (4 de coesão, 3 de funções, 3 de orações, 2 de «que», 2 de modalidade), como num teste: <b>sem correção até ao fim</b>. No fim vês a nota e a explicação de cada erro.</p>
  <p>Meta: <b>≥ 13/14</b>. Faz em silêncio, sem olhar para a folha A4.</p>
@@ -384,6 +397,7 @@ function simStart(){
 
 /* ---------- ARRANQUE ---------- */
 let start="inicio"; try{const h=location.hash.slice(1); if(TABS.some(t=>t[0]===h))start=h}catch(e){}
+if(start==="inicio"&&smLoad())start="sim";
 go(start);
 </script>
 <script src="/nav.js" defer></script>

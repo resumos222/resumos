@@ -733,7 +733,7 @@ const $=s=>document.querySelector(s);
 const TABS=[["inicio","Início"],["metodo","Método"],["cronica","Crónica"],["sermao","Sermão"],["relacoes","Relações"],["rapido","Treino rápido"],["escrita","Escrita"],["simulados","Simulados"]];
 function nav(cur){$("#nav").innerHTML=TABS.map(([k,n])=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${n}</button>`).join("")}
 let timerInt=null;
-function go(k){clearInterval(timerInt);nav(k);window.scrollTo(0,0);
+function go(k){clearInterval(timerInt);if(simState){if(simState.fin){simState=null;smSave();}else{SMP=simState;simState=null;}}nav(k);window.scrollTo(0,0);
  if(k==="inicio")home();else if(k==="rapido")rapido();else if(k==="escrita")escritaList();else if(k==="simulados")simList();else $("#main").innerHTML=PAGES[k];
  try{location.hash=k}catch(e){}}
 
@@ -834,37 +834,51 @@ const cont=n===3?[0,6,9,15][t]:(n===2?[0,9,15][t]:Math.round(15*t/n));
 
 /* =================== SIMULADOS =================== */
 function simList(){
-$("#main").innerHTML=`<div class="card"><h2>Simulados do Grupo I</h2>
+const pend=SMP?`<div class="card"><h2>${SIM[SMP.i].t} a meio</h2><p>Tens uma tentativa por acabar (${Object.keys(SMP.ans).length} escolha${Object.keys(SMP.ans).length===1?'':'s'} múltipla${Object.keys(SMP.ans).length===1?'':'s'} marcada${Object.keys(SMP.ans).length===1?'':'s'}).${SMP.t0?' O cronómetro continuou a contar enquanto estiveste fora.':''}</p><button class="btn" onclick="simResume()">Retomar${SMP.t0?` (falta${smMin(SMP)===1?'':'m'} ${smMin(SMP)} min)`:''}</button><button class="btn sec" onclick="simRestart()">Recomeçar</button></div>`:'';
+$("#main").innerHTML=pend+`<div class="card"><h2>Simulados do Grupo I</h2>
 <p>Cada simulado tem uma Parte A (Crónica), uma Parte B (Sermão) e uma Parte C de relação entre as duas obras. Faz como no teste: <b>45 minutos</b>, LOCAL na margem e respostas no papel. Na escolha múltipla clicas aqui. Só no fim carregas em «Corrigir».</p></div>
 ${SIM.map((s,i)=>`<div class="card"><h2>${s.t}</h2><p class="small">${s.partes.filter(p=>p.ex).map(p=>EX[p.ex].src.split(", ")[0].split(" (")[0]+" — "+EX[p.ex].src.split(" — ")[1].replace(/ \(adaptado.*\)/,"")).join(" · ")} · relação</p>
-<button class="btn" onclick="openSim(${i})">Começar ${s.t}</button>${store.best["sim"+i]!=null?'<span class="pill">feito</span>':''}</div>`).join("")}`;}
+<button class="btn" onclick="openSim(${i})">${SMP&&SMP.i===i?'Recomeçar':'Começar'} ${s.t}</button>${store.best["sim"+i]!=null?'<span class="pill">feito</span>':''}</div>`).join("")}`;}
 let simState=null;
-function openSim(i){
- const s=SIM[i];simState={i,ans:{},perm:{}};let qn=0;
+// tentativa guardada (sobrevive a recarregar): {i, ans, perm, t0?, fin?}
+const SMK="treinoPT2txt-sim",SIMS=45*60;
+function smSave(){try{if(simState)localStorage.setItem(SMK,JSON.stringify(simState));else localStorage.removeItem(SMK)}catch(e){}}
+function smLoad(){try{const x=JSON.parse(localStorage.getItem(SMK)||"null");if(x&&SIM[x.i]&&x.ans&&x.perm)return x}catch(e){}return null}
+let SMP=smLoad();
+const smLeft=x=>SIMS-Math.floor((Date.now()-x.t0)/1000),smMin=x=>Math.ceil(smLeft(x)/60);
+function simResume(){const x=SMP;SMP=null;openSim(x.i,x);if(x.t0)startTimer();}
+function simRestart(){if(!confirm("Recomeçar apaga as respostas desta tentativa. Continuar?"))return;const i=SMP.i;SMP=null;openSim(i);}
+function openSim(i,rs){
+ const s=SIM[i];SMP=null;simState=rs||{i,ans:{},perm:{}};let qn=0;
  let html=`<div class="card"><h2>${s.t}</h2><p>Tempo: <span class="timer" id="tm">45:00</span> <button class="btn sec" onclick="startTimer()">Iniciar cronómetro</button></p></div>`;
  s.partes.forEach((p,pi)=>{html+=`<div class="card"><h2>${p.lab}</h2>${p.ex?exHTML(p.ex,true):'<p class="small">Responde com base nos excertos das Partes A e B.</p>'}`;
   p.qs.forEach((q,qi)=>{qn++;const key=pi+"_"+qi;
    html+=`<div style="margin:16px 0 6px"><div class="q">${qn}. ${q.q} <span class="pill">${q.pts} pts</span></div>`;
    if(q.d)html+=`<p class="small">Responde no papel.</p>`;
-   else{const perm=shuffle(q.opts.map((_,oi)=>oi));simState.perm[key]=perm;html+=perm.map((oi,pos)=>`<label class="mcopt"><input type="radio" name="r${key}" onchange="simState.ans['${key}']=${oi}"> (${"ABCD"[pos]}) ${q.opts[oi]}</label>`).join("");}
+   else{const perm=simState.perm[key]||shuffle(q.opts.map((_,oi)=>oi));simState.perm[key]=perm;html+=perm.map((oi,pos)=>`<label class="mcopt"><input type="radio" name="r${key}" ${simState.ans[key]===oi?'checked':''} onchange="simState.ans['${key}']=${oi};smSave()"> (${"ABCD"[pos]}) ${q.opts[oi]}</label>`).join("");}
    html+=`<div id="c_${key}"></div></div>`;});
   html+=`</div>`;});
  html+=`<div class="card"><button class="btn" onclick="corrigirSim()">Terminei — corrigir</button><button class="btn sec" onclick="go('simulados')">Sair</button></div>`;
- $("#main").innerHTML=html;}
-function startTimer(){clearInterval(timerInt);let t=45*60;timerInt=setInterval(()=>{t--;const el=document.getElementById("tm");if(!el){clearInterval(timerInt);return}
- el.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");if(t<=0){clearInterval(timerInt);el.textContent="Tempo!"}},1000)}
-function corrigirSim(){
- clearInterval(timerInt);const s=SIM[simState.i];let mcR=0,mcT=0;
+ $("#main").innerHTML=html;smSave();}
+function startTimer(){clearInterval(timerInt);if(!simState)return;if(!simState.t0){simState.t0=Date.now();smSave();}
+ const tk=()=>{const el=document.getElementById("tm");if(!el||!simState||simState.fin){clearInterval(timerInt);return}const t=smLeft(simState);
+  if(t<=0){clearInterval(timerInt);el.textContent="Tempo!";return}el.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+ tk();timerInt=setInterval(tk,1000)}
+function corrigirSim(out){
+ clearInterval(timerInt);simState.fin=true;if(out)simState.out=true;smSave();const s=SIM[simState.i];let mcR=0,mcT=0;
  s.partes.forEach((p,pi)=>p.qs.forEach((q,qi)=>{const key=pi+"_"+qi,box=document.getElementById("c_"+key);
   if(q.d)box.innerHTML=`<div class="reveal">${gradeHTML("s"+simState.i+"_"+key,q.top,q.modelo,"")}</div>`;
   else{mcT++;const a=simState.ans[key],ok=a===q.a;if(ok)mcR++;box.innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Certo.':'Errado.'} Resposta: (${"ABCD"[simState.perm[key].indexOf(q.a)]}) ${q.opts[q.a]}</div>`;}}));
  store.best["sim"+simState.i]=mcR+"/"+mcT;save();
  window.scrollTo(0,0);
- $("#main").insertAdjacentHTML("afterbegin",`<div class="card"><h2>Correção</h2><p>Escolha múltipla: <b>${mcR}/${mcT}</b>. Para as perguntas de desenvolvimento, abre a grelha de cada uma, compara com o modelo e marca o que fizeste.</p></div>`);}
+ $("#main").insertAdjacentHTML("afterbegin",`<div class="card"><h2>Correção</h2><p>${simState.out?'O tempo acabou enquanto estavas fora; a tentativa foi fechada com o que tinhas marcado. ':''}Escolha múltipla: <b>${mcR}/${mcT}</b>. Para as perguntas de desenvolvimento, abre a grelha de cada uma, compara com o modelo e marca o que fizeste.</p></div>`);}
 
 /* =================== ARRANQUE =================== */
 let start="inicio";try{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))start=h}catch(e){}
-go(start);
+if(SMP&&(start==="inicio"||start==="simulados")){go("simulados");
+ // já corrigido, ou o tempo acabou fora: abre logo a correção
+ if(SMP.fin||(SMP.t0&&smLeft(SMP)<=0)){const x=SMP,out=!x.fin;SMP=null;openSim(x.i,x);corrigirSim(out);}}
+else go(start);
 </script>
 <script src="/nav.js" defer></script>
 </body>
